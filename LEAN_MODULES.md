@@ -9,9 +9,9 @@ All GitHub directories and Python modules in this repository use clean English n
 | [`TorusPhysics.Part1_Geometry3DMandelbrot`](lean4/TorusPhysics/Part1_Geometry3DMandelbrot.lean) | Modular Turn, 3D Bishop Torus, 2^17 Solenoid, 3D Mandelbrot Cardioid 1/5 (Band P1) |
 | [`TorusPhysics.Part2_ArithmeticCRT`](lean4/TorusPhysics/Part2_ArithmeticCRT.lean) | Prime Windings, Carry-Free CRT Tower, Fermat Necklace, Z[i], Eisenstein Reciprocity (Band P2) |
 | [`TorusPhysics.Part3_OperatorAtlasWeilRH`](lean4/TorusPhysics/Part3_OperatorAtlasWeilRH.lean) | Torus Operator Atlas (FFT/Weyl), Zeta Mirror, Full Weil RH over F_p (Band P3) |
-| [`TorusPhysics.Part4_DominoAndMathPhysicsBridge`](lean4/TorusPhysics/Part4_DominoAndMathPhysicsBridge.lean) | Mason-Stothers abc, Reyssat & n' Filters, Conditional Dominoes, 4-Theorem Math->Physics Bridge (Bands P4-P7) |
-| [`TorusPhysics.Part5_QuantumHopfSpacetime`](lean4/TorusPhysics/Part5_QuantumHopfSpacetime.lean) | Hopf S3->S2, 4pi Spinor, Pauli, Bell 2*sqrt(2), SL(2,C) Light Cone, GPE & Unruh (Bands P8-P9) |
-| [`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`](lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean) | U(1) Gauge, 3D Skyrme, Koide 2/3, Fock S3 Periodic Table (1..118), Clock Gravity +4.63% (Bands P10-P12) |
+| [`TorusPhysics.Part4_DominoAndMathPhysicsBridge`](lean4/TorusPhysics/Part4_DominoAndMathPhysicsBridge.lean) | Unconditional SL(2,Z) Skolem, Weil-Li S^1, Mason-Stothers abc, Szpiro/Silverman/Roth/GRH Dominoes, 4 Bridges (Bands P4-P7) |
+| [`TorusPhysics.Part5_QuantumHopfSpacetime`](lean4/TorusPhysics/Part5_QuantumHopfSpacetime.lean) | Operator Tsirelson 2sqrt(2), SU(2) Prob 43 chi=1/8, Hopf S3->S2, SL(2,C) Sky=Qubit & Penrose Twistors (Bands P8-P9) |
+| [`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`](lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean) | SU(N) Wilson Loops, 3D Skyrme, Runge-Lenz SO(4) H-Spectrum, Fock S3 Shells (118) & PPN Clock Gravity +4.63% (Bands P10-P12) |
 
 ## 2. Core Formalization Modules (`lean4/LekcjaModulo/` & `LanglandsFirstMainLemma/`)
 
@@ -43,6 +43,8 @@ All GitHub directories and Python modules in this repository use clean English n
 | `LekcjaModulo.FrobeniusAnalityka` | Convergent Euler/Zeta series & Re(s) = 1/2 zeros | [`lean4/LekcjaModulo/FrobeniusAnalityka.lean`](lean4/LekcjaModulo/FrobeniusAnalityka.lean) |
 | `LekcjaModulo.FrobeniusSzeregZbiezny` | Convergence of Dirichlet/Taylor expansion | [`lean4/LekcjaModulo/FrobeniusSzeregZbiezny.lean`](lean4/LekcjaModulo/FrobeniusSzeregZbiezny.lean) |
 | `LekcjaModulo.GrafPokrycWynikan` | Mason-Stothers abc, Reyssat/n' filters, Dominoes & 4 Math->Physics bridges | [`lean4/LekcjaModulo/GrafPokrycWynikan.lean`](lean4/LekcjaModulo/GrafPokrycWynikan.lean) |
+| `LekcjaModulo.SkolemDomino` | Unconditional SL(2,Z) Skolem, Silverman non-Wieferich, Frey-Szpiro, Li S^1, GRH witnesses | [`lean4/LekcjaModulo/SkolemDomino.lean`](lean4/LekcjaModulo/SkolemDomino.lean) |
+| `LekcjaModulo.FizykaNoweMosty` | Operator Tsirelson SOS 2sqrt(2), SU(2) Prob 43, Runge-Lenz SO(4), PPN gamma=beta=1, SU(N) Wilson, Twistors | [`lean4/LekcjaModulo/FizykaNoweMosty.lean`](lean4/LekcjaModulo/FizykaNoweMosty.lean) |
 | `LekcjaModulo.Czesc4` | Part IV: Quantum correlation bounds & Bell CHSH 2*sqrt(2) | [`lean4/LekcjaModulo/Czesc4.lean`](lean4/LekcjaModulo/Czesc4.lean) |
 | `LekcjaModulo.Czesc5` | Part V: Discrete loop dynamics & spacetime networks | [`lean4/LekcjaModulo/Czesc5.lean`](lean4/LekcjaModulo/Czesc5.lean) |
 | `LekcjaModulo.Stozek` | Causal light-cone geometry | [`lean4/LekcjaModulo/Stozek.lean`](lean4/LekcjaModulo/Stozek.lean) |

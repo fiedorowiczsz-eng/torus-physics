@@ -1,4 +1,4 @@
-# `torus_engine` — 3-Layer Geometry & Physics Engine (`25/25` PASS)
+# `torus_engine` — 3-Layer Geometry & Physics Engine (`31/31` PASS)
 
 Pure Python + NumPy executable companion to the Lean 4 formal core ([`../lean4/`](../lean4/)).
 

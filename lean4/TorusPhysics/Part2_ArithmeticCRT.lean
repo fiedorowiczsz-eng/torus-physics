@@ -7,6 +7,7 @@ import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.Kandydaci
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
+import LekcjaModulo.SkolemDomino
 
 /-
 Torus Physics (`TorusPhysics.Part2_ArithmeticCRT`)
@@ -31,5 +32,10 @@ namespace TorusPhysics
 #check @LekcjaModulo.RzutLustra.pierwsze_w_dzecie
 #check @RHObwarzanek.hasse_bound
 #check @LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata
+#check @LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff
+#check @LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina
+#check @LekcjaModulo.SkolemDomino.czynnik_jednokrotny_nie_wieferich
+#check @LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe
+#check @LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa
 
 end TorusPhysics

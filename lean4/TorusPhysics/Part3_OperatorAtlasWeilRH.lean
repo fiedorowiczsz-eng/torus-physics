@@ -7,6 +7,7 @@ import LekcjaModulo.JednoLustro
 import LekcjaModulo.Naprawy
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
+import LekcjaModulo.SkolemDomino
 
 /-
 Torus Physics (`TorusPhysics.Part3_OperatorAtlasWeilRH`)
@@ -36,5 +37,6 @@ namespace TorusPhysics
 #check @LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped
 #check @LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly
 #check @LekcjaModulo.EpilogDodatki.E_9
+#check @LekcjaModulo.SkolemDomino.kryterium_li_okrag_jednostkowy
 
 end TorusPhysics

@@ -1,0 +1,19 @@
+# Torus Physics (Lekcja modulo) — Lean 4 Scientific Proof Monograph (0 sorry)
+
+> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (62 nodes, 87/87 proved links, 0 sorryAx, 0 custom axioms), and 31/31 NumPy physics engine tests.
+> Note: This plain-text endpoint on torusphysics.com mirrors every theorem, transition, and module URL without GitHub's robots.txt restrictions.
+
+## Primary Reading & Machine-Readable Endpoints
+- [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Narrative §1-§6 + 62 nodes + 87/87 interactive proofs (with static no-JS HTML appendix).
+- [Complete Single-File Technical Digest (llms-full.txt)](https://torusphysics.com/llms-full.txt): Full combined README, 12-band architecture, 87 transitions, and module map in plain Markdown.
+- [README.md](https://torusphysics.com/README.md): Overview, epistemic hygiene table, verification commands.
+- [TRANSITIONS.md](https://torusphysics.com/TRANSITIONS.md): Band-by-band mathematical and physical transitions.
+- [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 87 Lean 4 theorem edges with GitHub line links.
+- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 45 core + 4 external Lean modules.
+- [proof_graph_ssot.json](https://torusphysics.com/proof_graph_ssot.json): Full machine-readable JSON graph with Lean signatures and source code.
+- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and NumPy tests.
+
+## Quick Verification
+```bash
+git clone https://github.com/fiedorowiczsz-eng/torus-physics.git && cd torus-physics && ./verify.sh --fast
+```

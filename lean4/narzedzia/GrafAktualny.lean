@@ -69,6 +69,8 @@ import LekcjaModulo.AtomyMendelejew
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.ArytmetykaObiegow
 import LekcjaModulo.GrafPokrycWynikan
+import LekcjaModulo.SkolemDomino
+import LekcjaModulo.FizykaNoweMosty
 import Lean
 
 open Lean Meta

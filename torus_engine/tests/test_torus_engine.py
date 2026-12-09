@@ -325,3 +325,229 @@ def test_warstwa_b_stozki_rzeki_pg() -> None:
     # Wewnątrz (r < rs): obie krawędzie stożka opadają do środka
     assert stozki[3]["c_out"] < 0.0
     assert stozki[3]["c_in"] < 0.0
+
+
+def test_skolem_sl2z_oraz_rzad2_granica() -> None:
+    import math
+    import numpy as np
+
+    # 1. Hiperboliczny przypadek bezwarunkowy: u_{n+2} = a u_{n+1} - b u_n, b in {-1, 1}, |a| >= 3
+    for a in (-4, -3, 3, 4):
+        for b in (-1, 1):
+            for u0, u1 in ((0, 1), (1, 0), (1, 2), (2, -3)):
+                granica = 2 + 2 * (abs(u0) + abs(u1))
+                seq = [u0, u1]
+                for _ in range(granica + 12):
+                    seq.append(a * seq[-1] - b * seq[-2])
+                zeros = [i for i, v in enumerate(seq) if v == 0]
+                assert all(i <= granica for i in zeros)
+                if u0 != 0 or u1 != 0:
+                    for n in range(1, len(seq) - 1):
+                        # Od n >= 1 poza n=0: wyrazy rosną ściśle co do modułu po przekroczeniu granicy
+                        if n > granica:
+                            assert abs(seq[n]) > 0
+
+    # 2. Eliptyczne pętle SL(2, Z): a in {-1, 0, 1}, b = 1 -> okres dzieli 12
+    for a in (-1, 0, 1):
+        for u0, u1 in ((0, 1), (1, 3), (-2, 5)):
+            seq = [u0, u1]
+            for _ in range(24):
+                seq.append(a * seq[-1] - seq[-2])
+            assert seq[12] == seq[0] and seq[13] == seq[1]
+
+    # 3. Paraboliczne a = +/-2, b = 1 -> postać liniowa dająca co najwyżej 1 zero
+    for sgn in (-1, 1):
+        u0, u1 = 1, 3
+        seq = [u0, u1]
+        for _ in range(20):
+            seq.append(2 * sgn * seq[-1] - seq[-2])
+        assert sum(1 for v in seq if v == 0) <= 1
+
+
+def test_cirelson_operatorowy_oraz_zadanie43_su2() -> None:
+    import math
+    import numpy as np
+
+    # Konstrukcja Cirelsona: A0 = sigma_z x I, A1 = sigma_x x I,
+    # B0 = I x (sigma_z + sigma_x)/sqrt(2), B1 = I x (sigma_z - sigma_x)/sqrt(2)
+    sz = np.array([[1, 0], [0, -1]], dtype=np.complex128)
+    sx = np.array([[0, 1], [1, 0]], dtype=np.complex128)
+    ident = np.eye(2, dtype=np.complex128)
+    inv_sqrt2 = 1.0 / math.sqrt(2.0)
+
+    A0 = np.kron(sz, ident)
+    A1 = np.kron(sx, ident)
+    B0 = np.kron(ident, inv_sqrt2 * (sz + sx))
+    B1 = np.kron(ident, inv_sqrt2 * (sz - sx))
+    S = A0 @ B0 + A0 @ B1 + A1 @ B0 - A1 @ B1
+
+    # Tożsamość Landaua S^2 = 4 I - [A0, A1][B0, B1]
+    landau_rhs = 4.0 * np.eye(4) - (A0 @ A1 - A1 @ A0) @ (B0 @ B1 - B1 @ B0)
+    assert np.allclose(S @ S, landau_rhs, atol=1e-12)
+
+    # Rozkład SOS: X1^2 + X2^2 = 8 I - 2*sqrt(2)*S
+    r2 = math.sqrt(2.0)
+    X1 = (A0 + A1) - r2 * B0
+    X2 = (A0 - A1) - r2 * B1
+    assert np.allclose(X1 @ X1 + X2 @ X2, 8.0 * np.eye(4) - 2.0 * r2 * S, atol=1e-12)
+
+    # Stan maksymalnie splątany |Phi+> osiąga dokładnie 2*sqrt(2) i zeruje X1, X2
+    phi_plus = np.array([1.0, 0.0, 0.0, 1.0], dtype=np.complex128) / r2
+    exp_val = float(np.real(np.vdot(phi_plus, S @ phi_plus)))
+    assert abs(exp_val - 2.0 * r2) < 1e-12
+    assert np.linalg.norm(X1 @ phi_plus) < 1e-12
+    assert np.linalg.norm(X2 @ phi_plus) < 1e-12
+
+    # Zadanie 43: SU(2)-niezmienniczość detSpinor(U u, U v) = detSpinor(u, v) i minimum przy chi = 1/8
+    theta = 0.7
+    U = np.array([[np.exp(1j * 0.3) * math.cos(theta), np.exp(1j * 0.9) * math.sin(theta)],
+                  [-np.exp(-1j * 0.9) * math.sin(theta), np.exp(-1j * 0.3) * math.cos(theta)]], dtype=np.complex128)
+    chis = np.linspace(0.0, 0.25, 201)
+    energies = []
+    for chi in chis:
+        ang = 2.0 * math.pi * chi
+        u = np.array([math.cos(ang), math.sin(ang)], dtype=np.complex128)
+        v = np.array([math.cos(ang), -math.sin(ang)], dtype=np.complex128)
+        det_uv = u[0] * v[1] - u[1] * v[0]
+        Uu, Uv = U @ u, U @ v
+        det_U = Uu[0] * Uv[1] - Uu[1] * Uv[0]
+        assert abs(det_uv - det_U) < 1e-12
+        energies.append(-abs(det_uv) ** 2)
+    assert abs(chis[int(np.argmin(energies))] - 0.125) < 1e-12
+    assert abs(min(energies) - (-1.0)) < 1e-12
+
+
+def test_runge_lenz_coulomb_oraz_widmo_so4() -> None:
+    import numpy as np
+
+    # Całkowanie RK4 orbity keplerowskiej z zachowaniem L i wektora Rungego-Lenza A
+    m, k = 1.3, 2.1
+    r = np.array([1.2, 0.4, -0.3], dtype=np.float64)
+    p = np.array([-0.5, 1.4, 0.6], dtype=np.float64)
+    dt = 1e-3
+
+    def rhs(rv: np.ndarray, pv: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        rad = float(np.linalg.norm(rv))
+        return pv / m, -k * rv / (rad ** 3)
+
+    def invariants(rv: np.ndarray, pv: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+        L = np.cross(rv, pv)
+        rad = float(np.linalg.norm(rv))
+        A = np.cross(pv, L) - (m * k / rad) * rv
+        E = float(np.dot(pv, pv)) / (2.0 * m) - k / rad
+        return L, A, E
+
+    L0, A0, E0 = invariants(r, p)
+    # Tożsamość algebraiczna L.A = 0 oraz |A|^2 = m^2 k^2 + 2 m E |L|^2
+    assert abs(float(np.dot(L0, A0))) < 1e-12
+    assert abs(float(np.dot(A0, A0)) - (m ** 2 * k ** 2 + 2.0 * m * E0 * float(np.dot(L0, L0)))) < 1e-12
+
+    for _ in range(400):
+        dr1, dp1 = rhs(r, p)
+        dr2, dp2 = rhs(r + 0.5 * dt * dr1, p + 0.5 * dt * dp1)
+        dr3, dp3 = rhs(r + 0.5 * dt * dr2, p + 0.5 * dt * dp2)
+        dr4, dp4 = rhs(r + dt * dr3, p + dt * dp3)
+        r = r + (dt / 6.0) * (dr1 + 2.0 * dr2 + 2.0 * dr3 + dr4)
+        p = p + (dt / 6.0) * (dp1 + 2.0 * dp2 + 2.0 * dp3 + dp4)
+
+    L1, A1, E1 = invariants(r, p)
+    assert np.linalg.norm(L1 - L0) < 1e-9
+    assert np.linalg.norm(A1 - A0) < 1e-9
+    assert abs(E1 - E0) < 1e-9
+
+    # Algebra Pauliego SO(4): E_n = -1/(2 n^2) oraz degeneracja n^2
+    for n in range(1, 6):
+        j = (n - 1) / 2.0
+        E_n = -1.0 / (2.0 * (4.0 * j * (j + 1.0) + 1.0))
+        assert abs(E_n - (-1.0 / (2.0 * n * n))) < 1e-12
+        assert round((2.0 * j + 1.0) ** 2) == n * n
+
+
+def test_ppn_zegarowa_gamma_beta_oraz_cien_463() -> None:
+    import math
+    import numpy as np
+
+    # Zgodność PPN 2. rzędu metryki e^{-2Phi}, e^{2Phi} oraz brak horyzontu dla Phi >= 0
+    for phi in np.linspace(0.0, 0.5, 50):
+        u = 2.0 * phi
+        g00 = math.exp(-u)
+        gxx = math.exp(u)
+        assert g00 > 0.0  # brak horyzontu zdarzeń dla dowolnego Phi >= 0
+        t2_00 = 1.0 - u + 0.5 * u ** 2
+        t3_00 = t2_00 - (u ** 3) / 6.0
+        assert t3_00 <= g00 <= t2_00 + 1e-15
+        t2_xx = 1.0 + u + 0.5 * u ** 2
+        assert t2_xx <= gxx <= t2_xx + 0.5 * (u ** 3) + 1e-15
+
+    # Unikalna sfera fotonowa przy Phi = 1/2 oraz pasmo cienia Yilmaza +4.63%
+    phi_grid = np.linspace(0.01, 2.0, 2000)
+    f_vals = (phi_grid ** 2) * np.exp(-4.0 * phi_grid)
+    assert abs(phi_grid[int(np.argmax(f_vals))] - 0.5) < 2e-3
+
+    b_schwarzschild = 1.5 * math.sqrt(3.0)
+    b_yılmaz = math.e
+    ratio = (b_yılmaz - b_schwarzschild) / b_schwarzschild
+    assert 0.0462 < ratio < 0.0464
+
+
+def test_wilson_plaquette_su2_su3_cechowanie() -> None:
+    import numpy as np
+
+    rng = np.random.default_rng(42)
+
+    def random_unitary(n: int) -> np.ndarray:
+        z = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+        q, r = np.linalg.qr(z)
+        d = np.diag(r)
+        ph = d / np.abs(d)
+        return q * ph
+
+    for n in (2, 3):
+        Gx, Gy, Gz, Gw = (random_unitary(n) for _ in range(4))
+        Uxy, Uyz, Uzw, Uwx = (random_unitary(n) for _ in range(4))
+        P = Uxy @ Uyz @ Uzw @ Uwx
+
+        Up_xy = Gx @ Uxy @ Gy.conj().T
+        Up_yz = Gy @ Uyz @ Gz.conj().T
+        Up_zw = Gz @ Uzw @ Gw.conj().T
+        Up_wx = Gw @ Uwx @ Gx.conj().T
+        P_prime = Up_xy @ Up_yz @ Up_zw @ Up_wx
+
+        assert np.allclose(P_prime, Gx @ P @ Gx.conj().T, atol=1e-12)
+        assert abs(np.trace(P_prime) - np.trace(P)) < 1e-12
+
+
+def test_penrose_twistor_incydencja_hopf() -> None:
+    import numpy as np
+
+    rng = np.random.default_rng(2026)
+    for _ in range(20):
+        t, x, y, z = rng.normal(size=4)
+        p0 = complex(rng.normal(), rng.normal())
+        p1 = complex(rng.normal(), rng.normal())
+
+        def incidence(tt: float, xx: float, yy: float, zz: float) -> tuple[complex, complex]:
+            w0 = 1j * ((tt + zz) * p0 + (xx - 1j * yy) * p1)
+            w1 = 1j * ((xx + 1j * yy) * p0 + (tt - zz) * p1)
+            return w0, w1
+
+        w0, w1 = incidence(t, x, y, z)
+        # Zerowa helikalność h = Re(w0 p0* + w1 p1*) = 0
+        helicity = (w0 * np.conj(p0) + w1 * np.conj(p1)).real
+        assert abs(helicity) < 1e-12
+
+        # Wektor zerowy Hopfa z spinora (|p0|^2+|p1|^2, -2 Re(p0 p1*), +2 Im(p0 p1*), |p1|^2-|p0|^2)
+        c = p0 * np.conj(p1)
+        k0 = abs(p0) ** 2 + abs(p1) ** 2
+        kx = -2.0 * c.real
+        ky = 2.0 * c.imag
+        kz = abs(p1) ** 2 - abs(p0) ** 2
+        assert abs(k0 ** 2 - (kx ** 2 + ky ** 2 + kz ** 2)) < 1e-11
+        assert k0 > 0.0
+
+        # Przesunięcie wzdłuż promienia światła X + tau * k zachowuje twistora (w0, w1)
+        tau = float(rng.normal())
+        wp0, wp1 = incidence(t + tau * k0, x + tau * kx, y + tau * ky, z + tau * kz)
+        assert abs(wp0 - w0) < 1e-11
+        assert abs(wp1 - w1) < 1e-11
+

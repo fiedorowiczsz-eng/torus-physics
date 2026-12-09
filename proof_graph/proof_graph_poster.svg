@@ -1,248 +1,306 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1580" width="1120" height="1580">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1580" width="1280" height="1580">
 <defs>
   <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/></marker>
   <marker id="arr-dom" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
   <marker id="arr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
 </defs>
-<rect width="1120" height="1580" fill="#ffffff"/>
-<text x="20" y="28" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Lekcja modulo — Full Lean 4 Proof &amp; Transition Graph (50 nodes · 65/65 edges · 0 sorry)</text>
-<rect x="16" y="44" width="1088" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect width="1280" height="1580" fill="#ffffff"/>
+<text x="20" y="28" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Torus Physics / Lekcja modulo — Full Lean 4 Proof &amp; Transition Graph (62 nodes · 87/87 edges · 0 sorry)</text>
+<rect x="16" y="44" width="1248" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
 <text x="28" y="63" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">PART I · Modular Turn, 3D Torus in ℝ³ &amp; 3D Mandelbrot Cardioid (1/5)  |  CZĘŚĆ I · Geometria Obrotu, Torus w ℝ³ i Fraktal Mandelbrota 3D</text>
-<rect x="16" y="170" width="1088" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="16" y="170" width="1248" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
 <text x="28" y="189" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">PART II · Prime Windings, Carry-Free CRT Tower &amp; Quadratic Reciprocity  |  CZĘŚĆ II · Liczby Pierwsze, Wieża CRT bez Przeniesień i Wzajemność Kwadratowa</text>
-<rect x="16" y="296" width="1088" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="16" y="296" width="1248" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
 <text x="28" y="315" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">PART III · Torus Operator Atlas, Complex Zeta &amp; Full Weil RH over 𝔽_p  |  CZĘŚĆ III · Atlas Operatorów T², Dzeta Riemanna i Pełna HR Weila nad 𝔽_p</text>
-<rect x="16" y="422" width="1088" height="116" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
-<text x="28" y="441" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">INTEGER FILTERS · Polynomial Mason–Stothers abc vs Integer Traps (Reyssat, n&#x27;)  |  FILTRY NAD ℤ &amp; WIELOMIANY · Mason–Stothers (abc w K[t]) vs Pułapki nad ℤ</text>
-<rect x="16" y="548" width="1088" height="116" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
-<text x="28" y="567" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">CONDITIONAL DOMINO (A) · Open `abc` (Prop) ⟹ Fermat, Pillai–Catalan &amp; Hall  |  DOMINO WARUNKOWE (A) · Cel otwarty `abc` (Prop) ⟹ Fermat, Pillai–Catalan, Hall</text>
-<rect x="16" y="674" width="1088" height="116" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
-<text x="28" y="693" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">CONDITIONAL DOMINO (B) · Open `GRH` (Prop), Hermitian Spectrum &amp; Bounded Skolem  |  DOMINO WARUNKOWE (B) · Cel otwarty `GRH`, Spektrum Hilberta–Pólyi &amp; Skolem</text>
-<rect x="16" y="800" width="1088" height="116" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="16" y="422" width="1248" height="116" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<text x="28" y="441" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">INTEGER FILTERS · Mason–Stothers abc, Mordell Family &amp; Unconditional Skolem SL(2,ℤ)  |  FILTRY NAD ℤ, WIELOMIANY &amp; BEZWARUNKOWY SKOLEM SL(2,ℤ)</text>
+<rect x="16" y="548" width="1248" height="116" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<text x="28" y="567" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">CONDITIONAL DOMINO (A) · Open `abc` (Prop) ⟹ Fermat, Pillai, Hall, Non-Wieferich &amp; Power Roth  |  DOMINO WARUNKOWE (A) · Cel otwarty `abc` (Prop) ⟹ Fermat, Pillai, Hall, Wieferich, Roth</text>
+<rect x="16" y="674" width="1248" height="116" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<text x="28" y="693" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">CONDITIONAL DOMINO (B) · Open `GRH`, Weil–Li Unit Circle S¹, Witnesses ≥50% &amp; Bounded Skolem  |  DOMINO WARUNKOWE (B) · Otwarte `GRH`, Kryterium Li (S¹), Świadek ≥50% &amp; Skolem</text>
+<rect x="16" y="800" width="1248" height="116" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
 <text x="28" y="819" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">⚡ TRANSITION BRIDGE: PURE MATHEMATICS ⟹ EMERGENT PHYSICS (4 Lean 4 theorems)  |  ⚡ MOST PRZEJŚCIA: OD CZYSTEJ MATEMATYKI DO FIZYKI (4 twierdzenia w Lean 4)</text>
-<rect x="16" y="926" width="1088" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
+<rect x="16" y="926" width="1248" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
 <text x="28" y="945" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534">PART IV · Quantum Mechanics: Hopf S³→S², 4π Spinor, Pauli, Bell 2√2 &amp; Outflow  |  CZĘŚĆ IV · Mechanika Kwantowa: Sfera Hopfa S³, Spin ½, Zakaz Pauliego, Bell i Odpływ</text>
-<rect x="16" y="1052" width="1088" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
+<rect x="16" y="1052" width="1248" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
 <text x="28" y="1071" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534">PART V · Spacetime: Light Cone, SL(2,ℂ) Sky=Qubit, B→C GPE Limit &amp; Unruh 2π/a  |  CZĘŚĆ V · Czasoprzestrzeń: Stożek Światła, SL(2,ℂ) Niebo=Kubit, Redukcja B→C i Unruh</text>
-<rect x="16" y="1178" width="1088" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
+<rect x="16" y="1178" width="1248" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
 <text x="28" y="1197" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534">PART VI · U(1) Lattice Gauge, 3D Gauss Law, 3D Skyrme Knots, j(1/5)→α &amp; Koide 2/3  |  CZĘŚĆ VI · Siły Cechowania U(1), Prawo Gaussa 3D, Skyrme 3D, 1/α i Kąt Koidego</text>
-<rect x="16" y="1304" width="1088" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
+<rect x="16" y="1304" width="1248" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
 <text x="28" y="1323" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534">PART VII · Atoms: Fock Map ℝ³→S³, n² Orbitals, 2n² &amp; Full Mendeleev Table (Z=1..118)  |  CZĘŚĆ VII · Atomy: Rzut Focka ℝ³→S³, Orbitale n², 2n² i Pełna Tablica Mendelejewa (118)</text>
-<rect x="16" y="1430" width="1088" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
+<rect x="16" y="1430" width="1248" height="116" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
 <text x="28" y="1449" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534">PART VIII · Clock Metric e^(-Φ), Falsifiable +4.63% BH Shadow, PG River &amp; Redshift  |  CZĘŚĆ VIII · Grawitacja Zegarowa e^(-Φ), Cień +4,63%, Rzeka PG i Kosmologia</text>
-<path d="M 220.0 92.0 C 231.5 70.0, 231.5 70.0, 243.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 220.0 92.0 C 341.0 70.0, 341.0 70.0, 462.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 658.0 92.0 C 669.5 70.0, 669.5 70.0, 681.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 439.0 92.0 C 560.0 70.0, 560.0 70.0, 681.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 877.0 92.0 C 888.5 70.0, 888.5 70.0, 900.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 122.0 118.0 C 122.0 155.0, 152.0 155.0, 152.0 192.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 122.0 118.0 C 122.0 155.0, 424.0 155.0, 424.0 192.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 218.0 C 288.0 196.0, 288.0 196.0, 306.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 218.0 C 424.0 196.0, 424.0 196.0, 578.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 218.0 C 696.0 196.0, 696.0 196.0, 850.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 814.0 218.0 C 832.0 196.0, 832.0 196.0, 850.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 424.0 244.0 C 424.0 281.0, 122.0 281.0, 122.0 318.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 220.0 344.0 C 231.5 322.0, 231.5 322.0, 243.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 439.0 344.0 C 450.5 322.0, 450.5 322.0, 462.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 696.0 244.0 C 696.0 281.0, 560.0 281.0, 560.0 318.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 658.0 344.0 C 669.5 322.0, 669.5 322.0, 681.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 244.0 C 968.0 281.0, 998.0 281.0, 998.0 318.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 877.0 344.0 C 888.5 322.0, 888.5 322.0, 900.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 560.0 370.0 C 560.0 407.0, 152.0 407.0, 152.0 444.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 470.0 C 288.0 448.0, 288.0 448.0, 306.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 696.0 244.0 C 696.0 344.0, 696.0 344.0, 696.0 444.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 470.0 C 696.0 448.0, 696.0 448.0, 850.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 814.0 470.0 C 832.0 448.0, 832.0 448.0, 850.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 496.0 C 968.0 533.0, 152.0 533.0, 152.0 570.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 596.0 C 288.0 574.0, 288.0 574.0, 306.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
-<path d="M 270.0 596.0 C 424.0 574.0, 424.0 574.0, 578.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
-<path d="M 270.0 596.0 C 560.0 574.0, 560.0 574.0, 850.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
-<path d="M 968.0 622.0 C 968.0 659.0, 968.0 659.0, 968.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 560.0 370.0 C 560.0 533.0, 152.0 533.0, 152.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 722.0 C 424.0 700.0, 424.0 700.0, 578.0 722.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
-<path d="M 779.0 370.0 C 779.0 533.0, 424.0 533.0, 424.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 722.0 C 560.0 700.0, 560.0 700.0, 578.0 722.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 122.0 118.0 C 122.0 470.0, 152.0 470.0, 152.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
-<path d="M 122.0 370.0 C 122.0 596.0, 424.0 596.0, 424.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
-<path d="M 341.0 370.0 C 341.0 596.0, 424.0 596.0, 424.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
-<path d="M 560.0 118.0 C 560.0 470.0, 696.0 470.0, 696.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
-<path d="M 560.0 370.0 C 560.0 596.0, 968.0 596.0, 968.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
-<path d="M 998.0 118.0 C 998.0 470.0, 968.0 470.0, 968.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
-<path d="M 152.0 874.0 C 152.0 911.0, 152.0 911.0, 152.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 424.0 874.0 C 424.0 911.0, 968.0 911.0, 968.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 696.0 874.0 C 696.0 911.0, 152.0 911.0, 152.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 974.0 C 288.0 952.0, 288.0 952.0, 306.0 974.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 874.0 C 968.0 911.0, 696.0 911.0, 696.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 974.0 C 560.0 952.0, 560.0 952.0, 578.0 974.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 696.0 874.0 C 696.0 974.0, 152.0 974.0, 152.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 696.0 1000.0 C 696.0 1037.0, 424.0 1037.0, 424.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 1100.0 C 288.0 1078.0, 288.0 1078.0, 306.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 1100.0 C 424.0 1078.0, 424.0 1078.0, 578.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 1100.0 C 560.0 1078.0, 560.0 1078.0, 578.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 1000.0 C 968.0 1037.0, 968.0 1037.0, 968.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 814.0 1100.0 C 832.0 1078.0, 832.0 1078.0, 850.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 152.0 1000.0 C 152.0 1100.0, 152.0 1100.0, 152.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 1226.0 C 288.0 1204.0, 288.0 1204.0, 306.0 1226.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 1126.0 C 968.0 1163.0, 696.0 1163.0, 696.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 998.0 118.0 C 998.0 659.0, 968.0 659.0, 968.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 874.0 C 968.0 1037.0, 968.0 1037.0, 968.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 424.0 1000.0 C 424.0 1163.0, 152.0 1163.0, 152.0 1326.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 1352.0 C 288.0 1330.0, 288.0 1330.0, 306.0 1352.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 1352.0 C 560.0 1330.0, 560.0 1330.0, 578.0 1352.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 122.0 370.0 C 122.0 848.0, 968.0 848.0, 968.0 1326.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 779.0 118.0 C 779.0 722.0, 968.0 722.0, 968.0 1326.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 968.0 1126.0 C 968.0 1289.0, 152.0 1289.0, 152.0 1452.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 270.0 1478.0 C 288.0 1456.0, 288.0 1456.0, 306.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 542.0 1478.0 C 560.0 1456.0, 560.0 1456.0, 578.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 814.0 1478.0 C 832.0 1456.0, 832.0 1456.0, 850.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
-<rect x="24.0" y="66.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="122.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Modular Turn x = nT + r</text>
-<text x="122.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Compact circle ℝ/ℤ &amp; winding ℤ</text>
-<rect x="243.0" y="66.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="341.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ 3:1 Threshold K ≥ 13</text>
-<text x="341.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Fixed points on discrete ring</text>
-<rect x="462.0" y="66.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="560.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ 3D Torus in ℝ³ (±4π)</text>
-<text x="560.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Zero self-intersection, ∫K dA =</text>
-<rect x="681.0" y="66.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="779.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ 3D Solenoid &amp; 2¹⁷ Tower</text>
-<text x="779.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Bijective coding, area → 0</text>
-<rect x="900.0" y="66.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="998.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ 3D Mandelbrot Cardioid</text>
-<text x="998.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">z ↦ z² + c(ϑ) yields exact 1/5</text>
-<rect x="34.0" y="192.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Primes from Windings</text>
-<text x="152.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Irreducible degrees &amp; sieve</text>
-<rect x="306.0" y="192.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Carry-Free CRT Tower</text>
-<text x="424.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Ring iso ZMod(mn) ≃ ZMod m×n</text>
-<rect x="578.0" y="192.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Fermat, 5=(2+i)(2-i) &amp; PRNG</text>
-<text x="696.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Necklace, Gaussian Z[i] &amp; cycle</text>
-<rect x="850.0" y="192.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Eisenstein Reciprocity</text>
-<text x="968.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Diagonal lines &amp; quadratic char</text>
-<rect x="24.0" y="318.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="122.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Torus Atlas: Conv ↔ FFT</text>
-<text x="122.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Modes φ_{m,n} &amp; discrete Δ</text>
-<rect x="243.0" y="318.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="341.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Weyl Algebra &amp; O(1/N) Decay</text>
-<text x="341.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Noncommutativity on ZMod N</text>
-<rect x="462.0" y="318.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="560.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Zeta C: Mirror &amp; Hardy Z(t)</text>
-<text x="560.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Mellin, Λ(1-s)=Λ(s) &amp; Euler</text>
-<rect x="681.0" y="318.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="779.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Orthogonality &amp; ×/+ Barrier</text>
-<text x="779.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Off-line zeros (F) &amp; log p inde</text>
-<rect x="900.0" y="318.0" width="196.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="998.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Full Weil RH over F_p</text>
-<text x="998.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½</text>
-<rect x="34.0" y="444.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Mason–Stothers (abc in K[t])</text>
-<text x="152.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Unconditional Wronskian proof</text>
-<rect x="306.0" y="444.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Arithmetic Deriv Trap (ℕ)</text>
-<text x="424.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Leibniz holds, (3+5)&#x27;=12≠2</text>
-<rect x="578.0" y="444.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Reyssat Triple Filter</text>
-<text x="696.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">2+3¹⁰·109=23⁵ ⇒ 427·rad &lt; c &lt; r</text>
-<rect x="850.0" y="444.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Radical Power Bound</text>
-<text x="968.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">rad(x^m·y^n·z^k) ≤ x·y·z</text>
-<rect x="34.0" y="570.0" width="236.0" height="52.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
-<text x="152.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#92400e">🧱 Open Goal: Effective abc</text>
-<text x="152.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Explicit Prop target (no axiom)</text>
-<rect x="306.0" y="570.0" width="236.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-<text x="424.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">🔗 Effective Fermat (n ≥ 4)</text>
-<text x="424.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">z^(6n-21) &lt; K⁶ from abc(7/6)</text>
-<rect x="578.0" y="570.0" width="236.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-<text x="696.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">🔗 Pillai–Catalan Bound</text>
-<text x="696.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">x^m, y^n &lt; K⁵·c⁶ from abc(6/5)</text>
-<rect x="850.0" y="570.0" width="236.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-<text x="968.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">🔗 Hall Separation |x² − y³|</text>
-<text x="968.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Two-sided bound from abc(10/9)</text>
-<rect x="34.0" y="696.0" width="236.0" height="52.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
-<text x="152.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#92400e">🧱 Open Goal: Dirichlet GRH</text>
-<text x="152.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Generalized L(s, χ) Prop target</text>
-<rect x="306.0" y="696.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Hermitian Hilbert–Pólya</text>
-<text x="424.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½</text>
-<rect x="578.0" y="696.0" width="236.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-<text x="696.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">🔗 Mathlib RiemannHypothesis</text>
-<text x="696.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">N=1, χ=1 ⇒ RiemannHypothesis</text>
-<rect x="850.0" y="696.0" width="236.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-<text x="968.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">🔗 Matrix Loop &amp; Bounded Skolem</text>
-<text x="968.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Bound B ⇒ decidable halting</text>
-<rect x="34.0" y="822.0" width="236.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
-<text x="152.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#78350f">✅ Compact S¹ ⟹ Mom. Quanta</text>
-<text x="152.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">exp(ikL)=1 ⇔ k·L = 2πn</text>
-<rect x="306.0" y="822.0" width="236.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
-<text x="424.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#78350f">✅ Weyl Dual ⟹ Uncertainty</text>
-<text x="424.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Localized δ ⇒ flat |FFT| = 1</text>
-<rect x="578.0" y="822.0" width="236.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
-<text x="696.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#78350f">✅ ℂ² Spinor ⟹ 3+1D Cone &amp; U(1)</text>
-<text x="696.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">t²−x²−y²−z²=0, fiber invariant</text>
-<rect x="850.0" y="822.0" width="236.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
-<text x="968.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#78350f">✅ Mirror χ=1/8 ⟹ Physics Pivot</text>
-<text x="968.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Fixed point across domains</text>
-<rect x="34.0" y="948.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Hopf S³→S² &amp; SU(2) Norm</text>
-<text x="152.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Hidden phase &amp; χ invariance</text>
-<rect x="306.0" y="948.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Spin ½ (4π) &amp; Pauli Exclusion</text>
-<text x="424.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Double cover sign &amp; antisymm.</text>
-<rect x="578.0" y="948.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Bell 2√2 &amp; Bit Cost (HB)</text>
-<text x="696.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Tsirelson bound &amp; bit deficit</text>
-<rect x="850.0" y="948.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Passive Outflow: 1st/2nd Law</text>
-<text x="968.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Exact damping energy balance</text>
-<rect x="34.0" y="1074.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Light Cone &amp; Speed Limit</text>
-<text x="152.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Rapidity chain |tanh Ση| &lt; 1</text>
-<rect x="306.0" y="1074.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ SL(2,ℂ): Sky Sphere = Qubit</text>
-<text x="424.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Minkowski interval det(AXA†)</text>
-<rect x="578.0" y="1074.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Schur (n,1) &amp; B→C GPE Limit</text>
-<text x="696.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Lorentz signature &amp; k⁴/(8μ³)</text>
-<rect x="850.0" y="1074.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Reversible Verlet &amp; Unruh</text>
-<text x="968.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Exact +dt/-dt &amp; Wick period 2π/</text>
-<rect x="34.0" y="1200.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Lattice U(1) Gauge Link</text>
-<text x="152.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Exact covariant energy invarian</text>
-<rect x="306.0" y="1200.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ 3D Kogut–Susskind Gauss Law</text>
-<text x="424.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Exact lattice div E − ρ invaria</text>
-<rect x="578.0" y="1200.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Noether ± Charge &amp; 3D Skyrme</text>
-<text x="696.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Derrick no-go bypassed at R*</text>
-<rect x="850.0" y="1200.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ j(1/5)→α⁻¹ &amp; Koide 1/8↔2/3</text>
-<text x="968.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Forced aspect ratio &amp; lepton ma</text>
-<rect x="34.0" y="1326.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Fock Map ℝ³→S³ &amp; n² States</text>
-<text x="152.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Coulomb momentum on Hopf S³</text>
-<rect x="306.0" y="1326.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Closed Shell Capacities 2n²</text>
-<text x="424.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">[2, 8, 18, 32, 50] from S³×2</text>
-<rect x="578.0" y="1326.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Madelung ⟹ 118 Elements</text>
-<text x="696.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Periods &amp; noble gases Z=2..118</text>
-<rect x="850.0" y="1326.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Contact Shrink &amp; Hückel 4m+2</text>
-<text x="968.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Aromatic stability from ±k mode</text>
-<rect x="34.0" y="1452.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="152.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Clock Metric e^(-Φ) &amp; Newton</text>
-<text x="152.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Exponential metric &amp; PPN β=γ=1</text>
-<rect x="306.0" y="1452.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="424.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ BH Shadow +4.63% (2e&gt;3√3)</text>
-<text x="424.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Falsifiable EHT clock predictio</text>
-<rect x="578.0" y="1452.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="696.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Painlevé–Gullstrand River</text>
-<text x="696.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Outward light cone across r_s</text>
-<rect x="850.0" y="1452.0" width="236.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
-<text x="968.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065f46">✅ Redshift e^(ΔΦ) &amp; Epilogue</text>
-<text x="968.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">Multiplicative 1+z composition</text>
+<path d="M 248.0 92.0 C 262.0 70.0, 262.0 70.0, 276.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 92.0 C 388.0 70.0, 388.0 70.0, 528.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 752.0 92.0 C 766.0 70.0, 766.0 70.0, 780.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 500.0 92.0 C 640.0 70.0, 640.0 70.0, 780.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1004.0 92.0 C 1018.0 70.0, 1018.0 70.0, 1032.0 92.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 136.0 118.0 C 136.0 155.0, 164.0 155.0, 164.0 192.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 136.0 118.0 C 136.0 155.0, 481.0 155.0, 481.0 192.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 298.0 218.0 C 322.5 196.0, 322.5 196.0, 347.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 298.0 218.0 C 481.0 196.0, 481.0 196.0, 664.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 615.0 218.0 C 798.0 196.0, 798.0 196.0, 981.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 932.0 218.0 C 956.5 196.0, 956.5 196.0, 981.0 218.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 481.0 244.0 C 481.0 281.0, 136.0 281.0, 136.0 318.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 344.0 C 262.0 322.0, 262.0 322.0, 276.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 500.0 344.0 C 514.0 322.0, 514.0 322.0, 528.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 798.0 244.0 C 798.0 281.0, 640.0 281.0, 640.0 318.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 752.0 344.0 C 766.0 322.0, 766.0 322.0, 780.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1115.0 244.0 C 1115.0 281.0, 1144.0 281.0, 1144.0 318.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1004.0 344.0 C 1018.0 322.0, 1018.0 322.0, 1032.0 344.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 640.0 370.0 C 640.0 407.0, 114.0 407.0, 114.0 444.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 470.0 C 219.0 448.0, 219.0 448.0, 229.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 798.0 244.0 C 798.0 344.0, 534.0 344.0, 534.0 444.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 419.0 470.0 C 534.0 448.0, 534.0 448.0, 649.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 629.0 470.0 C 639.0 448.0, 639.0 448.0, 649.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 744.0 496.0 C 744.0 533.0, 114.0 533.0, 114.0 570.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 596.0 C 219.0 574.0, 219.0 574.0, 229.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 209.0 596.0 C 324.0 574.0, 324.0 574.0, 439.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 209.0 596.0 C 429.0 574.0, 429.0 574.0, 649.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 744.0 622.0 C 744.0 659.0, 744.0 659.0, 744.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 640.0 370.0 C 640.0 533.0, 114.0 533.0, 114.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 722.0 C 324.0 700.0, 324.0 700.0, 439.0 722.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 892.0 370.0 C 892.0 533.0, 324.0 533.0, 324.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 419.0 722.0 C 429.0 700.0, 429.0 700.0, 439.0 722.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 136.0 118.0 C 136.0 470.0, 164.0 470.0, 164.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 136.0 370.0 C 136.0 596.0, 481.0 596.0, 481.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 388.0 370.0 C 388.0 596.0, 481.0 596.0, 481.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 640.0 118.0 C 640.0 470.0, 798.0 470.0, 798.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 640.0 370.0 C 640.0 596.0, 1115.0 596.0, 1115.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 1144.0 118.0 C 1144.0 470.0, 1115.0 470.0, 1115.0 822.0" fill="none" stroke="#d97706" stroke-width="2.2" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 164.0 874.0 C 164.0 911.0, 114.0 911.0, 114.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 481.0 874.0 C 481.0 911.0, 744.0 911.0, 744.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 798.0 874.0 C 798.0 911.0, 114.0 911.0, 114.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 974.0 C 219.0 952.0, 219.0 952.0, 229.0 974.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1115.0 874.0 C 1115.0 911.0, 534.0 911.0, 534.0 948.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 419.0 974.0 C 429.0 952.0, 429.0 952.0, 439.0 974.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 798.0 874.0 C 798.0 974.0, 136.0 974.0, 136.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 534.0 1000.0 C 534.0 1037.0, 388.0 1037.0, 388.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1100.0 C 262.0 1078.0, 262.0 1078.0, 276.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1100.0 C 388.0 1078.0, 388.0 1078.0, 528.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 500.0 1100.0 C 514.0 1078.0, 514.0 1078.0, 528.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 744.0 1000.0 C 744.0 1037.0, 892.0 1037.0, 892.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 752.0 1100.0 C 766.0 1078.0, 766.0 1078.0, 780.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 114.0 1000.0 C 114.0 1100.0, 136.0 1100.0, 136.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1226.0 C 262.0 1204.0, 262.0 1204.0, 276.0 1226.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 892.0 1126.0 C 892.0 1163.0, 640.0 1163.0, 640.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1144.0 118.0 C 1144.0 659.0, 892.0 659.0, 892.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1115.0 874.0 C 1115.0 1037.0, 892.0 1037.0, 892.0 1200.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 324.0 1000.0 C 324.0 1163.0, 136.0 1163.0, 136.0 1326.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1352.0 C 262.0 1330.0, 262.0 1330.0, 276.0 1352.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 500.0 1352.0 C 514.0 1330.0, 514.0 1330.0, 528.0 1352.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 136.0 370.0 C 136.0 848.0, 892.0 848.0, 892.0 1326.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 892.0 118.0 C 892.0 722.0, 892.0 722.0, 892.0 1326.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 892.0 1126.0 C 892.0 1289.0, 136.0 1289.0, 136.0 1452.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1478.0 C 262.0 1456.0, 262.0 1456.0, 276.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 500.0 1478.0 C 514.0 1456.0, 514.0 1456.0, 528.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 752.0 1478.0 C 766.0 1456.0, 766.0 1456.0, 780.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 839.0 470.0 C 849.0 448.0, 849.0 448.0, 859.0 470.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 481.0 244.0 C 481.0 344.0, 954.0 344.0, 954.0 444.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 954.0 496.0 C 954.0 596.0, 744.0 596.0, 744.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1115.0 244.0 C 1115.0 344.0, 1164.0 344.0, 1164.0 444.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1164.0 496.0 C 1164.0 533.0, 114.0 533.0, 114.0 570.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 209.0 596.0 C 534.0 574.0, 534.0 574.0, 859.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 798.0 244.0 C 798.0 407.0, 954.0 407.0, 954.0 570.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 164.0 244.0 C 164.0 407.0, 1164.0 407.0, 1164.0 570.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 596.0 C 639.0 574.0, 639.0 574.0, 1069.0 596.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 640.0 370.0 C 640.0 533.0, 954.0 533.0, 954.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 798.0 244.0 C 798.0 470.0, 1164.0 470.0, 1164.0 696.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 722.0 C 639.0 700.0, 639.0 700.0, 1069.0 722.0" fill="none" stroke="#2563eb" stroke-width="1.7" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 629.0 974.0 C 744.0 952.0, 744.0 952.0, 859.0 974.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 954.0 1000.0 C 954.0 1037.0, 388.0 1037.0, 388.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 209.0 974.0 C 639.0 952.0, 639.0 952.0, 1069.0 974.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 798.0 874.0 C 798.0 974.0, 1144.0 974.0, 1144.0 1074.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 500.0 1100.0 C 766.0 1078.0, 766.0 1078.0, 1032.0 1100.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1226.0 C 640.0 1204.0, 640.0 1204.0, 1032.0 1226.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1352.0 C 640.0 1330.0, 640.0 1330.0, 1032.0 1352.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1032.0 1352.0 C 766.0 1330.0, 766.0 1330.0, 500.0 1352.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 248.0 1478.0 C 640.0 1456.0, 640.0 1456.0, 1032.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1032.0 1478.0 C 766.0 1456.0, 766.0 1456.0, 500.0 1478.0" fill="none" stroke="#15803d" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-ok)"/>
+<rect x="24.0" y="66.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="136.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Modular Turn x = nT + r</text>
+<text x="136.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Compact circle ℝ/ℤ &amp; winding ℤ</text>
+<rect x="276.0" y="66.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="388.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ 3:1 Threshold K ≥ 13</text>
+<text x="388.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Fixed points on discrete ring</text>
+<rect x="528.0" y="66.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="640.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ 3D Torus in ℝ³ (±4π)</text>
+<text x="640.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Zero self-intersection, ∫K dA </text>
+<rect x="780.0" y="66.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="892.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ 3D Solenoid &amp; 2¹⁷ Tower</text>
+<text x="892.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Bijective coding, area → 0</text>
+<rect x="1032.0" y="66.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1144.0" y="88.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ 3D Mandelbrot Cardioid</text>
+<text x="1144.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">z ↦ z² + c(ϑ) yields exact 1/5</text>
+<rect x="30.0" y="192.0" width="268.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="164.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Primes from Windings</text>
+<text x="164.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Irreducible degrees &amp; sieve</text>
+<rect x="347.0" y="192.0" width="268.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="481.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Carry-Free CRT Tower</text>
+<text x="481.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Ring iso ZMod(mn) ≃ ZMod m×n</text>
+<rect x="664.0" y="192.0" width="268.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="798.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Fermat, 5=(2+i)(2-i) &amp; PRNG</text>
+<text x="798.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Necklace, Gaussian Z[i] &amp; cycl</text>
+<rect x="981.0" y="192.0" width="268.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1115.0" y="214.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Eisenstein Reciprocity</text>
+<text x="1115.0" y="231.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Diagonal lines &amp; quadratic cha</text>
+<rect x="24.0" y="318.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="136.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Torus Atlas: Conv ↔ FFT</text>
+<text x="136.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Modes φ_{m,n} &amp; discrete Δ</text>
+<rect x="276.0" y="318.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="388.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Weyl Algebra &amp; O(1/N) Decay</text>
+<text x="388.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Noncommutativity on ZMod N</text>
+<rect x="528.0" y="318.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="640.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Zeta C: Mirror &amp; Hardy Z(t)</text>
+<text x="640.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Mellin, Λ(1-s)=Λ(s) &amp; Euler</text>
+<rect x="780.0" y="318.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="892.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Orthogonality &amp; ×/+ Barrier</text>
+<text x="892.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Off-line zeros (F) &amp; log p ind</text>
+<rect x="1032.0" y="318.0" width="224.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1144.0" y="340.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Full Weil RH over F_p</text>
+<text x="1144.0" y="357.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½</text>
+<rect x="19.0" y="444.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="114.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Mason–Stothers (abc in K[t]</text>
+<text x="114.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Unconditional Wronskian proof</text>
+<rect x="229.0" y="444.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="324.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Arithmetic Deriv Trap (ℕ)</text>
+<text x="324.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Leibniz holds, (3+5)&#x27;=12≠2</text>
+<rect x="439.0" y="444.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="534.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Reyssat Triple Filter</text>
+<text x="534.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">2+3¹⁰·109=23⁵ ⇒ 427·rad &lt; c &lt; </text>
+<rect x="649.0" y="444.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="744.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Radical Power Bound</text>
+<text x="744.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">rad(x^m·y^n·z^k) ≤ x·y·z</text>
+<rect x="859.0" y="444.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="954.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Uncond. SL(2,ℤ) Skolem</text>
+<text x="954.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Explicit B + decidable SL(2,ℤ)</text>
+<rect x="1069.0" y="444.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="1164.0" y="466.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Szpiro→abc &amp; Mordell ∞</text>
+<text x="1164.0" y="483.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Frey curve + ∞ unsolvable cubi</text>
+<rect x="19.0" y="570.0" width="190.0" height="52.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="114.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#92400e">🧱 Open Goal: Effective abc</text>
+<text x="114.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Explicit Prop target (no axiom</text>
+<rect x="229.0" y="570.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="324.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Effective Fermat (n ≥ 4)</text>
+<text x="324.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">z^(6n-21) &lt; K⁶ from abc(7/6)</text>
+<rect x="439.0" y="570.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="534.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Pillai–Catalan Bound</text>
+<text x="534.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">x^m, y^n &lt; K⁵·c⁶ from abc(6/5)</text>
+<rect x="649.0" y="570.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="744.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Hall Separation |x² − y³|</text>
+<text x="744.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Two-sided bound from abc(10/9)</text>
+<rect x="859.0" y="570.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="954.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Non-Wieferich Primes ∞</text>
+<text x="954.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">abc(6/5) ⇒ ∞ p: 2^(p-1)≢1 (mod</text>
+<rect x="1069.0" y="570.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="1164.0" y="592.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Liouville &amp; Power Roth</text>
+<text x="1164.0" y="609.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Uncond. Liouville + abc(7/6)⇒R</text>
+<rect x="19.0" y="696.0" width="190.0" height="52.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="114.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#92400e">🧱 Open Goal: Dirichlet GRH</text>
+<text x="114.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Generalized L(s, χ) Prop targe</text>
+<rect x="229.0" y="696.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="324.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Hermitian Hilbert–Pólya</text>
+<text x="324.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½</text>
+<rect x="439.0" y="696.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="534.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Mathlib RiemannHypothesis</text>
+<text x="534.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">N=1, χ=1 ⇒ RiemannHypothesis</text>
+<rect x="649.0" y="696.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="744.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Matrix Loop &amp; Bounded Skole</text>
+<text x="744.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Bound B ⇒ decidable halting</text>
+<rect x="859.0" y="696.0" width="190.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.6"/>
+<text x="954.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">✅ Weil–Li Unit Circle S¹</text>
+<text x="954.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">‖1−1/ρ‖=1 ⇔ Re(ρ)=1/2</text>
+<rect x="1069.0" y="696.0" width="190.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="1164.0" y="718.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">🔗 Witness ½ &amp; GRH⇒2(log n)²</text>
+<text x="1164.0" y="735.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">≥50% uncond. + GRH derand.</text>
+<rect x="30.0" y="822.0" width="268.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
+<text x="164.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#78350f">✅ Compact S¹ ⟹ Mom. Quanta</text>
+<text x="164.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">exp(ikL)=1 ⇔ k·L = 2πn</text>
+<rect x="347.0" y="822.0" width="268.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
+<text x="481.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#78350f">✅ Weyl Dual ⟹ Uncertainty</text>
+<text x="481.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Localized δ ⇒ flat |FFT| = 1</text>
+<rect x="664.0" y="822.0" width="268.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
+<text x="798.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#78350f">✅ ℂ² Spinor ⟹ 3+1D Cone &amp; U(1</text>
+<text x="798.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">t²−x²−y²−z²=0, fiber invariant</text>
+<rect x="981.0" y="822.0" width="268.0" height="52.0" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
+<text x="1115.0" y="844.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#78350f">✅ Mirror χ=1/8 ⟹ Physics Pivo</text>
+<text x="1115.0" y="861.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Fixed point across domains</text>
+<rect x="19.0" y="948.0" width="190.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="114.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Hopf S³→S² &amp; SU(2) Norm</text>
+<text x="114.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Hidden phase &amp; χ invariance</text>
+<rect x="229.0" y="948.0" width="190.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="324.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Spin ½ (4π) &amp; Pauli Exclusi</text>
+<text x="324.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Double cover sign &amp; antisymm.</text>
+<rect x="439.0" y="948.0" width="190.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="534.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Bell 2√2 &amp; Bit Cost (HB)</text>
+<text x="534.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Tsirelson bound &amp; bit deficit</text>
+<rect x="649.0" y="948.0" width="190.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="744.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Passive Outflow: 1st/2nd La</text>
+<text x="744.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Exact damping energy balance</text>
+<rect x="859.0" y="948.0" width="190.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="954.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Operator Tsirelson ‖S‖≤2√2</text>
+<text x="954.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Landau S² + Hermitian SOS in ℂ</text>
+<rect x="1069.0" y="948.0" width="190.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="1164.0" y="970.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Open Prob 43: SU(2) χ = 1/8</text>
+<text x="1164.0" y="987.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">SU(2)-inv. determinant wedge</text>
+<rect x="24.0" y="1074.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="136.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Light Cone &amp; Speed Limit</text>
+<text x="136.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Rapidity chain |tanh Ση| &lt; 1</text>
+<rect x="276.0" y="1074.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="388.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 SL(2,ℂ): Sky Sphere = Qubit</text>
+<text x="388.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Minkowski interval det(AXA†)</text>
+<rect x="528.0" y="1074.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="640.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Schur (n,1) &amp; B→C GPE Limit</text>
+<text x="640.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Lorentz signature &amp; k⁴/(8μ³)</text>
+<rect x="780.0" y="1074.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="892.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Reversible Verlet &amp; Unruh</text>
+<text x="892.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Exact +dt/-dt &amp; Wick period 2π</text>
+<rect x="1032.0" y="1074.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="1144.0" y="1096.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Penrose Twistor &amp; Hopf Ray</text>
+<text x="1144.0" y="1113.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">ω=iXπ: h=0 &amp; null invariant</text>
+<rect x="24.0" y="1200.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="136.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Lattice U(1) Gauge Link</text>
+<text x="136.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Exact covariant energy invaria</text>
+<rect x="276.0" y="1200.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="388.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 3D Kogut–Susskind Gauss Law</text>
+<text x="388.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Exact lattice div E − ρ invari</text>
+<rect x="528.0" y="1200.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="640.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Noether ± Charge &amp; 3D Skyrm</text>
+<text x="640.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Derrick no-go bypassed at R*</text>
+<rect x="780.0" y="1200.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="892.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 j(1/5)→α⁻¹ &amp; Koide 1/8↔2/3</text>
+<text x="892.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Forced aspect ratio &amp; lepton m</text>
+<rect x="1032.0" y="1200.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="1144.0" y="1222.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 SU(N) Wilson Plaquette Loop</text>
+<text x="1144.0" y="1239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Non-abelian GxPGx† &amp; inv. Tr P</text>
+<rect x="24.0" y="1326.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="136.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Fock Map ℝ³→S³ &amp; n² States</text>
+<text x="136.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Coulomb momentum on Hopf S³</text>
+<rect x="276.0" y="1326.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="388.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Closed Shell Capacities 2n²</text>
+<text x="388.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">[2, 8, 18, 32, 50] from S³×2</text>
+<rect x="528.0" y="1326.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="640.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Madelung ⟹ 118 Elements</text>
+<text x="640.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Periods &amp; noble gases Z=2..118</text>
+<rect x="780.0" y="1326.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="892.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Contact Shrink &amp; Hückel 4m+</text>
+<text x="892.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Aromatic stability from ±k mod</text>
+<rect x="1032.0" y="1326.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="1144.0" y="1348.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Runge–Lenz SO(4) &amp; −1/(2n²)</text>
+<text x="1144.0" y="1365.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Coulomb conservation &amp; Pauli s</text>
+<rect x="24.0" y="1452.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="136.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Clock Metric e^(-Φ) &amp; Newto</text>
+<text x="136.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Exponential metric &amp; PPN β=γ=1</text>
+<rect x="276.0" y="1452.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="388.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 BH Shadow +4.63% (2e&gt;3√3)</text>
+<text x="388.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Falsifiable EHT clock predicti</text>
+<rect x="528.0" y="1452.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="640.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Painlevé–Gullstrand River</text>
+<text x="640.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Outward light cone across r_s</text>
+<rect x="780.0" y="1452.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="892.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 Redshift e^(ΔΦ) &amp; Epilogue</text>
+<text x="892.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">Multiplicative 1+z composition</text>
+<rect x="1032.0" y="1452.0" width="224.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="1144.0" y="1474.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.8" font-weight="700" fill="#115e59">🔬 PPN γ=β=1 &amp; Photon Sphere</text>
+<text x="1144.0" y="1491.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" fill="#475569">2nd-order match &amp; EHT (0.0462,</text>
 </svg>

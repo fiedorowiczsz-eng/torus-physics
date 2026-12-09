@@ -1,0 +1,390 @@
+# Torus Physics (Lekcja modulo) — Complete Plain-Text Technical Digest (`62` Nodes · `87/87` Links · `0 sorry`)
+
+- Live Monograph: https://torusphysics.com/
+- GitHub Repository (PUBLIC): https://github.com/fiedorowiczsz-eng/torus-physics
+- Core Modules: 45 (+4 external Hasse-Davenport Apache-2.0)
+- Verified Kernel Constants: 2097 (1622 theorems, 0 sorryAx, 0 custom axioms)
+- Executable Engine Tests: 31/31 PASS
+- Wave-2 Book SHA-256 Priority Commitment: a423270f10e7ce29fd8faa6e5818e82ae7add1e2d019d3be0b428bc5c61d6da3
+
+---
+
+# Torus Physics (*Lekcja modulo*) — Lean 4 Proof & Transition Graph (`0 sorry`)
+
+> **Interactive Proof Monograph & Graph (EN / PL):** [**https://torusphysics.com**](https://torusphysics.com/) · **AI Digest:** [`llms-full.txt`](https://torusphysics.com/llms-full.txt)  
+> **Official Release:** [`v1.0.0-wave1`](https://github.com/fiedorowiczsz-eng/torus-physics/releases/tag/v1.0.0-wave1) (Wave 1.5 Formal Expansion Live)  
+> **Release Scope:** Technical Formal Monograph (Lean 4 formalization + Math $\Longrightarrow$ Physics transition graph + NumPy engine). Full 8-volume literary prose remains private for Wave 2 (cryptographic SHA-256 priority hash committed below).
+
+[![Torus Physics — Lean 4 Math-to-Physics Proof Graph](https://torusphysics.com/x_card.png)](https://torusphysics.com/)
+
+---
+
+## 1. Overview & Verification Summary
+
+**Torus Physics** (*Causal Geometry, Modular Arithmetic & Emergent Physics*) connects three layers under a single source of truth (**SSOT**):
+
+1. **Lean 4 Proof Core ([`lean4/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/)):** **`45`** Lean 4 modules (+ `4` Apache-2.0 Hasse–Davenport finite-field lifting modules from [`epsilon_FML`](https://github.com/fukubillueda-web/epsilon_FML), plus 6 English thematic entry modules in [`lean4/TorusPhysics/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/)), comprising **`2097`** exported kernel constants (**`1622`** proved theorems). Every constant depends **only** on standard Lean axioms `{propext, Classical.choice, Quot.sound}` with **`0 sorryAx`** and **`0` custom axioms**.
+2. **Machine-Verified Proof & Transition Graph ([`proof_graph/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/proof_graph/) & [`docs/`](https://torusphysics.com/)):** **`62`** nodes and **`87/87` (`100%`)** directed transition edges spanning **12 bands** — including explicit **Math $\Longrightarrow$ Physics Bridges (`Band P7`)**, unconditional `SL(2,ℤ)` Skolem, Weil–Li unit circle $S^1$, operator Tsirelson $2\sqrt{2}$, **solved Open Problem 43 ($SU(2)$-invariant $\chi=1/8$)**, Penrose twistors, non-abelian $SU(N)$ Wilson loops, Runge–Lenz $SO(4)$ Hydrogen spectrum, 2nd-order PPN $\gamma=\beta=1$, and **conditional domino reductions (`abc`, `GRH`, `Szpiro`, `Hilbert–Pólya`)**. Explore interactively at **[https://torusphysics.com/](https://torusphysics.com/)** or read [`PROOF_GRAPH.md`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/proof_graph/PROOF_GRAPH.md) and [`TRANSITIONS.md`](https://torusphysics.com/TRANSITIONS.md).
+3. **Executable 3-Layer NumPy Engine ([`torus_engine/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/torus_engine/)):** Pure Python + NumPy package (`31/31` passing `pytest` tests) simulating 3D solenoids & Mandelbrot cardioid geometry, carry-free CRT & Weyl operators, $SL(2,\mathbb{Z})$ Skolem bounds, CHSH Tsirelson SOS & $SU(2)$ Problem 43, covariant phase dynamics, $SL(2,\mathbb{C})$ spinors & Penrose twistors, 3D Kogut–Susskind $U(1)$ & non-abelian $SU(2)/SU(3)$ Wilson plaquettes, Runge–Lenz $SO(4)$ orbits, Fock $S^3$ orbitals & Mendeleev table (`Z = 1..118`), and PPN exponential clock gravity (`+4.63%` BH shadow bracket).
+
+---
+
+## 2. Epistemic Hygiene Table (Zero Hidden Axioms)
+
+| Badge | Category | Machine-Verified Status (`lean4/narzedzia/graf-aktualny-lean.json`) |
+|---|---|---|
+| ✅ | **Unconditional Math Theorem** | `0 sorryAx`, standard axioms only: 3D torus/solenoid embeddings, cardioid $\frac{1}{6},\frac{1}{2} \mapsto \frac{1}{5}$, CRT & Eisenstein reciprocity, Weyl `O(1/N)` decay, **Weil RH for $y^2=x^3-x$ over $\mathbb{F}_p$ ($\operatorname{Re} s = \frac{1}{2}$)**, **Mason–Stothers polynomial `abc`**, **unconditional order-2 & full $SL(2,\mathbb{Z})$ Skolem**, **Liouville Diophantine bound**, **infinite empty Mordell cubics**, **Weil–Li unit circle $S^1$ criterion**, and **$\ge 50\%$ subgroup primality witness density**. |
+| ⚡ | **Math $\Longrightarrow$ Physics Bridge** | **4 dedicated bridge theorems in [`GrafPokrycWynikan.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean)** + Clifford mirror fixed points (`0 sorry`): compact $S^1$ quantization $e^{ikL}=1$, finite Weyl Fourier localization uncertainty, complex phase pairs $(z_1,z_2)\in\mathbb{C}^2$ generating a $3+1$D null light cone invariant under $U(1)$, and small-momentum dispersion $\omega^2-k^2=\mu^2 \to$ Schrödinger/GPE. |
+| 🧱 | **Open Conjecture (`Prop`, NOT `axiom`)** | Open number-theoretic conjectures (`HipotezaAbcWykladnik`, `UogolnionaHipotezaRiemannaDirichlet`, general order-$d\ge 3$ Skolem) are explicitly declared as **unassumed `Prop` types**, never axioms or `sorry`. *(Note: Open Problem 43 $\chi=1/8$ without breaking $SU(2)$ was solved unconditionally in `FizykaNoweMosty.lean`.)* |
+| 🔗 | **Conditional Domino Reduction** | Unconditional Lean 4 proofs (`0 sorry`) showing `P ⇒ Q` for open targets: effective `abc` $\Rightarrow$ Fermat / Pillai–Catalan / Hall / **Silverman $\infty$ non-Wieferich primes** / **power Thue–Roth**; **Frey–Hellegouarch Szpiro $\Rightarrow$ weak `abc`**; `GRH` $\Rightarrow$ Mathlib `RiemannHypothesis` & **Ankeny–Miller–Bach $2(\log n)^2$ deterministic witnesses**; Hermitian spectrum $\Rightarrow \operatorname{Re}(\frac{1}{2}+iE)=\frac{1}{2}$. |
+| 🔬 | **Verified Physical-Model Theorem** | Machine-checked inside Lean 4 (`0 sorry`) for the torus model (falsifiable against experiment): **finite-dim operator Tsirelson SOS $\|S\|\le 2\sqrt{2}$**, **$SU(2)$-invariant Prob 43 wedge ($\chi=1/8$)**, **$SL(2,\mathbb{C})$ Sky=Qubit & Penrose twistor null rays**, **$U(1)$ Gauss law & non-abelian $SU(2)/SU(3)$ Wilson plaquettes**, **Runge–Lenz $SO(4)$ Hydrogen spectrum $-1/(2n^2)$**, **Fock $S^3\to 2n^2$ (`Z=1..118`)**, and **2nd-order PPN $\gamma=\beta=1$ + horizon-free photon sphere + `(0.0462, 0.0464)` EHT shadow bracket**. |
+
+---
+
+## 3. Single-Command Verification
+
+```bash
+git clone https://github.com/fiedorowiczsz-eng/torus-physics.git
+cd torus-physics
+./verify.sh --fast   # Verifies Lean kernel JSON (0 sorryAx, 0 custom axioms), 87/87 graph links & 31/31 NumPy pytest (~2s)
+./verify.sh          # Also runs full `lake build` on Lean v4.37.0-rc1 + Mathlib
+```
+
+### AI & Automated Crawler Endpoints (Zero Login / No `robots.txt` Blocks)
+If external AI assistants cannot browse `github.com` HTML/raw paths directly due to search-index lag or `github.com/robots.txt`, point them to the open plain-text mirror hosted on Cloudflare/GitHub Pages:
+- **Complete Single-File Markdown Digest:** [`https://torusphysics.com/llms-full.txt`](https://torusphysics.com/llms-full.txt)
+- **LLM Directory Index (`llms.txt`):** [`https://torusphysics.com/llms.txt`](https://torusphysics.com/llms.txt)
+- **Interactive Bilingual Monograph:** [`https://torusphysics.com/`](https://torusphysics.com/)
+
+---
+
+## 4. Repository Structure
+
+| Path | Description |
+|---|---|
+| [`docs/`](https://torusphysics.com/) | Bilingual (`EN / PL`) Interactive Proof Monograph & crawler mirrors (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`) deployed at **[https://torusphysics.com/](https://torusphysics.com/)**. |
+| [`lean4/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/) | Lean `v4.37.0-rc1` + Mathlib formal core: English entry modules in [`TorusPhysics/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/) + `45` underlying core modules in [`LekcjaModulo/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/) + `4` Apache-2.0 Hasse–Davenport modules. |
+| [`LEAN_MODULES.md`](https://torusphysics.com/LEAN_MODULES.md) | Complete English $\leftrightarrow$ Polish guide & clickable index of all Lean 4 modules. |
+| [`torus_engine/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/torus_engine/) | Executable Python + NumPy 3-layer geometry & physics engine (`31/31` `pytest` PASS). |
+| [`proof_graph/`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/proof_graph/) | SSOT graph (`proof_graph_ssot.json`), full `87`-edge table ([`PROOF_GRAPH.md`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/proof_graph/PROOF_GRAPH.md)), and SVG poster. |
+| [`TRANSITIONS.md`](https://torusphysics.com/TRANSITIONS.md) | Mathematical & physical equations + theorem map across all 12 bands (`P1`–`P12`). |
+| [`scripts/audit_ssot.py`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/scripts/audit_ssot.py) | Standalone SSOT integrity verifier (`0 sorry`, `0` custom axioms, `100%` links). |
+| [`MANIFEST_SHA256.txt`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/MANIFEST_SHA256.txt) | SHA-256 release digests, including the Wave-2 full 8-volume manuscript priority commitment (`a423270f10e7ce29fd8faa6e5818e82ae7add1e2d019d3be0b428bc5c61d6da3`). |
+
+---
+
+## Wersja polska · Krótkie podsumowanie (Fala 1.5)
+To repozytorium zawiera zweryfikowane w Lean 4 (`0 sorryAx`, `0` obcych aksjomatów) jądro matematyczno-fizyczne projektu *„Lekcja modulo”* (**45** modułów + **4** zewnętrzne moduły Hassego–Davenporta, **62** węzłów i **87/87** łącz grafu z dowodem maszynowym) oraz wykonywalny silnik NumPy (`31/31` testów `pytest`). Pełna interaktywna monografia naukowa w języku **polskim i angielskim** działa pod adresem **[https://torusphysics.com/](https://torusphysics.com/)**, a pełny tekst dla narzędzi AI znajduje się pod **[https://torusphysics.com/llms-full.txt](https://torusphysics.com/llms-full.txt)**.
+
+---
+
+## License & Provenance
+- Author work (`lean4/LekcjaModulo/*`, `lean4/TorusPhysics/*`, `torus_engine/*`, `proof_graph/*`, `docs/*`): **Apache-2.0** ([`LICENSE`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/LICENSE)).
+- External finite-field Hasse–Davenport lift (`lean4/LanglandsFirstMainLemma/`): by Fukuhiro Ueda (`epsilon_FML`, **Apache-2.0**, provenance pinned in [`provenance.json`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LanglandsFirstMainLemma/provenance.json)).
+
+
+---
+
+# Math ⟹ Physics Transitions & Formulas (Lean 4 SSOT)
+
+Technical reference of all **12 bands**, **62 nodes**, and **87 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
+
+---
+
+## ⚡ Explicit Math ⟹ Physics Transition Bridge (`Band P7`, `6/6` Proved Edges)
+
+| ID | Bridge Step | Lean 4 Theorem (`0 sorry`) | Mechanism |
+|---|---|---|---|
+| `E33` | **Modular Turn x = nT + r $\to$ Compact S¹ ⟹ Mom. Quanta** | [`LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L658) | Circle periodicity exp(ikL)=1 converts continuous geometry directly into quantized momenta kL = 2πn. |
+| `E34` | **Torus Atlas: Conv ↔ FFT $\to$ Weyl Dual ⟹ Uncertainty** | [`LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L689) | Exact position localization on ZMod N forces unit-modulus spectral spread across all momenta. |
+| `E35` | **Weyl Algebra & O(1/N) Decay $\to$ Weyl Dual ⟹ Uncertainty** | [`LekcjaModulo.DodatekE_Atlas.weyl_srednia_strzalek_ograniczenie`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/DodatekE_Atlas.lean#L162) | Phase cancellation scaling as O(1/N) bridges number-theoretic Weyl sums with wave interference. |
+| `E36` | **3D Torus in ℝ³ (±4π) $\to$ ℂ² Spinor ⟹ 3+1D Cone & U(1)** | [`LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L719) | Two complex torus phases inherently build a null 3+1D light-cone 4-vector invariant under U(1). |
+| `E37` | **Zeta C: Mirror & Hardy Z(t) $\to$ Mirror χ=1/8 ⟹ Physics Pivot** | [`LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/JednoLustro.lean#L719) | Exact phase-exchange symmetry fixes χ=1/8 as the self-dual pivot connecting zeta symmetry to physics. |
+| `E38` | **3D Mandelbrot Cardioid $\to$ Mirror χ=1/8 ⟹ Physics Pivot** | [`LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L418) | Principle 0 two-phase doublet conserves R² and turns circle holonomy into Hopf base coordinates. |
+
+---
+
+## 🔗 Conditional Domino Links & Integer Filters (`Bands P4–P6`)
+
+Open number-theoretic conjectures (`abc`, `GRH`, bounded `Skolem`) are typed strictly as unassumed `Prop` propositions, **never axioms** (`0` custom axioms). Every implication below compiles with `0 sorry`:
+
+| ID | From Hypothesis / Filter $\to$ Target | Lean 4 Theorem (`0 sorry`) | Mathematical Statement |
+|---|---|---|---|
+| `E25` | **Open Goal: Effective abc $\to$ Effective Fermat (n ≥ 4)** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L306) | Unconditional Lean 4 implication: effective abc(7/6) bounds Fermat exponent & size z^(6n-21) < K⁶. |
+| `E26` | **Open Goal: Effective abc $\to$ Pillai–Catalan Bound** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L347) | Unconditional Lean 4 implication: abc(6/5) bounds exponential Pillai–Catalan solutions y^n + c = x^m. |
+| `E27` | **Open Goal: Effective abc $\to$ Hall Separation |x² − y³|** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L389) | Unconditional Lean 4 implication: abc(10/9) forces explicit lower/upper bounds on |x² − y³| = d. |
+| `E30` | **Open Goal: Dirichlet GRH $\to$ Mathlib RiemannHypothesis** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L464) | Specializing modulus N=1 yields the official Mathlib.RiemannHypothesis with zero sorry. |
+| `E70` | **Szpiro→abc & Mordell ∞ $\to$ Open Goal: Effective abc** | [`LekcjaModulo.SkolemDomino.krzywa_freya_szpiro_daje_slabe_abc`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1021) | Frey–Hellegouarch bridge converts Szpiro's discriminant-conductor bound into effective weak abc cleanly as an explicit Prop. |
+| `E71` | **Open Goal: Effective abc $\to$ Non-Wieferich Primes ∞** | [`LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L823) | Silverman's 1988 bridge: effective abc(6/5) forces arbitrarily large non-Wieferich primes satisfying 2^(p−1) ≢ 1 (mod p²). |
+| `E74` | **Open Goal: Effective abc $\to$ Liouville & Power Roth** | [`LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L970) | Effective abc(7/6) sharpens unconditional Liouville into an effective power Thue–Roth separation estimate. |
+| `E77` | **Open Goal: Dirichlet GRH $\to$ Witness ½ & GRH⇒2(log n)²** | [`LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1317) | Under GRH Prop, Ankeny–Miller–Bach witness bound derandomizes primality testing cleanly to B ≤ 2(log n)². |
+
+---
+
+## 🗺️ Complete 12-Band Architecture (`P1`–`P12`)
+
+### P1: PART I · Modular Turn, 3D Torus in ℝ³ & 3D Mandelbrot Cardioid (1/5)
+
+- ✅ **Modular Turn x = nT + r** — `Compact circle ℝ/ℤ & winding ℤ` | Lean: `LekcjaModulo.Czesc1.I_01_1`, `LekcjaModulo.Czesc1.I_01_12`
+- ✅ **3:1 Threshold K ≥ 13** — `Fixed points on discrete ring` | Lean: `LekcjaModulo.TorusFraktalHolonomia.prog_trwalosci_bohatera_3_1_K13`, `LekcjaModulo.Kandydaci.K2_punkty_stale`
+- ✅ **3D Torus in ℝ³ (±4π)** — `Zero self-intersection, ∫K dA = 0` | Lean: `LekcjaModulo.ZanurzenieFraktal3D.odleglosc_kw_od_rdzenia_stala`, `LekcjaModulo.ZanurzenieFraktal3D.krzywizna_gaussa_obwarzanka_plus_minus_4pi`
+- ✅ **3D Solenoid & 2¹⁷ Tower** — `Bijective coding, area → 0` | Lean: `LekcjaModulo.ZanurzenieFraktal3D.kodowanieSolenoidu_bijekcja`, `LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera`
+- ✅ **3D Mandelbrot Cardioid** — `z ↦ z² + c(ϑ) yields exact 1/5` | Lean: `LekcjaModulo.ZanurzenieFraktal3D.punkt_staly_kardioidy_mandelbrota_3d`, `LekcjaModulo.TorusFraktalHolonomia.kardioida_holonomii_jedna_piata`
+
+### P2: PART II · Prime Windings, Carry-Free CRT Tower & Quadratic Reciprocity
+
+- ✅ **Primes from Windings** — `Irreducible degrees & sieve` | Lean: `LekcjaModulo.EpilogDodatki.E_1`, `LekcjaModulo.Czesc1.I_02_14`
+- ✅ **Carry-Free CRT Tower** — `Ring iso ZMod(mn) ≃ ZMod m×n` | Lean: `LekcjaModulo.ArytmetykaObiegow.crt_obwarzanek_izomorfizm`, `LekcjaModulo.ArytmetykaObiegow.crt_rozpad_na_petle`
+- ✅ **Fermat, 5=(2+i)(2-i) & PRNG** — `Necklace, Gaussian Z[i] & cycles` | Lean: `LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik`, `LekcjaModulo.EpilogDodatki.E_2`, `LekcjaModulo.Czesc2.II_05_11_pelne`
+- ✅ **Eisenstein Reciprocity** — `Diagonal lines & quadratic char` | Lean: `LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka`, `LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot`
+
+### P3: PART III · Torus Operator Atlas, Complex Zeta & Full Weil RH over 𝔽_p
+
+- ✅ **Torus Atlas: Conv ↔ FFT** — `Modes φ_{m,n} & discrete Δ` | Lean: `LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie`, `LekcjaModulo.DodatekE_Atlas.laplasjan_charakter_wlasny`
+- ✅ **Weyl Algebra & O(1/N) Decay** — `Noncommutativity on ZMod N` | Lean: `LekcjaModulo.DodatekE_Atlas.relacja_weyla_torus_nieprzemienny`, `LekcjaModulo.DodatekE_Atlas.weyl_srednia_strzalek_ograniczenie`
+- ✅ **Zeta C: Mirror & Hardy Z(t)** — `Mellin, Λ(1-s)=Λ(s) & Euler` | Lean: `LekcjaModulo.RzutLustra.dzeta_z_nawiniec`, `LekcjaModulo.RzutLustra.lustro_dzety`, `LekcjaModulo.RzutLustra.pierwsze_w_dzecie`, `LekcjaModulo.RzutLustra.rzut_lustra`
+- ✅ **Orthogonality & ×/+ Barrier** — `Off-line zeros (F) & log p indep.` | Lean: `LekcjaModulo.Czesc3.III_12_18`, `LekcjaModulo.Naprawy.III_12_23_naprawa`, `LekcjaModulo.Czesc3.jacobiTheta_inv`
+- ✅ **Full Weil RH over F_p** — `y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_weil_fp_pelna_hipoteza_riemanna`, `RHObwarzanek.hasse_bound`, `LekcjaModulo.FrobeniusAnalityka.zetaS_zero_re`
+
+### P4: INTEGER FILTERS · Mason–Stothers abc, Mordell Family & Unconditional Skolem SL(2,ℤ)
+
+- ✅ **Mason–Stothers (abc in K[t])** — `Unconditional Wronskian proof` | Lean: `LekcjaModulo.GrafPokrycWynikan.mason_stothers_wielomiany`
+- ✅ **Arithmetic Deriv Trap (ℕ)** — `Leibniz holds, (3+5)'=12≠2` | Lean: `LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_mul`, `LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_brak_addytywnosci`
+- ✅ **Reyssat Triple Filter** — `2+3¹⁰·109=23⁵ ⇒ 427·rad < c < rad²` | Lean: `LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata`
+- ✅ **Radical Power Bound** — `rad(x^m·y^n·z^k) ≤ x·y·z` | Lean: `LekcjaModulo.GrafPokrycWynikan.radykal_poteg_iloczynu_le`, `LekcjaModulo.GrafPokrycWynikan.radykal_potega_srodek_le`
+- ✅ **Uncond. SL(2,ℤ) Skolem** — `Explicit B + decidable SL(2,ℤ) loops` | Lean: `LekcjaModulo.SkolemDomino.skolem_rzad2_hiperboliczny_jawna_granica`, `LekcjaModulo.SkolemDomino.skolem_sl2z_bezwarunkowy`, `LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff`
+- 🔗 **Szpiro→abc & Mordell ∞** — `Frey curve + ∞ unsolvable cubics` | Lean: `LekcjaModulo.SkolemDomino.krzywa_freya_szpiro_daje_slabe_abc`, `LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina`
+
+### P5: CONDITIONAL DOMINO (A) · Open `abc` (Prop) ⟹ Fermat, Pillai, Hall, Non-Wieferich & Power Roth
+
+- 🧱 **Open Goal: Effective abc** — `Explicit Prop target (no axiom)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`
+- 🔗 **Effective Fermat (n ≥ 4)** — `z^(6n-21) < K⁶ from abc(7/6)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`
+- 🔗 **Pillai–Catalan Bound** — `x^m, y^n < K⁵·c⁶ from abc(6/5)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana`
+- 🔗 **Hall Separation |x² − y³|** — `Two-sided bound from abc(10/9)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla`
+- 🔗 **Non-Wieferich Primes ∞** — `abc(6/5) ⇒ ∞ p: 2^(p-1)≢1 (mod p²)` | Lean: `LekcjaModulo.SkolemDomino.czynnik_jednokrotny_nie_wieferich`, `LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczenie_wiele_nie_wiefericha`, `LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha`
+- 🔗 **Liouville & Power Roth** — `Uncond. Liouville + abc(7/6)⇒Roth` | Lean: `LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe`, `LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego`
+
+### P6: CONDITIONAL DOMINO (B) · Open `GRH`, Weil–Li Unit Circle S¹, Witnesses ≥50% & Bounded Skolem
+
+- 🧱 **Open Goal: Dirichlet GRH** — `Generalized L(s, χ) Prop target` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
+- ✅ **Hermitian Hilbert–Pólya** — `H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna`
+- 🔗 **Mathlib RiemannHypothesis** — `N=1, χ=1 ⇒ RiemannHypothesis` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
+- 🔗 **Matrix Loop & Bounded Skolem** — `Bound B ⇒ decidable halting` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja`, `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli`
+- ✅ **Weil–Li Unit Circle S¹** — `‖1−1/ρ‖=1 ⇔ Re(ρ)=1/2` | Lean: `LekcjaModulo.SkolemDomino.kryterium_li_okrag_jednostkowy`
+- 🔗 **Witness ½ & GRH⇒2(log n)²** — `≥50% uncond. + GRH derand.` | Lean: `LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa`, `LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek`
+
+### P7: ⚡ TRANSITION BRIDGE: PURE MATHEMATICS ⟹ EMERGENT PHYSICS (4 Lean 4 theorems)
+
+- ✅ **Compact S¹ ⟹ Mom. Quanta** — `exp(ikL)=1 ⇔ k·L = 2πn` | Lean: `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped`
+- ✅ **Weyl Dual ⟹ Uncertainty** — `Localized δ ⇒ flat |FFT| = 1` | Lean: `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped`
+- ✅ **ℂ² Spinor ⟹ 3+1D Cone & U(1)** — `t²−x²−y²−z²=0, fiber invariant` | Lean: `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla`
+- ✅ **Mirror χ=1/8 ⟹ Physics Pivot** — `Fixed point across domains` | Lean: `LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly`, `LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana`
+
+### P8: PART IV · Quantum Mechanics: Hopf S³→S², 4π Spinor, Pauli, Bell 2√2 & Outflow
+
+- 🔬 **Hopf S³→S² & SU(2) Norm** — `Hidden phase & χ invariance` | Lean: `LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu`, `LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi`
+- 🔬 **Spin ½ (4π) & Pauli Exclusion** — `Double cover sign & antisymm.` | Lean: `LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf`, `LekcjaModulo.AtomyMendelejew.zakaz_pauliego_antysymetria`
+- 🔬 **Bell 2√2 & Bit Cost (HB)** — `Tsirelson bound & bit deficit` | Lean: `LekcjaModulo.JednoLustro.lustro_S_punkt_staly`, `LekcjaModulo.JednoLustro.dodB_cena_eq_HB`
+- 🔬 **Passive Outflow: 1st/2nd Law** — `Exact damping energy balance` | Lean: `LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada`, `LekcjaModulo.Czesc4.IV_13_8`
+- 🔬 **Operator Tsirelson ‖S‖≤2√2** — `Landau S² + Hermitian SOS in ℂⁿ` | Lean: `LekcjaModulo.FizykaNoweMosty.cirelson_landau_kwadrat_komutatora`, `LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe`
+- 🔬 **Open Prob 43: SU(2) χ = 1/8** — `SU(2)-inv. determinant wedge` | Lean: `LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma`
+
+### P9: PART V · Spacetime: Light Cone, SL(2,ℂ) Sky=Qubit, B→C GPE Limit & Unruh 2π/a
+
+- 🔬 **Light Cone & Speed Limit** — `Rapidity chain |tanh Ση| < 1` | Lean: `LekcjaModulo.Stozek.lancuch_ram_predkosci`
+- 🔬 **SL(2,ℂ): Sky Sphere = Qubit** — `Minkowski interval det(AXA†)` | Lean: `LekcjaModulo.JednoLustro.lorentz_SL2C`, `LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza`
+- 🔬 **Schur (n,1) & B→C GPE Limit** — `Lorentz signature & k⁴/(8μ³)` | Lean: `LekcjaModulo.Odzysk.Q_schur`, `LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja`
+- 🔬 **Reversible Verlet & Unruh** — `Exact +dt/-dt & Wick period 2π/a` | Lean: `LekcjaModulo.SilnikFizyczny.krokVerleta_odwracalnosc`, `LekcjaModulo.Stozek.wick`, `LekcjaModulo.Stozek.euklid_najmniejszy`
+- 🔬 **Penrose Twistor & Hopf Ray** — `ω=iXπ: h=0 & null invariant` | Lean: `LekcjaModulo.FizykaNoweMosty.twistor_incydencja_zerowa_helikalnosc`, `LekcjaModulo.FizykaNoweMosty.twistor_incydencja_promien_hopfa`
+
+### P10: PART VI · U(1) Lattice Gauge, 3D Gauss Law, 3D Skyrme Knots, j(1/5)→α & Koide 2/3
+
+- 🔬 **Lattice U(1) Gauge Link** — `Exact covariant energy invariance` | Lean: `LekcjaModulo.SilnikFizyczny.kowRoznica_cechowanie`, `LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza`
+- 🔬 **3D Kogut–Susskind Gauss Law** — `Exact lattice div E − ρ invariant` | Lean: `LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d`
+- 🔬 **Noether ± Charge & 3D Skyrme** — `Derrick no-go bypassed at R*` | Lean: `LekcjaModulo.SilnikFizyczny.relatywistyczny_ladunek_dwa_znaki`, `LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme`
+- 🔬 **j(1/5)→α⁻¹ & Koide 1/8↔2/3** — `Forced aspect ratio & lepton mass` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288`, `LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie`
+- 🔬 **SU(N) Wilson Plaquette Loop** — `Non-abelian GxPGx† & inv. Tr P` | Lean: `LekcjaModulo.FizykaNoweMosty.kowRoznicaNieprzemienna_cechowanie`, `LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy`
+
+### P11: PART VII · Atoms: Fock Map ℝ³→S³, n² Orbitals, 2n² & Full Mendeleev Table (Z=1..118)
+
+- 🔬 **Fock Map ℝ³→S³ & n² States** — `Coulomb momentum on Hopf S³` | Lean: `LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3`, `LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat`
+- 🔬 **Closed Shell Capacities 2n²** — `[2, 8, 18, 32, 50] from S³×2` | Lean: `LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw`, `LekcjaModulo.AtomyMendelejew.pojemnosci_pieciu_powlok`
+- 🔬 **Madelung ⟹ 118 Elements** — `Periods & noble gases Z=2..118` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118`, `LekcjaModulo.AtomyMendelejew.kolejnosc_podpowlok_madelunga`
+- 🔬 **Contact Shrink & Hückel 4m+2** — `Aromatic stability from ±k modes` | Lean: `LekcjaModulo.EpilogDodatki.E_9`, `LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny`
+- 🔬 **Runge–Lenz SO(4) & −1/(2n²)** — `Coulomb conservation & Pauli spectrum` | Lean: `LekcjaModulo.FizykaNoweMosty.rungeLenz_prostopadly_i_kwadrat`, `LekcjaModulo.FizykaNoweMosty.rungeLenz_zachowany_w_polu_coulomba`, `LekcjaModulo.FizykaNoweMosty.pauli_so4_widmo_wodoru`
+
+### P12: PART VIII · Clock Metric e^(-Φ), Falsifiable +4.63% BH Shadow, PG River & Redshift
+
+- 🔬 **Clock Metric e^(-Φ) & Newton** — `Exponential metric & PPN β=γ=1` | Lean: `LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza`, `LekcjaModulo.Czesc4.IV_13_16`
+- 🔬 **BH Shadow +4.63% (2e>3√3)** — `Falsifiable EHT clock prediction` | Lean: `LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina`
+- 🔬 **Painlevé–Gullstrand River** — `Outward light cone across r_s` | Lean: `LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg`
+- 🔬 **Redshift e^(ΔΦ) & Epilogue** — `Multiplicative 1+z composition` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift`, `LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie`
+- 🔬 **PPN γ=β=1 & Photon Sphere** — `2nd-order match & EHT (0.0462,0.0464)` | Lean: `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_gamma_beta_jeden`, `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa`, `LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463`
+
+
+---
+
+# Lean 4 Module Map (`TorusPhysics` EN Entry Facades + `LekcjaModulo` Core)
+
+All GitHub directories and Python modules in this repository use clean English names, while preserving the underlying Lean 4 identifiers in `lean4/LekcjaModulo/` so every declaration matches `lean4/narzedzia/graf-aktualny-lean.json` verbatim (`0 sorryAx`, `0` custom axioms).
+
+## 1. English Thematic Entry Modules (`lean4/TorusPhysics/`)
+
+| English Entry Module | Topics Covered (Bands) |
+|---|---|
+| [`TorusPhysics.Part1_Geometry3DMandelbrot`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Part1_Geometry3DMandelbrot.lean) | Modular Turn, 3D Bishop Torus, 2^17 Solenoid, 3D Mandelbrot Cardioid 1/5 (Band P1) |
+| [`TorusPhysics.Part2_ArithmeticCRT`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Part2_ArithmeticCRT.lean) | Prime Windings, Carry-Free CRT Tower, Fermat Necklace, Z[i], Eisenstein Reciprocity (Band P2) |
+| [`TorusPhysics.Part3_OperatorAtlasWeilRH`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Part3_OperatorAtlasWeilRH.lean) | Torus Operator Atlas (FFT/Weyl), Zeta Mirror, Full Weil RH over F_p (Band P3) |
+| [`TorusPhysics.Part4_DominoAndMathPhysicsBridge`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Part4_DominoAndMathPhysicsBridge.lean) | Unconditional SL(2,Z) Skolem, Weil-Li S^1, Mason-Stothers abc, Szpiro/Silverman/Roth/GRH Dominoes, 4 Bridges (Bands P4-P7) |
+| [`TorusPhysics.Part5_QuantumHopfSpacetime`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Part5_QuantumHopfSpacetime.lean) | Operator Tsirelson 2sqrt(2), SU(2) Prob 43 chi=1/8, Hopf S3->S2, SL(2,C) Sky=Qubit & Penrose Twistors (Bands P8-P9) |
+| [`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean) | SU(N) Wilson Loops, 3D Skyrme, Runge-Lenz SO(4) H-Spectrum, Fock S3 Shells (118) & PPN Clock Gravity +4.63% (Bands P10-P12) |
+
+## 2. Core Formalization Modules (`lean4/LekcjaModulo/` & `LanglandsFirstMainLemma/`)
+
+| Lean Module | English Topic | File |
+|---|---|---|
+| `LekcjaModulo.Basic` | Base module helpers & shared utilities | [`lean4/LekcjaModulo/Basic.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Basic.lean) |
+| `LekcjaModulo.Czesc1` | Part I: Modular turn, circle windings & threshold K>=13 | [`lean4/LekcjaModulo/Czesc1.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Czesc1.lean) |
+| `LekcjaModulo.Czesc2` | Part II: Primes, quadratic residues & discrete cycles | [`lean4/LekcjaModulo/Czesc2.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Czesc2.lean) |
+| `LekcjaModulo.ArytmetykaObiegow` | Carry-free CRT isomorphism, Fermat necklace & Eisenstein lattice | [`lean4/LekcjaModulo/ArytmetykaObiegow.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ArytmetykaObiegow.lean) |
+| `LekcjaModulo.TorusFraktalHolonomia` | Torus holonomy & exact 1/5 cardioid identity | [`lean4/LekcjaModulo/TorusFraktalHolonomia.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean) |
+| `LekcjaModulo.ZanurzenieFraktal3D` | 3D Bishop torus (+/-4pi), bijective 2^17 solenoid & 3D Mandelbrot | [`lean4/LekcjaModulo/ZanurzenieFraktal3D.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ZanurzenieFraktal3D.lean) |
+| `LekcjaModulo.DodatekE_Atlas` | Torus operator atlas (Conv<->FFT), Laplacian & Weyl O(1/N) decay | [`lean4/LekcjaModulo/DodatekE_Atlas.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/DodatekE_Atlas.lean) |
+| `LekcjaModulo.Czesc3` | Part III: Complex zeta chain, Jacobi theta & orthogonality | [`lean4/LekcjaModulo/Czesc3.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Czesc3.lean) |
+| `LekcjaModulo.JednoLustro` | Self-dual Clifford mirror (chi = 1/8) & phase swap | [`lean4/LekcjaModulo/JednoLustro.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/JednoLustro.lean) |
+| `LekcjaModulo.RzutLustra` | Zeta reflection symmetry & Hardy Z(t) real wave | [`lean4/LekcjaModulo/RzutLustra.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RzutLustra.lean) |
+| `LekcjaModulo.RHObwarzanek` | Elliptic curve y^2=x^3-x over F_p & Hasse bound | [`lean4/LekcjaModulo/RHObwarzanek.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RHObwarzanek.lean) |
+| `LekcjaModulo.FrobeniusMost` | Frobenius bridge over F_p | [`lean4/LekcjaModulo/FrobeniusMost.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusMost.lean) |
+| `LekcjaModulo.FrobeniusNormaPierwsza` | Norm calculations over finite fields | [`lean4/LekcjaModulo/FrobeniusNormaPierwsza.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusNormaPierwsza.lean) |
+| `LekcjaModulo.FrobeniusKlasyfikacja` | Classification of signs & Jacobi characters | [`lean4/LekcjaModulo/FrobeniusKlasyfikacja.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusKlasyfikacja.lean) |
+| `LekcjaModulo.FrobeniusSlad` | Frobenius trace identity | [`lean4/LekcjaModulo/FrobeniusSlad.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusSlad.lean) |
+| `LekcjaModulo.FrobeniusRozszerzenia` | Field extensions F_{p^n} | [`lean4/LekcjaModulo/FrobeniusRozszerzenia.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusRozszerzenia.lean) |
+| `LekcjaModulo.FrobeniusDzeta` | Local zeta function polynomials | [`lean4/LekcjaModulo/FrobeniusDzeta.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusDzeta.lean) |
+| `LekcjaModulo.FrobeniusPunktyDzeta` | Point counts & zeta logarithmic derivative | [`lean4/LekcjaModulo/FrobeniusPunktyDzeta.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusPunktyDzeta.lean) |
+| `LekcjaModulo.FrobeniusJacobi` | Jacobi sum Frobenius evaluation | [`lean4/LekcjaModulo/FrobeniusJacobi.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusJacobi.lean) |
+| `LekcjaModulo.FrobeniusSemiprymitywny` | Semiprimitive congruence p = 3 mod 4 case | [`lean4/LekcjaModulo/FrobeniusSemiprymitywny.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusSemiprymitywny.lean) |
+| `LekcjaModulo.FrobeniusHasseDavenport` | Hasse-Davenport product relation | [`lean4/LekcjaModulo/FrobeniusHasseDavenport.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusHasseDavenport.lean) |
+| `LekcjaModulo.FrobeniusRozszerzeniaWzor` | Point-count formula over all F_{p^n} | [`lean4/LekcjaModulo/FrobeniusRozszerzeniaWzor.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusRozszerzeniaWzor.lean) |
+| `LekcjaModulo.FrobeniusDzetaKrzywej` | Rationality & functional equation of Z_E(u) | [`lean4/LekcjaModulo/FrobeniusDzetaKrzywej.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusDzetaKrzywej.lean) |
+| `LekcjaModulo.FrobeniusAnalityka` | Convergent Euler/Zeta series & Re(s) = 1/2 zeros | [`lean4/LekcjaModulo/FrobeniusAnalityka.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusAnalityka.lean) |
+| `LekcjaModulo.FrobeniusSzeregZbiezny` | Convergence of Dirichlet/Taylor expansion | [`lean4/LekcjaModulo/FrobeniusSzeregZbiezny.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FrobeniusSzeregZbiezny.lean) |
+| `LekcjaModulo.GrafPokrycWynikan` | Mason-Stothers abc, Reyssat/n' filters, Dominoes & 4 Math->Physics bridges | [`lean4/LekcjaModulo/GrafPokrycWynikan.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean) |
+| `LekcjaModulo.SkolemDomino` | Unconditional SL(2,Z) Skolem, Silverman non-Wieferich, Frey-Szpiro, Li S^1, GRH witnesses | [`lean4/LekcjaModulo/SkolemDomino.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean) |
+| `LekcjaModulo.FizykaNoweMosty` | Operator Tsirelson SOS 2sqrt(2), SU(2) Prob 43, Runge-Lenz SO(4), PPN gamma=beta=1, SU(N) Wilson, Twistors | [`lean4/LekcjaModulo/FizykaNoweMosty.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean) |
+| `LekcjaModulo.Czesc4` | Part IV: Quantum correlation bounds & Bell CHSH 2*sqrt(2) | [`lean4/LekcjaModulo/Czesc4.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Czesc4.lean) |
+| `LekcjaModulo.Czesc5` | Part V: Discrete loop dynamics & spacetime networks | [`lean4/LekcjaModulo/Czesc5.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Czesc5.lean) |
+| `LekcjaModulo.Stozek` | Causal light-cone geometry | [`lean4/LekcjaModulo/Stozek.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Stozek.lean) |
+| `LekcjaModulo.Odzysk` | SL(2,C) sky-to-qubit correspondence & metric recovery | [`lean4/LekcjaModulo/Odzysk.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Odzysk.lean) |
+| `LekcjaModulo.AtomyMendelejew` | Fock stereographic map R^3->S^3, 2n^2 shells & Mendeleev Z=1..118 | [`lean4/LekcjaModulo/AtomyMendelejew.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/AtomyMendelejew.lean) |
+| `LekcjaModulo.SilnikFizyczny` | U(1) Kogut-Susskind, 3D Skyrme, Koide 2/3, e^-Phi metric & +4.63% shadow | [`lean4/LekcjaModulo/SilnikFizyczny.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean) |
+| `LekcjaModulo.EpilogDodatki` | Epilogue & Appendices: Schur (n,1), Hueckel 4m+2 & extras | [`lean4/LekcjaModulo/EpilogDodatki.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/EpilogDodatki.lean) |
+| `LekcjaModulo.Kandydaci` | Fixed-point candidates & quarter-turn symmetry | [`lean4/LekcjaModulo/Kandydaci.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Kandydaci.lean) |
+| `LekcjaModulo.Naprawy` | Verified technical repairs & bounds | [`lean4/LekcjaModulo/Naprawy.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Naprawy.lean) |
+| `LekcjaModulo.PetlaN` | N-link loop closure bounds | [`lean4/LekcjaModulo/PetlaN.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/PetlaN.lean) |
+| `LekcjaModulo.Wnioski` | Summary structural corollaries | [`lean4/LekcjaModulo/Wnioski.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Wnioski.lean) |
+| `LanglandsFirstMainLemma (4 modules)` | External Apache-2.0 Hasse-Davenport lift by Fukuhiro Ueda | [`lean4/LanglandsFirstMainLemma/provenance.json`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LanglandsFirstMainLemma/provenance.json) |
+
+
+---
+
+# Proof & Transition Graph — Lekcja modulo (`0 sorry`, EN / PL)
+
+Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil RH, Mason–Stothers, domino `abc/GRH/Skolem`) i **cztery twierdzenia mostu Matematyka ⟹ Fizyka**, po mechanikę kwantową, relatywistykę `SL(2,ℂ)`, układ okresowy (`Z=1..118`) oraz grawitację zegarową (`+4,63%`).
+
+- **Lean 4 Modules (`LekcjaModulo`):** `45` (+ `4` Apache-2.0 Hasse–Davenport)
+- **Verified Kernel Constants:** `2097` (`1622` theorems, **`0 sorryAx`**, **`0` custom axioms**)
+- **Verified Graph Edges:** **`87/87` (`100%`)**
+- **Executable Engine (`silnik_modulo`):** **`31/31 PASS`**
+
+## 1. All Machine-Verified Links / Wykaz Wszystkich Udowodnionych Łącz
+
+| ID | Source → Target (EN / PL) | Lean 4 Theorem (`0 sorry`) | Location | Axioms |
+|---|---|---|---|---|
+| `E01` | **Modular Turn x = nT + r** → **3:1 Threshold K ≥ 13** *(PL: Akt modulo x = nT + r → Próg 3:1 i pamięć K≥13)* | `LekcjaModulo.TorusFraktalHolonomia.prog_trwalosci_bohatera_3_1_K13` | [`TorusFraktalHolonomia.lean:97`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean#L97) | `propext, Classical.choice, Quot.sound` |
+| `E02` | **Modular Turn x = nT + r** → **3D Torus in ℝ³ (±4π)** *(PL: Akt modulo x = nT + r → Obwarzanek ℝ³ (±4π))* | `LekcjaModulo.ZanurzenieFraktal3D.odleglosc_kw_od_rdzenia_stala` | [`ZanurzenieFraktal3D.lean:53`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ZanurzenieFraktal3D.lean#L53) | `propext, Classical.choice, Quot.sound` |
+| `E03` | **3D Torus in ℝ³ (±4π)** → **3D Solenoid & 2¹⁷ Tower** *(PL: Obwarzanek ℝ³ (±4π) → Solenoid 3D i wieża 2¹⁷)* | `LekcjaModulo.ZanurzenieFraktal3D.kodowanieSolenoidu_bijekcja` | [`ZanurzenieFraktal3D.lean:166`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ZanurzenieFraktal3D.lean#L166) | `propext, Classical.choice, Quot.sound` |
+| `E04` | **3:1 Threshold K ≥ 13** → **3D Solenoid & 2¹⁷ Tower** *(PL: Próg 3:1 i pamięć K≥13 → Solenoid 3D i wieża 2¹⁷)* | `LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera` | [`ZanurzenieFraktal3D.lean:115`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ZanurzenieFraktal3D.lean#L115) | `propext, Classical.choice, Quot.sound` |
+| `E05` | **3D Solenoid & 2¹⁷ Tower** → **3D Mandelbrot Cardioid** *(PL: Solenoid 3D i wieża 2¹⁷ → Fraktal Mandelbrota 3D)* | `LekcjaModulo.TorusFraktalHolonomia.kardioida_holonomii_jedna_piata` | [`TorusFraktalHolonomia.lean:77`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean#L77) | `propext, Classical.choice, Quot.sound` |
+| `E06` | **Modular Turn x = nT + r** → **Primes from Windings** *(PL: Akt modulo x = nT + r → Pierwsze z nawinięć)* | `LekcjaModulo.EpilogDodatki.E_1` | [`EpilogDodatki.lean:30`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/EpilogDodatki.lean#L30) | `propext, Classical.choice, Quot.sound` |
+| `E07` | **Modular Turn x = nT + r** → **Carry-Free CRT Tower** *(PL: Akt modulo x = nT + r → Wieża CRT bez przeniesień)* | `LekcjaModulo.ArytmetykaObiegow.crt_obwarzanek_izomorfizm` | [`ArytmetykaObiegow.lean:35`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ArytmetykaObiegow.lean#L35) | `propext, Classical.choice, Quot.sound` |
+| `E08` | **Primes from Windings** → **Carry-Free CRT Tower** *(PL: Pierwsze z nawinięć → Wieża CRT bez przeniesień)* | `LekcjaModulo.ArytmetykaObiegow.crt_rozpad_na_petle` | [`ArytmetykaObiegow.lean:44`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ArytmetykaObiegow.lean#L44) | `propext, Classical.choice, Quot.sound` |
+| `E09` | **Primes from Windings** → **Fermat, 5=(2+i)(2-i) & PRNG** *(PL: Pierwsze z nawinięć → Fermat, 5=(2+i)(2-i) & PRNG)* | `LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik` | [`ArytmetykaObiegow.lean:54`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ArytmetykaObiegow.lean#L54) | `propext, Classical.choice, Quot.sound` |
+| `E10` | **Carry-Free CRT Tower** → **Eisenstein Reciprocity** *(PL: Wieża CRT bez przeniesień → Nici Eisensteina & reszty)* | `LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka` | [`ArytmetykaObiegow.lean:73`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/ArytmetykaObiegow.lean#L73) | `propext, Classical.choice, Quot.sound` |
+| `E11` | **Fermat, 5=(2+i)(2-i) & PRNG** → **Eisenstein Reciprocity** *(PL: Fermat, 5=(2+i)(2-i) & PRNG → Nici Eisensteina & reszty)* | `LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot` | [`Kandydaci.lean:125`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Kandydaci.lean#L125) | `propext, Classical.choice, Quot.sound` |
+| `E12` | **Carry-Free CRT Tower** → **Torus Atlas: Conv ↔ FFT** *(PL: Wieża CRT bez przeniesień → Atlas T²: splot ↔ FFT)* | `LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie` | [`DodatekE_Atlas.lean:114`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/DodatekE_Atlas.lean#L114) | `propext, Classical.choice, Quot.sound` |
+| `E13` | **Torus Atlas: Conv ↔ FFT** → **Weyl Algebra & O(1/N) Decay** *(PL: Atlas T²: splot ↔ FFT → Relacja Weyla i zanik O(1/N))* | `LekcjaModulo.DodatekE_Atlas.relacja_weyla_torus_nieprzemienny` | [`DodatekE_Atlas.lean:141`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/DodatekE_Atlas.lean#L141) | `propext, Classical.choice, Quot.sound` |
+| `E14` | **Weyl Algebra & O(1/N) Decay** → **Zeta C: Mirror & Hardy Z(t)** *(PL: Relacja Weyla i zanik O(1/N) → Dzeta C: Lustro & Hardy Z(t))* | `LekcjaModulo.RzutLustra.dzeta_z_nawiniec` | [`RzutLustra.lean:78`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RzutLustra.lean#L78) | `propext, Classical.choice, Quot.sound` |
+| `E15` | **Fermat, 5=(2+i)(2-i) & PRNG** → **Zeta C: Mirror & Hardy Z(t)** *(PL: Fermat, 5=(2+i)(2-i) & PRNG → Dzeta C: Lustro & Hardy Z(t))* | `LekcjaModulo.RzutLustra.pierwsze_w_dzecie` | [`RzutLustra.lean:86`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RzutLustra.lean#L86) | `propext, Classical.choice, Quot.sound` |
+| `E16` | **Zeta C: Mirror & Hardy Z(t)** → **Orthogonality & ×/+ Barrier** *(PL: Dzeta C: Lustro & Hardy Z(t) → Prostopadłość i blokada ×/+)* | `LekcjaModulo.Czesc3.III_12_18` | [`Czesc3.lean:1323`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Czesc3.lean#L1323) | `propext, Classical.choice, Quot.sound` |
+| `E17` | **Eisenstein Reciprocity** → **Full Weil RH over F_p** *(PL: Nici Eisensteina & reszty → Pełna HR Weila nad F_p)* | `RHObwarzanek.hasse_bound` | [`RHObwarzanek.lean:296`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RHObwarzanek.lean#L296) | `propext, Classical.choice, Quot.sound` |
+| `E18` | **Orthogonality & ×/+ Barrier** → **Full Weil RH over F_p** *(PL: Prostopadłość i blokada ×/+ → Pełna HR Weila nad F_p)* | `LekcjaModulo.GrafPokrycWynikan.most_weil_fp_pelna_hipoteza_riemanna` | [`GrafPokrycWynikan.lean:578`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L578) | `propext, Classical.choice, Quot.sound` |
+| `E19` | **Zeta C: Mirror & Hardy Z(t)** → **Mason–Stothers (abc in K[t])** *(PL: Dzeta C: Lustro & Hardy Z(t) → Mason–Stothers (abc w K[t]))* | `LekcjaModulo.GrafPokrycWynikan.mason_stothers_wielomiany` | [`GrafPokrycWynikan.lean:196`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L196) | `propext, Classical.choice, Quot.sound` |
+| `E20` | **Mason–Stothers (abc in K[t])** → **Arithmetic Deriv Trap (ℕ)** *(PL: Mason–Stothers (abc w K[t]) → Pułapka pochodnej n' nad ℕ)* | `LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_brak_addytywnosci` | [`GrafPokrycWynikan.lean:175`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L175) | `propext, Classical.choice, Quot.sound` |
+| `E21` | **Fermat, 5=(2+i)(2-i) & PRNG** → **Reyssat Triple Filter** *(PL: Fermat, 5=(2+i)(2-i) & PRNG → Filtr trójki Reyssata)* | `LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata` | [`GrafPokrycWynikan.lean:94`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L94) | `propext, Classical.choice, Quot.sound` |
+| `E22` | **Arithmetic Deriv Trap (ℕ)** → **Radical Power Bound** *(PL: Pułapka pochodnej n' nad ℕ → Bramka radykału potęg)* | `LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_mul` | [`GrafPokrycWynikan.lean:142`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L142) | `propext, Classical.choice, Quot.sound` |
+| `E23` | **Reyssat Triple Filter** → **Radical Power Bound** *(PL: Filtr trójki Reyssata → Bramka radykału potęg)* | `LekcjaModulo.GrafPokrycWynikan.radykal_poteg_iloczynu_le` | [`GrafPokrycWynikan.lean:64`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L64) | `propext, Classical.choice, Quot.sound` |
+| `E24` | **Radical Power Bound** → **Open Goal: Effective abc** *(PL: Bramka radykału potęg → Cel otwarty: Efektywna abc)* | `LekcjaModulo.GrafPokrycWynikan.radykal_potega_srodek_le` | [`GrafPokrycWynikan.lean:87`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L87) | `propext, Classical.choice, Quot.sound` |
+| `E25` | **Open Goal: Effective abc** → **Effective Fermat (n ≥ 4)** *(PL: Cel otwarty: Efektywna abc → Granica Fermata (n ≥ 4))* | `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata` | [`GrafPokrycWynikan.lean:306`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L306) | `propext, Classical.choice, Quot.sound` |
+| `E26` | **Open Goal: Effective abc** → **Pillai–Catalan Bound** *(PL: Cel otwarty: Efektywna abc → Granica Pillai–Catalan)* | `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana` | [`GrafPokrycWynikan.lean:347`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L347) | `propext, Classical.choice, Quot.sound` |
+| `E27` | **Open Goal: Effective abc** → **Hall Separation |x² − y³|** *(PL: Cel otwarty: Efektywna abc → Separacja Halla |x² − y³|)* | `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla` | [`GrafPokrycWynikan.lean:389`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L389) | `propext, Classical.choice, Quot.sound` |
+| `E28` | **Hall Separation |x² − y³|** → **Matrix Loop & Bounded Skolem** *(PL: Separacja Halla |x² − y³| → Pętla M^n i problem Skolema)* | `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli` | [`GrafPokrycWynikan.lean:548`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L548) | `propext, Classical.choice, Quot.sound` |
+| `E29` | **Zeta C: Mirror & Hardy Z(t)** → **Open Goal: Dirichlet GRH** *(PL: Dzeta C: Lustro & Hardy Z(t) → Cel otwarty: GRH Dirichleta)* | `LekcjaModulo.RzutLustra.lustro_dzety` | [`RzutLustra.lean:82`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RzutLustra.lean#L82) | `propext, Classical.choice, Quot.sound` |
+| `E30` | **Open Goal: Dirichlet GRH** → **Mathlib RiemannHypothesis** *(PL: Cel otwarty: GRH Dirichleta → Klasyczna RH (Mathlib))* | `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh` | [`GrafPokrycWynikan.lean:464`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L464) | `propext, Classical.choice, Quot.sound` |
+| `E31` | **Orthogonality & ×/+ Barrier** → **Hermitian Hilbert–Pólya** *(PL: Prostopadłość i blokada ×/+ → Spektrum Hilberta–Pólyi)* | `LekcjaModulo.RzutLustra.rzut_lustra` | [`RzutLustra.lean:48`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/RzutLustra.lean#L48) | `propext, Classical.choice, Quot.sound` |
+| `E32` | **Hermitian Hilbert–Pólya** → **Mathlib RiemannHypothesis** *(PL: Spektrum Hilberta–Pólyi → Klasyczna RH (Mathlib))* | `LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna` | [`GrafPokrycWynikan.lean:475`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L475) | `propext, Classical.choice, Quot.sound` |
+| `E33` | **Modular Turn x = nT + r** → **Compact S¹ ⟹ Mom. Quanta** *(PL: Akt modulo x = nT + r → Zwarcie S¹ ⟹ Kwant pędu)* | `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped` | [`GrafPokrycWynikan.lean:658`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L658) | `propext, Classical.choice, Quot.sound` |
+| `E34` | **Torus Atlas: Conv ↔ FFT** → **Weyl Dual ⟹ Uncertainty** *(PL: Atlas T²: splot ↔ FFT → Weyl ⟹ Nieoznaczoność)* | `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped` | [`GrafPokrycWynikan.lean:689`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L689) | `propext, Classical.choice, Quot.sound` |
+| `E35` | **Weyl Algebra & O(1/N) Decay** → **Weyl Dual ⟹ Uncertainty** *(PL: Relacja Weyla i zanik O(1/N) → Weyl ⟹ Nieoznaczoność)* | `LekcjaModulo.DodatekE_Atlas.weyl_srednia_strzalek_ograniczenie` | [`DodatekE_Atlas.lean:162`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/DodatekE_Atlas.lean#L162) | `propext, Classical.choice, Quot.sound` |
+| `E36` | **3D Torus in ℝ³ (±4π)** → **ℂ² Spinor ⟹ 3+1D Cone & U(1)** *(PL: Obwarzanek ℝ³ (±4π) → Fazy ℂ² ⟹ Stożek 3+1D & U(1))* | `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla` | [`GrafPokrycWynikan.lean:719`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L719) | `propext, Classical.choice, Quot.sound` |
+| `E37` | **Zeta C: Mirror & Hardy Z(t)** → **Mirror χ=1/8 ⟹ Physics Pivot** *(PL: Dzeta C: Lustro & Hardy Z(t) → Jedno Lustro χ=1/8 ⟹ Oś Fizyki)* | `LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly` | [`JednoLustro.lean:719`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/JednoLustro.lean#L719) | `propext, Classical.choice, Quot.sound` |
+| `E38` | **3D Mandelbrot Cardioid** → **Mirror χ=1/8 ⟹ Physics Pivot** *(PL: Fraktal Mandelbrota 3D → Jedno Lustro χ=1/8 ⟹ Oś Fizyki)* | `LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana` | [`SilnikFizyczny.lean:418`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L418) | `propext, Classical.choice, Quot.sound` |
+| `E39` | **Compact S¹ ⟹ Mom. Quanta** → **Hopf S³→S² & SU(2) Norm** *(PL: Zwarcie S¹ ⟹ Kwant pędu → Sfera Hopfa S³→S² & SU(2))* | `LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu` | [`SilnikFizyczny.lean:104`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L104) | `propext, Classical.choice, Quot.sound` |
+| `E40` | **Weyl Dual ⟹ Uncertainty** → **Passive Outflow: 1st/2nd Law** *(PL: Weyl ⟹ Nieoznaczoność → Pasywny odpływ: I i II zasada)* | `LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada` | [`TorusFraktalHolonomia.lean:217`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean#L217) | `propext, Classical.choice, Quot.sound` |
+| `E41` | **ℂ² Spinor ⟹ 3+1D Cone & U(1)** → **Hopf S³→S² & SU(2) Norm** *(PL: Fazy ℂ² ⟹ Stożek 3+1D & U(1) → Sfera Hopfa S³→S² & SU(2))* | `LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf` | [`TorusFraktalHolonomia.lean:199`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean#L199) | `propext, Classical.choice, Quot.sound` |
+| `E42` | **Hopf S³→S² & SU(2) Norm** → **Spin ½ (4π) & Pauli Exclusion** *(PL: Sfera Hopfa S³→S² & SU(2) → Spin ½ (4π) & Zakaz Pauliego)* | `LekcjaModulo.AtomyMendelejew.zakaz_pauliego_antysymetria` | [`AtomyMendelejew.lean:101`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/AtomyMendelejew.lean#L101) | `propext` |
+| `E43` | **Mirror χ=1/8 ⟹ Physics Pivot** → **Bell 2√2 & Bit Cost (HB)** *(PL: Jedno Lustro χ=1/8 ⟹ Oś Fizyki → Bell 2√2 & Cena HB)* | `LekcjaModulo.JednoLustro.lustro_S_punkt_staly` | [`JednoLustro.lean:557`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/JednoLustro.lean#L557) | `propext, Classical.choice, Quot.sound` |
+| `E44` | **Spin ½ (4π) & Pauli Exclusion** → **Bell 2√2 & Bit Cost (HB)** *(PL: Spin ½ (4π) & Zakaz Pauliego → Bell 2√2 & Cena HB)* | `LekcjaModulo.JednoLustro.dodB_cena_eq_HB` | [`JednoLustro.lean:300`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/JednoLustro.lean#L300) | `propext, Classical.choice, Quot.sound` |
+| `E45` | **ℂ² Spinor ⟹ 3+1D Cone & U(1)** → **Light Cone & Speed Limit** *(PL: Fazy ℂ² ⟹ Stożek 3+1D & U(1) → Stożek & granica prędkości)* | `LekcjaModulo.Stozek.lancuch_ram_predkosci` | [`Stozek.lean:115`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Stozek.lean#L115) | `propext, Classical.choice, Quot.sound` |
+| `E46` | **Bell 2√2 & Bit Cost (HB)** → **SL(2,ℂ): Sky Sphere = Qubit** *(PL: Bell 2√2 & Cena HB → SL(2,ℂ): Niebo = Kubit)* | `LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza` | [`GrafPokrycWynikan.lean:599`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L599) | `propext, Classical.choice, Quot.sound` |
+| `E47` | **Light Cone & Speed Limit** → **SL(2,ℂ): Sky Sphere = Qubit** *(PL: Stożek & granica prędkości → SL(2,ℂ): Niebo = Kubit)* | `LekcjaModulo.JednoLustro.lorentz_SL2C` | [`JednoLustro.lean:775`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/JednoLustro.lean#L775) | `propext, Classical.choice, Quot.sound` |
+| `E48` | **Light Cone & Speed Limit** → **Schur (n,1) & B→C GPE Limit** *(PL: Stożek & granica prędkości → Schur (n,1) & Redukcja B→C)* | `LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja` | [`GrafPokrycWynikan.lean:751`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L751) | `propext, Classical.choice, Quot.sound` |
+| `E49` | **SL(2,ℂ): Sky Sphere = Qubit** → **Schur (n,1) & B→C GPE Limit** *(PL: SL(2,ℂ): Niebo = Kubit → Schur (n,1) & Redukcja B→C)* | `LekcjaModulo.Odzysk.Q_schur` | [`Odzysk.lean:482`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Odzysk.lean#L482) | `propext, Classical.choice, Quot.sound` |
+| `E50` | **Passive Outflow: 1st/2nd Law** → **Reversible Verlet & Unruh** *(PL: Pasywny odpływ: I i II zasada → Verlet ±dt, Wick & Unruh)* | `LekcjaModulo.SilnikFizyczny.krokVerleta_odwracalnosc` | [`SilnikFizyczny.lean:174`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L174) | `propext, Classical.choice, Quot.sound` |
+| `E51` | **Schur (n,1) & B→C GPE Limit** → **Reversible Verlet & Unruh** *(PL: Schur (n,1) & Redukcja B→C → Verlet ±dt, Wick & Unruh)* | `LekcjaModulo.Stozek.wick` | [`Stozek.lean:299`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/Stozek.lean#L299) | `propext, Classical.choice, Quot.sound` |
+| `E52` | **Hopf S³→S² & SU(2) Norm** → **Lattice U(1) Gauge Link** *(PL: Sfera Hopfa S³→S² & SU(2) → Połączenie U_{x,μ} & cechowanie)* | `LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza` | [`SilnikFizyczny.lean:86`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L86) | `propext, Classical.choice, Quot.sound` |
+| `E53` | **Lattice U(1) Gauge Link** → **3D Kogut–Susskind Gauss Law** *(PL: Połączenie U_{x,μ} & cechowanie → Kogut–Susskind: Gauss 3D)* | `LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d` | [`SilnikFizyczny.lean:153`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L153) | `propext, Classical.choice, Quot.sound` |
+| `E54` | **Reversible Verlet & Unruh** → **Noether ± Charge & 3D Skyrme** *(PL: Verlet ±dt, Wick & Unruh → Noether ±ωA² & Skyrme 3D)* | `LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme` | [`SilnikFizyczny.lean:216`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L216) | `propext, Classical.choice, Quot.sound` |
+| `E55` | **3D Mandelbrot Cardioid** → **j(1/5)→α⁻¹ & Koide 1/8↔2/3** *(PL: Fraktal Mandelbrota 3D → j(1/5)→α⁻¹ & Koide 1/8↔2/3)* | `LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288` | [`GrafPokrycWynikan.lean:562`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L562) | `propext, Classical.choice, Quot.sound` |
+| `E56` | **Mirror χ=1/8 ⟹ Physics Pivot** → **j(1/5)→α⁻¹ & Koide 1/8↔2/3** *(PL: Jedno Lustro χ=1/8 ⟹ Oś Fizyki → j(1/5)→α⁻¹ & Koide 1/8↔2/3)* | `LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie` | [`SilnikFizyczny.lean:280`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L280) | `propext, Classical.choice, Quot.sound` |
+| `E57` | **Spin ½ (4π) & Pauli Exclusion** → **Fock Map ℝ³→S³ & n² States** *(PL: Spin ½ (4π) & Zakaz Pauliego → Rzut Focka ℝ³→S³ & n²)* | `LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3` | [`AtomyMendelejew.lean:45`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/AtomyMendelejew.lean#L45) | `propext, Classical.choice, Quot.sound` |
+| `E58` | **Fock Map ℝ³→S³ & n² States** → **Closed Shell Capacities 2n²** *(PL: Rzut Focka ℝ³→S³ & n² → Pojemności powłok 2n²)* | `LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw` | [`AtomyMendelejew.lean:113`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/AtomyMendelejew.lean#L113) | `propext, Classical.choice, Quot.sound` |
+| `E59` | **Closed Shell Capacities 2n²** → **Madelung ⟹ 118 Elements** *(PL: Pojemności powłok 2n² → Madelung ⟹ Mendelejew 118)* | `LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118` | [`GrafPokrycWynikan.lean:620`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L620) | `propext, Classical.choice, Quot.sound` |
+| `E60` | **Torus Atlas: Conv ↔ FFT** → **Contact Shrink & Hückel 4m+2** *(PL: Atlas T²: splot ↔ FFT → Skurcz chemii & Hückel 4m+2)* | `LekcjaModulo.EpilogDodatki.E_9` | [`EpilogDodatki.lean:93`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/EpilogDodatki.lean#L93) | `propext, Classical.choice, Quot.sound` |
+| `E61` | **3D Solenoid & 2¹⁷ Tower** → **Contact Shrink & Hückel 4m+2** *(PL: Solenoid 3D i wieża 2¹⁷ → Skurcz chemii & Hückel 4m+2)* | `LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny` | [`TorusFraktalHolonomia.lean:154`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean#L154) | `propext, Classical.choice, Quot.sound` |
+| `E62` | **Reversible Verlet & Unruh** → **Clock Metric e^(-Φ) & Newton** *(PL: Verlet ±dt, Wick & Unruh → Przekładnia e^(-Φ) & Newton)* | `LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza` | [`SilnikFizyczny.lean:339`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L339) | `propext, Classical.choice, Quot.sound` |
+| `E63` | **Clock Metric e^(-Φ) & Newton** → **BH Shadow +4.63% (2e>3√3)** *(PL: Przekładnia e^(-Φ) & Newton → Cień dziury +4,63% (2e>3√3))* | `LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina` | [`SilnikFizyczny.lean:353`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L353) | `propext, Classical.choice, Quot.sound` |
+| `E64` | **BH Shadow +4.63% (2e>3√3)** → **Painlevé–Gullstrand River** *(PL: Cień dziury +4,63% (2e>3√3) → Rzeka Painlevégo–Gullstranda)* | `LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg` | [`SilnikFizyczny.lean:398`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SilnikFizyczny.lean#L398) | `propext, Classical.choice, Quot.sound` |
+| `E65` | **Painlevé–Gullstrand River** → **Redshift e^(ΔΦ) & Epilogue** *(PL: Rzeka Painlevégo–Gullstranda → Redshift e^(ΔΦ) & Epilog)* | `LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift` | [`GrafPokrycWynikan.lean:635`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/GrafPokrycWynikan.lean#L635) | `propext, Classical.choice, Quot.sound` |
+| `E66` | **Radical Power Bound** → **Uncond. SL(2,ℤ) Skolem** *(PL: Bramka radykału potęg → Bezwar. Skolem SL(2,ℤ))* | `LekcjaModulo.SkolemDomino.skolem_rzad2_hiperboliczny_jawna_granica` | [`SkolemDomino.lean:310`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L310) | `propext, Classical.choice, Quot.sound` |
+| `E67` | **Carry-Free CRT Tower** → **Uncond. SL(2,ℤ) Skolem** *(PL: Wieża CRT bez przeniesień → Bezwar. Skolem SL(2,ℤ))* | `LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff` | [`SkolemDomino.lean:521`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L521) | `propext, Classical.choice, Quot.sound` |
+| `E68` | **Uncond. SL(2,ℤ) Skolem** → **Matrix Loop & Bounded Skolem** *(PL: Bezwar. Skolem SL(2,ℤ) → Pętla M^n i problem Skolema)* | `LekcjaModulo.SkolemDomino.skolem_sl2z_bezwarunkowy` | [`SkolemDomino.lean:446`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L446) | `propext, Classical.choice, Quot.sound` |
+| `E69` | **Eisenstein Reciprocity** → **Szpiro→abc & Mordell ∞** *(PL: Nici Eisensteina & reszty → Frey–Szpiro & Mordell ∞)* | `LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina` | [`SkolemDomino.lean:1150`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1150) | `propext, Classical.choice, Quot.sound` |
+| `E70` | **Szpiro→abc & Mordell ∞** → **Open Goal: Effective abc** *(PL: Frey–Szpiro & Mordell ∞ → Cel otwarty: Efektywna abc)* | `LekcjaModulo.SkolemDomino.krzywa_freya_szpiro_daje_slabe_abc` | [`SkolemDomino.lean:1021`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1021) | `propext, Classical.choice, Quot.sound` |
+| `E71` | **Open Goal: Effective abc** → **Non-Wieferich Primes ∞** *(PL: Cel otwarty: Efektywna abc → Nie-Wieferichy Silvermana ∞)* | `LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha` | [`SkolemDomino.lean:823`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L823) | `propext, Classical.choice, Quot.sound` |
+| `E72` | **Fermat, 5=(2+i)(2-i) & PRNG** → **Non-Wieferich Primes ∞** *(PL: Fermat, 5=(2+i)(2-i) & PRNG → Nie-Wieferichy Silvermana ∞)* | `LekcjaModulo.SkolemDomino.czynnik_jednokrotny_nie_wieferich` | [`SkolemDomino.lean:553`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L553) | `propext, Classical.choice, Quot.sound` |
+| `E73` | **Primes from Windings** → **Liouville & Power Roth** *(PL: Pierwsze z nawinięć → Liouville & Roth potęgowy)* | `LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe` | [`SkolemDomino.lean:858`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L858) | `propext, Classical.choice, Quot.sound` |
+| `E74` | **Open Goal: Effective abc** → **Liouville & Power Roth** *(PL: Cel otwarty: Efektywna abc → Liouville & Roth potęgowy)* | `LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego` | [`SkolemDomino.lean:970`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L970) | `propext, Classical.choice, Quot.sound` |
+| `E75` | **Zeta C: Mirror & Hardy Z(t)** → **Weil–Li Unit Circle S¹** *(PL: Dzeta C: Lustro & Hardy Z(t) → Kryterium Li na okręgu S¹)* | `LekcjaModulo.SkolemDomino.kryterium_li_okrag_jednostkowy` | [`SkolemDomino.lean:1219`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1219) | `propext, Classical.choice, Quot.sound` |
+| `E76` | **Fermat, 5=(2+i)(2-i) & PRNG** → **Witness ½ & GRH⇒2(log n)²** *(PL: Fermat, 5=(2+i)(2-i) & PRNG → Świadek ≥50% & GRH⇒B²)* | `LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa` | [`SkolemDomino.lean:1298`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1298) | `propext, Classical.choice, Quot.sound` |
+| `E77` | **Open Goal: Dirichlet GRH** → **Witness ½ & GRH⇒2(log n)²** *(PL: Cel otwarty: GRH Dirichleta → Świadek ≥50% & GRH⇒B²)* | `LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek` | [`SkolemDomino.lean:1317`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/SkolemDomino.lean#L1317) | `propext, Classical.choice, Quot.sound` |
+| `E78` | **Bell 2√2 & Bit Cost (HB)** → **Operator Tsirelson ‖S‖≤2√2** *(PL: Bell 2√2 & Cena HB → Operatorowy Cirelson ‖S‖≤2√2)* | `LekcjaModulo.FizykaNoweMosty.cirelson_landau_kwadrat_komutatora` | [`FizykaNoweMosty.lean:214`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L214) | `propext` |
+| `E79` | **Operator Tsirelson ‖S‖≤2√2** → **SL(2,ℂ): Sky Sphere = Qubit** *(PL: Operatorowy Cirelson ‖S‖≤2√2 → SL(2,ℂ): Niebo = Kubit)* | `LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe` | [`FizykaNoweMosty.lean:315`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L315) | `propext, Classical.choice, Quot.sound` |
+| `E80` | **Hopf S³→S² & SU(2) Norm** → **Open Prob 43: SU(2) χ = 1/8** *(PL: Sfera Hopfa S³→S² & SU(2) → Zadanie 43: Klin SU(2) χ=⅛)* | `LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma` | [`FizykaNoweMosty.lean:586`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L586) | `propext, Classical.choice, Quot.sound` |
+| `E81` | **ℂ² Spinor ⟹ 3+1D Cone & U(1)** → **Penrose Twistor & Hopf Ray** *(PL: Fazy ℂ² ⟹ Stożek 3+1D & U(1) → Twistor Penrose'a & Hopf k)* | `LekcjaModulo.FizykaNoweMosty.twistor_incydencja_promien_hopfa` | [`FizykaNoweMosty.lean:1083`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L1083) | `propext, Classical.choice, Quot.sound` |
+| `E82` | **SL(2,ℂ): Sky Sphere = Qubit** → **Penrose Twistor & Hopf Ray** *(PL: SL(2,ℂ): Niebo = Kubit → Twistor Penrose'a & Hopf k)* | `LekcjaModulo.FizykaNoweMosty.twistor_incydencja_zerowa_helikalnosc` | [`FizykaNoweMosty.lean:1070`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L1070) | `propext, Classical.choice, Quot.sound` |
+| `E83` | **Lattice U(1) Gauge Link** → **SU(N) Wilson Plaquette Loop** *(PL: Połączenie U_{x,μ} & cechowanie → Pętla Wilsona SU(2)/SU(3))* | `LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy` | [`FizykaNoweMosty.lean:1000`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L1000) | `propext, Classical.choice, Quot.sound` |
+| `E84` | **Fock Map ℝ³→S³ & n² States** → **Runge–Lenz SO(4) & −1/(2n²)** *(PL: Rzut Focka ℝ³→S³ & n² → Runge–Lenz SO(4) & −1/(2n²))* | `LekcjaModulo.FizykaNoweMosty.rungeLenz_zachowany_w_polu_coulomba` | [`FizykaNoweMosty.lean:724`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L724) | `propext, Classical.choice, Quot.sound` |
+| `E85` | **Runge–Lenz SO(4) & −1/(2n²)** → **Closed Shell Capacities 2n²** *(PL: Runge–Lenz SO(4) & −1/(2n²) → Pojemności powłok 2n²)* | `LekcjaModulo.FizykaNoweMosty.pauli_so4_widmo_wodoru` | [`FizykaNoweMosty.lean:756`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L756) | `propext, Classical.choice, Quot.sound` |
+| `E86` | **Clock Metric e^(-Φ) & Newton** → **PPN γ=β=1 & Photon Sphere** *(PL: Przekładnia e^(-Φ) & Newton → PPN γ=β=1 & Sfera Fotonowa)* | `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_gamma_beta_jeden` | [`FizykaNoweMosty.lean:797`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L797) | `propext, Classical.choice, Quot.sound` |
+| `E87` | **PPN γ=β=1 & Photon Sphere** → **BH Shadow +4.63% (2e>3√3)** *(PL: PPN γ=β=1 & Sfera Fotonowa → Cień dziury +4,63% (2e>3√3))* | `LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463` | [`FizykaNoweMosty.lean:925`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/FizykaNoweMosty.lean#L925) | `propext, Classical.choice, Quot.sound` |
+
