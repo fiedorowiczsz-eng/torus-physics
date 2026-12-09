@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from silnik_modulo import (
+from torus_engine import (
     ELEMENTY,
     AtlasDzialan,
     KowariantnySilnikFazowy,
@@ -32,7 +32,7 @@ from silnik_modulo import (
     weryfikuj_ortonormalnosc_s3,
     zanurzenie_solenoidu_3d,
 )
-from silnik_modulo.warstwa_a_obiegi import prog_paczkowania_udzial
+from torus_engine.layer_a_windings import prog_paczkowania_udzial
 
 
 # --- Warstwa A: Solenoid 3D, Fraktal Mandelbrota 3D, CRT, Atlas Działań ---

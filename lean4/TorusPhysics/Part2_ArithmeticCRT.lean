@@ -1,0 +1,35 @@
+import LekcjaModulo.ArytmetykaObiegow
+import LekcjaModulo.Czesc1
+import LekcjaModulo.Czesc2
+import LekcjaModulo.DodatekE_Atlas
+import LekcjaModulo.EpilogDodatki
+import LekcjaModulo.GrafPokrycWynikan
+import LekcjaModulo.Kandydaci
+import LekcjaModulo.RHObwarzanek
+import LekcjaModulo.RzutLustra
+
+/-
+Torus Physics (`TorusPhysics.Part2_ArithmeticCRT`)
+Part II: Prime Windings, Carry-Free CRT Tower, Fermat Necklace, Z[i] & Eisenstein Reciprocity
+
+Machine-verified English entry facade re-exporting and checking the core Lean 4
+theorems (`0 sorryAx`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
+-/
+
+namespace TorusPhysics
+
+#check @LekcjaModulo.EpilogDodatki.E_1
+#check @LekcjaModulo.Czesc1.I_02_14
+#check @LekcjaModulo.ArytmetykaObiegow.crt_obwarzanek_izomorfizm
+#check @LekcjaModulo.ArytmetykaObiegow.crt_rozpad_na_petle
+#check @LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik
+#check @LekcjaModulo.EpilogDodatki.E_2
+#check @LekcjaModulo.Czesc2.II_05_11_pelne
+#check @LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka
+#check @LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot
+#check @LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie
+#check @LekcjaModulo.RzutLustra.pierwsze_w_dzecie
+#check @RHObwarzanek.hasse_bound
+#check @LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata
+
+end TorusPhysics

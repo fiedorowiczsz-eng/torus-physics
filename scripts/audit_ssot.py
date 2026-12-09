@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-contained SSOT integrity audit for the public Wave-1 release (`lekcja-modulo`)."""
+"""Self-contained SSOT integrity audit for `torus-physics`."""
 from __future__ import annotations
 
 import json
@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GRAF_LEAN_JSON = ROOT / "LekcjaModulo" / "narzedzia" / "graf-aktualny-lean.json"
-GRAF_SSOT_JSON = ROOT / "graph" / "proof_graph_ssot.json"
-PROOF_MD = ROOT / "graph" / "PROOF_GRAPH_EN_PL.md"
+GRAF_LEAN_JSON = ROOT / "lean4" / "narzedzia" / "graf-aktualny-lean.json"
+GRAF_SSOT_JSON = ROOT / "proof_graph" / "proof_graph_ssot.json"
+PROOF_MD = ROOT / "proof_graph" / "PROOF_GRAPH.md"
 CNAME_FILE = ROOT / "docs" / "CNAME"
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -45,8 +45,14 @@ def main() -> int:
         if extra:
             errors.append(f"Custom/disallowed axioms {sorted(extra)} in {name}")
 
-    lean_dirs = [ROOT / "LekcjaModulo" / "LekcjaModulo", ROOT / "LekcjaModulo" / "LanglandsFirstMainLemma"]
+    lean_dirs = [
+        ROOT / "lean4" / "LekcjaModulo",
+        ROOT / "lean4" / "LanglandsFirstMainLemma",
+        ROOT / "lean4" / "TorusPhysics",
+    ]
     for d in lean_dirs:
+        if not d.exists():
+            continue
         for f in sorted(d.rglob("*.lean")):
             raw = f.read_text(encoding="utf-8")
             for bad in ("@[extern", "implemented_by", "unsafe "):
@@ -66,6 +72,9 @@ def main() -> int:
             errors.append(f"Edge {k.get('id')} references missing constant: {th}")
         elif e.get("rodzaj") != "twierdzenie":
             errors.append(f"Edge {k.get('id')} references non-theorem {th} ({e.get('rodzaj')})")
+        rel_f = ROOT / k.get("plik", "")
+        if not rel_f.exists():
+            errors.append(f"Edge {k.get('id')} references missing file: {k.get('plik')}")
     for w in nodes:
         for th in w.get("twierdzenia", []):
             if th not in by_name:
@@ -74,15 +83,30 @@ def main() -> int:
     if not CNAME_FILE.exists() or CNAME_FILE.read_text(encoding="utf-8").strip() != "torusphysics.com":
         errors.append("docs/CNAME must equal 'torusphysics.com'")
 
-    # Check relative links in PROOF_GRAPH_EN_PL.md
-    if PROOF_MD.exists():
-        for m in re.finditer(r"\]\((\.\./[^)#]+)", PROOF_MD.read_text(encoding="utf-8")):
-            rel = m.group(1)
-            target = (PROOF_MD.parent / rel).resolve()
-            if not target.exists():
-                errors.append(f"Broken relative link in graph/PROOF_GRAPH_EN_PL.md: {rel}")
+    # Check relative links across all public Markdown files
+    md_files = [
+        ROOT / "README.md",
+        ROOT / "TRANSITIONS.md",
+        ROOT / "LEAN_MODULES.md",
+        PROOF_MD,
+        ROOT / "lean4" / "README.md",
+        ROOT / "torus_engine" / "README.md",
+    ]
+    for mf in md_files:
+        if not mf.exists():
+            errors.append(f"Missing markdown file: {mf.relative_to(ROOT)}")
+            continue
+        txt = mf.read_text(encoding="utf-8")
+        for m in re.finditer(r"\]\(([^)]+)\)", txt):
+            target = m.group(1).strip()
+            if target.startswith(("http://", "https://", "#")):
+                continue
+            path_part = target.split("#")[0]
+            resolved = (mf.parent / path_part).resolve()
+            if not resolved.exists():
+                errors.append(f"Broken relative link in {mf.relative_to(ROOT)}: {target}")
 
-    # Security/hygiene check: zero local /Users/ path leaks anywhere in tracked text files
+    # Zero /Users/ path leaks anywhere in tracked text files
     for p in ROOT.rglob("*"):
         if not p.is_file():
             continue
@@ -102,7 +126,7 @@ def main() -> int:
         f"Constants: {len(by_name)}, Nodes: {len(nodes)}, Edges: {len(edges)}/{len(edges)}, Errors: {len(errors)}"
     )
     if errors:
-        for err in errors[:20]:
+        for err in errors[:25]:
             print(f"  FAIL: {err}", file=sys.stderr)
         return 1
     return 0

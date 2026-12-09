@@ -121,7 +121,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc1.I_01_1",
           "modul": "LekcjaModulo.Czesc1",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc1.lean",
+          "plik": "lean4/LekcjaModulo/Czesc1.lean",
           "linia": 132,
           "axioms": [
             "propext",
@@ -133,7 +133,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc1.I_01_12",
           "modul": "LekcjaModulo.Czesc1",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc1.lean",
+          "plik": "lean4/LekcjaModulo/Czesc1.lean",
           "linia": 220,
           "axioms": [
             "propext",
@@ -167,7 +167,7 @@
         {
           "nazwa": "LekcjaModulo.TorusFraktalHolonomia.prog_trwalosci_bohatera_3_1_K13",
           "modul": "LekcjaModulo.TorusFraktalHolonomia",
-          "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+          "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
           "linia": 97,
           "axioms": [
             "propext",
@@ -179,7 +179,7 @@
         {
           "nazwa": "LekcjaModulo.Kandydaci.K2_punkty_stale",
           "modul": "LekcjaModulo.Kandydaci",
-          "plik": "LekcjaModulo/LekcjaModulo/Kandydaci.lean",
+          "plik": "lean4/LekcjaModulo/Kandydaci.lean",
           "linia": 40,
           "axioms": [
             "propext",
@@ -213,7 +213,7 @@
         {
           "nazwa": "LekcjaModulo.ZanurzenieFraktal3D.odleglosc_kw_od_rdzenia_stala",
           "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-          "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+          "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
           "linia": 53,
           "axioms": [
             "propext",
@@ -225,7 +225,7 @@
         {
           "nazwa": "LekcjaModulo.ZanurzenieFraktal3D.krzywizna_gaussa_obwarzanka_plus_minus_4pi",
           "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-          "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+          "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
           "linia": 273,
           "axioms": [
             "propext",
@@ -259,7 +259,7 @@
         {
           "nazwa": "LekcjaModulo.ZanurzenieFraktal3D.kodowanieSolenoidu_bijekcja",
           "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-          "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+          "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
           "linia": 166,
           "axioms": [
             "propext",
@@ -271,7 +271,7 @@
         {
           "nazwa": "LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera",
           "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-          "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+          "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
           "linia": 115,
           "axioms": [
             "propext",
@@ -305,7 +305,7 @@
         {
           "nazwa": "LekcjaModulo.ZanurzenieFraktal3D.punkt_staly_kardioidy_mandelbrota_3d",
           "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-          "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+          "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
           "linia": 226,
           "axioms": [
             "propext",
@@ -317,7 +317,7 @@
         {
           "nazwa": "LekcjaModulo.TorusFraktalHolonomia.kardioida_holonomii_jedna_piata",
           "modul": "LekcjaModulo.TorusFraktalHolonomia",
-          "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+          "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
           "linia": 77,
           "axioms": [
             "propext",
@@ -351,7 +351,7 @@
         {
           "nazwa": "LekcjaModulo.EpilogDodatki.E_1",
           "modul": "LekcjaModulo.EpilogDodatki",
-          "plik": "LekcjaModulo/LekcjaModulo/EpilogDodatki.lean",
+          "plik": "lean4/LekcjaModulo/EpilogDodatki.lean",
           "linia": 30,
           "axioms": [
             "propext",
@@ -363,7 +363,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc1.I_02_14",
           "modul": "LekcjaModulo.Czesc1",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc1.lean",
+          "plik": "lean4/LekcjaModulo/Czesc1.lean",
           "linia": 331,
           "axioms": [
             "propext",
@@ -397,7 +397,7 @@
         {
           "nazwa": "LekcjaModulo.ArytmetykaObiegow.crt_obwarzanek_izomorfizm",
           "modul": "LekcjaModulo.ArytmetykaObiegow",
-          "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+          "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
           "linia": 35,
           "axioms": [
             "propext",
@@ -409,7 +409,7 @@
         {
           "nazwa": "LekcjaModulo.ArytmetykaObiegow.crt_rozpad_na_petle",
           "modul": "LekcjaModulo.ArytmetykaObiegow",
-          "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+          "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
           "linia": 44,
           "axioms": [
             "propext",
@@ -444,7 +444,7 @@
         {
           "nazwa": "LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik",
           "modul": "LekcjaModulo.ArytmetykaObiegow",
-          "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+          "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
           "linia": 54,
           "axioms": [
             "propext",
@@ -456,7 +456,7 @@
         {
           "nazwa": "LekcjaModulo.EpilogDodatki.E_2",
           "modul": "LekcjaModulo.EpilogDodatki",
-          "plik": "LekcjaModulo/LekcjaModulo/EpilogDodatki.lean",
+          "plik": "lean4/LekcjaModulo/EpilogDodatki.lean",
           "linia": 64,
           "axioms": [
             "propext",
@@ -468,7 +468,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc2.II_05_11_pelne",
           "modul": "LekcjaModulo.Czesc2",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc2.lean",
+          "plik": "lean4/LekcjaModulo/Czesc2.lean",
           "linia": 770,
           "axioms": [
             "propext"
@@ -500,7 +500,7 @@
         {
           "nazwa": "LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka",
           "modul": "LekcjaModulo.ArytmetykaObiegow",
-          "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+          "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
           "linia": 73,
           "axioms": [
             "propext",
@@ -512,7 +512,7 @@
         {
           "nazwa": "LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot",
           "modul": "LekcjaModulo.Kandydaci",
-          "plik": "LekcjaModulo/LekcjaModulo/Kandydaci.lean",
+          "plik": "lean4/LekcjaModulo/Kandydaci.lean",
           "linia": 125,
           "axioms": [
             "propext",
@@ -546,7 +546,7 @@
         {
           "nazwa": "LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie",
           "modul": "LekcjaModulo.DodatekE_Atlas",
-          "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+          "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
           "linia": 114,
           "axioms": [
             "propext",
@@ -558,7 +558,7 @@
         {
           "nazwa": "LekcjaModulo.DodatekE_Atlas.laplasjan_charakter_wlasny",
           "modul": "LekcjaModulo.DodatekE_Atlas",
-          "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+          "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
           "linia": 87,
           "axioms": [
             "propext",
@@ -592,7 +592,7 @@
         {
           "nazwa": "LekcjaModulo.DodatekE_Atlas.relacja_weyla_torus_nieprzemienny",
           "modul": "LekcjaModulo.DodatekE_Atlas",
-          "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+          "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
           "linia": 141,
           "axioms": [
             "propext",
@@ -604,7 +604,7 @@
         {
           "nazwa": "LekcjaModulo.DodatekE_Atlas.weyl_srednia_strzalek_ograniczenie",
           "modul": "LekcjaModulo.DodatekE_Atlas",
-          "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+          "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
           "linia": 162,
           "axioms": [
             "propext",
@@ -640,7 +640,7 @@
         {
           "nazwa": "LekcjaModulo.RzutLustra.dzeta_z_nawiniec",
           "modul": "LekcjaModulo.RzutLustra",
-          "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+          "plik": "lean4/LekcjaModulo/RzutLustra.lean",
           "linia": 78,
           "axioms": [
             "propext",
@@ -652,7 +652,7 @@
         {
           "nazwa": "LekcjaModulo.RzutLustra.lustro_dzety",
           "modul": "LekcjaModulo.RzutLustra",
-          "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+          "plik": "lean4/LekcjaModulo/RzutLustra.lean",
           "linia": 82,
           "axioms": [
             "propext",
@@ -664,7 +664,7 @@
         {
           "nazwa": "LekcjaModulo.RzutLustra.pierwsze_w_dzecie",
           "modul": "LekcjaModulo.RzutLustra",
-          "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+          "plik": "lean4/LekcjaModulo/RzutLustra.lean",
           "linia": 86,
           "axioms": [
             "propext",
@@ -676,7 +676,7 @@
         {
           "nazwa": "LekcjaModulo.RzutLustra.rzut_lustra",
           "modul": "LekcjaModulo.RzutLustra",
-          "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+          "plik": "lean4/LekcjaModulo/RzutLustra.lean",
           "linia": 48,
           "axioms": [
             "propext",
@@ -711,7 +711,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc3.III_12_18",
           "modul": "LekcjaModulo.Czesc3",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc3.lean",
+          "plik": "lean4/LekcjaModulo/Czesc3.lean",
           "linia": 1323,
           "axioms": [
             "propext",
@@ -723,7 +723,7 @@
         {
           "nazwa": "LekcjaModulo.Naprawy.III_12_23_naprawa",
           "modul": "LekcjaModulo.Naprawy",
-          "plik": "LekcjaModulo/LekcjaModulo/Naprawy.lean",
+          "plik": "lean4/LekcjaModulo/Naprawy.lean",
           "linia": 341,
           "axioms": [
             "propext",
@@ -735,7 +735,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc3.jacobiTheta_inv",
           "modul": "LekcjaModulo.Czesc3",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc3.lean",
+          "plik": "lean4/LekcjaModulo/Czesc3.lean",
           "linia": 506,
           "axioms": [
             "propext",
@@ -770,7 +770,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_weil_fp_pelna_hipoteza_riemanna",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 578,
           "axioms": [
             "propext",
@@ -782,7 +782,7 @@
         {
           "nazwa": "RHObwarzanek.hasse_bound",
           "modul": "LekcjaModulo.RHObwarzanek",
-          "plik": "LekcjaModulo/LekcjaModulo/RHObwarzanek.lean",
+          "plik": "lean4/LekcjaModulo/RHObwarzanek.lean",
           "linia": 296,
           "axioms": [
             "propext",
@@ -794,7 +794,7 @@
         {
           "nazwa": "LekcjaModulo.FrobeniusAnalityka.zetaS_zero_re",
           "modul": "LekcjaModulo.FrobeniusAnalityka",
-          "plik": "LekcjaModulo/LekcjaModulo/FrobeniusAnalityka.lean",
+          "plik": "lean4/LekcjaModulo/FrobeniusAnalityka.lean",
           "linia": 219,
           "axioms": [
             "propext",
@@ -827,7 +827,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.mason_stothers_wielomiany",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 196,
           "axioms": [
             "propext",
@@ -861,7 +861,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_mul",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 142,
           "axioms": [
             "propext",
@@ -873,7 +873,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_brak_addytywnosci",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 175,
           "axioms": [
             "propext",
@@ -906,7 +906,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 94,
           "axioms": [
             "propext",
@@ -940,7 +940,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.radykal_poteg_iloczynu_le",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 64,
           "axioms": [
             "propext",
@@ -952,7 +952,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.radykal_potega_srodek_le",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 87,
           "axioms": [
             "propext",
@@ -985,7 +985,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 306,
           "axioms": [
             "propext",
@@ -1018,7 +1018,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 306,
           "axioms": [
             "propext",
@@ -1051,7 +1051,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 347,
           "axioms": [
             "propext",
@@ -1084,7 +1084,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 389,
           "axioms": [
             "propext",
@@ -1117,7 +1117,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 464,
           "axioms": [
             "propext",
@@ -1150,7 +1150,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 475,
           "axioms": [
             "propext",
@@ -1183,7 +1183,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 464,
           "axioms": [
             "propext",
@@ -1217,7 +1217,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 536,
           "axioms": [
             "propext",
@@ -1228,7 +1228,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 548,
           "axioms": [
             "propext",
@@ -1261,7 +1261,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 658,
           "axioms": [
             "propext",
@@ -1294,7 +1294,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 689,
           "axioms": [
             "propext",
@@ -1327,7 +1327,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 719,
           "axioms": [
             "propext",
@@ -1361,7 +1361,7 @@
         {
           "nazwa": "LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly",
           "modul": "LekcjaModulo.JednoLustro",
-          "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+          "plik": "lean4/LekcjaModulo/JednoLustro.lean",
           "linia": 719,
           "axioms": [
             "propext",
@@ -1373,7 +1373,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 418,
           "axioms": [
             "propext",
@@ -1407,7 +1407,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 104,
           "axioms": [
             "propext",
@@ -1419,7 +1419,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 128,
           "axioms": [
             "propext",
@@ -1453,7 +1453,7 @@
         {
           "nazwa": "LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf",
           "modul": "LekcjaModulo.TorusFraktalHolonomia",
-          "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+          "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
           "linia": 199,
           "axioms": [
             "propext",
@@ -1465,7 +1465,7 @@
         {
           "nazwa": "LekcjaModulo.AtomyMendelejew.zakaz_pauliego_antysymetria",
           "modul": "LekcjaModulo.AtomyMendelejew",
-          "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+          "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
           "linia": 101,
           "axioms": [
             "propext"
@@ -1497,7 +1497,7 @@
         {
           "nazwa": "LekcjaModulo.JednoLustro.lustro_S_punkt_staly",
           "modul": "LekcjaModulo.JednoLustro",
-          "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+          "plik": "lean4/LekcjaModulo/JednoLustro.lean",
           "linia": 557,
           "axioms": [
             "propext",
@@ -1509,7 +1509,7 @@
         {
           "nazwa": "LekcjaModulo.JednoLustro.dodB_cena_eq_HB",
           "modul": "LekcjaModulo.JednoLustro",
-          "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+          "plik": "lean4/LekcjaModulo/JednoLustro.lean",
           "linia": 300,
           "axioms": [
             "propext",
@@ -1543,7 +1543,7 @@
         {
           "nazwa": "LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada",
           "modul": "LekcjaModulo.TorusFraktalHolonomia",
-          "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+          "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
           "linia": 217,
           "axioms": [
             "propext",
@@ -1555,7 +1555,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc4.IV_13_8",
           "modul": "LekcjaModulo.Czesc4",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc4.lean",
+          "plik": "lean4/LekcjaModulo/Czesc4.lean",
           "linia": 93,
           "axioms": [
             "propext",
@@ -1588,7 +1588,7 @@
         {
           "nazwa": "LekcjaModulo.Stozek.lancuch_ram_predkosci",
           "modul": "LekcjaModulo.Stozek",
-          "plik": "LekcjaModulo/LekcjaModulo/Stozek.lean",
+          "plik": "lean4/LekcjaModulo/Stozek.lean",
           "linia": 115,
           "axioms": [
             "propext",
@@ -1622,7 +1622,7 @@
         {
           "nazwa": "LekcjaModulo.JednoLustro.lorentz_SL2C",
           "modul": "LekcjaModulo.JednoLustro",
-          "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+          "plik": "lean4/LekcjaModulo/JednoLustro.lean",
           "linia": 775,
           "axioms": [
             "propext",
@@ -1634,7 +1634,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 599,
           "axioms": [
             "propext",
@@ -1668,7 +1668,7 @@
         {
           "nazwa": "LekcjaModulo.Odzysk.Q_schur",
           "modul": "LekcjaModulo.Odzysk",
-          "plik": "LekcjaModulo/LekcjaModulo/Odzysk.lean",
+          "plik": "lean4/LekcjaModulo/Odzysk.lean",
           "linia": 482,
           "axioms": [
             "propext",
@@ -1680,7 +1680,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 751,
           "axioms": [
             "propext",
@@ -1715,7 +1715,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.krokVerleta_odwracalnosc",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 174,
           "axioms": [
             "propext",
@@ -1727,7 +1727,7 @@
         {
           "nazwa": "LekcjaModulo.Stozek.wick",
           "modul": "LekcjaModulo.Stozek",
-          "plik": "LekcjaModulo/LekcjaModulo/Stozek.lean",
+          "plik": "lean4/LekcjaModulo/Stozek.lean",
           "linia": 299,
           "axioms": [
             "propext",
@@ -1739,7 +1739,7 @@
         {
           "nazwa": "LekcjaModulo.Stozek.euklid_najmniejszy",
           "modul": "LekcjaModulo.Stozek",
-          "plik": "LekcjaModulo/LekcjaModulo/Stozek.lean",
+          "plik": "lean4/LekcjaModulo/Stozek.lean",
           "linia": 435,
           "axioms": [
             "propext",
@@ -1773,7 +1773,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.kowRoznica_cechowanie",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 56,
           "axioms": [
             "propext",
@@ -1785,7 +1785,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 86,
           "axioms": [
             "propext",
@@ -1818,7 +1818,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 153,
           "axioms": [
             "propext",
@@ -1852,7 +1852,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.relatywistyczny_ladunek_dwa_znaki",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 195,
           "axioms": [
             "propext",
@@ -1864,7 +1864,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 216,
           "axioms": [
             "propext",
@@ -1898,7 +1898,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 562,
           "axioms": [
             "propext",
@@ -1910,7 +1910,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 280,
           "axioms": [
             "propext",
@@ -1944,7 +1944,7 @@
         {
           "nazwa": "LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3",
           "modul": "LekcjaModulo.AtomyMendelejew",
-          "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+          "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
           "linia": 45,
           "axioms": [
             "propext",
@@ -1956,7 +1956,7 @@
         {
           "nazwa": "LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat",
           "modul": "LekcjaModulo.AtomyMendelejew",
-          "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+          "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
           "linia": 59,
           "axioms": [
             "propext",
@@ -1990,7 +1990,7 @@
         {
           "nazwa": "LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw",
           "modul": "LekcjaModulo.AtomyMendelejew",
-          "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+          "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
           "linia": 113,
           "axioms": [
             "propext",
@@ -2002,7 +2002,7 @@
         {
           "nazwa": "LekcjaModulo.AtomyMendelejew.pojemnosci_pieciu_powlok",
           "modul": "LekcjaModulo.AtomyMendelejew",
-          "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+          "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
           "linia": 119,
           "axioms": [
             "propext",
@@ -2036,7 +2036,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 620,
           "axioms": [
             "propext",
@@ -2048,7 +2048,7 @@
         {
           "nazwa": "LekcjaModulo.AtomyMendelejew.kolejnosc_podpowlok_madelunga",
           "modul": "LekcjaModulo.AtomyMendelejew",
-          "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+          "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
           "linia": 184,
           "axioms": [],
           "wypowiedz": "LekcjaModulo.AtomyMendelejew.podpowlokiPosortowane =\n  [{ n := 1, l := 0 }, { n := 2, l := 0 }, { n := 2, l := 1 }, { n := 3, l := 0 }, { n := 3, l := 1 }, { n := 4, l := 0 }, { n := 3, l := 2 },\n    { n := 4, l := 1 }, { n := 5, l := 0 }, { n := 4, l := 2 }, { n := 5, l := 1 }, { n := 6, l := 0 }, { n := 4, l := 3 }, { n := 5, l := 2 },\n    { n := 6, l := 1 }, { n := 7, l := 0 }, { n := 5, l := 3 }, { n := 6, l := 2 }, { n := 7, l := 1 }]"
@@ -2078,7 +2078,7 @@
         {
           "nazwa": "LekcjaModulo.EpilogDodatki.E_9",
           "modul": "LekcjaModulo.EpilogDodatki",
-          "plik": "LekcjaModulo/LekcjaModulo/EpilogDodatki.lean",
+          "plik": "lean4/LekcjaModulo/EpilogDodatki.lean",
           "linia": 93,
           "axioms": [
             "propext",
@@ -2090,7 +2090,7 @@
         {
           "nazwa": "LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny",
           "modul": "LekcjaModulo.TorusFraktalHolonomia",
-          "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+          "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
           "linia": 154,
           "axioms": [
             "propext",
@@ -2124,7 +2124,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 339,
           "axioms": [
             "propext",
@@ -2136,7 +2136,7 @@
         {
           "nazwa": "LekcjaModulo.Czesc4.IV_13_16",
           "modul": "LekcjaModulo.Czesc4",
-          "plik": "LekcjaModulo/LekcjaModulo/Czesc4.lean",
+          "plik": "lean4/LekcjaModulo/Czesc4.lean",
           "linia": 149,
           "axioms": [
             "propext",
@@ -2169,7 +2169,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 353,
           "axioms": [
             "propext",
@@ -2202,7 +2202,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 398,
           "axioms": [
             "propext",
@@ -2236,7 +2236,7 @@
         {
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
-          "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+          "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
           "linia": 635,
           "axioms": [
             "propext",
@@ -2248,7 +2248,7 @@
         {
           "nazwa": "LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie",
           "modul": "LekcjaModulo.SilnikFizyczny",
-          "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+          "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
           "linia": 309,
           "axioms": [
             "propext",
@@ -2278,7 +2278,7 @@
       "z_tytul_en": "Modular Turn x = nT + r",
       "do_tytul_en": "3:1 Threshold K ≥ 13",
       "modul": "LekcjaModulo.TorusFraktalHolonomia",
-      "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+      "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
       "linia": 97,
       "axioms": [
         "propext",
@@ -2305,7 +2305,7 @@
       "z_tytul_en": "Modular Turn x = nT + r",
       "do_tytul_en": "3D Torus in ℝ³ (±4π)",
       "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-      "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+      "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
       "linia": 53,
       "axioms": [
         "propext",
@@ -2332,7 +2332,7 @@
       "z_tytul_en": "3D Torus in ℝ³ (±4π)",
       "do_tytul_en": "3D Solenoid & 2¹⁷ Tower",
       "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-      "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+      "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
       "linia": 166,
       "axioms": [
         "propext",
@@ -2359,7 +2359,7 @@
       "z_tytul_en": "3:1 Threshold K ≥ 13",
       "do_tytul_en": "3D Solenoid & 2¹⁷ Tower",
       "modul": "LekcjaModulo.ZanurzenieFraktal3D",
-      "plik": "LekcjaModulo/LekcjaModulo/ZanurzenieFraktal3D.lean",
+      "plik": "lean4/LekcjaModulo/ZanurzenieFraktal3D.lean",
       "linia": 115,
       "axioms": [
         "propext",
@@ -2386,7 +2386,7 @@
       "z_tytul_en": "3D Solenoid & 2¹⁷ Tower",
       "do_tytul_en": "3D Mandelbrot Cardioid",
       "modul": "LekcjaModulo.TorusFraktalHolonomia",
-      "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+      "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
       "linia": 77,
       "axioms": [
         "propext",
@@ -2413,7 +2413,7 @@
       "z_tytul_en": "Modular Turn x = nT + r",
       "do_tytul_en": "Primes from Windings",
       "modul": "LekcjaModulo.EpilogDodatki",
-      "plik": "LekcjaModulo/LekcjaModulo/EpilogDodatki.lean",
+      "plik": "lean4/LekcjaModulo/EpilogDodatki.lean",
       "linia": 30,
       "axioms": [
         "propext",
@@ -2440,7 +2440,7 @@
       "z_tytul_en": "Modular Turn x = nT + r",
       "do_tytul_en": "Carry-Free CRT Tower",
       "modul": "LekcjaModulo.ArytmetykaObiegow",
-      "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+      "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
       "linia": 35,
       "axioms": [
         "propext",
@@ -2467,7 +2467,7 @@
       "z_tytul_en": "Primes from Windings",
       "do_tytul_en": "Carry-Free CRT Tower",
       "modul": "LekcjaModulo.ArytmetykaObiegow",
-      "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+      "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
       "linia": 44,
       "axioms": [
         "propext",
@@ -2494,7 +2494,7 @@
       "z_tytul_en": "Primes from Windings",
       "do_tytul_en": "Fermat, 5=(2+i)(2-i) & PRNG",
       "modul": "LekcjaModulo.ArytmetykaObiegow",
-      "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+      "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
       "linia": 54,
       "axioms": [
         "propext",
@@ -2521,7 +2521,7 @@
       "z_tytul_en": "Carry-Free CRT Tower",
       "do_tytul_en": "Eisenstein Reciprocity",
       "modul": "LekcjaModulo.ArytmetykaObiegow",
-      "plik": "LekcjaModulo/LekcjaModulo/ArytmetykaObiegow.lean",
+      "plik": "lean4/LekcjaModulo/ArytmetykaObiegow.lean",
       "linia": 73,
       "axioms": [
         "propext",
@@ -2548,7 +2548,7 @@
       "z_tytul_en": "Fermat, 5=(2+i)(2-i) & PRNG",
       "do_tytul_en": "Eisenstein Reciprocity",
       "modul": "LekcjaModulo.Kandydaci",
-      "plik": "LekcjaModulo/LekcjaModulo/Kandydaci.lean",
+      "plik": "lean4/LekcjaModulo/Kandydaci.lean",
       "linia": 125,
       "axioms": [
         "propext",
@@ -2575,7 +2575,7 @@
       "z_tytul_en": "Carry-Free CRT Tower",
       "do_tytul_en": "Torus Atlas: Conv ↔ FFT",
       "modul": "LekcjaModulo.DodatekE_Atlas",
-      "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+      "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
       "linia": 114,
       "axioms": [
         "propext",
@@ -2602,7 +2602,7 @@
       "z_tytul_en": "Torus Atlas: Conv ↔ FFT",
       "do_tytul_en": "Weyl Algebra & O(1/N) Decay",
       "modul": "LekcjaModulo.DodatekE_Atlas",
-      "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+      "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
       "linia": 141,
       "axioms": [
         "propext",
@@ -2629,7 +2629,7 @@
       "z_tytul_en": "Weyl Algebra & O(1/N) Decay",
       "do_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
       "modul": "LekcjaModulo.RzutLustra",
-      "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+      "plik": "lean4/LekcjaModulo/RzutLustra.lean",
       "linia": 78,
       "axioms": [
         "propext",
@@ -2656,7 +2656,7 @@
       "z_tytul_en": "Fermat, 5=(2+i)(2-i) & PRNG",
       "do_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
       "modul": "LekcjaModulo.RzutLustra",
-      "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+      "plik": "lean4/LekcjaModulo/RzutLustra.lean",
       "linia": 86,
       "axioms": [
         "propext",
@@ -2683,7 +2683,7 @@
       "z_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
       "do_tytul_en": "Orthogonality & ×/+ Barrier",
       "modul": "LekcjaModulo.Czesc3",
-      "plik": "LekcjaModulo/LekcjaModulo/Czesc3.lean",
+      "plik": "lean4/LekcjaModulo/Czesc3.lean",
       "linia": 1323,
       "axioms": [
         "propext",
@@ -2710,7 +2710,7 @@
       "z_tytul_en": "Eisenstein Reciprocity",
       "do_tytul_en": "Full Weil RH over F_p",
       "modul": "LekcjaModulo.RHObwarzanek",
-      "plik": "LekcjaModulo/LekcjaModulo/RHObwarzanek.lean",
+      "plik": "lean4/LekcjaModulo/RHObwarzanek.lean",
       "linia": 296,
       "axioms": [
         "propext",
@@ -2737,7 +2737,7 @@
       "z_tytul_en": "Orthogonality & ×/+ Barrier",
       "do_tytul_en": "Full Weil RH over F_p",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 578,
       "axioms": [
         "propext",
@@ -2764,7 +2764,7 @@
       "z_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
       "do_tytul_en": "Mason–Stothers (abc in K[t])",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 196,
       "axioms": [
         "propext",
@@ -2791,7 +2791,7 @@
       "z_tytul_en": "Mason–Stothers (abc in K[t])",
       "do_tytul_en": "Arithmetic Deriv Trap (ℕ)",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 175,
       "axioms": [
         "propext",
@@ -2818,7 +2818,7 @@
       "z_tytul_en": "Fermat, 5=(2+i)(2-i) & PRNG",
       "do_tytul_en": "Reyssat Triple Filter",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 94,
       "axioms": [
         "propext",
@@ -2845,7 +2845,7 @@
       "z_tytul_en": "Arithmetic Deriv Trap (ℕ)",
       "do_tytul_en": "Radical Power Bound",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 142,
       "axioms": [
         "propext",
@@ -2872,7 +2872,7 @@
       "z_tytul_en": "Reyssat Triple Filter",
       "do_tytul_en": "Radical Power Bound",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 64,
       "axioms": [
         "propext",
@@ -2899,7 +2899,7 @@
       "z_tytul_en": "Radical Power Bound",
       "do_tytul_en": "Open Goal: Effective abc",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 87,
       "axioms": [
         "propext",
@@ -2926,7 +2926,7 @@
       "z_tytul_en": "Open Goal: Effective abc",
       "do_tytul_en": "Effective Fermat (n ≥ 4)",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 306,
       "axioms": [
         "propext",
@@ -2953,7 +2953,7 @@
       "z_tytul_en": "Open Goal: Effective abc",
       "do_tytul_en": "Pillai–Catalan Bound",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 347,
       "axioms": [
         "propext",
@@ -2980,7 +2980,7 @@
       "z_tytul_en": "Open Goal: Effective abc",
       "do_tytul_en": "Hall Separation |x² − y³|",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 389,
       "axioms": [
         "propext",
@@ -3007,7 +3007,7 @@
       "z_tytul_en": "Hall Separation |x² − y³|",
       "do_tytul_en": "Matrix Loop & Bounded Skolem",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 548,
       "axioms": [
         "propext",
@@ -3034,7 +3034,7 @@
       "z_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
       "do_tytul_en": "Open Goal: Dirichlet GRH",
       "modul": "LekcjaModulo.RzutLustra",
-      "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+      "plik": "lean4/LekcjaModulo/RzutLustra.lean",
       "linia": 82,
       "axioms": [
         "propext",
@@ -3061,7 +3061,7 @@
       "z_tytul_en": "Open Goal: Dirichlet GRH",
       "do_tytul_en": "Mathlib RiemannHypothesis",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 464,
       "axioms": [
         "propext",
@@ -3088,7 +3088,7 @@
       "z_tytul_en": "Orthogonality & ×/+ Barrier",
       "do_tytul_en": "Hermitian Hilbert–Pólya",
       "modul": "LekcjaModulo.RzutLustra",
-      "plik": "LekcjaModulo/LekcjaModulo/RzutLustra.lean",
+      "plik": "lean4/LekcjaModulo/RzutLustra.lean",
       "linia": 48,
       "axioms": [
         "propext",
@@ -3115,7 +3115,7 @@
       "z_tytul_en": "Hermitian Hilbert–Pólya",
       "do_tytul_en": "Mathlib RiemannHypothesis",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 475,
       "axioms": [
         "propext",
@@ -3142,7 +3142,7 @@
       "z_tytul_en": "Modular Turn x = nT + r",
       "do_tytul_en": "Compact S¹ ⟹ Mom. Quanta",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 658,
       "axioms": [
         "propext",
@@ -3169,7 +3169,7 @@
       "z_tytul_en": "Torus Atlas: Conv ↔ FFT",
       "do_tytul_en": "Weyl Dual ⟹ Uncertainty",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 689,
       "axioms": [
         "propext",
@@ -3196,7 +3196,7 @@
       "z_tytul_en": "Weyl Algebra & O(1/N) Decay",
       "do_tytul_en": "Weyl Dual ⟹ Uncertainty",
       "modul": "LekcjaModulo.DodatekE_Atlas",
-      "plik": "LekcjaModulo/LekcjaModulo/DodatekE_Atlas.lean",
+      "plik": "lean4/LekcjaModulo/DodatekE_Atlas.lean",
       "linia": 162,
       "axioms": [
         "propext",
@@ -3223,7 +3223,7 @@
       "z_tytul_en": "3D Torus in ℝ³ (±4π)",
       "do_tytul_en": "ℂ² Spinor ⟹ 3+1D Cone & U(1)",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 719,
       "axioms": [
         "propext",
@@ -3250,7 +3250,7 @@
       "z_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
       "do_tytul_en": "Mirror χ=1/8 ⟹ Physics Pivot",
       "modul": "LekcjaModulo.JednoLustro",
-      "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+      "plik": "lean4/LekcjaModulo/JednoLustro.lean",
       "linia": 719,
       "axioms": [
         "propext",
@@ -3277,7 +3277,7 @@
       "z_tytul_en": "3D Mandelbrot Cardioid",
       "do_tytul_en": "Mirror χ=1/8 ⟹ Physics Pivot",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 418,
       "axioms": [
         "propext",
@@ -3304,7 +3304,7 @@
       "z_tytul_en": "Compact S¹ ⟹ Mom. Quanta",
       "do_tytul_en": "Hopf S³→S² & SU(2) Norm",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 104,
       "axioms": [
         "propext",
@@ -3331,7 +3331,7 @@
       "z_tytul_en": "Weyl Dual ⟹ Uncertainty",
       "do_tytul_en": "Passive Outflow: 1st/2nd Law",
       "modul": "LekcjaModulo.TorusFraktalHolonomia",
-      "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+      "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
       "linia": 217,
       "axioms": [
         "propext",
@@ -3358,7 +3358,7 @@
       "z_tytul_en": "ℂ² Spinor ⟹ 3+1D Cone & U(1)",
       "do_tytul_en": "Hopf S³→S² & SU(2) Norm",
       "modul": "LekcjaModulo.TorusFraktalHolonomia",
-      "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+      "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
       "linia": 199,
       "axioms": [
         "propext",
@@ -3385,7 +3385,7 @@
       "z_tytul_en": "Hopf S³→S² & SU(2) Norm",
       "do_tytul_en": "Spin ½ (4π) & Pauli Exclusion",
       "modul": "LekcjaModulo.AtomyMendelejew",
-      "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+      "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
       "linia": 101,
       "axioms": [
         "propext"
@@ -3410,7 +3410,7 @@
       "z_tytul_en": "Mirror χ=1/8 ⟹ Physics Pivot",
       "do_tytul_en": "Bell 2√2 & Bit Cost (HB)",
       "modul": "LekcjaModulo.JednoLustro",
-      "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+      "plik": "lean4/LekcjaModulo/JednoLustro.lean",
       "linia": 557,
       "axioms": [
         "propext",
@@ -3437,7 +3437,7 @@
       "z_tytul_en": "Spin ½ (4π) & Pauli Exclusion",
       "do_tytul_en": "Bell 2√2 & Bit Cost (HB)",
       "modul": "LekcjaModulo.JednoLustro",
-      "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+      "plik": "lean4/LekcjaModulo/JednoLustro.lean",
       "linia": 300,
       "axioms": [
         "propext",
@@ -3464,7 +3464,7 @@
       "z_tytul_en": "ℂ² Spinor ⟹ 3+1D Cone & U(1)",
       "do_tytul_en": "Light Cone & Speed Limit",
       "modul": "LekcjaModulo.Stozek",
-      "plik": "LekcjaModulo/LekcjaModulo/Stozek.lean",
+      "plik": "lean4/LekcjaModulo/Stozek.lean",
       "linia": 115,
       "axioms": [
         "propext",
@@ -3491,7 +3491,7 @@
       "z_tytul_en": "Bell 2√2 & Bit Cost (HB)",
       "do_tytul_en": "SL(2,ℂ): Sky Sphere = Qubit",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 599,
       "axioms": [
         "propext",
@@ -3518,7 +3518,7 @@
       "z_tytul_en": "Light Cone & Speed Limit",
       "do_tytul_en": "SL(2,ℂ): Sky Sphere = Qubit",
       "modul": "LekcjaModulo.JednoLustro",
-      "plik": "LekcjaModulo/LekcjaModulo/JednoLustro.lean",
+      "plik": "lean4/LekcjaModulo/JednoLustro.lean",
       "linia": 775,
       "axioms": [
         "propext",
@@ -3545,7 +3545,7 @@
       "z_tytul_en": "Light Cone & Speed Limit",
       "do_tytul_en": "Schur (n,1) & B→C GPE Limit",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 751,
       "axioms": [
         "propext",
@@ -3572,7 +3572,7 @@
       "z_tytul_en": "SL(2,ℂ): Sky Sphere = Qubit",
       "do_tytul_en": "Schur (n,1) & B→C GPE Limit",
       "modul": "LekcjaModulo.Odzysk",
-      "plik": "LekcjaModulo/LekcjaModulo/Odzysk.lean",
+      "plik": "lean4/LekcjaModulo/Odzysk.lean",
       "linia": 482,
       "axioms": [
         "propext",
@@ -3599,7 +3599,7 @@
       "z_tytul_en": "Passive Outflow: 1st/2nd Law",
       "do_tytul_en": "Reversible Verlet & Unruh",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 174,
       "axioms": [
         "propext",
@@ -3626,7 +3626,7 @@
       "z_tytul_en": "Schur (n,1) & B→C GPE Limit",
       "do_tytul_en": "Reversible Verlet & Unruh",
       "modul": "LekcjaModulo.Stozek",
-      "plik": "LekcjaModulo/LekcjaModulo/Stozek.lean",
+      "plik": "lean4/LekcjaModulo/Stozek.lean",
       "linia": 299,
       "axioms": [
         "propext",
@@ -3653,7 +3653,7 @@
       "z_tytul_en": "Hopf S³→S² & SU(2) Norm",
       "do_tytul_en": "Lattice U(1) Gauge Link",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 86,
       "axioms": [
         "propext",
@@ -3680,7 +3680,7 @@
       "z_tytul_en": "Lattice U(1) Gauge Link",
       "do_tytul_en": "3D Kogut–Susskind Gauss Law",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 153,
       "axioms": [
         "propext",
@@ -3707,7 +3707,7 @@
       "z_tytul_en": "Reversible Verlet & Unruh",
       "do_tytul_en": "Noether ± Charge & 3D Skyrme",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 216,
       "axioms": [
         "propext",
@@ -3734,7 +3734,7 @@
       "z_tytul_en": "3D Mandelbrot Cardioid",
       "do_tytul_en": "j(1/5)→α⁻¹ & Koide 1/8↔2/3",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 562,
       "axioms": [
         "propext",
@@ -3761,7 +3761,7 @@
       "z_tytul_en": "Mirror χ=1/8 ⟹ Physics Pivot",
       "do_tytul_en": "j(1/5)→α⁻¹ & Koide 1/8↔2/3",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 280,
       "axioms": [
         "propext",
@@ -3788,7 +3788,7 @@
       "z_tytul_en": "Spin ½ (4π) & Pauli Exclusion",
       "do_tytul_en": "Fock Map ℝ³→S³ & n² States",
       "modul": "LekcjaModulo.AtomyMendelejew",
-      "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+      "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
       "linia": 45,
       "axioms": [
         "propext",
@@ -3815,7 +3815,7 @@
       "z_tytul_en": "Fock Map ℝ³→S³ & n² States",
       "do_tytul_en": "Closed Shell Capacities 2n²",
       "modul": "LekcjaModulo.AtomyMendelejew",
-      "plik": "LekcjaModulo/LekcjaModulo/AtomyMendelejew.lean",
+      "plik": "lean4/LekcjaModulo/AtomyMendelejew.lean",
       "linia": 113,
       "axioms": [
         "propext",
@@ -3842,7 +3842,7 @@
       "z_tytul_en": "Closed Shell Capacities 2n²",
       "do_tytul_en": "Madelung ⟹ 118 Elements",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 620,
       "axioms": [
         "propext",
@@ -3869,7 +3869,7 @@
       "z_tytul_en": "Torus Atlas: Conv ↔ FFT",
       "do_tytul_en": "Contact Shrink & Hückel 4m+2",
       "modul": "LekcjaModulo.EpilogDodatki",
-      "plik": "LekcjaModulo/LekcjaModulo/EpilogDodatki.lean",
+      "plik": "lean4/LekcjaModulo/EpilogDodatki.lean",
       "linia": 93,
       "axioms": [
         "propext",
@@ -3896,7 +3896,7 @@
       "z_tytul_en": "3D Solenoid & 2¹⁷ Tower",
       "do_tytul_en": "Contact Shrink & Hückel 4m+2",
       "modul": "LekcjaModulo.TorusFraktalHolonomia",
-      "plik": "LekcjaModulo/LekcjaModulo/TorusFraktalHolonomia.lean",
+      "plik": "lean4/LekcjaModulo/TorusFraktalHolonomia.lean",
       "linia": 154,
       "axioms": [
         "propext",
@@ -3923,7 +3923,7 @@
       "z_tytul_en": "Reversible Verlet & Unruh",
       "do_tytul_en": "Clock Metric e^(-Φ) & Newton",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 339,
       "axioms": [
         "propext",
@@ -3950,7 +3950,7 @@
       "z_tytul_en": "Clock Metric e^(-Φ) & Newton",
       "do_tytul_en": "BH Shadow +4.63% (2e>3√3)",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 353,
       "axioms": [
         "propext",
@@ -3977,7 +3977,7 @@
       "z_tytul_en": "BH Shadow +4.63% (2e>3√3)",
       "do_tytul_en": "Painlevé–Gullstrand River",
       "modul": "LekcjaModulo.SilnikFizyczny",
-      "plik": "LekcjaModulo/LekcjaModulo/SilnikFizyczny.lean",
+      "plik": "lean4/LekcjaModulo/SilnikFizyczny.lean",
       "linia": 398,
       "axioms": [
         "propext",
@@ -4004,7 +4004,7 @@
       "z_tytul_en": "Painlevé–Gullstrand River",
       "do_tytul_en": "Redshift e^(ΔΦ) & Epilogue",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
-      "plik": "LekcjaModulo/LekcjaModulo/GrafPokrycWynikan.lean",
+      "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
       "linia": 635,
       "axioms": [
         "propext",

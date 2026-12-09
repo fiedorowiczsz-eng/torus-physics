@@ -19,3 +19,6 @@ name = "LekcjaModulo"
 
 [[lean_lib]]
 name = "LanglandsFirstMainLemma"
+
+[[lean_lib]]
+name = "TorusPhysics"

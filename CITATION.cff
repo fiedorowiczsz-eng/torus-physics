@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Torus Physics / Lekcja modulo — Lean 4 Proof & Transition Graph (0 sorry)"
-message: "If you use this Lean 4 formalization, interactive transition graph, or SilnikModulo engine, please cite it using the metadata below."
+title: "Torus Physics (Lekcja modulo) — Lean 4 Proof & Transition Graph (0 sorry)"
+message: "If you use this Lean 4 formalization, interactive transition graph, or Torus Engine package, please cite this work using the metadata below."
 type: software
 authors:
   - family-names: Fiedorowicz
@@ -8,7 +8,7 @@ authors:
 year: 2026
 license: Apache-2.0
 url: "https://torusphysics.com/"
-repository-code: "https://github.com/fiedorowiczsz-eng/lekcja-modulo"
+repository-code: "https://github.com/fiedorowiczsz-eng/torus-physics"
 keywords:
   - lean4
   - formal-verification

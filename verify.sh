@@ -3,15 +3,15 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "=== 1. Lean 4 Axiom, 0-sorry, Graph & Hygiene Audit ==="
+echo "=== 1. Lean 4 Axiom, 0-sorry, Graph & Link Audit ==="
 python3 "$ROOT/scripts/audit_ssot.py"
 
-echo "=== 2. Executable NumPy Engine Tests (silnik_modulo) ==="
-PYTHONPATH="$ROOT" python3 -m pytest -q "$ROOT/silnik_modulo/tests"
+echo "=== 2. Executable NumPy Engine Tests (torus_engine) ==="
+PYTHONPATH="$ROOT" python3 -m pytest -q "$ROOT/torus_engine/tests"
 
 if [[ "${1:-}" != "--fast" ]]; then
   echo "=== 3. Full Lean 4 Compilation (lake build) ==="
-  (cd "$ROOT/LekcjaModulo" && lake build)
+  (cd "$ROOT/lean4" && lake build)
 else
   echo "=== 3. Skipped 'lake build' (--fast mode) ==="
 fi

@@ -12,7 +12,7 @@ Warstwy:
   oraz pełna Tablica Mendelejewa (Z = 1..118) z reguły ekranowania (n + l, n).
 """
 
-from .atomy_mendelejew import (
+from .atoms_mendeleev import (
     ELEMENTY,
     harmonika_s3,
     pojemnosc_powloki,
@@ -20,7 +20,7 @@ from .atomy_mendelejew import (
     tablica_mendelejewa,
     weryfikuj_ortonormalnosc_s3,
 )
-from .warstwa_a_obiegi import (
+from .layer_a_windings import (
     AtlasDzialan,
     WiezaCRT,
     kardioida_c,
@@ -28,7 +28,7 @@ from .warstwa_a_obiegi import (
     solenoid_binarny,
     zanurzenie_solenoidu_3d,
 )
-from .warstwa_b_relatywistyczna import (
+from .layer_b_relativistic import (
     KowariantnySilnikFazowy,
     SpinorDiraca1D,
     energia_skalowania_skyrme_3d,
@@ -38,7 +38,7 @@ from .warstwa_b_relatywistyczna import (
     redukcja_do_gpe,
     stozki_rzeki_painleve_gullstrand,
 )
-from .warstwa_c_t3_gpe import (
+from .layer_c_t3_gpe import (
     PasywnyOdplyw,
     T3CechowanieEM,
     faza_berry_hopfa,

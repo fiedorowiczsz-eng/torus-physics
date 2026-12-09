@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from silnik_modulo import (
+from torus_engine import (
     AtlasDzialan,
     KowariantnySilnikFazowy,
     PasywnyOdplyw,
@@ -34,7 +34,7 @@ from silnik_modulo import (
     weryfikuj_ortonormalnosc_s3,
     zanurzenie_solenoidu_3d,
 )
-from silnik_modulo.warstwa_a_obiegi import prog_paczkowania_udzial
+from torus_engine.layer_a_windings import prog_paczkowania_udzial
 
 ROOT = Path(__file__).resolve().parent.parent
 WYDANIE_DIR = ROOT / "wydanie-przyczynowe"
