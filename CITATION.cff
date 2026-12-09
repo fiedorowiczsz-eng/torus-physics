@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Torus Physics / Lekcja modulo — Lean 4 Proof & Transition Graph (0 sorry)"
+message: "If you use this Lean 4 formalization, interactive transition graph, or SilnikModulo engine, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Fiedorowicz
+    given-names: Szymon
+year: 2026
+license: Apache-2.0
+url: "https://torusphysics.com/"
+repository-code: "https://github.com/fiedorowiczsz-eng/lekcja-modulo"
+keywords:
+  - lean4
+  - formal-verification
+  - modular-arithmetic
+  - torus-geometry
+  - hopf-fibration
+  - finite-field-zeta
+  - mason-stothers
+  - fock-stereographic-projection
+  - yilmaz-exponential-metric
+abstract: >
+  Machine-verified Lean 4 (v4.37.0-rc1 + Mathlib, zero sorryAx and zero custom axioms)
+  transition graph and three-layer NumPy engine connecting modular torus turns,
+  3D Mandelbrot cardioid holonomy (1/5), carry-free CRT, Weil zeta RH over F_p,
+  polynomial Mason-Stothers abc and conditional domino reductions (abc, GRH, Skolem)
+  with quantum Hopf spinors, Lorentz SL(2,C), 3D Skyrme stabilization, Fock S^3
+  periodic table (1..118), and exponential clock gravity (+4.63% shadow excess).
+  Wave 2 full 8-volume manuscript priority SHA-256: a423270f10e7ce29fd8faa6e5818e82ae7add1e2d019d3be0b428bc5c61d6da3.

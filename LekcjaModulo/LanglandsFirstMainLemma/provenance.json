@@ -1,0 +1,64 @@
+{
+  "repository": "https://github.com/fukubillueda-web/epsilon_FML",
+  "commit": "b91ad93900a5e6d9207a4e6166ac94bb3bbcf3ed",
+  "license": "Apache-2.0",
+  "status": "PRODUCTION_VERIFIED",
+  "upstream_lean": "v4.32.2",
+  "book_lean": "v4.37.0-rc1",
+  "adaptations": [
+    "Use Mathlib plus the two trace/norm aliases instead of importing unrelated local-field modules.",
+    "Use simp [traceAddChar] explicitly.",
+    "Adapt the PowerSeries.derivative API by omitting its former explicit type argument.",
+    "Remove redundant tactics after a rewrite already closes the goal."
+  ],
+  "files": [
+    {
+      "module": "LanglandsFirstMainLemma.FiniteField.CharacterAPI",
+      "path": "LanglandsFirstMainLemma/FiniteField/CharacterAPI.lean",
+      "original_sha256": "2d85103e46bc5ed75c9d2593e62f5dffb67f3b43ef45139c3f13923734b0b555",
+      "port_sha256": "e204c886208a5c12ac7a1f2eef438425b4e834e25196f87a2e4b1f52a3948d10",
+      "source_url": "https://github.com/fukubillueda-web/epsilon_FML/blob/b91ad93900a5e6d9207a4e6166ac94bb3bbcf3ed/LanglandsFirstMainLemma/FiniteField/CharacterAPI.lean"
+    },
+    {
+      "module": "LanglandsFirstMainLemma.FiniteField.PolynomialWeights",
+      "path": "LanglandsFirstMainLemma/FiniteField/PolynomialWeights.lean",
+      "original_sha256": "ac18dcb74071925205d5c5e17edef72721bce96c8192327f815f565d5186dc87",
+      "port_sha256": "ac18dcb74071925205d5c5e17edef72721bce96c8192327f815f565d5186dc87",
+      "source_url": "https://github.com/fukubillueda-web/epsilon_FML/blob/b91ad93900a5e6d9207a4e6166ac94bb3bbcf3ed/LanglandsFirstMainLemma/FiniteField/PolynomialWeights.lean"
+    },
+    {
+      "module": "LanglandsFirstMainLemma.FiniteField.EulerProduct",
+      "path": "LanglandsFirstMainLemma/FiniteField/EulerProduct.lean",
+      "original_sha256": "5410cca856f03d5184bb781272813d2b8cf26e7f8072c36bb56a792d6345c517",
+      "port_sha256": "4aae57c2edfb78cf60d88fe8f7e31ac4ffd828a685893d44f54c6be1d46b64e9",
+      "source_url": "https://github.com/fukubillueda-web/epsilon_FML/blob/b91ad93900a5e6d9207a4e6166ac94bb3bbcf3ed/LanglandsFirstMainLemma/FiniteField/EulerProduct.lean"
+    },
+    {
+      "module": "LanglandsFirstMainLemma.FiniteField.HasseDavenportLift",
+      "path": "LanglandsFirstMainLemma/FiniteField/HasseDavenportLift.lean",
+      "original_sha256": "2f205c2d7c9720f870934bd332215032d23ab044e36db0baac999a655b4a65fd",
+      "port_sha256": "5523ceaf6ba3254c13e529117ee5d6ac0e0eb2de442a193c564b7422ba4c38af",
+      "source_url": "https://github.com/fukubillueda-web/epsilon_FML/blob/b91ad93900a5e6d9207a4e6166ac94bb3bbcf3ed/LanglandsFirstMainLemma/FiniteField/HasseDavenportLift.lean"
+    }
+  ],
+  "author": "Fukuhiro Ueda",
+  "author_source": "https://github.com/fukubillueda-web/epsilon_FML/blob/b91ad93900a5e6d9207a4e6166ac94bb3bbcf3ed/README.md",
+  "production_build": {
+    "command": "lake build LekcjaModulo.FrobeniusHasseDavenport",
+    "exit_code": 0,
+    "log": "hd-production-build.log",
+    "log_sha256": "abec7128c8b43af1146e3ebcea2372015b14d9f9d8f88194ca2b312c0267f8af"
+  },
+  "mathlib_commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "verified_at": "2026-11-27T14:16:04.450672+00:00",
+  "full_export_sha256": "867bea2990cbb7cdc27318f7f3011c8629df43c483ccd79443aa5e0444d65285",
+  "full_external_axiom_audit": {
+    "status": "PASS",
+    "named_declarations": 159,
+    "only_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

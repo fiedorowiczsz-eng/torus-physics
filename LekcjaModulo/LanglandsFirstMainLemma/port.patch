@@ -1,0 +1,89 @@
+--- upstream/LanglandsFirstMainLemma/FiniteField/CharacterAPI.lean
++++ port/LanglandsFirstMainLemma/FiniteField/CharacterAPI.lean
+@@ -1,5 +1,4 @@
+-import LanglandsFirstMainLemma.Basic.FiniteProducts
+-import LanglandsFirstMainLemma.LocalField.ResidueField
++import Mathlib
+ 
+ /-!
+ # Finite-field characters and Langlands-normalized Gauss sums
+@@ -19,6 +18,12 @@
+ open scoped BigOperators ComplexConjugate
+ 
+ namespace LanglandsFirstMainLemma
++
++-- Extracted verbatim from LocalField/ResidueField.lean, TraceNorm section.
++noncomputable abbrev residueTrace (k K : Type*) [Field k] [Field K]
++    [Algebra k K] : K →ₗ[k] k := Algebra.trace k K
++noncomputable abbrev residueNorm (k K : Type*) [Field k] [Field K]
++    [Algebra k K] : K →* k := Algebra.norm k
+ 
+ noncomputable local instance finiteFieldUnitsFintype
+     {k : Type*} [Field k] [Finite k] : Fintype kˣ :=
+@@ -183,7 +188,7 @@
+     apply h
+     subst ψ
+     ext x
+-    simp
++    simp [traceAddChar]
+   · intro hψ h
+     apply hψ
+     ext y
+--- upstream/LanglandsFirstMainLemma/FiniteField/EulerProduct.lean
++++ port/LanglandsFirstMainLemma/FiniteField/EulerProduct.lean
+@@ -552,7 +552,7 @@
+ /-- Integral logarithmic-derivative identity for arbitrary positive-degree graded atoms. -/
+ theorem global_weighted_derivative (d : alpha → ℕ) (hd : ∀ p, 0 < d p)
+     (finite : ∀ n, Fintype (GradedExact d n)) (weight : alpha → ℂ) :
+-    PowerSeries.derivative ℂ (PowerSeries.mk (gradedSumFamily d finite weight)) =
++    PowerSeries.derivative (PowerSeries.mk (gradedSumFamily d finite weight)) =
+       PowerSeries.mk (gradedSumFamily d finite weight) *
+         PowerSeries.mk (fun n ↦ powerSumFamily d finite weight (n + 1)) := by
+   ext n
+@@ -573,7 +573,7 @@
+     (ha0 : a 0 = 1)
+     (ha : ∀ n, 2 ≤ n → a n = 0)
+     (hderiv :
+-      PowerSeries.derivative A (PowerSeries.mk a) =
++      PowerSeries.derivative (PowerSeries.mk a) =
+         PowerSeries.mk a * PowerSeries.mk (fun n ↦ b (n + 1))) :
+     ∀ r, 0 < r → -b r = (-a 1) ^ r := by
+   intro r hr
+@@ -794,9 +794,6 @@
+           apply Finset.sum_congr rfl
+           intro e _
+           rw [Finset.mul_sum]
+-          apply Fintype.sum_congr
+-          rintro ⟨⟨p, hpmonic, _⟩, _⟩
+-          rfl
+ 
+ theorem gradedSumFamily_eq_degreeSum (w : MonicWeight k ℂ) (n : ℕ) :
+     GradedEulerProduct.gradedSumFamily (primeDegree k) (monicGradedFinite k)
+@@ -808,7 +805,7 @@
+ 
+ /-- The logarithmic derivative of the monic-weight series is the shifted closed-point series. -/
+ theorem closedPointSeries_derivative (w : MonicWeight k ℂ) :
+-    PowerSeries.derivative ℂ (series w) = series w * closedPointSeries w := by
++    PowerSeries.derivative (series w) = series w * closedPointSeries w := by
+   have h := GradedEulerProduct.global_weighted_derivative
+     (primeDegree k) (primeDegree_pos k) (monicGradedFinite k) (primeWeight k w)
+   have hA :
+--- upstream/LanglandsFirstMainLemma/FiniteField/HasseDavenportLift.lean
++++ port/LanglandsFirstMainLemma/FiniteField/HasseDavenportLift.lean
+@@ -1,6 +1,5 @@
+ import LanglandsFirstMainLemma.FiniteField.CharacterAPI
+ import LanglandsFirstMainLemma.FiniteField.EulerProduct
+-import LanglandsFirstMainLemma.LocalField.Extension
+ 
+ /-!
+ # Hasse--Davenport lifting in Langlands's normalization
+@@ -207,9 +206,6 @@
+       apply Finset.sum_congr rfl
+       intro e _
+       rw [Finset.mul_sum]
+-      apply Fintype.sum_congr
+-      rintro ⟨⟨p, hpmonic, _⟩, _⟩
+-      rfl
+ 
+ noncomputable def conjugacyClassGaussTerm
+     (χ : FiniteMulChar k) (ψ : FiniteAddChar k) (c : ConjRootClass k K) : ℂ :=
