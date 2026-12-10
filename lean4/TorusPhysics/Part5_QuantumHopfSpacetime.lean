@@ -43,6 +43,8 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe
 -- Edge [E80] Hopf S³→S² & SU(2) Norm -> SU(2) Equator χ = 1/8: SU(2) wedge ⟹ χ=1/8
 #check @_root_.LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma
+-- Node [zadanie43_su2] SU(2) Equator χ = 1/8
+#check @_root_.LekcjaModulo.FizykaNoweMosty.zadanie43_su2_monotonicznosc_vs_kontrmodel
 -- Edge [E45] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Light Cone & Speed Limit: Limit c=1
 #check @_root_.LekcjaModulo.Stozek.lancuch_ram_predkosci
 -- Edge [E47] Light Cone & Speed Limit -> SL(2,ℂ): Sky Sphere = Qubit: SL(2,ℂ) action
@@ -72,10 +74,10 @@ namespace TorusPhysics
 -- Edge [E62] Reversible Verlet & Unruh -> Clock Metric e^(-Φ) & Newton: Clock metric e^(-Φ)
 #check @_root_.LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
 -- Edge [E100] Spin ½ (4π) & Pauli Exclusion -> Kramers T²=−I & Dirac g = 2: Kramers, g=2 & Dirac H²
-#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_kramers_pauli_dirac
 -- Edge [E101] SU(2) Equator χ = 1/8 -> SU(2) Higgs, Cooper & Monopole: Higgs, h/(2e) & Monopole
-#check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
--- Edge [E114] Canonical Wedge Ω(u,v) -> SU(2) Equator χ = 1/8: Unified Wedge Ω ⟹ SU(2) χ = 1/8
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_higgs_monopol_cooper_hall
+-- Edge [E114] Canonical Wedge Ω(u,v) -> SU(2) Equator χ = 1/8: Unified Wedge Ω: SU(2) Invariance
 #check @_root_.TorusPhysics.CompactionCore.canonicalWedge_su2_invariant
 
 end TorusPhysics

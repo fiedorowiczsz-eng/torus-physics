@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +20,109 @@ DOCS_PROTOCOL_FILE = ROOT / "docs" / "PROOF_PROTOCOL.md"
 CNAME_FILE = ROOT / "docs" / "CNAME"
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ALLOWED_EDGE_RELATIONS = {
+    "dedukcja",
+    "warunkowa",
+    "most_strukturalny",
+    "model_fizyczny",
+    "kalibracja_kontrprzyklad",
+}
+
+
+def _parse_num_token(raw: str) -> Fraction | None:
+    s = raw.strip().replace(",", ".").replace("−", "-")
+    if not s:
+        return None
+    try:
+        if "/" in s:
+            parts = [p.strip() for p in s.split("/", 1)]
+            num = Fraction(parts[0])
+            den = Fraction(parts[1])
+            if den == 0:
+                return None
+            return num / den
+        return Fraction(s)
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def _safeguard_f_edge_errors(k: dict, e: dict, by_name: dict[str, dict]) -> list[str]:
+    errs: list[str] = []
+    eid = k.get("id", "?")
+    rel = k.get("relacja")
+    if rel not in ALLOWED_EDGE_RELATIONS:
+        errs.append(f"Safeguard F: edge {eid} has missing/invalid relacja {rel!r}")
+    wyp_lean = k.get("wypowiedz_lean")
+    wyp_json = e.get("wypowiedz", "")
+    if not wyp_lean or wyp_lean != wyp_json:
+        errs.append(f"Safeguard F: edge {eid} has missing or drifted wypowiedz_lean vs graf-aktualny-lean.json")
+
+    chunks = [wyp_json, e.get("wartosc") or ""]
+    for u in e.get("stale_dowodu", []):
+        ue = by_name.get(u)
+        if ue:
+            chunks.append(ue.get("wypowiedz", ""))
+            if ue.get("wartosc"):
+                chunks.append(ue["wartosc"])
+    lean_corpus = "\n".join(chunks)
+    lean_clean = re.sub(r"\(\s*(\d+)\s*:\s*[^)]+\)", r"\1", lean_corpus)
+
+    lean_rationals: set[Fraction] = set()
+    for m in re.finditer(r"(?<![A-Za-z0-9_])(-?\d+)\s*/\s*(\d+)(?![A-Za-z0-9_])", lean_clean):
+        d = int(m.group(2))
+        if d != 0:
+            f = Fraction(int(m.group(1)), d)
+            lean_rationals.add(f)
+            lean_rationals.add(abs(f))
+    for m in re.finditer(r"(?<![A-Za-z0-9_.])(-?\d+)(?![A-Za-z0-9_.])", lean_clean):
+        f = Fraction(int(m.group(1)), 1)
+        lean_rationals.add(f)
+        lean_rationals.add(abs(f))
+    for m in re.finditer(r"\b(\d+)\s+(\d+)\b", lean_clean):
+        d = int(m.group(2))
+        if d != 0:
+            lean_rationals.add(Fraction(int(m.group(1)), d))
+
+    fn_eval_by_arg: dict[Fraction, set[Fraction]] = {}
+    for m in re.finditer(r"\(\s*(\d+\s*/\s*\d+)\s*\)\s*=\s*(-?\d+(?:\s*/\s*\d+)?)", lean_clean):
+        arg_f = _parse_num_token(m.group(1))
+        rhs_f = _parse_num_token(m.group(2))
+        if arg_f is not None and rhs_f is not None:
+            fn_eval_by_arg.setdefault(arg_f, set()).add(rhs_f)
+
+    for field in ("etykieta_pl", "etykieta_en", "opis_pl", "opis_en"):
+        raw_txt = str(k.get(field, ""))
+        txt = re.split(r"(?:Kategoria|Category)\s+B\s*\(", raw_txt, maxsplit=1)[0]
+        txt = re.sub(r"[≈~]\s*[-+]?\d+(?:[.,]\d+)?(?:/\d+)?", " ", txt)
+        txt = re.sub(r"[-+]?\d+(?:[.,]\d+)?\s*%", " ", txt)
+        txt = re.sub(r"(?:w|in)\s+E\d+\b", " ", txt)
+
+        for m in re.finditer(
+            r"\b([A-Za-z_][A-Za-z0-9_]*)\(\s*(\d+\s*/\s*\d+)\s*\)\s*=\s*(-?\d+(?:[.,]\d+)?(?:\s*/\s*\d+)?)",
+            txt,
+        ):
+            arg_f = _parse_num_token(m.group(2))
+            rhs_f = _parse_num_token(m.group(3))
+            if arg_f is not None and rhs_f is not None:
+                if rhs_f not in lean_rationals or (arg_f in fn_eval_by_arg and rhs_f not in fn_eval_by_arg[arg_f]):
+                    errs.append(f"Safeguard F: edge {eid} ({field}) claims `{m.group(0)}`, ungrounded in Lean (`{e.get('nazwa')}`)")
+
+        for m in re.finditer(r"=\s*(\d+\s*/\s*\d+)", txt):
+            val_f = _parse_num_token(m.group(1))
+            if val_f is not None and val_f not in lean_rationals:
+                if re.search(r"j\(\s*1\s*/\s*5\s*\)", txt) or val_f not in {Fraction(1, 8)}:
+                    errs.append(f"Safeguard F: edge {eid} ({field}) asserts `= {m.group(1)}`, ungrounded in Lean (`{e.get('nazwa')}`)")
+
+        txt_no_tuples = re.sub(
+            r"\(\s*-?\d+(?:\s*,\s*-?\d+)+\s*\)|\[\s*-?\d+(?:\s*,\s*-?\d+)+\s*\]|\{\s*-?\d+(?:\s*,\s*-?\d+)+\s*\}|\d+(?:,\d+){2,}[A-Za-z]*",
+            " ",
+            txt,
+        )
+        for m in re.finditer(r"(?<![A-Za-z0-9_.,])(\d+[.,]\d+)(?![A-Za-z0-9_]|[.,]\d)", txt_no_tuples):
+            dec_f = _parse_num_token(m.group(1))
+            if dec_f is not None and dec_f not in lean_rationals:
+                errs.append(f"Safeguard F: edge {eid} ({field}) contains decimal `{m.group(1)}` ungrounded in Lean (`{e.get('nazwa')}`)")
+    return errs
 
 
 def strip_lean_comments(txt: str) -> str:
@@ -159,6 +263,8 @@ def main() -> int:
         rel_f = ROOT / k.get("plik", "")
         if not rel_f.exists():
             errors.append(f"Edge {k.get('id')} references missing file: {k.get('plik')}")
+        if e and e.get("rodzaj") == "twierdzenie":
+            errors.extend(_safeguard_f_edge_errors(k, e, by_name))
     for w in nodes:
         for th in w.get("twierdzenia", []):
             if th not in by_name:
@@ -174,9 +280,11 @@ def main() -> int:
         ROOT / "LEAN_MODULES.md",
         ROOT / "PROOF_PROTOCOL.md",
         ROOT / "CLAUDE.md",
-        PROOF_MD,
+        ROOT / "proof_graph" / "PROOF_GRAPH.md" if False else PROOF_MD,
         ROOT / "lean4" / "README.md",
         ROOT / "torus_engine" / "README.md",
+        ROOT / "papers" / "PAPER1_UNIMODULAR_SKOLEM.md",
+        ROOT / "papers" / "PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md",
     ]
     for mf in md_files:
         if not mf.exists():

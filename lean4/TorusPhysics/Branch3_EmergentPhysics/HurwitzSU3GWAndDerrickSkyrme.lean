@@ -410,4 +410,22 @@ theorem derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal :
         simp
       linarith [hid3, h0]
 
+/-- **Pakiet krawędzi `E102`:** twierdzenie Hurwitza `1, 2, 4, 8D` kontra jawne dzielniki zera
+w sedenionach `16D` oraz ślady macierzy Gell-Manna z liczbą Casimira `C_F = 4/3` dla `SU(3)`. -/
+theorem pakiet_hurwitz_16d_i_su3_casimir :
+    ((∀ x y : CD 0, cdNormSq (cdMul x y) = cdNormSq x * cdNormSq y) ∧
+     (∀ x y : CD 1, cdNormSq (cdMul x y) = cdNormSq x * cdNormSq y) ∧
+     (∀ x y : CD 2, cdNormSq (cdMul x y) = cdNormSq x * cdNormSq y) ∧
+     (∀ x y : CD 3, cdNormSq (cdMul x y) = cdNormSq x * cdNormSq y) ∧
+     (∃ u v : CD 4, cdNormSq u = 2 ∧ cdNormSq v = 2 ∧ cdMul u v = cdZero 4) ∧
+     (∀ d : ℕ, (d + 1) + 1 = 4 ↔ d = 2) ∧
+     (∀ nf : ℕ, 2 * nf < 11 * 3 ↔ nf ≤ 16)) ∧
+    ((∀ a : Fin 8, dagM (gellMann a) = gellMann a ∧ trM (gellMann a) = 0) ∧
+     (∀ a b : Fin 8, trM (mulM (gellMann a) (gellMann b)) = if a = b then 2 else 0) ∧
+     (fun i j : Fin 3 =>
+         ∑ a : Fin 8, mulM (smulM (1 / 2) (gellMann a)) (smulM (1 / 2) (gellMann a)) i j) =
+       smulM (4 / 3 : ℂ) (idM 3) ∧
+     ((3 : ℚ) / (4 / 3 : ℚ) = 9 / 4)) :=
+  ⟨hurwitz_kompozycja_i_dzielniki_zera_16d, su3_gell_mann_casimir_cztery_trzecie⟩
+
 end LekcjaModulo.FizykaStaleZjawiska

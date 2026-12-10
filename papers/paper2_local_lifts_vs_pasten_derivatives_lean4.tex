@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[margin=2.4cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{Attainable Determinants of Local Lifts on $abc$ Triples and Integer Leibniz Derivatives in Lean 4}}
+\author{Szymon Fiedorowicz \\ \small Torus Physics Project (\texttt{torusphysics.com} / \texttt{fiedorowiczsz-eng/torus-physics})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely classify the principal ideals of antisymmetric $2 \times 2$ determinants $\Omega((a, d_a), (b, d_b)) = a d_b - b d_a$ attainable over a coprime integer $abc$ triple $a + b = c$ under two regimes, and formalize the entire theory constructively in Lean~4 (\texttt{0 sorryAx}). First, in the \emph{local lift model} where $d_a, d_b, d_c \in \mathbb{Z}$ are subject only to radical-quotient divisibilities $g_x \mid d_x$ ($x = g_x \operatorname{rad}(x)$) and triple additivity $d_a + d_b = d_c$, we prove that the attainable determinants form precisely the principal ideal $D\mathbb{Z}$ with $D = abc / \operatorname{rad}(abc)$ (\texttt{lokalny\_klin\_osiagalny\_ideal\_iff}). Consequently, optimizing local lift determinants reproduces the \texttt{EffectiveAbc} inequality identically and can yield no sharper bound. Second, for \emph{global} integer Leibniz derivations $d : \mathbb{N} \to \mathbb{Z}$ satisfying $d(xy) = x\,d(y) + y\,d(x)$ for all $x,y \in \mathbb{N}$ alongside triple additivity $d(a) + d(b) = d(c)$, we formalize the universal characterization $d(n) = \sum_{p \mid n} \frac{n}{p} v_p(n) t_p$ (\emph{Pasten's weighted arithmetic derivative}), compute its image $H(n)\mathbb{Z}$ via $H(n) = \gcd_{p \mid n} ((n/p)v_p(n))$, prove a three-minor kernel duality theorem, and establish that global Leibniz determinants generate precisely the principal ideal $G(a,b,c)\mathbb{Z}$ where $G(a,b,c) = \gcd(cAB, bAC, aBC)/\gcd(A,B,C)$ for $A=H(a), B=H(b), C=H(c)$ (\texttt{globalny\_klin\_leibniza\_ideal\_iff}). Finally, we certify a strict separation on $3 + 13 = 16$: local lifts attain $W = 8$, whereas every global Leibniz derivation forces $16 \mid W$ and weight choice $(t_2, t_3, t_{13}) = (0, -1, 1)$ attains $W = 16$ (\texttt{lokalny\_vs\_globalny\_klin\_separacja\_3\_13\_16}). This isolates the residual open problem on weight norms $\max_p |t_p|$ in the spirit of Pasten~(2022).
+\end{abstract}
+
+\section{Introduction and Relationship to Pasten's Arithmetic Derivatives}
+
+In polynomial rings $K[t]$, the Mason--Stothers theorem follows immediately from the linearity of $d/dt$ applied to the $2\times 2$ Wronskian $\Omega((A, A'), (B, B')) = A B' - A' B$. Over $\mathbb{Z}$, no nonzero additive Leibniz map exists globally (\texttt{flat\_integer\_shadow\_collapse}: additivity alone forces $\Omega \equiv 0$). Pasten (2022) circumvented this by considering \emph{weighted integer arithmetic derivatives}
+\[
+d_t(n) = \sum_{p \mid n} \frac{n\, v_p(n)}{p}\, t_p \qquad (t_p \in \mathbb{Z})
+\]
+that obey the Leibniz product rule globally on $\mathbb{N}$ while requiring $d_t(a) + d_t(b) = d_t(c)$ and a non-degeneracy / small-weight condition \emph{only on a specified coprime triple} $a + b = c$.
+
+Inside Torus Physics, \texttt{TorusPhysics/CompactionCore.lean} (\texttt{Goal\_22}) established that an existential \emph{local} divisibility postulate (\texttt{ArithmeticWedgePostulate p q K}) is logically equivalent to \texttt{EffectiveAbc p q K}. An adversarial audit asked: \emph{when can a local lift $(d_a, d_b, d_c)$ be extended to a single global Leibniz derivation, and does the global Leibniz constraint force strictly larger determinants than the local radical model?} We answer both questions with complete, machine-verified characterizations in Lean~4.
+
+\section{Exact Principal Ideal of Local Radical Lifts}
+
+Let $a + b = c$ with $a, b > 0$ and $\gcd(a, b) = 1$, and write $a = g_a \operatorname{rad}(a)$, $b = g_b \operatorname{rad}(b)$, $c = g_c \operatorname{rad}(c)$, so $D := g_a g_b g_c = abc/\operatorname{rad}(abc)$.
+
+\begin{theorem}[Local Ideal Characterization, \texttt{lokalny\_klin\_osiagalny\_ideal\_iff}]
+For every $w \in \mathbb{Z}$,
+\[
+\bigl(\exists\, d_a, d_b, d_c \in \mathbb{Z},\; d_a + d_b = d_c \;\wedge\; g_a \mid d_a \;\wedge\; g_b \mid d_b \;\wedge\; g_c \mid d_c \;\wedge\; a d_b - b d_a = w\bigr)
+\;\Longleftrightarrow\; D \mid w.
+\]
+\end{theorem}
+
+The forward direction uses coprimality of $g_a, g_b, g_c$ and the triad Wronskian identity $a d_b - b d_a = a d_c - c d_a$. The converse uses B\'ezout's identity for $\gcd(\operatorname{rad}(a), \operatorname{rad}(b)) = 1$ to lift $(u, v)$ cleanly to $(d_a, d_b) = (g_a g_c u,\, g_b g_c v)$ with determinant precisely $g_a g_b g_c = D$. Since the smallest positive attainable local determinant is always $D$, local lifts exhaust their power completely at the reduction step $c^q < K^q \operatorname{rad}(abc)^p$.
+
+\section{Universal Leibniz Maps and Three-Minor Global Wedge Ideal}
+
+Define the Pasten prime-weight coefficient $w_n(p) := \lfloor n/p \rfloor\, v_p(n)$, the weighted derivative $\texttt{pochodnaPastena}(t, n) := \sum_{p \mid n} w_n(p)\, t_p$, and the local image modulus
+\[
+H(n) := \gcd_{p \mid n} w_n(p) \quad (\text{with } H(1) = 0).
+\]
+
+\begin{theorem}[Leibniz Completeness, \texttt{pochodnaPastena\_leibniz} \& \texttt{kazda\_pochodna\_leibniza\_eq\_pasten}]
+\begin{enumerate}
+\item For any weight map $t : \mathbb{N} \to \mathbb{Z}$, $\texttt{pochodnaPastena}(t)$ satisfies $d(xy) = x\, d(y) + y\, d(x)$ for all $x, y \in \mathbb{N}$.
+\item Conversely, every map $d : \mathbb{N} \to \mathbb{Z}$ satisfying $d(xy) = x\, d(y) + y\, d(x)$ for all $x,y \in \mathbb{N}$ obeys $d(n) = \texttt{pochodnaPastena}(p \mapsto d(p),\, n)$ for all $n \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+Thus characterizing \emph{all} integer Leibniz maps is identical to characterizing Pasten derivatives for unconstrained integer weights $t_p \in \mathbb{Z}$. Note next that $H(n) \mid \texttt{pochodnaPastena}(t, n)$ for every $t$, and conversely iterated B\'ezout constructs finite-support weights achieving $H(n)$ on any finite set of primes (\texttt{fold\_gcd\_bezout\_exists}). Because $\gcd(a,b) = 1$ makes the prime supports of $a, b, c$ pairwise disjoint, prescribed triples $(d_a, d_b, d_c) = (Ax, By, Cz)$ ($A=H(a), B=H(b), C=H(c)$) arise from a single global Leibniz map iff $x, y, z \in \mathbb{Z}$ exist.
+
+Enforcing $d_a + d_b = d_c$ places $u = (x, y, z)$ in the kernel of the primitive row $r = (A, B, -C)/g$ where $g = \gcd(A,B,C) > 0$ (since $c \ge 2 \implies C > 0$). Meanwhile $W = a d_b - b d_a = s \cdot u$ for $s = (-b A, a B, 0)$.
+
+\begin{lemma}[Three-Minor Kernel Duality, \texttt{obraz\_jadra\_przez\_minory}]
+Given $r, t \in \mathbb{Z}^3$ with $r \cdot t = 1$ and $s \in \mathbb{Z}^3$, an integer $w \in \mathbb{Z}$ equals $s \cdot u$ for some $u \in \ker(r) \cap \mathbb{Z}^3$ iff $w$ lies in the ideal generated by the three $2 \times 2$ minors $r_i s_j - r_j s_i$:
+\[
+\forall w \in \mathbb{Z},\quad \bigl(\exists u \in \mathbb{Z}^3,\, r \cdot u = 0 \wedge s \cdot u = w\bigr) \;\Longleftrightarrow\; \bigl(r_1 s_2 - r_2 s_1,\, r_1 s_3 - r_3 s_1,\, r_2 s_3 - r_3 s_2\bigr)\mathbb{Z} \ni w.
+\]
+\end{lemma}
+
+Evaluating the three minors gives $(cAB, -bAC, aBC)/g$, yielding our main global classification:
+
+\begin{theorem}[Global Pasten--Leibniz Ideal, \texttt{globalny\_klin\_leibniza\_ideal\_iff}]
+For every coprime triple $a + b = c$ with $a, b > 0$, let $A = H(a)$, $B = H(b)$, $C = H(c)$, and
+\[
+G(a, b, c) \;:=\; \frac{\gcd(cAB,\, bAC,\, aBC)}{\gcd(A, B, C)}.
+\]
+Then an integer $w$ equals $a\,d(b) - b\,d(a)$ for some global Leibniz map $d : \mathbb{N} \to \mathbb{Z}$ satisfying $d(a) + d(b) = d(c)$ if and only if $G(a, b, c) \mid w$.
+\end{theorem}
+
+\section{Strict Local-vs-Global Separation on $3 + 13 = 16$ and Open Weight-Norm Problem}
+
+\begin{theorem}[Audit Witness Separation, \texttt{lokalny\_vs\_globalny\_klin\_separacja\_3\_13\_16}]
+For the coprime triple $3 + 13 = 16$:
+\begin{enumerate}
+\item Locally, $D = \frac{3 \cdot 13 \cdot 16}{\operatorname{rad}(624)} = 8$, realized by $(d_3, d_{13}, d_{16}) = (1, 7, 8)$ with $W = 3 \cdot 7 - 13 \cdot 1 = 8$.
+\item Globally, $A = H(3) = 1$, $B = H(13) = 1$, $C = H(16) = 4 \cdot 8 = 32$, so $G(3, 13, 16) = \gcd(16, 416, 96)/1 = 16$: \emph{every} integer Leibniz derivation $d$ satisfying $d(3) + d(13) = d(16)$ forces $16 \mid (3 d(13) - 13 d(3))$.
+\item The explicit Pasten weight assignment $t_2 = 0,\ t_3 = -1,\ t_{13} = 1$ yields $(d(3), d(13), d(16)) = (-1, 1, 0)$ and attains $W = 16$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remaining open mathematical question.} Because $G(a,b,c)$ determines the attainable determinant lattice over \emph{unbounded} integer weights $t_p \in \mathbb{Z}$, bridging directly to effective $abc$ estimates (Pasten 2022) separates into a second, quantitative problem: bounding $\min \max_{p \mid abc} |t_p|$ across non-degenerate witnesses achieving small nonzero multiples of $G(a,b,c)$ across infinite coprime families. Formalizing quantitative upper and lower bounds on minimal weight norms relative to Pasten's bound in Lean~4 is an open continuation of this module.
+
+\begin{thebibliography}{9}
+\bibitem{pasten2022} H.\ Pasten, \emph{Arithmetic derivatives through geometry of numbers}, Canad.\ Math.\ Bull.\ \textbf{65} (2022), 906--923, \href{https://doi.org/10.4153/S0008439521000990}{doi:10.4153/S0008439521000990} (\href{https://arxiv.org/abs/2106.16165}{arXiv:2106.16165}).
+\bibitem{torusphysics} S.\ Fiedorowicz, \emph{Torus Physics (Lekcja modulo) — Lean 4 Formalization}, \texttt{lean4/TorusPhysics/Branch2\_CarryCollision/PastenLocalGlobalWedge.lean}, \href{https://torusphysics.com}{https://torusphysics.com}.
+\end{thebibliography}
+
+\end{document}

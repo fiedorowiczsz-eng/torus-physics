@@ -15,6 +15,7 @@ import TorusPhysics.Branch1_CarryFree.SkolemSL2Z
 import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
 import TorusPhysics.Branch2_CarryCollision.LiouvilleFreySzpiroAndMordell
 import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge
+import TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge
 import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
 import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
@@ -64,6 +65,14 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw
 -- Node [bariera_unarna_abc_lte] LTE Tower & Wronskian Collider
 #check @_root_.LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw
+-- Node [bariera_unarna_abc_lte] LTE Tower & Wronskian Collider
+#check @_root_.LekcjaModulo.LabAbcGRH.lokalny_klin_osiagalny_ideal_iff
+-- Node [bariera_unarna_abc_lte] LTE Tower & Wronskian Collider
+#check @_root_.LekcjaModulo.LabAbcGRH.globalny_klin_leibniza_ideal_iff
+-- Node [bariera_unarna_abc_lte] LTE Tower & Wronskian Collider
+#check @_root_.LekcjaModulo.LabAbcGRH.lokalny_vs_globalny_klin_separacja_3_13_16
+-- Edge [E130] LTE Tower & Wronskian Collider -> SL₂(ℂ) Wedge & 3-Way Δ_add: Local Dℤ ≠ Pasten Gℤ
+#check @_root_.LekcjaModulo.LabAbcGRH.lokalny_vs_globalny_klin_pastena_pelna_klasyfikacja
 -- Node [mumford_noether_klin_sln] SL₂(ℂ) Wedge & 3-Way Δ_add
 #check @_root_.LekcjaModulo.LabAbcGRH.mumford_noether_kasowanie_wezlow
 -- Node [mumford_noether_klin_sln] SL₂(ℂ) Wedge & 3-Way Δ_add
@@ -86,8 +95,8 @@ namespace TorusPhysics
 #check @_root_.RHObwarzanek.hasse_bound
 -- Edge [E21] Fermat, 5=(2+i)(2-i) & PRNG -> Reyssat Triple Filter: Reyssat check
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata
--- Edge [E67] Carry-Free CRT Tower -> Uncond. SL(2,ℤ) Skolem: Decidable SL(2,ℤ)
-#check @_root_.LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff
+-- Edge [E67] Carry-Free CRT Tower -> Uncond. SL(2,ℤ) Skolem: Single-pass Skolem
+#check @_root_.LekcjaModulo.SkolemDomino.czyZeroSkolemJednoPrzejscie_iff
 -- Edge [E69] Eisenstein Reciprocity -> Szpiro→abc & Mordell ∞: ∞ Mordell (mod 4)
 #check @_root_.LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina
 -- Edge [E72] Fermat, 5=(2+i)(2-i) & PRNG -> Non-Wieferich Primes ∞: Squarefree ⇒ non-W.
@@ -104,7 +113,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.MilenijneMosty.sigmaDiv_potega_pierwszej_mniejsza_niz_2n
 -- Edge [E116] Fermat, 5=(2+i)(2-i) & PRNG -> Effective Fermat (n ≥ 4): Uncond. Fermat 3∣n∨4∣n & a⁴±b⁴≠c²
 #check @_root_.LekcjaModulo.MilenijneMosty.fermat_bezwarunkowy_3_4_wielokrotnosci
--- Edge [E118] Primes from Windings -> Pillai–Catalan Bound: Catalan {2,3}: Levi ben Gerson
+-- Edge [E118] Primes from Windings -> Pillai–Catalan Bound: Catalan {2, 3}: Levi ben Gerson
 #check @_root_.LekcjaModulo.SkolemDomino.catalan_levi_ben_gerson_2_3_bezwarunkowy
 -- Edge [E119] Fermat, 5=(2+i)(2-i) & PRNG -> Pillai–Catalan Bound: Lebesgue–Catalan: x²+1 ≠ yⁿ
 #check @_root_.LekcjaModulo.SkolemDomino.catalan_lebesgue_x2_plus_1_bezwarunkowy

@@ -523,7 +523,7 @@ theorem zasada_nieoznaczonosci_schrodingera_robertsona {n : ℕ}
     have hk_eq : iloczynSkalarnyC ψ (wektorDzialaj (komutatorM A B) ψ) =
         Complex.I * ((2 * (iloczynSkalarnyC u v).im : ℝ) : ℂ) := by
       rw [hkom]
-      apply Complex.ext <;> simp <;> ring
+      (apply Complex.ext <;> simp); ring
     rw [hk_eq, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul,
       abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     ring
@@ -590,5 +590,91 @@ theorem twierdzenie_optyczne_macierzy_s {n : ℕ} (T : MacierzC n)
   simp only [sub_im, Complex.star_def, Complex.conj_im, Complex.mul_im, Complex.I_re, Complex.I_im,
     Complex.ofReal_re, Complex.ofReal_im, one_mul, mul_zero] at him
   linarith
+
+/-- **Granice selekcji Koidego (`δ = π` i 4 pierwiastki):**
+1. Dla `N = 3` faza `δ = π` daje ujemną amplitudę podpisaną `uKoideZegar 3 1 π 0 < 0`,
+   więc dodatniość fizycznych pierwiastków `√m_k = u_k` wymaga również ograniczenia okna fazy `δ`.
+2. Poza rodziną jednostajnego zegara `ℤ_N` istnieją cztery dodatnie pierwiastki `(1, 1, 1, 6+3√5)`
+   spełniające dokładnie algebraiczną relację `Q = 2/3`. -/
+theorem koide_okno_dodatnosci_i_kontrmodel_czterech_mas :
+    uKoideZegar 3 1 Real.pi 0 < 0 ∧
+    (∃ x : ℝ, 0 < x ∧ (1 + 1 + 1 + x ^ 2) / (1 + 1 + 1 + x) ^ 2 = 2 / 3) := by
+  constructor
+  · unfold uKoideZegar
+    norm_num
+    have hs2_gt : (1 : ℝ) < Real.sqrt 2 := by
+      nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    linarith
+  · refine ⟨6 + 3 * Real.sqrt 5, by positivity, ?_⟩
+    have hn : (1 + 1 + 1 + (6 + 3 * Real.sqrt 5) : ℝ) ≠ 0 := by positivity
+    field_simp
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+
+/-- **Pakiet krawędzi `E98`:** współczynnik energii kuli `3/5`, unifikacja `sin²θ_W = 3/8 ⇔ N_c = 3`
+oraz wyłączność `N = 3` generacji na zegarze Koidego w jednym typie Lean 4. -/
+theorem pakiet_kula_weinberg_koide3 :
+    (∀ G M R : ℝ, 0 < R →
+      let F : ℝ → ℝ := fun r => (3 * G * M ^ 2 / (5 * R ^ 6)) * r ^ 5
+      let g : ℝ → ℝ := fun r => (G * (M * r ^ 3 / R ^ 3) / r) * (3 * M * r ^ 2 / R ^ 3)
+      F 0 = 0 ∧ (∀ r : ℝ, r ≠ 0 → HasDerivAt F (g r) r) ∧ F R = (3 / 5) * (G * M ^ 2 / R)) ∧
+    (∀ Nc YQ : ℝ, 0 < Nc →
+      let YL : ℝ := -1 / 2
+      let Yec : ℝ := 1
+      let Yuc : ℝ := -(YQ + 1 / 2)
+      let Ydc : ℝ := -(YQ - 1 / 2)
+      let anom_su2 : ℝ := YL + Nc * YQ
+      let anom_u1_cub : ℝ := 2 * YL ^ 3 + Yec ^ 3 + Nc * (2 * YQ ^ 3 + Yuc ^ 3 + Ydc ^ 3)
+      let trT3_sq : ℝ := (1 / 2 : ℝ) + Nc * (1 / 2)
+      let trY_sq : ℝ := (2 * YL ^ 2 + Yec ^ 2) + Nc * (2 * YQ ^ 2 + Yuc ^ 2 + Ydc ^ 2)
+      let trQ_sq : ℝ := (0 ^ 2 + (-1 : ℝ) ^ 2 + (1 : ℝ) ^ 2) +
+        Nc * (2 * (1 / 2 + YQ) ^ 2 + 2 * (-1 / 2 + YQ) ^ 2)
+      (anom_su2 = 0 ↔ YQ = 1 / (2 * Nc)) ∧
+      (anom_u1_cub = 0 ↔ YQ = 1 / (2 * Nc)) ∧
+      (YQ = 1 / (2 * Nc) →
+        trQ_sq = (Nc + 1) ^ 2 / Nc ∧
+        trT3_sq / trQ_sq = Nc / (2 * (Nc + 1)) ∧
+        trY_sq / trT3_sq = (Nc + 2) / Nc ∧
+        (trT3_sq / trQ_sq = 3 / 8 ↔ Nc = 3)) ∧
+      (Nc = 3 ∧ YQ = 1 / 6 →
+        1 / 2 + YQ = 2 / 3 ∧ -1 / 2 + YQ = -1 / 3 ∧
+        trT3_sq / trQ_sq = 3 / 8 ∧ 1 - trT3_sq / trQ_sq = 5 / 8 ∧ trT3_sq / trY_sq = 3 / 5)) ∧
+    ((∀ a : ℝ, 0 < a →
+      (∀ k : Fin 3, 0 < uKoideZegar 3 a 0 k) ∧
+      (∀ δ : ℝ, (∑ k : Fin 3, uKoideZegar 3 a δ k ^ 2) /
+        (∑ k : Fin 3, uKoideZegar 3 a δ k) ^ 2 = 2 / 3)) ∧
+     (∀ N ∈ ({1, 2} : Finset ℕ),
+      (∑ k : Fin N, (uKoideZegar N 1 0 k - 1) ^ 2) ≠
+      (∑ k : Fin N, (uKoideZegar N 1 (Real.pi / 2) k - 1) ^ 2)) ∧
+     (∀ N : ℕ, 4 ≤ N → ∀ a : ℝ, 0 < a → ∀ δ : ℝ,
+      ∃ k : Fin N, uKoideZegar N a δ k ≤ 0)) :=
+  ⟨fun G M R hR => energia_wlasna_kuli_wspolczynnik_trzy_piate G M R hR,
+   fun Nc YQ hNc => unifikacja_weinberg_trzy_osme_iff_trzy_kolory Nc YQ hNc,
+   koide_zegar_wybiera_dokladnie_trzy_generacje⟩
+
+/-- **Pakiet krawędzi `E99`:** zakaz klonowania Woottersa–Zurka, zasada nieoznaczoności
+Schrödingera–Robertsona oraz twierdzenie optyczne `2 Im T = T† T` w jednym typie Lean 4. -/
+theorem pakiet_no_cloning_robertson_optyczne :
+    (∀ (n : ℕ) (U : MacierzC (n * n)), Unitarna U →
+      ∀ (φ ψ blank : Fin n → ℂ), ∑ i : Fin n, ‖blank i‖ ^ 2 = 1 →
+      ∀ (c₁ c₂ : ℂ), ‖c₁‖ = 1 → ‖c₂‖ = 1 →
+      wektorDzialaj U (tensorWektor φ blank) = (fun p => c₁ * tensorWektor φ φ p) →
+      wektorDzialaj U (tensorWektor ψ blank) = (fun p => c₂ * tensorWektor ψ ψ p) →
+      (‖iloczynSkalarnyC φ ψ‖ = 0 ∨ ‖iloczynSkalarnyC φ ψ‖ = 1) ∧
+      ¬(0 < ‖iloczynSkalarnyC φ ψ‖ ∧ ‖iloczynSkalarnyC φ ψ‖ < 1)) ∧
+    (∀ (n : ℕ) (A B : MacierzC n), dagM A = A → dagM B = B → ∀ (a b : ℝ) (ψ : Fin n → ℂ),
+      let A₀ := subM A (smulM (a : ℂ) (idM n))
+      let B₀ := subM B (smulM (b : ℂ) (idM n))
+      let varA : ℝ := ∑ i : Fin n, ‖wektorDzialaj A₀ ψ i‖ ^ 2
+      let varB : ℝ := ∑ i : Fin n, ‖wektorDzialaj B₀ ψ i‖ ^ 2
+      ((1 / 2 : ℝ) * (iloczynSkalarnyC ψ (wektorDzialaj (antykomutatorM A₀ B₀) ψ)).re) ^ 2 +
+        ((1 / 2 : ℝ) * ‖iloczynSkalarnyC ψ (wektorDzialaj (komutatorM A B) ψ)‖) ^ 2 ≤ varA * varB ∧
+      (1 / 4 : ℝ) * ‖iloczynSkalarnyC ψ (wektorDzialaj (komutatorM A B) ψ)‖ ^ 2 ≤ varA * varB) ∧
+    (∀ (n : ℕ) (T : MacierzC n), Unitarna (addM (idM n) (smulM Complex.I T)) → ∀ ψ : Fin n → ℂ,
+      subM T (dagM T) = smulM Complex.I (mulM (dagM T) T) ∧
+      2 * (iloczynSkalarnyC ψ (wektorDzialaj T ψ)).im = ∑ k : Fin n, ‖wektorDzialaj T ψ k‖ ^ 2) :=
+  ⟨fun _ U hU φ ψ blank hb c₁ c₂ hc₁ hc₂ h1 h2 =>
+     zakaz_klonowania_kwantowego U hU φ ψ blank hb c₁ c₂ hc₁ hc₂ h1 h2,
+   fun _ A B hA hB a b ψ => zasada_nieoznaczonosci_schrodingera_robertsona A B hA hB a b ψ,
+   fun _ T hS ψ => twierdzenie_optyczne_macierzy_s T hS ψ⟩
 
 end LekcjaModulo.FizykaStaleZjawiska
