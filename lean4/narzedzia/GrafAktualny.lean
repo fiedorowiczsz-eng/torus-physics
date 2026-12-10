@@ -28,6 +28,7 @@ nowym dowodem wszystkich źródeł: korzysta z plików `.olean` po `lake build`.
 -/
 import LekcjaModulo
 import TorusPhysics.Main
+import TorusPhysics.QuantumGravity
 import Lean
 
 open Lean Meta

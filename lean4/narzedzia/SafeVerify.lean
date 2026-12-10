@@ -57,6 +57,8 @@ private def isPublicModuleDecl (n : Name) : Bool :=
 private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Main ||
   m == `TorusPhysics.CompactionCore ||
+  m == `TorusPhysics.QuantumGravity ||
+  (`TorusPhysics.QuantumGravity).isPrefixOf m ||
   m == `TorusPhysics.Branch1_CarryFree.FermatAndBSDRankZero ||
   m == `TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT ||
   m == `TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors ||
@@ -213,7 +215,7 @@ private structure ReplayBundle where
     is completely freed before loading `mathlibBaseEnv`. -/
 @[noinline]
 private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO ReplayBundle := do
-  let fullEnv ← importModules #[{ module := `TorusPhysics.Main }, { module := `LekcjaModulo }] {}
+  let fullEnv ← importModules #[{ module := `TorusPhysics.Main }, { module := `TorusPhysics.QuantumGravity }, { module := `LekcjaModulo }] {}
   let privEnv := fullEnv.setExporting false
   printlnFlush s!"[SafeVerify] Loaded full environment ({(← IO.monoMsNow) - tStart} ms)."
 

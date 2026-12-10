@@ -1,0 +1,18 @@
+Null geodesic, orthogonal unit screen and parallel transport: OK
+Ric(k,k) = -2*E**2*M**2/r**4   R(e,k,e,k) = -E**2*M**2/r**4
+Kretschmann scalar = 4*M**2*(7*M**2 - 16*M*r + 12*r**2)*exp(-4*M/r)/r**8
+Equal areal radius: u = 0.1 R/M = 11.051709180756 N_Schwarzschild − N_exponential = 0.0001667346577217642
+Equal areal radius: u = 2.0e-6 R/M = 500001.000001 N_Schwarzschild − N_exponential = 1.3333333333336e-18
+Dimensionless proof witness
+   Δ 0.994596622685046781
+   Δ_Newton 1.0
+   Δ−Δ_Newton -0.00540337731495321885
+   error bound 0.0641666666666666667
+   pure-state concurrence 0.477052836943469689
+Illustrative SI parameters: equal masses 1e-14 kg, T=1 s, d=1e-4 m
+   Δ 0.0527409947203128565
+   Δ_Newton 0.0527409947203128565
+   Δ−Δ_Newton -2.12150834753966679e-39
+   error bound 2.51317142708545143e-38
+   pure-state concurrence 0.0263674411120194464
+Two pulses, normalized leading weights (excitation, de-excitation): vacuum (0, 4), classical (2, 2)

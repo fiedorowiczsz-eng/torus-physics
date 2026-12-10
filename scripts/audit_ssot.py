@@ -285,6 +285,11 @@ def main() -> int:
         ROOT / "torus_engine" / "README.md",
         ROOT / "papers" / "PAPER1_UNIMODULAR_SKOLEM.md",
         ROOT / "papers" / "PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md",
+        ROOT / "research" / "quantum-gravity" / "README.md",
+        ROOT / "research" / "quantum-gravity" / "KRYTERIA.md",
+        ROOT / "research" / "quantum-gravity" / "OSOBLIWOSCI.md",
+        ROOT / "research" / "quantum-gravity" / "POMIARY.md",
+        ROOT / "docs" / "QUANTUM_GRAVITY.md",
     ]
     for mf in md_files:
         if not mf.exists():

@@ -12,7 +12,7 @@
   <marker id="arr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C27803"/></marker>
 </defs>
 <rect width="1480" height="1842" fill="url(#bg-grad)"/>
-<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (78 nodes · 131/131 edges · 0 sorry)</text>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (79 nodes · 134/134 edges · 0 sorry)</text>
 <rect x="16" y="54" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="70" r="4.5" fill="#0284C7"/>
 <text x="46" y="74" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART I · Modular Turn, 3D Torus in ℝ³ &amp; 3D Mandelbrot Cardioid (1/5)  ·  CZĘŚĆ I · Geometria Obrotu, Torus w ℝ³ i Fraktal Mandelbrota 3D</text>
@@ -48,7 +48,7 @@
 <text x="46" y="1334" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VII · Atoms: Fock Map ℝ³→S³, n² Orbitals, 2n² &amp; Full Mendeleev Table (Z=1..118)  ·  CZĘŚĆ VII · Atomy: Rzut Focka ℝ³→S³, Orbitale n², 2n² i Pełna Tablica Mendelejewa (118)</text>
 <rect x="16" y="1440" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1456" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="1460" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VIII · Clock Metric e^(-Φ), Falsifiable +4.63% BH Shadow, PG River &amp; Redshift  ·  CZĘŚĆ VIII · Grawitacja Zegarowa e^(-Φ), Cień +4,63%, Rzeka PG i Kosmologia</text>
+<text x="46" y="1460" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VIII · Clock Metric e^(-Φ), +4.63% Shadow, PG River, Redshift &amp; Quantum Gravity Detector  ·  CZĘŚĆ VIII · Grawitacja Zegarowa e^(-Φ), Cień +4,63%, Rzeka PG, Kosmologia i Detektor Kwantowy</text>
 <rect x="16" y="1566" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1582" r="4.5" fill="#2563EB"/>
 <text x="46" y="1586" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">MILLENNIUM CORRIDORS (7/7) &amp; DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge  ·  KORYTARZE MILENIJNE (7/7) &amp; DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge</text>
@@ -116,10 +116,10 @@
 <path d="M 579.0 1362.0 C 594.5 1338.0, 594.5 1338.0, 610.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 132.0 382.0 C 132.0 858.0, 1031.0 858.0, 1031.0 1334.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1031.0 130.0 C 1031.0 732.0, 1031.0 732.0, 1031.0 1334.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1031.0 1138.0 C 1031.0 1299.0, 158.0 1299.0, 158.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 288.0 1488.0 C 303.5 1464.0, 303.5 1464.0, 319.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 579.0 1488.0 C 594.5 1464.0, 594.5 1464.0, 610.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 870.0 1488.0 C 885.5 1464.0, 885.5 1464.0, 901.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 1138.0 C 1031.0 1299.0, 132.0 1299.0, 132.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 1488.0 C 253.5 1464.0, 253.5 1464.0, 265.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 1488.0 C 496.5 1464.0, 496.5 1464.0, 508.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 728.0 1488.0 C 739.5 1464.0, 739.5 1464.0, 751.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 971.0 480.0 C 982.5 456.0, 982.5 456.0, 994.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 375.0 256.0 C 375.0 354.0, 1104.0 354.0, 1104.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1104.0 508.0 C 1104.0 606.0, 861.0 606.0, 861.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
@@ -140,8 +140,8 @@
 <path d="M 288.0 1236.0 C 740.0 1212.0, 740.0 1212.0, 1192.0 1236.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 288.0 1362.0 C 740.0 1338.0, 740.0 1338.0, 1192.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1192.0 1362.0 C 885.5 1338.0, 885.5 1338.0, 579.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 288.0 1488.0 C 740.0 1464.0, 740.0 1464.0, 1192.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1192.0 1488.0 C 885.5 1464.0, 885.5 1464.0, 579.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 1488.0 C 618.0 1464.0, 618.0 1464.0, 994.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 994.0 1488.0 C 739.5 1464.0, 739.5 1464.0, 485.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 132.0 634.0 C 132.0 1110.0, 132.0 1110.0, 132.0 1586.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
 <path d="M 132.0 1642.0 C 132.0 1173.0, 618.0 1173.0, 618.0 704.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
 <path d="M 132.0 1642.0 C 132.0 1173.0, 861.0 1173.0, 861.0 704.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
@@ -157,7 +157,7 @@
 <path d="M 375.0 1012.0 C 375.0 1362.0, 618.0 1362.0, 618.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1347.0 1012.0 C 1347.0 1362.0, 861.0 1362.0, 861.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1322.0 1264.0 C 1322.0 1488.0, 1104.0 1488.0, 1104.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1322.0 1516.0 C 1322.0 1614.0, 1347.0 1614.0, 1347.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 1516.0 C 1104.0 1614.0, 1347.0 1614.0, 1347.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 132.0 508.0 C 132.0 354.0, 1104.0 354.0, 1104.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1104.0 256.0 C 1104.0 417.0, 132.0 417.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 728.0 354.0 C 982.5 330.0, 982.5 330.0, 1237.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
@@ -186,6 +186,9 @@
 <path d="M 1347.0 760.0 C 1347.0 1173.0, 1347.0 1173.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1214.0 228.0 C 1225.5 204.0, 1225.5 204.0, 1237.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1322.0 886.0 C 1322.0 1236.0, 1347.0 1236.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 1768.0 C 1347.0 1614.0, 1347.0 1614.0, 1347.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 1488.0 C 739.5 1464.0, 739.5 1464.0, 1237.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1214.0 1488.0 C 1225.5 1464.0, 1225.5 1464.0, 1237.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <rect x="28.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Modular Turn x = nT + r</text>
 <text x="158.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Compact circle ℝ/ℤ &amp; winding ℤ</text>
@@ -369,21 +372,24 @@
 <rect x="1192.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1322.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Runge–Lenz SO(4) &amp; −1/(2n²)</text>
 <text x="1322.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Coulomb conservation &amp; Pauli spectrum</text>
-<rect x="28.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="158.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Clock Metric e^(-Φ) &amp; Newton</text>
-<text x="158.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exponential metric &amp; PPN β=γ=1</text>
-<rect x="319.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="449.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 BH Shadow +4.63% (2e&gt;3√3)</text>
-<text x="449.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Falsifiable EHT clock prediction</text>
-<rect x="610.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="740.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Painlevé–Gullstrand River</text>
-<text x="740.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Outward light cone across r_s</text>
-<rect x="901.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1031.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Redshift e^(ΔΦ) &amp; Epilogue</text>
-<text x="1031.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Multiplicative 1+z composition</text>
-<rect x="1192.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="1322.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 PPN γ=β=1 &amp; Photon Sphere</text>
-<text x="1322.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">∃! PPN α=β=γ=1 &amp; EHT (0.0462,0.0464)</text>
+<rect x="22.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="132.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Clock Metric e^(-Φ) &amp; Newton</text>
+<text x="132.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exponential metric &amp; PPN β=γ=1</text>
+<rect x="265.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="375.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 BH Shadow +4.63% (2e&gt;3√3)</text>
+<text x="375.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Falsifiable EHT clock prediction</text>
+<rect x="508.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Painlevé–Gullstrand River</text>
+<text x="618.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Outward light cone across r_s</text>
+<rect x="751.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Redshift e^(ΔΦ) &amp; Epilogue</text>
+<text x="861.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Multiplicative 1+z composition</text>
+<rect x="994.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1104.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 PPN γ=β=1 &amp; Photon Sphere</text>
+<text x="1104.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">∃! PPN α=β=γ=1 &amp; EHT (0.0462,0.0464)</text>
+<rect x="1237.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1347.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Quantum Gravity &amp; TT Detector</text>
+<text x="1347.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">0 vs 4κ² vacuum, BMV clock &amp; r→0⁺ tidal limit</text>
 <rect x="22.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Tijdeman, Lagarias &amp; Baker</text>
 <text x="132.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc⇒Catalan, uncond. Lagarias p^k &amp; n=12, Baker</text>

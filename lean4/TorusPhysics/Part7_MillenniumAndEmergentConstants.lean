@@ -5,6 +5,7 @@ import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
+import TorusPhysics.QuantumGravity.TidalDetector
 
 /-
 Torus Physics (`TorusPhysics.Part7_MillenniumAndEmergentConstants`)
@@ -118,5 +119,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_hurwitz_16d_i_su3_casimir
 -- Edge [E121] Uncond. SL(2,ℤ) Skolem -> Tijdeman, Lagarias & Baker: Arbitrary-Order Dominant Skolem
 #check @_root_.LekcjaModulo.MilenijneMosty.skolem_dominujacy_pierwiastek_dowolny_rzad_bezwarunkowy
+-- Edge [E132] Throat b=2R, 16/15 & 2 TT Modes -> Quantum Gravity & TT Detector: TT Detector: 0 & 4κ² vs 2κ²
+#check @_root_.TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights
 
 end TorusPhysics

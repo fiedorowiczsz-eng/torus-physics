@@ -1,21 +1,21 @@
 {
   "statystyki": {
-    "liczba_modulow_lean": 73,
+    "liczba_modulow_lean": 86,
     "liczba_modulow_zewnetrznych": 4,
-    "liczba_stalych_lean": 2427,
-    "liczba_twierdzen_lean": 1853,
-    "liczba_wezlow": 78,
-    "liczba_krawedzi": 131,
-    "krawedzie_udowodnione_lean": 131,
+    "liczba_stalych_lean": 2618,
+    "liczba_twierdzen_lean": 1957,
+    "liczba_wezlow": 79,
+    "liczba_krawedzi": 134,
+    "krawedzie_udowodnione_lean": 134,
     "rozklad_relacji": {
       "dedukcja": 59,
       "warunkowa": 15,
       "most_strukturalny": 7,
-      "model_fizyczny": 45,
-      "kalibracja_kontrprzyklad": 5
+      "model_fizyczny": 47,
+      "kalibracja_kontrprzyklad": 6
     },
-    "liczba_autorskich_wezlow": 23,
-    "liczba_autorskich_krawedzi": 34,
+    "liczba_autorskich_wezlow": 24,
+    "liczba_autorskich_krawedzi": 37,
     "sorry_ax": 0,
     "obce_aksjomaty": 0,
     "testy_silnik_modulo": 47
@@ -102,8 +102,8 @@
       "row": 11,
       "id": "P12",
       "group": "physics",
-      "pl": "CZĘŚĆ VIII · Grawitacja Zegarowa e^(-Φ), Cień +4,63%, Rzeka PG i Kosmologia",
-      "en": "PART VIII · Clock Metric e^(-Φ), Falsifiable +4.63% BH Shadow, PG River & Redshift"
+      "pl": "CZĘŚĆ VIII · Grawitacja Zegarowa e^(-Φ), Cień +4,63%, Rzeka PG, Kosmologia i Detektor Kwantowy",
+      "en": "PART VIII · Clock Metric e^(-Φ), +4.63% Shadow, PG River, Redshift & Quantum Gravity Detector"
     },
     {
       "row": 12,
@@ -137,6 +137,8 @@
         "LekcjaModulo.Czesc1.I_01_1",
         "LekcjaModulo.Czesc1.I_01_12"
       ],
+      "silnik_en": "layer_a_windings.CRT",
+      "silnik_pl": "warstwa_a_obiegi.WiezaCRT",
       "autorska_klasa": "",
       "tytul": "Akt modulo x = nT + r",
       "podtytul": "Okrąg ℝ/ℤ i licznik nawinięć ℤ",
@@ -184,6 +186,8 @@
         "LekcjaModulo.TorusFraktalHolonomia.prog_trwalosci_bohatera_3_1_K13",
         "LekcjaModulo.Kandydaci.K2_punkty_stale"
       ],
+      "silnik_en": "layer_a_windings.embed_3d_solenoid",
+      "silnik_pl": "warstwa_a_obiegi.zanurzenie_solenoidu_3d",
       "autorska_klasa": "III",
       "tytul": "Próg 3:1 i pamięć K≥13",
       "podtytul": "Punkty stałe na kracie obrotu",
@@ -231,6 +235,8 @@
         "LekcjaModulo.ZanurzenieFraktal3D.odleglosc_kw_od_rdzenia_stala",
         "LekcjaModulo.ZanurzenieFraktal3D.krzywizna_gaussa_obwarzanka_plus_minus_4pi"
       ],
+      "silnik_en": "layer_a_windings.embed_3d_solenoid",
+      "silnik_pl": "warstwa_a_obiegi.zanurzenie_solenoidu_3d",
       "autorska_klasa": "",
       "tytul": "Obwarzanek ℝ³ (±4π)",
       "podtytul": "Stały przekrój, ∫K dA = 0",
@@ -279,6 +285,8 @@
         "LekcjaModulo.ZanurzenieFraktal3D.kodowanieSolenoidu_surjekcja",
         "LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera"
       ],
+      "silnik_en": "layer_a_windings.binary_solenoid",
+      "silnik_pl": "warstwa_a_obiegi.solenoid_binarny",
       "autorska_klasa": "III",
       "tytul": "Solenoid 3D i wieża 2¹⁷",
       "podtytul": "Pełna bijekcja rurek, pole → 0",
@@ -338,6 +346,8 @@
         "LekcjaModulo.ZanurzenieFraktal3D.punkt_staly_kardioidy_mandelbrota_3d",
         "LekcjaModulo.TorusFraktalHolonomia.kardioida_holonomii_jedna_piata"
       ],
+      "silnik_en": "layer_a_windings.mandelbrot_tube_3d",
+      "silnik_pl": "warstwa_a_obiegi.rura_mandelbrota_3d",
       "autorska_klasa": "III",
       "tytul": "Fraktal Mandelbrota 3D",
       "podtytul": "Kardioida z↦z²+c(ϑ) ⇒ 1/5",
@@ -385,6 +395,8 @@
         "LekcjaModulo.EpilogDodatki.E_1",
         "LekcjaModulo.Czesc1.I_02_14"
       ],
+      "silnik_en": "layer_a_windings.CRT",
+      "silnik_pl": "warstwa_a_obiegi.WiezaCRT",
       "autorska_klasa": "",
       "tytul": "Pierwsze z nawinięć",
       "podtytul": "Nierozkładalność i sito Eratostenesa",
@@ -432,6 +444,8 @@
         "LekcjaModulo.ArytmetykaObiegow.crt_obwarzanek_izomorfizm",
         "LekcjaModulo.ArytmetykaObiegow.crt_rozpad_na_petle"
       ],
+      "silnik_en": "layer_a_windings.CRT",
+      "silnik_pl": "warstwa_a_obiegi.WiezaCRT",
       "autorska_klasa": "",
       "tytul": "Wieża CRT bez przeniesień",
       "podtytul": "ZMod(mn) ≃+* ZMod m × ZMod n",
@@ -480,6 +494,8 @@
         "LekcjaModulo.EpilogDodatki.E_2",
         "LekcjaModulo.Czesc2.II_05_11_pelne"
       ],
+      "silnik_en": "layer_a_windings.CRT",
+      "silnik_pl": "warstwa_a_obiegi.WiezaCRT",
       "autorska_klasa": "",
       "tytul": "Fermat, 5=(2+i)(2-i) & PRNG",
       "podtytul": "Naszyjnik, Gaussa Z[i] i pętla losu",
@@ -537,6 +553,8 @@
         "LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka",
         "LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot"
       ],
+      "silnik_en": "layer_a_windings.CRT",
+      "silnik_pl": "warstwa_a_obiegi.WiezaCRT",
       "autorska_klasa": "",
       "tytul": "Nici Eisensteina & reszty",
       "podtytul": "Wzajemność kwadratowa i χ₄",
@@ -594,6 +612,8 @@
         "LekcjaModulo.LabAbcGRH.lokalny_vs_globalny_klin_separacja_3_13_16",
         "LekcjaModulo.LabAbcGRH.lokalny_vs_globalny_klin_pastena_pelna_klasyfikacja"
       ],
+      "silnik_en": "lab_abc_grh.py (Lean 4)",
+      "silnik_pl": "laboratorium_abc_grh.py (Lean 4)",
       "autorska_klasa": "II",
       "tytul": "Wieża LTE, zakaz K[X] & klin",
       "podtytul": "p^(k+1)∥(1+xp^k)^p−1 & W_ℤ(a,b)",
@@ -766,6 +786,8 @@
         "LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh",
         "LekcjaModulo.LabAbcGRH.atak_mumford_noether_abc_grh_zestaw"
       ],
+      "silnik_en": "lab_abc_grh.py (Lean 4)",
+      "silnik_pl": "laboratorium_abc_grh.py (Lean 4)",
       "autorska_klasa": "II",
       "tytul": "Klin SL₂(ℂ) i 3-drożne Δ_add",
       "podtytul": "inf SL₂=|W|², Δ_add i Euler Re>0",
@@ -873,6 +895,8 @@
         "LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie",
         "LekcjaModulo.DodatekE_Atlas.laplasjan_charakter_wlasny"
       ],
+      "silnik_en": "layer_a_windings.OperatorAtlas",
+      "silnik_pl": "warstwa_a_obiegi.AtlasDzialan",
       "autorska_klasa": "",
       "tytul": "Atlas T²: splot ↔ FFT",
       "podtytul": "Wzorce φ_{m,n} i widmo Δ",
@@ -920,6 +944,8 @@
         "LekcjaModulo.DodatekE_Atlas.relacja_weyla_torus_nieprzemienny",
         "LekcjaModulo.DodatekE_Atlas.weyl_srednia_strzalek_ograniczenie"
       ],
+      "silnik_en": "layer_a_windings.OperatorAtlas",
+      "silnik_pl": "warstwa_a_obiegi.AtlasDzialan",
       "autorska_klasa": "",
       "tytul": "Relacja Weyla i zanik O(1/N)",
       "podtytul": "T_a M = χ(a) M T_a i sumy strzałek",
@@ -970,6 +996,8 @@
         "LekcjaModulo.RzutLustra.rzut_lustra",
         "LekcjaModulo.MilenijneMosty.pnt_dirichlet_i_dyskretnosc_zer_dzety_bezwarunkowe"
       ],
+      "silnik_en": "Mirror map / Hardy Z(t)",
+      "silnik_pl": "Rzut lustra / funkcja Hardy’ego Z(t)",
       "autorska_klasa": "",
       "tytul": "Dzeta C: Lustro & Hardy Z(t)",
       "podtytul": "Mellin, Λ(1-s)=Λ(s), Euler, PNT & Dirichlet",
@@ -1054,6 +1082,8 @@
         "LekcjaModulo.Naprawy.III_12_23_naprawa",
         "LekcjaModulo.Czesc3.jacobiTheta_inv"
       ],
+      "silnik_en": "Jacobi theta / log p",
+      "silnik_pl": "Theta Jacobiego / log p",
       "autorska_klasa": "",
       "tytul": "Prostopadłość i blokada ×/+",
       "podtytul": "Zera poza osią (F) i log p niezależne",
@@ -1114,6 +1144,8 @@
         "RHObwarzanek.hasse_bound",
         "LekcjaModulo.FrobeniusAnalityka.zetaS_zero_re"
       ],
+      "silnik_en": "Frobenius L-function (Lean 4)",
+      "silnik_pl": "L-funkcja Frobeniusa (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Pełna HR Weila nad F_p",
       "podtytul": "y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½",
@@ -1165,7 +1197,7 @@
       "status": "✅",
       "pas": "P3",
       "tytul_pl": "Pas L(s,χ), ‖τ‖=√N & GRH⇔Li",
-      "podtytul_pl": "0<Re<1, {log p} indep. & Li≥0",
+      "podtytul_pl": "0<Re<1, {log p} niezal. i Li≥0",
       "tytul_en": "Dirichlet √N, Strip & GRH⇔Li",
       "podtytul_en": "0<Re<1, {log p} indep. & GRH⇔Li",
       "silnik": "laboratorium_abc_grh.py (Lean 4)",
@@ -1180,9 +1212,11 @@
         "LekcjaModulo.LabAbcGRH.lustro_i_pas_krytyczny_nie_wymuszaja_prostej",
         "LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw"
       ],
+      "silnik_en": "lab_abc_grh.py (Lean 4)",
+      "silnik_pl": "laboratorium_abc_grh.py (Lean 4)",
       "autorska_klasa": "II",
       "tytul": "Pas L(s,χ), ‖τ‖=√N & GRH⇔Li",
-      "podtytul": "0<Re<1, {log p} indep. & Li≥0",
+      "podtytul": "0<Re<1, {log p} niezal. i Li≥0",
       "status_code": "proved",
       "szczegoly_twierdzen": [
         {
@@ -1310,6 +1344,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.mason_stothers_wielomiany"
       ],
+      "silnik_en": "Polynomial abc (Lean 4)",
+      "silnik_pl": "Wielomianowe abc (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Mason–Stothers (abc w K[t])",
       "podtytul": "Dowód Wronskianem bez założeń",
@@ -1345,6 +1381,8 @@
         "LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_mul",
         "LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_brak_addytywnosci"
       ],
+      "silnik_en": "Counterexample over ℕ",
+      "silnik_pl": "Kontrprzykład nad ℕ",
       "autorska_klasa": "II",
       "tytul": "Pułapka pochodnej n' nad ℕ",
       "podtytul": "(mn)'=m'n+mn', lecz (3+5)'=12≠2",
@@ -1391,6 +1429,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata"
       ],
+      "silnik_en": "Extremal abc check (Lean 4)",
+      "silnik_pl": "Test trójki Reyssata (Lean 4)",
       "autorska_klasa": "II",
       "tytul": "Filtr trójki Reyssata",
       "podtytul": "2+3¹⁰·109=23⁵ ⇒ 427·rad < c < rad²",
@@ -1426,6 +1466,8 @@
         "LekcjaModulo.GrafPokrycWynikan.radykal_poteg_iloczynu_le",
         "LekcjaModulo.GrafPokrycWynikan.radykal_potega_srodek_le"
       ],
+      "silnik_en": "Radical inequality (Lean 4)",
+      "silnik_pl": "Nierówność radykału (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Bramka radykału potęg",
       "podtytul": "rad(x^m·y^n·z^k) ≤ x·y·z",
@@ -1477,6 +1519,8 @@
         "LekcjaModulo.SkolemDomino.czyZeroSkolemJednoPrzejscie_iff",
         "LekcjaModulo.SkolemDomino.skolem_wzrost_stanu_jednego_przebiegu"
       ],
+      "silnik_en": "Skolem order-2 solver",
+      "silnik_pl": "Rozstrzyganie Skolema rzędu 2",
       "autorska_klasa": "",
       "tytul": "Bezwar. Skolem SL(2,ℤ)",
       "podtytul": "Hiperb./parab., elipt. 4 promienie & SL(2,ℤ)",
@@ -1575,6 +1619,8 @@
         "LekcjaModulo.SkolemDomino.krzywa_freya_szpiro_daje_slabe_abc",
         "LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina"
       ],
+      "silnik_en": "Frey–Hellegouarch & mod 4",
+      "silnik_pl": "Krzywa Freya–Hellegouarcha i reszty",
       "autorska_klasa": "",
       "tytul": "Frey–Szpiro & Mordell ∞",
       "podtytul": "Pełne Szpiro(c₄)⇔abc(1+ε) + ∞ Mordell",
@@ -1657,6 +1703,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata"
       ],
+      "silnik_en": "EffectiveAbc (Prop)",
+      "silnik_pl": "HipotezaAbcWykladnik (Prop)",
       "autorska_klasa": "",
       "tytul": "Cel otwarty: Efektywna abc",
       "podtytul": "Jawny predykat Prop (nie aksjomat)",
@@ -1692,6 +1740,8 @@
         "LekcjaModulo.MilenijneMosty.fermat_bezwarunkowy_3_4_wielokrotnosci",
         "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata"
       ],
+      "silnik_en": "Conditional domino (Lean 4)",
+      "silnik_pl": "Domino warunkowe (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Granica Fermata (n ≥ 4)",
       "podtytul": "Bezwar. 3∣n∨4∣n, a⁴±b⁴≠c² + abc⇒Fermat",
@@ -1740,6 +1790,8 @@
         "LekcjaModulo.SkolemDomino.catalan_lebesgue_x2_plus_1_bezwarunkowy",
         "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana"
       ],
+      "silnik_en": "Conditional domino (Lean 4)",
+      "silnik_pl": "Domino warunkowe (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Granica Pillai–Catalan",
       "podtytul": "Bezwar. {2,3} & x²+1≠yⁿ + abc⇒Pillai",
@@ -1798,6 +1850,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla"
       ],
+      "silnik_en": "Conditional domino (Lean 4)",
+      "silnik_pl": "Domino warunkowe (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Separacja Halla |x² − y³|",
       "podtytul": "Obie strony z abc(10/9)",
@@ -1834,6 +1888,8 @@
         "LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczenie_wiele_nie_wiefericha",
         "LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha"
       ],
+      "silnik_en": "Silverman 1988 (Lean 4)",
+      "silnik_pl": "Twierdzenie Silvermana (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Nie-Wieferichy Silvermana ∞",
       "podtytul": "abc(6/5) ⇒ ∞ p: 2^(p−1)≢1 (p²)",
@@ -1894,6 +1950,8 @@
         "LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe",
         "LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego"
       ],
+      "silnik_en": "Diophantine domino (Lean 4)",
+      "silnik_pl": "Domino diofantyczne (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Hurwitz 1/√5, Liouville & Roth",
       "podtytul": "Ostry Hurwitz √5 & φ + Liouville + abc⇒Roth",
@@ -1952,6 +2010,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh"
       ],
+      "silnik_en": "DirichletGRH (Prop)",
+      "silnik_pl": "UogolnionaHRDirichlet (Prop)",
       "autorska_klasa": "",
       "tytul": "Cel otwarty: GRH Dirichleta",
       "podtytul": "Uogólniona HR dla L(s, χ) (Prop)",
@@ -1986,6 +2046,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna"
       ],
+      "silnik_en": "Spectral theorem (Lean 4)",
+      "silnik_pl": "Twierdzenie spektralne (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Spektrum Hilberta–Pólyi",
       "podtytul": "H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½",
@@ -2020,6 +2082,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh"
       ],
+      "silnik_en": "Mathlib.RiemannHypothesis",
+      "silnik_pl": "Mathlib.RiemannHypothesis",
       "autorska_klasa": "",
       "tytul": "Klasyczna RH (Mathlib)",
       "podtytul": "N=1, χ=1 ⇒ RiemannHypothesis",
@@ -2056,6 +2120,8 @@
         "LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja",
         "LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli"
       ],
+      "silnik_en": "Recurrence loop (Lean 4)",
+      "silnik_pl": "Pętla rekurencyjna (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Pętla M^n i problem Skolema",
       "podtytul": "Dominujący |r₁|>|rⱼ| dowolny rząd + granica B",
@@ -2113,6 +2179,8 @@
       "twierdzenia": [
         "LekcjaModulo.SkolemDomino.kryterium_li_okrag_jednostkowy"
       ],
+      "silnik_en": "Möbius unit circle (Lean 4)",
+      "silnik_pl": "Okrąg jednostkowy Möbiusa (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Kryterium Li na okręgu S¹",
       "podtytul": "‖1−1/ρ‖=1 ⇔ Re(ρ)=½",
@@ -2149,6 +2217,8 @@
         "LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa",
         "LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek"
       ],
+      "silnik_en": "Ankeny–Miller–Bach (Lean 4)",
+      "silnik_pl": "Twierdzenie Ankeny–Millera–Bacha (Lean 4)",
       "autorska_klasa": "",
       "tytul": "AKS & Świadek ≥50% + GRH⇒B²",
       "podtytul": "Bezwar. AKS(X+a)^n + ≥50% + GRH⇒2(log n)²",
@@ -2207,6 +2277,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped"
       ],
+      "silnik_en": "layer_a_windings.OperatorAtlas",
+      "silnik_pl": "warstwa_a_obiegi.AtlasDzialan",
       "autorska_klasa": "I",
       "tytul": "Zwarcie S¹ ⟹ Kwant pędu",
       "podtytul": "exp(ikL)=1 ⇔ k·L = 2πn",
@@ -2241,6 +2313,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped"
       ],
+      "silnik_en": "layer_a_windings.OperatorAtlas",
+      "silnik_pl": "warstwa_a_obiegi.AtlasDzialan",
       "autorska_klasa": "I",
       "tytul": "Weyl ⟹ Nieoznaczoność",
       "podtytul": "δ(x₀) norm=1 ⇒ |FFT(χ)| = 1",
@@ -2275,6 +2349,8 @@
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla"
       ],
+      "silnik_en": "layer_c_t3_gpe.hopf_map_s2",
+      "silnik_pl": "warstwa_c_t3_gpe.rzut_hopfa_s2",
       "autorska_klasa": "I",
       "tytul": "Fazy ℂ² ⟹ Stożek 3+1D & U(1)",
       "podtytul": "t²−x²−y²−z²=0, ślepy na u",
@@ -2310,6 +2386,8 @@
         "LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly",
         "LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana"
       ],
+      "silnik_en": "layer_c_t3_gpe.hopf_berry_phase",
+      "silnik_pl": "warstwa_c_t3_gpe.faza_berry_hopfa",
       "autorska_klasa": "I",
       "tytul": "Jedno Lustro χ=1/8 ⟹ Oś Fizyki",
       "podtytul": "Wspólna oś spinu, Bella i Koide",
@@ -2362,6 +2440,8 @@
         "TorusPhysics.CompactionCore.arithmetic_wedge_iff_effective_abc",
         "TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master"
       ],
+      "silnik_en": "TorusPhysics.CompactionCore (Goal_22)",
+      "silnik_pl": "TorusPhysics.CompactionCore (Goal_22)",
       "autorska_klasa": "I",
       "tytul": "Klin kanoniczny Ω(u,v)",
       "podtytul": "Sztywność 2×2, abc ⇔ Klin & SU(2)",
@@ -2468,6 +2548,8 @@
         "LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu",
         "LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi"
       ],
+      "silnik_en": "layer_c_t3_gpe.hopf_berry_phase",
+      "silnik_pl": "warstwa_c_t3_gpe.faza_berry_hopfa",
       "autorska_klasa": "",
       "tytul": "Sfera Hopfa S³→S² & SU(2)",
       "podtytul": "Włókno U(1) i niezmienniczość χ",
@@ -2515,6 +2597,8 @@
         "LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf",
         "LekcjaModulo.AtomyMendelejew.zakaz_pauliego_antysymetria"
       ],
+      "silnik_en": "layer_c_t3_gpe.hopf_map_s2",
+      "silnik_pl": "warstwa_c_t3_gpe.rzut_hopfa_s2",
       "autorska_klasa": "",
       "tytul": "Spin ½ (4π) & Zakaz Pauliego",
       "podtytul": "Podwójny obrót S³ i antysymetria",
@@ -2560,6 +2644,8 @@
         "LekcjaModulo.JednoLustro.lustro_S_punkt_staly",
         "LekcjaModulo.JednoLustro.dodB_cena_eq_HB"
       ],
+      "silnik_en": "Bell / Tsirelson S=2√2",
+      "silnik_pl": "Nierówność Bella / granica 2√2",
       "autorska_klasa": "III",
       "tytul": "Bell 2√2 & Cena HB",
       "podtytul": "Punkt stały S=√(16-S²) i bity",
@@ -2607,6 +2693,8 @@
         "LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada",
         "LekcjaModulo.Czesc4.IV_13_8"
       ],
+      "silnik_en": "layer_c_t3_gpe.PassiveOutflow",
+      "silnik_pl": "warstwa_c_t3_gpe.PasywnyOdplyw",
       "autorska_klasa": "III",
       "tytul": "Pasywny odpływ: I i II zasada",
       "podtytul": "Bilans energii bez strat i zegary",
@@ -2654,6 +2742,8 @@
         "LekcjaModulo.FizykaNoweMosty.cirelson_landau_kwadrat_komutatora",
         "LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe"
       ],
+      "silnik_en": "CHSH Hilbert SOS (Lean 4)",
+      "silnik_pl": "CHSH w przestrzeni Hilberta (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Operatorowy Cirelson ‖S‖≤2√2",
       "podtytul": "Landau S² + SOS 8I−2√2·S w ℂⁿ",
@@ -2699,6 +2789,8 @@
         "LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma",
         "LekcjaModulo.FizykaNoweMosty.zadanie43_su2_monotonicznosc_vs_kontrmodel"
       ],
+      "silnik_en": "Spinor SU(2) wedge (Lean 4)",
+      "silnik_pl": "Klin spinorowy SU(2) (Lean 4)",
       "autorska_klasa": "III",
       "tytul": "Równik SU(2) χ = 1/8",
       "podtytul": "Symplektyczny klin spinorowy (Zad. 43)",
@@ -2745,6 +2837,8 @@
       "twierdzenia": [
         "LekcjaModulo.Stozek.lancuch_ram_predkosci"
       ],
+      "silnik_en": "layer_b_relativistic.CovariantPhaseEngine",
+      "silnik_pl": "warstwa_b_relatywistyczna.KowariantnySilnikFazowy",
       "autorska_klasa": "",
       "tytul": "Stożek & granica prędkości",
       "podtytul": "Składanie pochyleń |u⊕v| < 1",
@@ -2780,6 +2874,8 @@
         "LekcjaModulo.JednoLustro.lorentz_SL2C",
         "LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza"
       ],
+      "silnik_en": "layer_c_t3_gpe.sl2c_fourvector_action",
+      "silnik_pl": "warstwa_c_t3_gpe.sl2c_dzialanie_na_czterowektor",
       "autorska_klasa": "",
       "tytul": "SL(2,ℂ): Niebo = Kubit",
       "podtytul": "Zachowanie t²−x²−y²−z² = det X",
@@ -2827,6 +2923,8 @@
         "LekcjaModulo.Odzysk.Q_schur",
         "LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja"
       ],
+      "silnik_en": "layer_b_relativistic.reduce_to_gpe",
+      "silnik_pl": "warstwa_b_relatywistyczna.redukcja_do_gpe",
       "autorska_klasa": "I",
       "tytul": "Schur (n,1) & Redukcja B→C",
       "podtytul": "Sygnatura czasu i granica GPE",
@@ -2875,6 +2973,8 @@
         "LekcjaModulo.Stozek.wick",
         "LekcjaModulo.Stozek.euklid_najmniejszy"
       ],
+      "silnik_en": "layer_b_relativistic.CovariantPhaseEngine",
+      "silnik_pl": "warstwa_b_relatywistyczna.KowariantnySilnikFazowy",
       "autorska_klasa": "",
       "tytul": "Verlet ±dt, Wick & Unruh",
       "podtytul": "Odwracalność czasu i okres 2π/a",
@@ -2934,6 +3034,8 @@
         "LekcjaModulo.FizykaNoweMosty.twistor_incydencja_zerowa_helikalnosc",
         "LekcjaModulo.FizykaNoweMosty.twistor_incydencja_promien_hopfa"
       ],
+      "silnik_en": "Twistor incidence (Lean 4)",
+      "silnik_pl": "Incydencja twistora (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Twistor Penrose'a & Hopf k",
       "podtytul": "ω=iXπ: helikalność 0 & k₀²=‖k‖²",
@@ -2981,6 +3083,8 @@
         "LekcjaModulo.SilnikFizyczny.kowRoznica_cechowanie",
         "LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza"
       ],
+      "silnik_en": "layer_c_t3_gpe.T3GaugeEM",
+      "silnik_pl": "warstwa_c_t3_gpe.T3CechowanieEM",
       "autorska_klasa": "",
       "tytul": "Połączenie U_{x,μ} & cechowanie",
       "podtytul": "Niezmiennicza energia krawędzi",
@@ -3027,6 +3131,8 @@
       "twierdzenia": [
         "LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d"
       ],
+      "silnik_en": "layer_c_t3_gpe.T3GaugeEM",
+      "silnik_pl": "warstwa_c_t3_gpe.T3CechowanieEM",
       "autorska_klasa": "",
       "tytul": "Kogut–Susskind: Gauss 3D",
       "podtytul": "Dokładne div E − ρ = const",
@@ -3054,7 +3160,7 @@
       "status": "🔬",
       "pas": "P10",
       "tytul_pl": "Noether ±ωA² & Skyrme 3D",
-      "podtytul_pl": "Derrick D-wym. HasDerivAt vs E₂+E₄+E₀",
+      "podtytul_pl": "Derrick D-wym. HasDerivAt i E₂+E₄+E₀",
       "tytul_en": "Noether ± Charge & 3D Skyrme",
       "podtytul_en": "D-dim Derrick HasDerivAt vs E₂+E₄+E₀",
       "silnik": "warstwa_b_relatywistyczna.energia_skalowania_skyrme_3d",
@@ -3063,9 +3169,11 @@
         "LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme",
         "LekcjaModulo.FizykaStaleZjawiska.derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal"
       ],
+      "silnik_en": "layer_b_relativistic.skyrme_3d_scaling_energy",
+      "silnik_pl": "warstwa_b_relatywistyczna.energia_skalowania_skyrme_3d",
       "autorska_klasa": "",
       "tytul": "Noether ±ωA² & Skyrme 3D",
-      "podtytul": "Derrick D-wym. HasDerivAt vs E₂+E₄+E₀",
+      "podtytul": "Derrick D-wym. HasDerivAt i E₂+E₄+E₀",
       "status_code": "physics",
       "szczegoly_twierdzen": [
         {
@@ -3122,6 +3230,8 @@
         "LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288",
         "LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie"
       ],
+      "silnik_en": "layer_b_relativistic.forced_aspect_alpha_chain",
+      "silnik_pl": "warstwa_b_relatywistyczna.lancuch_ksztaltu_wymuszonego_alpha",
       "autorska_klasa": "III",
       "tytul": "j(1/5)→α⁻¹ & Koide 1/8↔2/3",
       "podtytul": "Kształt wymuszony i relacja mas",
@@ -3169,6 +3279,8 @@
         "LekcjaModulo.FizykaNoweMosty.kowRoznicaNieprzemienna_cechowanie",
         "LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy"
       ],
+      "silnik_en": "Lattice U(N)/SU(N) (Lean 4)",
+      "silnik_pl": "Kratowe U(N)/SU(N) (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Pętla Wilsona SU(2)/SU(3)",
       "podtytul": "Nieprzemienny ślad Tr(P) niezm.",
@@ -3216,6 +3328,8 @@
         "LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3",
         "LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat"
       ],
+      "silnik_en": "atoms_mendeleev.fock_map_s3",
+      "silnik_pl": "atomy_mendelejew.rzut_focka_s3",
       "autorska_klasa": "",
       "tytul": "Rzut Focka ℝ³→S³ & n²",
       "podtytul": "Pędy na sferze S³ i harmoniki",
@@ -3263,6 +3377,8 @@
         "LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw",
         "LekcjaModulo.AtomyMendelejew.pojemnosci_pieciu_powlok"
       ],
+      "silnik_en": "atoms_mendeleev.shell_capacity",
+      "silnik_pl": "atomy_mendelejew.pojemnosc_powloki",
       "autorska_klasa": "",
       "tytul": "Pojemności powłok 2n²",
       "podtytul": "2, 8, 18, 32, 50 z Pauliego + S³",
@@ -3310,6 +3426,8 @@
         "LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118",
         "LekcjaModulo.AtomyMendelejew.kolejnosc_podpowlok_madelunga"
       ],
+      "silnik_en": "atoms_mendeleev.periodic_table",
+      "silnik_pl": "atomy_mendelejew.tablica_mendelejewa",
       "autorska_klasa": "",
       "tytul": "Madelung ⟹ Mendelejew 118",
       "podtytul": "[2,8,8,18,18,32,32] & He..Og",
@@ -3353,6 +3471,8 @@
         "LekcjaModulo.EpilogDodatki.E_9",
         "LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny"
       ],
+      "silnik_en": "atoms_mendeleev.verify_s3_orthonormality",
+      "silnik_pl": "atomy_mendelejew.weryfikuj_ortonormalnosc_s3",
       "autorska_klasa": "",
       "tytul": "Skurcz chemii & Hückel 4m+2",
       "podtytul": "Pierścienie aromatyczne z k/-k",
@@ -3401,6 +3521,8 @@
         "LekcjaModulo.FizykaNoweMosty.rungeLenz_zachowany_w_polu_coulomba",
         "LekcjaModulo.FizykaNoweMosty.pauli_so4_widmo_wodoru"
       ],
+      "silnik_en": "Coulomb SO(4) (Lean 4)",
+      "silnik_pl": "Symetria Coulomba SO(4) (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Runge–Lenz SO(4) & −1/(2n²)",
       "podtytul": "dA/dt=0 w Coulombie + widmo Pauliego",
@@ -3448,7 +3570,7 @@
       "id": "przekladnia_zegarow_newton",
       "row": 11,
       "col": 0,
-      "cols": 5,
+      "cols": 6,
       "status": "🔬",
       "pas": "P12",
       "tytul_pl": "Przekładnia e^(-Φ) & Newton",
@@ -3460,6 +3582,8 @@
         "LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza",
         "LekcjaModulo.Czesc4.IV_13_16"
       ],
+      "silnik_en": "layer_b_relativistic.exponential_metric_shadow",
+      "silnik_pl": "warstwa_b_relatywistyczna.metryka_wykladnicza_i_cien",
       "autorska_klasa": "IV",
       "tytul": "Przekładnia e^(-Φ) & Newton",
       "podtytul": "Metryka wykładnicza i β=γ=1",
@@ -3495,7 +3619,7 @@
       "id": "cien_yilmaza_463",
       "row": 11,
       "col": 1,
-      "cols": 5,
+      "cols": 6,
       "status": "🔬",
       "pas": "P12",
       "tytul_pl": "Cień dziury +4,63% (2e>3√3)",
@@ -3506,6 +3630,8 @@
       "twierdzenia": [
         "LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina"
       ],
+      "silnik_en": "layer_b_relativistic.exponential_metric_shadow",
+      "silnik_pl": "warstwa_b_relatywistyczna.metryka_wykladnicza_i_cien",
       "autorska_klasa": "IV",
       "tytul": "Cień dziury +4,63% (2e>3√3)",
       "podtytul": "Falsyfikowalny test EHT Yilmaza",
@@ -3529,7 +3655,7 @@
       "id": "rzeka_painleve_gullstrand",
       "row": 11,
       "col": 2,
-      "cols": 5,
+      "cols": 6,
       "status": "🔬",
       "pas": "P12",
       "tytul_pl": "Rzeka Painlevégo–Gullstranda",
@@ -3540,6 +3666,8 @@
       "twierdzenia": [
         "LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg"
       ],
+      "silnik_en": "layer_b_relativistic.pg_river_cones",
+      "silnik_pl": "warstwa_b_relatywistyczna.stozki_rzeki_painleve_gullstrand",
       "autorska_klasa": "",
       "tytul": "Rzeka Painlevégo–Gullstranda",
       "podtytul": "Przejście horyzontu r = r_s",
@@ -3563,10 +3691,10 @@
       "id": "kosmologia_redshift",
       "row": 11,
       "col": 3,
-      "cols": 5,
+      "cols": 6,
       "status": "🔬",
       "pas": "P12",
-      "tytul_pl": "Redshift e^(ΔΦ) & Epilog",
+      "tytul_pl": "Przesunięcie e^(ΔΦ) i Epilog",
       "podtytul_pl": "Składanie 1+z i zamknięcie całości",
       "tytul_en": "Redshift e^(ΔΦ) & Epilogue",
       "podtytul_en": "Multiplicative 1+z composition",
@@ -3575,8 +3703,10 @@
         "LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift",
         "LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie"
       ],
+      "silnik_en": "layer_b_relativistic.cosmological_redshift",
+      "silnik_pl": "warstwa_b_relatywistyczna.redshift_kosmologiczny",
       "autorska_klasa": "",
-      "tytul": "Redshift e^(ΔΦ) & Epilog",
+      "tytul": "Przesunięcie e^(ΔΦ) i Epilog",
       "podtytul": "Składanie 1+z i zamknięcie całości",
       "status_code": "physics",
       "szczegoly_twierdzen": [
@@ -3610,7 +3740,7 @@
       "id": "ppn_sfera_fotonowa",
       "row": 11,
       "col": 4,
-      "cols": 5,
+      "cols": 6,
       "status": "🔬",
       "pas": "P12",
       "tytul_pl": "PPN γ=β=1 & Sfera Fotonowa",
@@ -3625,6 +3755,8 @@
         "LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa",
         "LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463"
       ],
+      "silnik_en": "PPN & EHT bracket (Lean 4)",
+      "silnik_pl": "Przedział PPN i cienia EHT (Lean 4)",
       "autorska_klasa": "IV",
       "tytul": "PPN γ=β=1 & Sfera Fotonowa",
       "podtytul": "∃! PPN α=β=γ=1 + brak horyzontu + 4,62–4,64%",
@@ -3693,6 +3825,133 @@
       ]
     },
     {
+      "id": "kwantowa_grawitacja_detektor",
+      "row": 11,
+      "col": 5,
+      "cols": 6,
+      "status": "🔬",
+      "pas": "P12",
+      "tytul_pl": "Kwantowa grawitacja i detektor TT",
+      "podtytul_pl": "Próżnia 0 i 4κ², splątanie BMV i granica r→0⁺",
+      "tytul_en": "Quantum Gravity & TT Detector",
+      "podtytul_en": "0 vs 4κ² vacuum, BMV clock & r→0⁺ tidal limit",
+      "silnik": "TorusPhysics.QuantumGravity (Lean 4)",
+      "twierdzenia": [
+        "TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights",
+        "TorusPhysics.QuantumGravity.TensorMode.ordering_detectable",
+        "TorusPhysics.QuantumGravity.supported_masses_entangle",
+        "TorusPhysics.QuantumGravity.mediator_entangles_plusPlus",
+        "TorusPhysics.QuantumGravity.TidalCurvature.exponential_tidal",
+        "TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot",
+        "TorusPhysics.QuantumGravity.equal_area_clock_gap",
+        "TorusPhysics.QuantumGravity.Radiation.same_full_radiation"
+      ],
+      "silnik_en": "TorusPhysics.QuantumGravity (Lean 4)",
+      "silnik_pl": "TorusPhysics.QuantumGravity (Lean 4)",
+      "autorska_klasa": "IV",
+      "tytul": "Kwantowa grawitacja i detektor TT",
+      "podtytul": "Próżnia 0 i 4κ², splątanie BMV i granica r→0⁺",
+      "status_code": "physics",
+      "szczegoly_twierdzen": [
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights",
+          "modul": "TorusPhysics.QuantumGravity.TidalDetector",
+          "plik": "lean4/TorusPhysics/QuantumGravity/TidalDetector.lean",
+          "linia": 41,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (s ω : ℝ),\n  0 < ω →\n    have τ := Real.pi / (2 * ω);\n    have κ := TorusPhysics.QuantumGravity.TensorMode.tidalScale s ω;\n    have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s ω t u);\n    TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω) τ Complex.I = 0 ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω) τ (-Complex.I) = 4 * κ ^ 2 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 2 * κ ^ 2 ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 2 * κ ^ 2"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.TensorMode.ordering_detectable",
+          "modul": "TorusPhysics.QuantumGravity.TensorMode",
+          "plik": "lean4/TorusPhysics/QuantumGravity/TensorMode.lean",
+          "linia": 284,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (s ω : ℝ),\n  0 < s →\n    0 < ω →\n      TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω (Real.pi / (2 * ω)) 0 ≠\n        TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω 0 (Real.pi / (2 * ω))"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.supported_masses_entangle",
+          "modul": "TorusPhysics.QuantumGravity.SupportedMasses",
+          "plik": "lean4/TorusPhysics/QuantumGravity/SupportedMasses.lean",
+          "linia": 32,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (G m₁ m₂ c ℏ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have s := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Φ := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  (∀ (i j : TorusPhysics.QuantumGravity.Arm), |Φ i j| ≤ 1) →\n    TorusPhysics.QuantumGravity.budget s Φ < newton →\n      newton + TorusPhysics.QuantumGravity.budget s Φ < 2 * Real.pi →\n        ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n          have θ := fun i j => TorusPhysics.QuantumGravity.clockGate s Φ i j + l i + q j;\n          ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n            |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget s Φ ∧\n              ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ)"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.mediator_entangles_plusPlus",
+          "modul": "TorusPhysics.QuantumGravity.QuantumMediator",
+          "plik": "lean4/TorusPhysics/QuantumGravity/QuantumMediator.lean",
+          "linia": 72,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (v : TorusPhysics.QuantumGravity.MediatorKet),\n  TorusPhysics.QuantumGravity.mediatorEvolution (TorusPhysics.QuantumGravity.massMediatorProduct (fun x x_1 => 1 / 2) v) =\n      TorusPhysics.QuantumGravity.massMediatorProduct (TorusPhysics.QuantumGravity.czOnMasses fun x x_1 => 1 / 2) v ∧\n    ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.czOnMasses fun x x_1 => 1 / 2)"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.TidalCurvature.exponential_tidal",
+          "modul": "TorusPhysics.QuantumGravity.TidalCurvature",
+          "plik": "lean4/TorusPhysics/QuantumGravity/TidalCurvature.lean",
+          "linia": 209,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {r : ℝ} (M E θ : ℝ),\n  0 < r →\n    TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.radialA M) (TorusPhysics.QuantumGravity.arealRadius M) E r θ =\n      -(M ^ 2 * E ^ 2 / r ^ 4)"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot",
+          "modul": "TorusPhysics.QuantumGravity.TidalCurvature",
+          "plik": "lean4/TorusPhysics/QuantumGravity/TidalCurvature.lean",
+          "linia": 242,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {r₀ M E : ℝ} (θ : ℝ),\n  0 < r₀ →\n    M ≠ 0 →\n      0 < E →\n        Filter.Tendsto\n          (fun s =>\n            TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.radialA M) (TorusPhysics.QuantumGravity.arealRadius M) E\n              (TorusPhysics.QuantumGravity.radialLine r₀ E s) θ)\n          (nhdsWithin (r₀ / E) (Set.Iio (r₀ / E))) Filter.atBot"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.equal_area_clock_gap",
+          "modul": "TorusPhysics.QuantumGravity.ArealClockComparison",
+          "plik": "lean4/TorusPhysics/QuantumGravity/ArealClockComparison.lean",
+          "linia": 11,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (M r : ℝ),\n  0 < M →\n    0 < r →\n      have u := M / r;\n      have lapse := LekcjaModulo.SilnikFizyczny.tempoZegara u;\n      1 - 2 * M / TorusPhysics.QuantumGravity.arealRadius M r - lapse ^ 2 = 2 * lapse * (Real.sinh u - u) ∧\n        lapse < √(1 - 2 * M / TorusPhysics.QuantumGravity.arealRadius M r)"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.Radiation.same_full_radiation",
+          "modul": "TorusPhysics.QuantumGravity.RadiationInformation",
+          "plik": "lean4/TorusPhysics/QuantumGravity/RadiationInformation.lean",
+          "linia": 98,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "TorusPhysics.QuantumGravity.Radiation.traceInterior\n      (TorusPhysics.QuantumGravity.Radiation.outer (TorusPhysics.QuantumGravity.Radiation.encode TorusPhysics.QuantumGravity.Radiation.plus)) =\n    TorusPhysics.QuantumGravity.Radiation.mixed ∧\n  TorusPhysics.QuantumGravity.Radiation.traceInterior\n      (TorusPhysics.QuantumGravity.Radiation.outer (TorusPhysics.QuantumGravity.Radiation.encode TorusPhysics.QuantumGravity.Radiation.minus)) =\n    TorusPhysics.QuantumGravity.Radiation.mixed"
+        }
+      ]
+    },
+    {
       "id": "domino_tijdeman_lagarias_baker",
       "row": 12,
       "col": 0,
@@ -3712,6 +3971,8 @@
         "LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh",
         "LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad"
       ],
+      "silnik_en": "Domino II & Divisor Arithmetic (Lean 4)",
+      "silnik_pl": "Domino II i arytmetyka dzielników (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Tijdeman, Lagarias & Baker",
       "podtytul": "abc⇒Catalan, bezwar. Lagarias p^k & n=12, Baker",
@@ -3808,6 +4069,8 @@
         "LekcjaModulo.MilenijneMosty.yang_mills_id_unitarna_i_zerowa_akcja",
         "LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa"
       ],
+      "silnik_en": "Wilson area-law bound (Lean 4)",
+      "silnik_pl": "Prawo pola pętli Wilsona (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Korytarz Yang–Mills U(N)",
       "podtytul": "Próżnia S_W≥0 & prawo pola ⇒ Δm≥σR",
@@ -3869,6 +4132,8 @@
         "LekcjaModulo.MilenijneMosty.bsd_kalibracja_n6_trojkat_3_4_5",
         "LekcjaModulo.MilenijneMosty.bsd_czynnik_eulera_hasse_dodatni"
       ],
+      "silnik_en": "BSD congruent bijection (Lean 4)",
+      "silnik_pl": "Bijekcja krzywych przystających BSD (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Korytarz BSD E_n: y²=x³−n²x",
       "podtytul": "Rząd-0 n=1,2 nieprzyst. + bijekcja (3,4,5)",
@@ -3932,7 +4197,7 @@
       "status": "✅",
       "pas": "P13",
       "tytul_pl": "Korytarz Naviera–Stokesa 𝕋³",
-      "podtytul_pl": "Luka ‖k‖²≥1, wiry 2D=0 vs 3D & BKM",
+      "podtytul_pl": "Luka ‖k‖²≥1, wiry 2D=0 kontra 3D i BKM",
       "tytul_en": "Navier–Stokes 𝕋³ Corridor",
       "podtytul_en": "Poincaré gap, 2D=0 vs 3D stretch & BKM",
       "silnik": "𝕋³ enstrophy & BKM (Lean 4)",
@@ -3940,9 +4205,11 @@
         "LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja",
         "LekcjaModulo.MilenijneMosty.navier_stokes_rozciaganie_wirow_2d_zero_vs_3d_produkcja"
       ],
+      "silnik_en": "𝕋³ enstrophy & BKM (Lean 4)",
+      "silnik_pl": "Enstrofia 𝕋³ i kryterium BKM (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Korytarz Naviera–Stokesa 𝕋³",
-      "podtytul": "Luka ‖k‖²≥1, wiry 2D=0 vs 3D & BKM",
+      "podtytul": "Luka ‖k‖²≥1, wiry 2D=0 kontra 3D i BKM",
       "status_code": "proved",
       "szczegoly_twierdzen": [
         {
@@ -3987,6 +4254,8 @@
         "LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda",
         "LekcjaModulo.MilenijneMosty.hodge_cm_automorfizm_i_rozklad_1_1"
       ],
+      "silnik_en": "Heegaard S³ & CM Z[i] (Lean 4)",
+      "silnik_pl": "Rozkład Heegaarda S³ i CM Z[i] (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Korytarze Poincaré S³ & Hodge",
       "podtytul": "Heegaard S³=V₁∪V₂ (χ=⅛) & CM (1,1)",
@@ -4041,6 +4310,8 @@
         "LekcjaModulo.KorytarzPvsNP.grenet_perm3_jako_wyznacznik_7x7",
         "LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw"
       ],
+      "silnik_en": "Pólya det/perm & CRT 2^k bisection (Lean 4)",
+      "silnik_pl": "Bariera Pólyi det/perm i bisekcja 2^k CRT (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Korytarz P vs NP (CRT x²≡a)",
       "podtytul": "Pólya 2×2/3×3, hipersześcian 2^k & bisekcja B",
@@ -4174,6 +4445,8 @@
         "LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje",
         "LekcjaModulo.FizykaStaleZjawiska.koide_okno_dodatnosci_i_kontrmodel_czterech_mas"
       ],
+      "silnik_en": "gravity_coupling / koide (Lean+Py)",
+      "silnik_pl": "test_stala_grawitacji / Koide (Lean+Py)",
       "autorska_klasa": "III",
       "tytul": "Kula 3/5, Weinberg 3/8 & N=3",
       "podtytul": "Energia 3/5, N_c=3⇔3/8, Koide N=3",
@@ -4247,6 +4520,8 @@
         "LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona",
         "LekcjaModulo.FizykaStaleZjawiska.twierdzenie_optyczne_macierzy_s"
       ],
+      "silnik_en": "Quantum theorems on ℂⁿ (Lean 4)",
+      "silnik_pl": "Twierdzenia kwantowe nad ℂⁿ (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Zakaz klonowania & Robertson",
       "podtytul": "Wootters–Zurek, ΔAΔB & tw. optyczne",
@@ -4320,6 +4595,8 @@
         "LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa",
         "LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc"
       ],
+      "silnik_en": "Spinor & 4×4 Dirac algebra (Lean 4)",
+      "silnik_pl": "Algebra spinorów i Diraca 4×4 (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Kramers T²=−I & Dirac g=2",
       "podtytul": "Degeneracja T²=−I, g=2 & H_D²=p²+m²",
@@ -4392,6 +4669,8 @@
         "LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne",
         "LekcjaModulo.FizykaStaleZjawiska.dirac_monopol_cooper_hall_kwantyzacja"
       ],
+      "silnik_en": "Higgs & topological quanta (Lean 4)",
+      "silnik_pl": "Higgs i kwanty topologiczne (Lean 4)",
       "autorska_klasa": "",
       "tytul": "Higgs SU(2), Cooper & Dirac",
       "podtytul": "Masa 2κv², h/(2e), 2qg/ħ∈ℤ & e²/h",
@@ -4451,6 +4730,8 @@
         "LekcjaModulo.FizykaStaleZjawiska.hurwitz_kompozycja_i_dzielniki_zera_16d",
         "LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie"
       ],
+      "silnik_en": "Cayley–Dickson 16D & SU(3) (Lean+Py)",
+      "silnik_pl": "Cayley–Dickson 16D i SU(3) (Lean+Py)",
       "autorska_klasa": "",
       "tytul": "Hurwitz 1/2/4/8D & SU(3) 4/3",
       "podtytul": "Dzielniki zera 16D & Gell-Mann C_F=4/3",
@@ -4498,6 +4779,8 @@
         "LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2",
         "LekcjaModulo.FizykaStaleZjawiska.fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt"
       ],
+      "silnik_en": "Clock-metric observables (Lean+Py)",
+      "silnik_pl": "Obserwable metryki zegarowej (Lean+Py)",
       "autorska_klasa": "IV",
       "tytul": "Gardziel b=2R, 16/15 & 2 mody TT",
       "podtytul": "4GM/(c²b), 16/15 Shapiro & d=3⇔2 TT",
@@ -4639,7 +4922,7 @@
       "etykieta_en": "Area decay",
       "twierdzenie": "LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera",
       "opis_pl": "Warunek m·ρ² < 1 gwarantuje nieskończone zagnieżdżenie kolejnych pięter w skończonej objętości ℝ³.",
-      "opis_en": "Condition m·ρ² < 1 guarantees infinite euklidean nesting of sub-tubes inside finite 3D volume.",
+      "opis_en": "Condition m·ρ² < 1 guarantees infinite Euclidean nesting of sub-tubes inside finite 3D volume.",
       "relacja": "dedukcja",
       "autorska_klasa": "",
       "etykieta": "Kurczenie m·ρ²<1",
@@ -6649,17 +6932,17 @@
       "etykieta_pl": "1+z = e^(ΔΦ)",
       "etykieta_en": "Redshift exp(ΔΦ)",
       "twierdzenie": "LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift",
-      "opis_pl": "Dryf zegarowy Φ(t) daje dokładnie multiplikatywny redshift kosmologiczny przy zachowaniu kształtu atomu.",
+      "opis_pl": "Dryf zegarowy Φ(t) daje dokładnie multiplikatywne przesunięcie ku czerwieni przy zachowaniu kształtu atomu.",
       "opis_en": "Uniform clock drift Φ(t) yields exact multiplicative redshift composition across cosmological epochs.",
       "relacja": "model_fizyczny",
       "autorska_klasa": "",
       "etykieta": "1+z = e^(ΔΦ)",
-      "opis": "Dryf zegarowy Φ(t) daje dokładnie multiplikatywny redshift kosmologiczny przy zachowaniu kształtu atomu.",
+      "opis": "Dryf zegarowy Φ(t) daje dokładnie multiplikatywne przesunięcie ku czerwieni przy zachowaniu kształtu atomu.",
       "docstring": "**Most V → VIII (Grawitacja, czarne dziury i kosmologia):** odwracalny krok Verleta, przekładnia zegarów `exp(-Φ)`, cień Yilmaza większy niż Einsteina (`2e > 3√3`), stożki rzeki Painlevégo–Gullstranda oraz składanie redshiftu `1 + z`.",
       "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Verified step-by-step by Lean 4 tactics (`calc`, `ring`, `linarith`, `field_simp`, lattice/measure/algebraic invariants) directly from first principles. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Zweryfikowane krok po kroku taktykami Lean 4 (`calc`, `ring`, `linarith`, `field_simp`, niezmienniki algebraiczno-geometryczne) od samych podstaw. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
       "z_tytul": "Rzeka Painlevégo–Gullstranda",
-      "do_tytul": "Redshift e^(ΔΦ) & Epilog",
+      "do_tytul": "Przesunięcie e^(ΔΦ) i Epilog",
       "z_tytul_en": "Painlevé–Gullstrand River",
       "do_tytul_en": "Redshift e^(ΔΦ) & Epilogue",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
@@ -6712,14 +6995,14 @@
       "z": "wieza_crt",
       "do": "skolem_sl2z_bezwar",
       "typ": "bezwarunkowe",
-      "etykieta_pl": "Skolem 1-pass O(B)",
+      "etykieta_pl": "Skolem 1-przebieg O(B)",
       "etykieta_en": "Single-pass Skolem",
       "twierdzenie": "LekcjaModulo.SkolemDomino.czyZeroSkolemJednoPrzejscie_iff",
       "opis_pl": "Jednoprzebiegowy skaner ogonowy czyZeroSkolemJednoPrzejscie w czasie O(B) przejść stanu (ze wzrostem współrzędnych ograniczonym przez (1+|a|+|b|)^n max(|u₀|,|u₁|)) rozstrzyga zero dla każdej rekurencji unimodularnej b ∈ {1,−1} (GL(2,ℤ), det = ∓1).",
       "opis_en": "Single-pass tail-recursive scanner czyZeroSkolemJednoPrzejscie resolves zero-hitting in O(B) pair transitions (with coordinate magnitude bound (1+|a|+|b|)^n max(|u₀|,|u₁|)) for every unimodular b ∈ {1,-1} recurrence.",
       "relacja": "dedukcja",
       "autorska_klasa": "",
-      "etykieta": "Skolem 1-pass O(B)",
+      "etykieta": "Skolem 1-przebieg O(B)",
       "opis": "Jednoprzebiegowy skaner ogonowy czyZeroSkolemJednoPrzejscie w czasie O(B) przejść stanu (ze wzrostem współrzędnych ograniczonym przez (1+|a|+|b|)^n max(|u₀|,|u₁|)) rozstrzyga zero dla każdej rekurencji unimodularnej b ∈ {1,−1} (GL(2,ℤ), det = ∓1).",
       "docstring": "Pełna poprawność jednoprzebiegowej procedury decyzyjnej Skolema dla dowolnej rekurencji unimodularnej rzędu 2 (`b = ±1`, tzn. `det ∈ {±1}` w `GL(2, ℤ)`).",
       "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Combines explicit modular factorizations (`ZMod`), Lagrange subgroup index bounds, Liouville/Frey–Hellegouarch inequalities, or `O(B)` single-pass computable loop scanners (`SL(2,ℤ)` / `b = ±1`). Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
@@ -7110,12 +7393,12 @@
       "etykieta_pl": "SOS: |⟨S⟩|≤2√2‖ψ‖²",
       "etykieta_en": "SOS: |⟨S⟩|≤2√2‖ψ‖²",
       "twierdzenie": "LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe",
-      "opis_pl": "Rozkład hermitowski Sum-of-Squares X₁² + X₂² = 8I − 2√2·S na ℂⁿ dowodzi |⟨ψ,Sψ⟩| ≤ 2√2‖ψ‖² dla każdego wymiaru n i stanu ψ.",
+      "opis_pl": "Rozkład hermitowski sumy kwadratów (SOS) X₁² + X₂² = 8I − 2√2·S na ℂⁿ dowodzi |⟨ψ,Sψ⟩| ≤ 2√2‖ψ‖² dla każdego wymiaru n i stanu ψ.",
       "opis_en": "Finite-dimensional Hermitian SOS X₁² + X₂² = 8I − 2√2 S proves operator Tsirelson bound and exact saturation conditions.",
       "relacja": "model_fizyczny",
       "autorska_klasa": "",
       "etykieta": "SOS: |⟨S⟩|≤2√2‖ψ‖²",
-      "opis": "Rozkład hermitowski Sum-of-Squares X₁² + X₂² = 8I − 2√2·S na ℂⁿ dowodzi |⟨ψ,Sψ⟩| ≤ 2√2‖ψ‖² dla każdego wymiaru n i stanu ψ.",
+      "opis": "Rozkład hermitowski sumy kwadratów (SOS) X₁² + X₂² = 8I − 2√2·S na ℂⁿ dowodzi |⟨ψ,Sψ⟩| ≤ 2√2‖ψ‖² dla każdego wymiaru n i stanu ψ.",
       "docstring": "**Pełne operatorowe Twierdzenie Cirelsona (`‖S‖ ≤ 2√2`):** w dowolnej skończenie wymiarowej przestrzeni Hilberta `ℂⁿ` i dla dowolnych czterech obserwabli hermitowskich `Aᵢ² = Bⱼ² = I` o przemiennych pomiarach `[Aᵢ, Bⱼ] = 0`: 1. Dokładna tożsamość Sum-of-Squares: `X₁² + X₂² = 8I − 2√2 · S` i `Y₁² + Y₂² = 8I + 2√2 · S`. 2. Uniwersalne ograniczenie wartości oczekiwanej dla dowolnego stanu `ψ`: `|⟨ψ, S ψ⟩.re| ≤ 2√2 · ‖ψ‖²` oraz `(⟨ψ, S ψ⟩).im = 0`. 3. Osiągnięcie sufitu `+2√2` zachodzi wtedy i tylko wtedy, gdy `X₁ ψ = 0 ∧ X₂ ψ = 0`.",
       "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Combines noncommutative Hilbert operator SOS identities, `SU(2)/SU(N)` matrix trace cyclicity, 3D Coulomb Poisson brackets, Taylor remainder bounds (`Real.exp_bound`), and complex twistor algebra. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Łączy nieprzemienne tożsamości SOS w przestrzeni Hilberta, cykliczność śladu `SU(2)/SU(N)`, nawiasy Coulomba `SO(4)`, reszty Taylora `exp` i algebrę twistorów. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
@@ -7242,12 +7525,12 @@
       "etykieta_pl": "Pętla SU(N): Tr P' = Tr P",
       "etykieta_en": "Trace Tr P invariant",
       "twierdzenie": "LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy",
-      "opis_pl": "Nieprzemienne linki U(N)/SU(2)/SU(3) sprzężone przez Gₓ obracają plakietkę P'=Gₓ P Gₓ† i zachowują dokładnie jej ślad Tr P.",
+      "opis_pl": "Nieprzemienne ogniwa U(N)/SU(2)/SU(3) sprzężone przez Gₓ obracają plakietkę P'=Gₓ P Gₓ† i zachowują dokładnie jej ślad Tr P.",
       "opis_en": "Non-abelian U(N)/SU(2)/SU(3) lattice links conjugate closed Wilson plaquettes to GₓPGₓ† with exact Tr P gauge invariance.",
       "relacja": "model_fizyczny",
       "autorska_klasa": "",
       "etykieta": "Pętla SU(N): Tr P' = Tr P",
-      "opis": "Nieprzemienne linki U(N)/SU(2)/SU(3) sprzężone przez Gₓ obracają plakietkę P'=Gₓ P Gₓ† i zachowują dokładnie jej ślad Tr P.",
+      "opis": "Nieprzemienne ogniwa U(N)/SU(2)/SU(3) sprzężone przez Gₓ obracają plakietkę P'=Gₓ P Gₓ† i zachowują dokładnie jej ślad Tr P.",
       "docstring": "**Niezmienniczość nieprzemiennej płytki Wilsona (`SU(2)` i `SU(3)` na kracie):** pętla płytki transformuje się kowariantnie `W'_□ = G_x W_□ G_x†`, a jej ślad `Tr(W_□)` (działanie Yanga–Millsa–Wilsona na sieci) jest ściśle niezmienniczy względem lokalnych macierzy `U(n)`.",
       "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Combines noncommutative Hilbert operator SOS identities, `SU(2)/SU(N)` matrix trace cyclicity, 3D Coulomb Poisson brackets, Taylor remainder bounds (`Real.exp_bound`), and complex twistor algebra. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Łączy nieprzemienne tożsamości SOS w przestrzeni Hilberta, cykliczność śladu `SU(2)/SU(N)`, nawiasy Coulomba `SO(4)`, reszty Taylora `exp` i algebrę twistorów. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
@@ -7569,14 +7852,14 @@
       "z": "atlas_splot_fourier",
       "do": "korytarz_navier_stokes",
       "typ": "bezwarunkowe",
-      "etykieta_pl": "𝕋³: ‖k‖²≥1 & 2D=0 vs 3D",
+      "etykieta_pl": "𝕋³: ‖k‖²≥1 i 2D=0 kontra 3D",
       "etykieta_en": "𝕋³ gap & 2D=0 vs 3D",
       "twierdzenie": "LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja",
       "opis_pl": "Korytarz Naviera–Stokesa: przerwa widmowa ‖k‖²≥1 na ℤ³\\{0} wymusza dyssypację enstrofii na 𝕋³, rozciąganie wirów znika tożsamościowo w 2D, w 3D rośnie dodatnio, a kryterium BKM domyka gładkość.",
       "opis_en": "Navier–Stokes corridor: spectral Poincaré gap ‖k‖²≥1 forces viscous dissipation on 𝕋³, 2D vortex stretching vanishes while 3D stretching produces enstrophy, and BKM bounds smoothness.",
       "relacja": "dedukcja",
       "autorska_klasa": "",
-      "etykieta": "𝕋³: ‖k‖²≥1 & 2D=0 vs 3D",
+      "etykieta": "𝕋³: ‖k‖²≥1 i 2D=0 kontra 3D",
       "opis": "Korytarz Naviera–Stokesa: przerwa widmowa ‖k‖²≥1 na ℤ³\\{0} wymusza dyssypację enstrofii na 𝕋³, rozciąganie wirów znika tożsamościowo w 2D, w 3D rośnie dodatnio, a kryterium BKM domyka gładkość.",
       "docstring": "**Korytarz Naviera–Stokesa (część 1 — Luka spektralna Poincarégo na torusie `𝕋³`):** każdy niezerowy mod Fouriera `k ≠ (0, 0, 0)` na kracie odwrotnej `ℤ³` ma `‖k‖² ≥ 1`, skąd enstrofia dominuje energię kinetyczną, a lepkość wymusza co najmniej wykładniczą dyssypację `−ν E`.",
       "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Formalizes non-vacuous Millennium Problem corridors (Wilson area law, congruent-number `E_n` bijection, `𝕋³` enstrophy & BKM, Heegaard `S³`, `ℤ[i]` CM `(1,1)`, CRT quadratic factoring, and Lagarias/Tijdeman/Baker bridges) with Safeguard A/B clean types. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
@@ -7767,14 +8050,14 @@
       "z": "most_mf_nieoznaczonosc",
       "do": "no_cloning_robertson_optyczne",
       "typ": "bezwarunkowe",
-      "etykieta_pl": "No-Clone, ΔAΔB & 2ImT=T†T",
+      "etykieta_pl": "Zakaz klonowania, ΔAΔB i 2ImT=T†T",
       "etykieta_en": "No-Clone, ΔAΔB & Opt. Thm",
       "twierdzenie": "LekcjaModulo.FizykaStaleZjawiska.pakiet_no_cloning_robertson_optyczne",
       "opis_pl": "Pakiet koniunkcyjny w Lean 4 spinający unitarny zakaz klonowania Woottersa–Zurka, nierówność Schrödingera–Robertsona oraz twierdzenie optyczne S†S = I ⇒ 2 Im(T) = T†T na ℂⁿ.",
       "opis_en": "Unified Lean 4 conjunction proving unitary no-cloning, Schrödinger–Robertson–Heisenberg uncertainty, and S-matrix optical theorem 2 Im T = T†T on ℂⁿ.",
       "relacja": "model_fizyczny",
       "autorska_klasa": "",
-      "etykieta": "No-Clone, ΔAΔB & 2ImT=T†T",
+      "etykieta": "Zakaz klonowania, ΔAΔB i 2ImT=T†T",
       "opis": "Pakiet koniunkcyjny w Lean 4 spinający unitarny zakaz klonowania Woottersa–Zurka, nierówność Schrödingera–Robertsona oraz twierdzenie optyczne S†S = I ⇒ 2 Im(T) = T†T na ℂⁿ.",
       "docstring": "**Pakiet krawędzi `E99`:** zakaz klonowania Woottersa–Zurka, zasada nieoznaczoności Schrödingera–Robertsona oraz twierdzenie optyczne `2 Im T = T† T` w jednym typie Lean 4.",
       "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Proves canonical structural physics theorems directly on `Fin n → ℂ` and `MacierzC n` (anomaly cancellation `3/8 ⇔ N_c=3`, Koide `N=3` exclusivity, Wootters–Zurek no-cloning, Robertson ΔAΔB, Optical Theorem, Kramers `T²=-I`, Pauli `g=2`, Dirac `H_D²`, `SU(2)` Higgs, Cooper `h/2e`, Dirac monopole, 16D sedenion zero divisors, Gell-Mann `C_F=4/3`, and 2nd-order `16/15` PPN / `d=3` GW modes). Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
@@ -7866,14 +8149,14 @@
       "z": "wilson_plaquette_sun",
       "do": "hurwitz_16d_su3_casimir",
       "typ": "bezwarunkowe",
-      "etykieta_pl": "Hurwitz 1..8D vs 16D & C_F=4/3",
+      "etykieta_pl": "Hurwitz 1..8D kontra 16D i C_F=4/3",
       "etykieta_en": "Hurwitz 1..8D vs 16D & C_F=4/3",
       "twierdzenie": "LekcjaModulo.FizykaStaleZjawiska.pakiet_hurwitz_16d_i_su3_casimir",
       "opis_pl": "Pakiet koniunkcyjny w Lean 4 łączący kompozycyjność algebr Cayleya–Dicksona w 1, 2, 4, 8D kontra dzielniki zera w 16D ze śladami 8 macierzy Gell-Manna SU(3) i Casimirem C_F = 4/3 (3/(4/3) = 9/4).",
       "opis_en": "Unified Lean 4 conjunction pairing Hurwitz 1/2/4/8D norm composition vs 16D zero divisors with SU(3) Gell-Mann traces and Casimir C_F = 4/3 (9/4 ratio).",
       "relacja": "model_fizyczny",
       "autorska_klasa": "",
-      "etykieta": "Hurwitz 1..8D vs 16D & C_F=4/3",
+      "etykieta": "Hurwitz 1..8D kontra 16D i C_F=4/3",
       "opis": "Pakiet koniunkcyjny w Lean 4 łączący kompozycyjność algebr Cayleya–Dicksona w 1, 2, 4, 8D kontra dzielniki zera w 16D ze śladami 8 macierzy Gell-Manna SU(3) i Casimirem C_F = 4/3 (3/(4/3) = 9/4).",
       "docstring": "**Pakiet krawędzi `E102`:** twierdzenie Hurwitza `1, 2, 4, 8D` kontra jawne dzielniki zera w sedenionach `16D` oraz ślady macierzy Gell-Manna z liczbą Casimira `C_F = 4/3` dla `SU(3)`.",
       "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Proves canonical structural physics theorems directly on `Fin n → ℂ` and `MacierzC n` (anomaly cancellation `3/8 ⇔ N_c=3`, Koide `N=3` exclusivity, Wootters–Zurek no-cloning, Robertson ΔAΔB, Optical Theorem, Kramers `T²=-I`, Pauli `g=2`, Dirac `H_D²`, `SU(2)` Higgs, Cooper `h/2e`, Dirac monopole, 16D sedenion zero divisors, Gell-Mann `C_F=4/3`, and 2nd-order `16/15` PPN / `d=3` GW modes). Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
@@ -8559,14 +8842,14 @@
       "z": "mason_stothers",
       "do": "domino_grh_swiadek",
       "typ": "bezwarunkowe",
-      "etykieta_pl": "AKS wielomianowe: (X+a)^n ≡ X^n+a ⇔ Prime",
+      "etykieta_pl": "AKS wielomianowe: (X+a)^n ≡ X^n+a ⇔ pierwsza",
       "etykieta_en": "AKS Polynomial Primality Criterion",
       "twierdzenie": "LekcjaModulo.SkolemDomino.aks_wielomianowe_kryterium_pierwszosci",
       "opis_pl": "Pełna bezwarunkowa równoważność wielomianowa w (ℤ/nℤ)[X]: dla n ≥ 2 i gcd(a,n)=1 zachodzi (X+a)^n = X^n+a dokładnie wtedy, gdy n jest liczbą pierwszą (matryca pierwszości przed projekcją modulo X^r−1).",
       "opis_en": "Unconditional polynomial equivalence in (ℤ/nℤ)[X]: (X+a)^n = X^n+a holds iff n is prime (2 ≤ n, Nat.Coprime a n).",
       "relacja": "dedukcja",
       "autorska_klasa": "",
-      "etykieta": "AKS wielomianowe: (X+a)^n ≡ X^n+a ⇔ Prime",
+      "etykieta": "AKS wielomianowe: (X+a)^n ≡ X^n+a ⇔ pierwsza",
       "opis": "Pełna bezwarunkowa równoważność wielomianowa w (ℤ/nℤ)[X]: dla n ≥ 2 i gcd(a,n)=1 zachodzi (X+a)^n = X^n+a dokładnie wtedy, gdy n jest liczbą pierwszą (matryca pierwszości przed projekcją modulo X^r−1).",
       "docstring": "**Bezwarunkowe wielomianowe kryterium pierwszości AKS w `(ZMod n)[X]`:** dla `n ≥ 2` i `gcd(a, n) = 1` zachodzi dokładna równoważność `(X + a)ⁿ = Xⁿ + a ↔ n.Prime` (w pierścieniu wielomianów nie ma liczb Carmichaela).",
       "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Combines explicit modular factorizations (`ZMod`), Lagrange subgroup index bounds, Liouville/Frey–Hellegouarch inequalities, or `O(B)` single-pass computable loop scanners (`SL(2,ℤ)` / `b = ±1`). Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
@@ -8691,15 +8974,15 @@
       "z": "klin_kompaktyzacja_dwukierunkowa",
       "do": "korytarz_p_vs_np",
       "typ": "bezwarunkowe",
-      "etykieta_pl": "Pólya (1913): 2×2 perm=det vs 3×3 bariera",
+      "etykieta_pl": "Pólya (1913): 2×2 perm=det kontra 3×3",
       "etykieta_en": "Pólya (1913): 2×2 perm=det vs 3×3 No-Go",
       "twierdzenie": "LekcjaModulo.KorytarzPvsNP.polya_klin_2x2_vs_przeszkoda_3x3",
-      "opis_pl": "Dla pojedynczego klina 2×2 jedno odwrócenie znaku zamienia permanent w wyznacznik (perm A = det(ε⊙A)), lecz od progu 3 sprzężonych obiegów (3×3) żaden układ mnożników znakowych ε ∈ {±1}⁹ nie spłaszcza perm do det nad ℝ ani ℂ (Pólya 1913 — geometryczny próg VP vs VNP).",
+      "opis_pl": "Dla pojedynczego klina 2×2 jedno odwrócenie znaku zamienia permanent w wyznacznik (perm A = det(ε⊙A)), lecz od progu 3 sprzężonych obiegów (3×3) żaden układ mnożników znakowych ε ∈ {±1}⁹ nie spłaszcza perm do det nad ℝ ani ℂ (Pólya 1913 — geometryczny próg VP kontra VNP).",
       "opis_en": "For a single 2×2 wedge one sign flip equates permanent with determinant, whereas at threshold n = 3 no ±1 sign matrix ε ∈ {±1}⁹ satisfies perm(A) = det(ε ⊙ A) identically over ℝ or ℂ (Pólya 1913).",
       "relacja": "kalibracja_kontrprzyklad",
       "autorska_klasa": "I",
-      "etykieta": "Pólya (1913): 2×2 perm=det vs 3×3 bariera",
-      "opis": "Dla pojedynczego klina 2×2 jedno odwrócenie znaku zamienia permanent w wyznacznik (perm A = det(ε⊙A)), lecz od progu 3 sprzężonych obiegów (3×3) żaden układ mnożników znakowych ε ∈ {±1}⁹ nie spłaszcza perm do det nad ℝ ani ℂ (Pólya 1913 — geometryczny próg VP vs VNP).",
+      "etykieta": "Pólya (1913): 2×2 perm=det kontra 3×3",
+      "opis": "Dla pojedynczego klina 2×2 jedno odwrócenie znaku zamienia permanent w wyznacznik (perm A = det(ε⊙A)), lecz od progu 3 sprzężonych obiegów (3×3) żaden układ mnożników znakowych ε ∈ {±1}⁹ nie spłaszcza perm do det nad ℝ ani ℂ (Pólya 1913 — geometryczny próg VP kontra VNP).",
       "docstring": "**Twierdzenie A (Czyste kasowanie klina w `2 × 2` vs Przeszkoda Pólyi w `3 × 3`):** 1. Dla `2 × 2` zmiana znaku w `(0, 1)` utożsamia `permanent` z `det`. 2. Nad dowolnym pierścieniem przemiennym `R` (`2 ≠ 0`) żadna macierz `S : Matrix (Fin 3) (Fin 3) R` nie sprowadza `permanent` macierzy `3 × 3` do wyznacznika macierzy ważonej przez `S`.",
       "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Proves Polya's 2×2 sign-flip `Matrix.permanent = Matrix.det` equality vs the 3×3 no-go barrier over `ℝ` and `ℂ`, Grenet's explicit 7×7 affine determinantal lift (`det₇ M(A) = perm₃ A`, E131), exact `Fintype.card = 2^k` CRT unit-square-root hypercube via `ZMod.chineseRemainder` with `2^k - 2` non-trivial factor saddles, and recursive `⌈log₂ N⌉` threshold bisection (`bisekcjaProguCRT`) factoring `N` from a unit-phase Manders–Adleman oracle. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dowodzi twierdzenie Pólyi o zgodności `Matrix.permanent = Matrix.det` w wymiarze `2×2` i barierze `3×3` nad `ℝ` i `ℂ`, jawne podniesienie Greneta `7×7` (`det₇ M(A) = perm₃ A`, E131), dokładną moc `2^k` hipersześcianu pierwiastków z jedności w CRT (`ZMod.chineseRemainder`) z `2^k - 2` siodłami faktoryzacji oraz rekurencyjną bisekcję `bisekcjaProguCRT` w `⌈log₂ N⌉` krokach wydobywającą dzielnik właściwy `gcd(x₀ - 1, N)` z wyroczni progowej Mandersa–Adlemana. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
@@ -8829,7 +9112,7 @@
       "opis_pl": "Podczas gdy Pólya blokuje wymiar 3×3 (E127), afiniczna macierz Greneta rozmiaru 7×7 wyraża bezwarunkowo perm₃(A) = det₇(M(A)) nad każdym pierścieniem przemiennym (Grenet 2011; Alper–Bogart–Velasco 2015).",
       "opis_en": "While Pólya blocks 3×3 sign flips (E127), Grenet's explicit 7×7 affine matrix satisfies det₇(M(A)) = perm₃(A) unconditionally over any commutative ring (Grenet 2011; Alper–Bogart–Velasco 2015).",
       "relacja": "dedukcja",
-      "autorska_klasa": "",
+      "autorska_klasa": "I",
       "etykieta": "Projekcja Greneta 7×7",
       "opis": "Podczas gdy Pólya blokuje wymiar 3×3 (E127), afiniczna macierz Greneta rozmiaru 7×7 wyraża bezwarunkowo perm₃(A) = det₇(M(A)) nad każdym pierścieniem przemiennym (Grenet 2011; Alper–Bogart–Velasco 2015).",
       "docstring": "Bezwarunkowa równość `det(projekcjaGrenetaDet7Perm3 A) = A.permanent` dla dowolnej macierzy `A : Matrix (Fin 3) (Fin 3) R` nad dowolnym pierścieniem przemiennym `R` (dowód przez jawny rozklad Gaussa `L * M` sprowadzający podmacierz `6 × 6` do macierzy górnotrójkątnej o śladzie `1`).",
@@ -8850,6 +9133,105 @@
       "wypowiedz": "∀ {R : Type} [inst : CommRing R] (A : Matrix (Fin 3) (Fin 3) R), (LekcjaModulo.KorytarzPvsNP.projekcjaGrenetaDet7Perm3 A).det = A.permanent",
       "wypowiedz_lean": "∀ {R : Type} [inst : CommRing R] (A : Matrix (Fin 3) (Fin 3) R), (LekcjaModulo.KorytarzPvsNP.projekcjaGrenetaDet7Perm3 A).det = A.permanent",
       "kod_dowodu": " 541 | /-- Bezwarunkowa równość `det(projekcjaGrenetaDet7Perm3 A) = A.permanent` dla dowolnej macierzy\n 542 | `A : Matrix (Fin 3) (Fin 3) R` nad dowolnym pierścieniem przemiennym `R` (dowód przez jawny\n 543 | rozklad Gaussa `L * M` sprowadzający podmacierz `6 × 6` do macierzy górnotrójkątnej o śladzie `1`). -/\n 544 | theorem grenet_perm3_jako_wyznacznik_7x7 {R : Type} [CommRing R]\n 545 |     (A : Matrix (Fin 3) (Fin 3) R) :\n 546 |     (projekcjaGrenetaDet7Perm3 A).det = A.permanent := by\n 547 |   let L : Matrix (Fin 7) (Fin 7) R := ![\n 548 |     ![1, A 0 0, A 0 1, A 0 2, A 0 0 * A 1 1 + A 0 1 * A 1 0,\n 549 |       A 0 0 * A 1 2 + A 0 2 * A 1 0, A 0 1 * A 1 2 + A 0 2 * A 1 1],\n 550 |     ![0, 1, 0, 0, 0, 0, 0],\n 551 |     ![0, 0, 1, 0, 0, 0, 0],\n 552 |     ![0, 0, 0, 1, 0, 0, 0],\n 553 |     ![0, 0, 0, 0, 1, 0, 0],\n 554 |     ![0, 0, 0, 0, 0, 1, 0],\n 555 |     ![0, 0, 0, 0, 0, 0, 1]\n 556 |   ]\n 557 |   have hL_ut : L.IsUpperTriangular := by\n 558 |     intro i j hij\n 559 |     fin_cases i <;> fin_cases j <;> simp_all [L]\n 560 |   have hL_det : L.det = 1 := by\n 561 |     rw [Matrix.det_of_isUpperTriangular hL_ut]\n 562 |     simp [L, Fin.prod_univ_succ]\n 563 |   have hdet_mul : (projekcjaGrenetaDet7Perm3 A).det = (L * projekcjaGrenetaDet7Perm3 A).det := by\n 564 |     rw [Matrix.det_mul, hL_det, one_mul]\n 565 |   let P := L * projekcjaGrenetaDet7Perm3 A\n 566 |   have hP00 : P 0 0 =\n 567 |       A 0 0 * A 1 1 * A 2 2 + A 0 0 * A 1 2 * A 2 1 +\n 568 |       A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0 +\n 569 |       A 0 2 * A 1 0 * A 2 1 + A 0 2 * A 1 1 * A 2 0 := by\n 570 |     change (L * projekcjaGrenetaDet7Perm3 A) 0 0 = _\n 571 |     rw [Matrix.mul_apply, Fin.sum_univ_succ]\n 572 |     simp [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]\n 573 |     ring\n 574 |   have hP0s : ∀ j : Fin 6, P 0 j.succ = 0 := by\n 575 |     intro j\n 576 |     change (L * projekcjaGrenetaDet7Perm3 A) 0 j.succ = 0\n 577 |     rw [Matrix.mul_apply]\n 578 |     fin_cases j <;> simp [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]\n 579 |   have hsub_ut : (P.submatrix Fin.succ Fin.succ).IsUpperTriangular := by\n 580 |     intro i j hij\n 581 |     dsimp only [Matrix.submatrix_apply]\n 582 |     change (L * projekcjaGrenetaDet7Perm3 A) i.succ j.succ = 0\n 583 |     rw [Matrix.mul_apply]\n 584 |     fin_cases i <;> fin_cases j <;> simp_all [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]\n 585 |   have hsub_diag : ∀ i : Fin 6, (P.submatrix Fin.succ Fin.succ) i i = 1 := by\n 586 |     intro i\n 587 |     dsimp only [Matrix.submatrix_apply]\n 588 |     change (L * projekcjaGrenetaDet7Perm3 A) i.succ i.succ = 1\n 589 |     rw [Matrix.mul_apply]\n 590 |     fin_cases i <;> simp [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]\n 591 |   have hsub_det : (P.submatrix Fin.succ Fin.succ).det = 1 := by\n 592 |     rw [Matrix.det_of_isUpperTriangular hsub_ut]\n 593 |     exact Finset.prod_eq_one (fun i _ => hsub_diag i)\n 594 |   rw [hdet_mul]\n 595 |   change P.det = A.permanent\n 596 |   rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]\n 597 |   simp [hP0s, hsub_det, hP00, perm_fin_three]\n 598 | "
+    },
+    {
+      "id": "E132",
+      "z": "gardziel_ugiecie2_fale_tt",
+      "do": "kwantowa_grawitacja_detektor",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Detektor TT: 0 i 4κ² kontra 2κ²",
+      "etykieta_en": "TT Detector: 0 & 4κ² vs 2κ²",
+      "twierdzenie": "TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights",
+      "opis_pl": "W rezonansowym protokole dwóch impulsów oddalonych o ćwierć okresu τ = π/(2ω) skwantowany mod fali grawitacyjnej TT w próżni daje wagę wzbudzenia 0 i deekscytacji 4κ², podczas gdy każde klasyczne pole losowe o tej samej symetrycznej kowariancji daje 2κ² w obu kierunkach.",
+      "opis_en": "In the resonant quarter-period two-pulse protocol τ = π/(2ω), a quantized transverse-traceless gravitational wave mode in vacuum yields excitation weight 0 and de-excitation weight 4κ², whereas any classical stochastic field matching the symmetric covariance yields 2κ² in both directions.",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "IV",
+      "etykieta": "Detektor TT: 0 i 4κ² kontra 2κ²",
+      "opis": "W rezonansowym protokole dwóch impulsów oddalonych o ćwierć okresu τ = π/(2ω) skwantowany mod fali grawitacyjnej TT w próżni daje wagę wzbudzenia 0 i deekscytacji 4κ², podczas gdy każde klasyczne pole losowe o tej samej symetrycznej kowariancji daje 2κ² w obu kierunkach.",
+      "docstring": "The calibrated classical process reproduces the quantum weight at each individual pulse. Coherent addition of the two pulse amplitudes separates it from the quantum vacuum in the resonant quarter-cycle protocol.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Formalizes the resonant quarter-period two-pulse TT gravitational wave detector (0 and 4κ² vacuum weights vs 2κ² for every classical stochastic source), conditional exponential-clock BMV entanglement (`supported_masses_entangle`), single-qubit horizon radiation erasure indistinguishability, and the parallelly-propagated radial null tidal curvature divergence R(e,k,e,k) = −M²E²/r⁴ → −∞ along r → 0⁺. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Formalizuje rezonansowy detektor fali grawitacyjnej TT o dwóch impulsach w odstępie ćwierci okresu (wagi próżni 0 i 4κ² kontra 2κ² dla każdego klasycznego źródła losowego), splątanie dwumasowe BMV w wykładniczym prawie zegara (`supported_masses_entangle`), nierozróżnialność wymazania informacji w promieniowaniu oraz rozbieżność składowej pływowej R(e,k,e,k) = −M²E²/r⁴ → −∞ wzdłuż wpadającego promienia r → 0⁺. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Gardziel b=2R, 16/15 & 2 mody TT",
+      "do_tytul": "Kwantowa grawitacja i detektor TT",
+      "z_tytul_en": "Throat b=2R, 16/15 & 2 TT Modes",
+      "do_tytul_en": "Quantum Gravity & TT Detector",
+      "modul": "TorusPhysics.QuantumGravity.TidalDetector",
+      "plik": "lean4/TorusPhysics/QuantumGravity/TidalDetector.lean",
+      "linia": 41,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ (s ω : ℝ),\n  0 < ω →\n    have τ := Real.pi / (2 * ω);\n    have κ := TorusPhysics.QuantumGravity.TensorMode.tidalScale s ω;\n    have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s ω t u);\n    TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω) τ Complex.I = 0 ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω) τ (-Complex.I) = 4 * κ ^ 2 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 2 * κ ^ 2 ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 2 * κ ^ 2",
+      "wypowiedz_lean": "∀ (s ω : ℝ),\n  0 < ω →\n    have τ := Real.pi / (2 * ω);\n    have κ := TorusPhysics.QuantumGravity.TensorMode.tidalScale s ω;\n    have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s ω t u);\n    TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω) τ Complex.I = 0 ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ω) τ (-Complex.I) = 4 * κ ^ 2 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 2 * κ ^ 2 ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 2 * κ ^ 2",
+      "kod_dowodu": "  41 | /-- The calibrated classical process reproduces the quantum weight at each\n  42 |     individual pulse. Coherent addition of the two pulse amplitudes separates\n  43 |     it from the quantum vacuum in the resonant quarter-cycle protocol. -/\n  44 | theorem two_pulse_transition_weights (s ω : ℝ) (hω : 0 < ω) :\n  45 |     let τ := Real.pi / (2 * ω)\n  46 |     let κ := tidalScale s ω\n  47 |     let C : ℝ → ℝ → ℂ := fun t u => (classicalTidalCovariance s ω t u : ℂ)\n  48 |     pulseWeight (orderedVacuum s ω) τ Complex.I = 0 ∧\n  49 |     pulseWeight (orderedVacuum s ω) τ (-Complex.I) = 4*κ^2 ∧\n  50 |     pulseWeight C τ Complex.I = 2*κ^2 ∧\n  51 |     pulseWeight C τ (-Complex.I) = 2*κ^2 := by\n  52 |   dsimp only\n  53 |   let τ := Real.pi / (2 * ω)\n  54 |   obtain ⟨hl, hr, hc⟩ := quarter_period_contrast s ω hω\n  55 |   have covdiag (t : ℝ) : (classicalTidalCovariance s ω t t : ℂ) = (tidalScale s ω : ℂ)^2 := by\n  56 |     rw [← symmetrized_eq_classical, equal_time_weight]\n  57 |     ring\n  58 |   have sym : classicalTidalCovariance s ω 0 τ = classicalTidalCovariance s ω τ 0 := by\n  59 |     unfold classicalTidalCovariance\n  60 |     simp_rw [mul_comm (classicalTrajectory _ _ 0 _)]\n  61 |   unfold pulseWeight\n  62 |   simp only [equal_time_weight, covdiag, hl, hr, sym, hc, τ]\n  63 |   refine ⟨?_, ?_, ?_, ?_⟩ <;>\n  64 |     norm_num [Complex.add_re, Complex.mul_re, Complex.mul_im, pow_two] <;> ring\n  65 | "
+    },
+    {
+      "id": "E133",
+      "z": "przekladnia_zegarow_newton",
+      "do": "kwantowa_grawitacja_detektor",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Bramka zegarowa BMV ⇒ splątanie",
+      "etykieta_en": "BMV Clock Gate ⇒ Entanglement",
+      "twierdzenie": "TorusPhysics.QuantumGravity.supported_masses_entangle",
+      "opis_pl": "Gdy czterogałęziowy kontrast fazy Newtona przekracza kwadratowy budżet błędu wykładniczego prawa zegara wewnątrz (0, 2π), dwumasowy stan interferometru BMV pozostaje unormowany, zgodny z kontrastem Newtona w budżecie błędu i ściśle splątany dla dowolnych faz lokalnych.",
+      "opis_en": "Where Newtonian four-branch phase contrast clears the quadratic exponential-clock error budget inside (0, 2π), the conditional clock-law two-mass state is normalized, matches the Newtonian contrast within budget, and is strictly non-separable across all local arm phases.",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "IV",
+      "etykieta": "Bramka zegarowa BMV ⇒ splątanie",
+      "opis": "Gdy czterogałęziowy kontrast fazy Newtona przekracza kwadratowy budżet błędu wykładniczego prawa zegara wewnątrz (0, 2π), dwumasowy stan interferometru BMV pozostaje unormowany, zgodny z kontrastem Newtona w budżecie błędu i ściśle splątany dla dowolnych faz lokalnych.",
+      "docstring": "An acceptance criterion in terms of the *Newtonian Hamiltonian*. Where its phase contrast clears the error margins, the state produced by the exact conditional exponential clock law remains normalized and entangled under every change of local phase.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Formalizes the resonant quarter-period two-pulse TT gravitational wave detector (0 and 4κ² vacuum weights vs 2κ² for every classical stochastic source), conditional exponential-clock BMV entanglement (`supported_masses_entangle`), single-qubit horizon radiation erasure indistinguishability, and the parallelly-propagated radial null tidal curvature divergence R(e,k,e,k) = −M²E²/r⁴ → −∞ along r → 0⁺. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Formalizuje rezonansowy detektor fali grawitacyjnej TT o dwóch impulsach w odstępie ćwierci okresu (wagi próżni 0 i 4κ² kontra 2κ² dla każdego klasycznego źródła losowego), splątanie dwumasowe BMV w wykładniczym prawie zegara (`supported_masses_entangle`), nierozróżnialność wymazania informacji w promieniowaniu oraz rozbieżność składowej pływowej R(e,k,e,k) = −M²E²/r⁴ → −∞ wzdłuż wpadającego promienia r → 0⁺. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Przekładnia e^(-Φ) & Newton",
+      "do_tytul": "Kwantowa grawitacja i detektor TT",
+      "z_tytul_en": "Clock Metric e^(-Φ) & Newton",
+      "do_tytul_en": "Quantum Gravity & TT Detector",
+      "modul": "TorusPhysics.QuantumGravity.SupportedMasses",
+      "plik": "lean4/TorusPhysics/QuantumGravity/SupportedMasses.lean",
+      "linia": 32,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ (G m₁ m₂ c ℏ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have s := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Φ := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  (∀ (i j : TorusPhysics.QuantumGravity.Arm), |Φ i j| ≤ 1) →\n    TorusPhysics.QuantumGravity.budget s Φ < newton →\n      newton + TorusPhysics.QuantumGravity.budget s Φ < 2 * Real.pi →\n        ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n          have θ := fun i j => TorusPhysics.QuantumGravity.clockGate s Φ i j + l i + q j;\n          ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n            |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget s Φ ∧\n              ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ)",
+      "wypowiedz_lean": "∀ (G m₁ m₂ c ℏ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have s := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Φ := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  (∀ (i j : TorusPhysics.QuantumGravity.Arm), |Φ i j| ≤ 1) →\n    TorusPhysics.QuantumGravity.budget s Φ < newton →\n      newton + TorusPhysics.QuantumGravity.budget s Φ < 2 * Real.pi →\n        ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n          have θ := fun i j => TorusPhysics.QuantumGravity.clockGate s Φ i j + l i + q j;\n          ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n            |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget s Φ ∧\n              ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ)",
+      "kod_dowodu": "  32 | /-- An acceptance criterion in terms of the *Newtonian Hamiltonian*. Where its\n  33 |     phase contrast clears the error margins, the state produced by the exact\n  34 |     conditional exponential clock law remains normalized and entangled under\n  35 |     every change of local phase. -/\n  36 | theorem supported_masses_entangle (G m₁ m₂ c ℏ : PositiveReal) (T : ℝ≥0) (r : Distances) :\n  37 |     let s := restPhaseScale m₁ c ℏ T\n  38 |     let Φ := sourceDepth G m₂ c r\n  39 |     let newton := relativePhase (dynamicalPhases (T : ℝ) ℏ (newtonEnergy ((G : ℝ)*m₁*m₂) r))\n  40 |     (∀ i j, |Φ i j| ≤ 1) → budget s Φ < newton → newton + budget s Φ < 2*Real.pi →\n  41 |     ∀ l q : Arm → ℝ,\n  42 |       let θ : BranchValues := fun i j => clockGate s Φ i j + l i + q j\n  43 |       (∑ i, ∑ j, ‖phaseState θ i j‖^2 = 1) ∧\n  44 |       |relativePhase θ - newton| ≤ budget s Φ ∧ ¬IsProductAmplitude (phaseState θ) := by\n  45 |   dsimp only\n  46 |   rw [← weak_clock_contrast_eq_newton G m₁ m₂ c ℏ T r]\n  47 |   intro hw hlo hhi l q\n  48 |   refine ⟨phaseState_normalized _, ?_, clock_entangles_in_window _ _ hw hlo hhi _ _⟩\n  49 |   rw [relativePhase_add_local]\n  50 |   exact exact_contrast_within_budget _ _ hw\n  51 | "
+    },
+    {
+      "id": "E134",
+      "z": "ppn_sfera_fotonowa",
+      "do": "kwantowa_grawitacja_detektor",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Granica wnętrza: pływy R → −∞ (r→0⁺)",
+      "etykieta_en": "Interior Limit: Tidal R → −∞ (r→0⁺)",
+      "twierdzenie": "TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot",
+      "opis_pl": "Granica stosowalności modelu: wzdłuż wpadającego promienia świetlnego osiągającego r → 0⁺ w skończonym parametrze afinicznym składowa pływowa krzywizny R(e,k,e,k) = −M²E²/r⁴ rozbiega się do −∞ mimo zaniku skalarów krzywizny, wyznaczając wewnętrzną granicę statycznej metryki zewnętrznej (por. Boonserm i in. 2018; Martínez i Nozawa 2021).",
+      "opis_en": "Domain boundary test: along an ingoing radial null geodesic reaching r → 0⁺ in finite affine time, parallelly-propagated transverse tidal curvature R(e,k,e,k) = −M²E²/r⁴ diverges to −∞ even though scalar invariants vanish, bounding the unregularized static exterior metric (cf. Boonserm et al. 2018; Martínez & Nozawa 2021).",
+      "relacja": "kalibracja_kontrprzyklad",
+      "autorska_klasa": "",
+      "etykieta": "Granica wnętrza: pływy R → −∞ (r→0⁺)",
+      "opis": "Granica stosowalności modelu: wzdłuż wpadającego promienia świetlnego osiągającego r → 0⁺ w skończonym parametrze afinicznym składowa pływowa krzywizny R(e,k,e,k) = −M²E²/r⁴ rozbiega się do −∞ mimo zaniku skalarów krzywizny, wyznaczając wewnętrzną granicę statycznej metryki zewnętrznej (por. Boonserm i in. 2018; Martínez i Nozawa 2021).",
+      "docstring": "",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Formalizes the resonant quarter-period two-pulse TT gravitational wave detector (0 and 4κ² vacuum weights vs 2κ² for every classical stochastic source), conditional exponential-clock BMV entanglement (`supported_masses_entangle`), single-qubit horizon radiation erasure indistinguishability, and the parallelly-propagated radial null tidal curvature divergence R(e,k,e,k) = −M²E²/r⁴ → −∞ along r → 0⁺. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Formalizuje rezonansowy detektor fali grawitacyjnej TT o dwóch impulsach w odstępie ćwierci okresu (wagi próżni 0 i 4κ² kontra 2κ² dla każdego klasycznego źródła losowego), splątanie dwumasowe BMV w wykładniczym prawie zegara (`supported_masses_entangle`), nierozróżnialność wymazania informacji w promieniowaniu oraz rozbieżność składowej pływowej R(e,k,e,k) = −M²E²/r⁴ → −∞ wzdłuż wpadającego promienia r → 0⁺. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "PPN γ=β=1 & Sfera Fotonowa",
+      "do_tytul": "Kwantowa grawitacja i detektor TT",
+      "z_tytul_en": "PPN γ=β=1 & Photon Sphere",
+      "do_tytul_en": "Quantum Gravity & TT Detector",
+      "modul": "TorusPhysics.QuantumGravity.TidalCurvature",
+      "plik": "lean4/TorusPhysics/QuantumGravity/TidalCurvature.lean",
+      "linia": 242,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ {r₀ M E : ℝ} (θ : ℝ),\n  0 < r₀ →\n    M ≠ 0 →\n      0 < E →\n        Filter.Tendsto\n          (fun s =>\n            TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.radialA M) (TorusPhysics.QuantumGravity.arealRadius M) E\n              (TorusPhysics.QuantumGravity.radialLine r₀ E s) θ)\n          (nhdsWithin (r₀ / E) (Set.Iio (r₀ / E))) Filter.atBot",
+      "wypowiedz_lean": "∀ {r₀ M E : ℝ} (θ : ℝ),\n  0 < r₀ →\n    M ≠ 0 →\n      0 < E →\n        Filter.Tendsto\n          (fun s =>\n            TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.radialA M) (TorusPhysics.QuantumGravity.arealRadius M) E\n              (TorusPhysics.QuantumGravity.radialLine r₀ E s) θ)\n          (nhdsWithin (r₀ / E) (Set.Iio (r₀ / E))) Filter.atBot",
+      "kod_dowodu": " 242 | theorem tidal_tendsto_atBot {r₀ M E : ℝ} (θ : ℝ)\n 243 |     (hr : 0 < r₀) (hM : M ≠ 0) (hE : 0 < E) :\n 244 |     Tendsto (fun s => tidal (radialA M) (arealRadius M) E (radialLine r₀ E s) θ)\n 245 |       (𝓝[<] (r₀ / E)) atBot := by\n 246 |   apply (tendsto_neg_atTop_atBot.comp (radialLine_acceleration_tendsto_atTop hr hM hE)).congr'\n 247 |   filter_upwards [self_mem_nhdsWithin] with s hs\n 248 |   have hp := (radialLine_pos_iff hE).mpr hs\n 249 |   simp [Function.comp_apply, exponential_tidal M E θ hp,\n 250 |     normalizedArealAcceleration_eq hp (Eventually.of_forall (radialLine_hasDerivAt r₀ E))]\n 251 | "
     }
   ],
   "moduly_lean": [
@@ -8925,6 +9307,19 @@
     "TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge",
     "LekcjaModulo.KorytarzPvsNP",
     "TorusPhysics.CompactionCore",
-    "TorusPhysics.Main"
+    "TorusPhysics.Main",
+    "TorusPhysics.QuantumGravity.RadialBoundary",
+    "TorusPhysics.QuantumGravity.ArealClockComparison",
+    "TorusPhysics.QuantumGravity.TidalCurvature",
+    "TorusPhysics.QuantumGravity.ClockPhase",
+    "TorusPhysics.QuantumGravity.TwoMassPhase",
+    "TorusPhysics.QuantumGravity.SkyQubit",
+    "TorusPhysics.QuantumGravity.MatterGravityBridge",
+    "TorusPhysics.QuantumGravity.SupportedMasses",
+    "TorusPhysics.QuantumGravity.QuantumMediator",
+    "TorusPhysics.QuantumGravity.RadiationInformation",
+    "TorusPhysics.QuantumGravity.TensorMode",
+    "TorusPhysics.QuantumGravity.TidalDetector",
+    "TorusPhysics.QuantumGravity"
   ]
 }

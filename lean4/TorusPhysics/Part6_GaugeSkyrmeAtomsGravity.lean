@@ -9,6 +9,14 @@ import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
+import TorusPhysics.QuantumGravity
+import TorusPhysics.QuantumGravity.ArealClockComparison
+import TorusPhysics.QuantumGravity.QuantumMediator
+import TorusPhysics.QuantumGravity.RadiationInformation
+import TorusPhysics.QuantumGravity.SupportedMasses
+import TorusPhysics.QuantumGravity.TensorMode
+import TorusPhysics.QuantumGravity.TidalCurvature
+import TorusPhysics.QuantumGravity.TidalDetector
 
 /-
 Torus Physics (`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`)
@@ -84,6 +92,22 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa
 -- Edge [E87] PPN γ=β=1 & Photon Sphere -> BH Shadow +4.63% (2e>3√3): EHT (4.62%–4.64%)
 #check @_root_.LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463
+-- Edge [E132] Throat b=2R, 16/15 & 2 TT Modes -> Quantum Gravity & TT Detector: TT Detector: 0 & 4κ² vs 2κ²
+#check @_root_.TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.TensorMode.ordering_detectable
+-- Edge [E133] Clock Metric e^(-Φ) & Newton -> Quantum Gravity & TT Detector: BMV Clock Gate ⇒ Entanglement
+#check @_root_.TorusPhysics.QuantumGravity.supported_masses_entangle
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.mediator_entangles_plusPlus
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.TidalCurvature.exponential_tidal
+-- Edge [E134] PPN γ=β=1 & Photon Sphere -> Quantum Gravity & TT Detector: Interior Limit: Tidal R → −∞ (r→0⁺)
+#check @_root_.TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.equal_area_clock_gap
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.Radiation.same_full_radiation
 -- Edge [E91] SU(N) Wilson Plaquette Loop -> Yang–Mills U(N) Corridor: Wilson S_W≥0 ⇒ Δm≥σR
 #check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
 -- Edge [E98] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: 3/5, sin²θ_W=3/8 & N=3

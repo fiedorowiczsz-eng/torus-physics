@@ -1,0 +1,2 @@
++ lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify
+Exit code: 0
