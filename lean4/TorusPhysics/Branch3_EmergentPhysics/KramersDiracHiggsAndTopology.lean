@@ -618,4 +618,68 @@ theorem dirac_monopol_cooper_hall_kwantyzacja (q g_mag ħ Φ Δt : ℝ)
   · intro C
     field_simp [hq, hħ, hΔt, hpi_ne]
 
+/-- **Pakiet krawędzi `E100`:** twierdzenie Kramersa (`T² = −I`), czynnik żyromagnetyczny
+Pauliego–Diraca `g_s = 2` oraz widmo i chiralność hamiltonianu Diraca `H_D² = (p²+m²)I₄`. -/
+theorem pakiet_kramers_pauli_dirac :
+    (∀ (n : ℕ) (H J : MacierzC n), Unitarna J →
+      (∀ φ : Fin n → ℂ, antyunitarnyT J (antyunitarnyT J φ) = fun i => -φ i) →
+      (∀ φ : Fin n → ℂ, antyunitarnyT J (wektorDzialaj H φ) = wektorDzialaj H (antyunitarnyT J φ)) →
+      ∀ (ψ : Fin n → ℂ), ∑ i : Fin n, ‖ψ i‖ ^ 2 ≠ 0 → ∀ E : ℝ,
+      (wektorDzialaj H ψ = fun i => (E : ℂ) * ψ i) →
+      iloczynSkalarnyC ψ (antyunitarnyT J ψ) = 0 ∧
+      (∑ i : Fin n, ‖antyunitarnyT J ψ i‖ ^ 2) = (∑ i : Fin n, ‖ψ i‖ ^ 2) ∧
+      (∑ i : Fin n, ‖antyunitarnyT J ψ i‖ ^ 2) ≠ 0 ∧
+      wektorDzialaj H (antyunitarnyT J ψ) = fun i => (E : ℂ) * antyunitarnyT J ψ i) ∧
+    (∀ (m : ℕ) (P1 P2 P3 B₁ B₂ B₃ : MacierzC m) (q : ℂ),
+      subM (mulM P1 P2) (mulM P2 P1) = smulM (Complex.I * q) B₃ →
+      subM (mulM P2 P3) (mulM P3 P2) = smulM (Complex.I * q) B₁ →
+      subM (mulM P3 P1) (mulM P1 P3) = smulM (Complex.I * q) B₂ →
+      let D : MacierzC (m + m) := blok2x2 P3 (subM P1 (smulM Complex.I P2)) (addM P1 (smulM Complex.I P2)) (smulM (-1) P3)
+      let P_sq : MacierzC m := addM (addM (mulM P1 P1) (mulM P2 P2)) (mulM P3 P3)
+      let zM : MacierzC m := fun _ _ => 0
+      let S₁ : MacierzC (m + m) := blok2x2 zM (smulM (1 / 2) (idM m)) (smulM (1 / 2) (idM m)) zM
+      let S₂ : MacierzC (m + m) := blok2x2 zM (smulM (-Complex.I / 2) (idM m)) (smulM (Complex.I / 2) (idM m)) zM
+      let S₃ : MacierzC (m + m) := blok2x2 (smulM (1 / 2) (idM m)) zM zM (smulM (-1 / 2) (idM m))
+      let SB_prod : MacierzC (m + m) :=
+        addM (addM (mulM S₁ (blok2x2 B₁ zM zM B₁)) (mulM S₂ (blok2x2 B₂ zM zM B₂)))
+          (mulM S₃ (blok2x2 B₃ zM zM B₃))
+      mulM D D = subM (blok2x2 P_sq zM zM P_sq) (smulM (2 * q) SB_prod)) ∧
+    (∀ (px py pz m : ℝ) (ψ : Fin 4 → ℂ), ∑ i : Fin 4, ‖ψ i‖ ^ 2 = 1 → ∀ E : ℝ,
+      let H := hamiltonianDiraca px py pz m
+      let γ5 := macierzGamma5
+      dagM H = H ∧
+      mulM H H = smulM ((px ^ 2 + py ^ 2 + pz ^ 2 + m ^ 2 : ℝ) : ℂ) (idM 4) ∧
+      (m = 0 → komutatorM H γ5 = fun _ _ => 0) ∧
+      (wektorDzialaj H ψ = (fun i => (E : ℂ) * ψ i) →
+        E ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2 + m ^ 2 ∧ m ^ 2 ≤ E ^ 2)) :=
+  ⟨fun _ H J hJ hT2 hHT ψ hψ E heig =>
+     twierdzenie_kramersa_degeneracja_widma H J hJ hT2 hHT ψ hψ E heig,
+   fun _ P1 P2 P3 B₁ B₂ B₃ q h12 h23 h31 =>
+     pauli_dirac_czynnik_zyromagnetyczny_dwa P1 P2 P3 B₁ B₂ B₃ q h12 h23 h31,
+   fun px py pz m ψ hψ E => rownanie_diraca_kwadrat_widmo_i_chiralnosc px py pz m ψ hψ E⟩
+
+/-- **Pakiet krawędzi `E101`:** cechowanie unitarne dubletu Higgsa `SU(2)`, kwantyzacja strumienia
+Coopera `h/(2e)`, monopol Diraca `2qg/ħ ∈ ℤ` oraz kwantowy opór Halla w jednym typie Lean 4. -/
+theorem pakiet_higgs_monopol_cooper_hall :
+    (∀ (z₁ z₂ : ℂ) (v : ℝ), 0 < v → ‖z₁‖ ^ 2 + ‖z₂‖ ^ 2 = v ^ 2 →
+      let a : ℂ := z₂ / (v : ℂ)
+      let b : ℂ := star z₁ / (v : ℂ)
+      ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1 ∧ akcjaSU2 a b (z₁, z₂) = (0, (v : ℂ))) ∧
+    (∀ (q g_mag ħ Φ Δt : ℝ), q ≠ 0 → ħ ≠ 0 → Δt ≠ 0 → ∀ (u v : ℂ × ℂ) (α : ℝ),
+      let c := Complex.exp (Complex.I * α)
+      detSpinor (c * u.1, c * u.2) (c * v.1, c * v.2) =
+        Complex.exp (Complex.I * (2 * α)) * detSpinor u v ∧
+      (Complex.exp (Complex.I * (2 * q * Φ / ħ)) = 1 ↔
+        ∃ n : ℤ, Φ = (n : ℝ) * ((2 * Real.pi * ħ) / (2 * q))) ∧
+      ((∀ φ : ℝ, Complex.exp (Complex.I * ((2 * q * g_mag / ħ) * (φ + 2 * Real.pi))) =
+          Complex.exp (Complex.I * ((2 * q * g_mag / ħ) * φ))) ↔
+        ∃ m : ℤ, 2 * q * g_mag / ħ = (m : ℝ)) ∧
+      (∀ C : ℤ, let h_planck := 2 * Real.pi * ħ
+                let V_y := (h_planck / q) / Δt
+                let I_x := ((C : ℝ) * q) / Δt
+                (I_x / V_y) / (q ^ 2 / h_planck) = (C : ℝ))) :=
+  ⟨fun z₁ z₂ v hv hn => mechanizm_higgsa_dublet_su2_cechowanie_unitarne z₁ z₂ v hv hn,
+   fun q g ħ Φ Δt hq hħ hΔt u v α =>
+     dirac_monopol_cooper_hall_kwantyzacja q g ħ Φ Δt hq hħ hΔt u v α⟩
+
 end LekcjaModulo.FizykaStaleZjawiska

@@ -524,4 +524,105 @@ theorem czyZeroSkolemSL2Z_iff (a b : ℤ) (hb : b = 1 ∨ b = -1) (u : ℕ → �
     rw [GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja b a u hrec' n]
     exact hn
 
+/-- Jednoprzebiegowy skaner stanu rekurencji `ℤ × ℤ` (bez konstruowania `List.range` ani
+kwadratowego powtarzania iteracji od początku): sprawdza co najwyżej `n` stanów z wczesnym
+zatrzymaniem przy trafieniu w `z.1 = 0`. -/
+def zeroPrzedKrokami (krok : ℤ × ℤ → ℤ × ℤ) : ℕ → ℤ × ℤ → Bool
+  | 0, _ => false
+  | n + 1, z => if z.1 = 0 then true else zeroPrzedKrokami krok n (krok z)
+
+/-- Dokładna specyfikacja jednoprzebiegowego skanera `zeroPrzedKrokami` jako istnienia
+indeksu `i < n`, w którym pierwsza współrzędna iterowanego stanu wynosi `0`. -/
+theorem zeroPrzedKrokami_iff (krok : ℤ × ℤ → ℤ × ℤ) (n : ℕ) (z : ℤ × ℤ) :
+    zeroPrzedKrokami krok n z = true ↔ ∃ i < n, ((krok^[i]) z).1 = 0 := by
+  induction n generalizing z with
+  | zero => simp [zeroPrzedKrokami]
+  | succ n ih =>
+    by_cases hz : z.1 = 0
+    · simp only [zeroPrzedKrokami, hz, ↓reduceIte, true_iff]
+      exact ⟨0, Nat.zero_lt_succ _, hz⟩
+    · simp only [zeroPrzedKrokami, hz, ↓reduceIte, ih]
+      constructor
+      · rintro ⟨i, hi, hzero⟩
+        exact ⟨i + 1, Nat.succ_lt_succ hi, by simpa [Function.iterate_succ_apply] using hzero⟩
+      · rintro ⟨i, hi, hzero⟩
+        cases i with
+        | zero => exact (hz hzero).elim
+        | succ i =>
+          exact ⟨i, Nat.lt_of_succ_lt_succ hi, by simpa [Function.iterate_succ_apply] using hzero⟩
+
+/-- Jednoprzebiegowa (`O(B)` aktualizacji pary) funkcja decyzyjna dla pętli unimodularnej rzędu 2. -/
+def czyZeroSkolemJednoPrzejscie (a b u0 u1 : ℤ) : Bool :=
+  zeroPrzedKrokami (GrafPokrycWynikan.krokPetliRekurencyjnej b a)
+    (granicaSkolem2 a b u0 u1 + 1) (u0, u1)
+
+/-- Jednoprzebiegowa procedura zwraca dokładnie tę samą odpowiedź co `czyZeroSkolemSL2Z`
+dla wszystkich danych całkowitych `(a, b, u0, u1)`. -/
+theorem czyZeroSkolemJednoPrzejscie_eq_SL2Z (a b u0 u1 : ℤ) :
+    czyZeroSkolemJednoPrzejscie a b u0 u1 = czyZeroSkolemSL2Z a b u0 u1 := by
+  apply Bool.eq_iff_iff.mpr
+  rw [czyZeroSkolemJednoPrzejscie, zeroPrzedKrokami_iff, czyZeroSkolemSL2Z, List.any_eq_true]
+  simp only [List.mem_range, beq_iff_eq]
+
+/-- Pełna poprawność jednoprzebiegowej procedury decyzyjnej Skolema dla dowolnej rekurencji
+unimodularnej rzędu 2 (`b = ±1`, tzn. `det ∈ {±1}` w `GL(2, ℤ)`). -/
+theorem czyZeroSkolemJednoPrzejscie_iff (a b : ℤ) (hb : b = 1 ∨ b = -1) (u : ℕ → ℤ)
+    (hrec : ∀ n, u (n + 2) = a * u (n + 1) + b * u n) :
+    czyZeroSkolemJednoPrzejscie a b (u 0) (u 1) = true ↔ ∃ n : ℕ, u n = 0 := by
+  rw [czyZeroSkolemJednoPrzejscie_eq_SL2Z]
+  exact czyZeroSkolemSL2Z_iff a b hb u hrec
+
+/-- Wykładnicze ograniczenie wzrostu współrzędnych stanu (i długości bitowej) wzdłuż `n`
+kroków jednoprzebiegowego skanera `krokPetliRekurencyjnej`. -/
+theorem skolem_wzrost_stanu_jednego_przebiegu (a b u0 u1 : ℤ) (n : ℕ) :
+    let z := (GrafPokrycWynikan.krokPetliRekurencyjnej b a)^[n] (u0, u1)
+    max |z.1| |z.2| ≤ (1 + |a| + |b|) ^ n * max |u0| |u1| := by
+  induction n with
+  | zero =>
+    simp
+  | succ n ih =>
+    dsimp only
+    rw [Function.iterate_succ_apply']
+    set z := (GrafPokrycWynikan.krokPetliRekurencyjnej b a)^[n] (u0, u1)
+    change max |z.2| |b * z.1 + a * z.2| ≤ (1 + |a| + |b|) ^ (n + 1) * max |u0| |u1|
+    have hm_nn : 0 ≤ max |u0| |u1| := le_trans (abs_nonneg u0) (le_max_left _ _)
+    have hc_ge1 : (1 : ℤ) ≤ 1 + |a| + |b| := by
+      have ha : 0 ≤ |a| := abs_nonneg a
+      have hb : 0 ≤ |b| := abs_nonneg b
+      linarith
+    have hc_pow_pos : 0 ≤ (1 + |a| + |b|) ^ n := pow_nonneg (by linarith) n
+    have h1 : |z.2| ≤ (1 + |a| + |b|) ^ (n + 1) * max |u0| |u1| := by
+      have hz2 : |z.2| ≤ (1 + |a| + |b|) ^ n * max |u0| |u1| := le_trans (le_max_right _ _) ih
+      have hmul : (1 + |a| + |b|) ^ n * max |u0| |u1| ≤
+          (1 + |a| + |b|) * ((1 + |a| + |b|) ^ n * max |u0| |u1|) := by
+        nlinarith [mul_nonneg hc_pow_pos hm_nn]
+      have hpow : (1 + |a| + |b|) * ((1 + |a| + |b|) ^ n * max |u0| |u1|) =
+          (1 + |a| + |b|) ^ (n + 1) * max |u0| |u1| := by
+        rw [pow_succ']
+        ring
+      linarith
+    have h2 : |b * z.1 + a * z.2| ≤ (1 + |a| + |b|) ^ (n + 1) * max |u0| |u1| := by
+      have htri : |b * z.1 + a * z.2| ≤ |b| * |z.1| + |a| * |z.2| := by
+        calc
+          |b * z.1 + a * z.2| ≤ |b * z.1| + |a * z.2| := abs_add_le _ _
+          _ = |b| * |z.1| + |a| * |z.2| := by rw [abs_mul, abs_mul]
+      have hz1 : |z.1| ≤ (1 + |a| + |b|) ^ n * max |u0| |u1| := le_trans (le_max_left _ _) ih
+      have hz2 : |z.2| ≤ (1 + |a| + |b|) ^ n * max |u0| |u1| := le_trans (le_max_right _ _) ih
+      have hba : |b| * |z.1| + |a| * |z.2| ≤
+          (|a| + |b|) * ((1 + |a| + |b|) ^ n * max |u0| |u1|) := by
+        have h_b : |b| * |z.1| ≤ |b| * ((1 + |a| + |b|) ^ n * max |u0| |u1|) :=
+          mul_le_mul_of_nonneg_left hz1 (abs_nonneg b)
+        have h_a : |a| * |z.2| ≤ |a| * ((1 + |a| + |b|) ^ n * max |u0| |u1|) :=
+          mul_le_mul_of_nonneg_left hz2 (abs_nonneg a)
+        linarith
+      have hle_step : (|a| + |b|) * ((1 + |a| + |b|) ^ n * max |u0| |u1|) ≤
+          (1 + |a| + |b|) * ((1 + |a| + |b|) ^ n * max |u0| |u1|) := by
+        nlinarith [mul_nonneg hc_pow_pos hm_nn]
+      have hpow : (1 + |a| + |b|) * ((1 + |a| + |b|) ^ n * max |u0| |u1|) =
+          (1 + |a| + |b|) ^ (n + 1) * max |u0| |u1| := by
+        rw [pow_succ']
+        ring
+      linarith
+    exact max_le h1 h2
+
 end LekcjaModulo.SkolemDomino

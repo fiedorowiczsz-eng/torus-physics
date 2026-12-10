@@ -1,6 +1,6 @@
 # Zero-Trust Lean 4 Verification Protocol (`0 sorry`, `0` Custom Axioms)
 
-This repository implements an end-to-end zero-trust formal verification boundary modeled on best practices from the Lean 4 formalization community (3-layer modular transitions `Part1..Part7`, frozen pure-Mathlib specification + anti-tautology witnesses, Five Architectural Safeguards A–E, and dynamic isolated-memory C++ kernel replay).
+This repository implements an end-to-end zero-trust formal verification boundary modeled on best practices from the Lean 4 formalization community (3-layer modular transitions `Part1..Part7`, frozen pure-Mathlib specification + anti-tautology witnesses, Six Architectural Safeguards A–F, dynamic isolated-memory C++ kernel replay via `SafeVerify`, and independent Rust kernel verification via `nanoda_lib`).
 
 ## 1. Frozen Pure-Mathlib Specification ([`lean4/TorusPhysics/Spec.lean`](lean4/TorusPhysics/Spec.lean))
 
@@ -35,17 +35,18 @@ This repository implements an end-to-end zero-trust formal verification boundary
    - `Goal_14`: `Conjecture_DirichletGRH` $\Rightarrow$ official `Mathlib.RiemannHypothesis`
    - `Goal_21`: Uniform Tijdeman–Catalan from `EffectiveAbc 11 10 K`, Lagarias $\sigma(n)$ corridor, composite `σ(12) > 24` refutation, and unconditional prime-power tower identity `(p-1)σ(p^k) = p^(k+1)-1 ∧ σ(p^k) < 2p^k`.
 
-## 2. Five Architectural Safeguards & Dynamic Kernel Replay ([`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean))
+## 2. Six Architectural Safeguards & Dynamic Kernel Replay ([`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean))
 
-1. **Safeguard A (No Fake `True → True` Transitions):** [`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean) runs `checkSafeguardA` via `MetaM.toIO` across all public boundary, corridor, frontier-lab, and physics theorems (`TorusPhysics.Main`, `TorusPhysics.CompactionCore`, and the 11 modular `TorusPhysics.Branch1..3` units extracted from `MilenijneMosty`, `KorytarzPvsNP`, `FizykaStaleZjawiska`, and `LabAbcGRH`), rejecting any non-dependent explicit `Prop` hypothesis binder dropped without use in the proof term.
+1. **Safeguard A (No Fake `True → True` Transitions):** [`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean) runs `checkSafeguardA` via `MetaM.toIO` across all public boundary, corridor, frontier-lab, and physics theorems (`TorusPhysics.Main`, `TorusPhysics.CompactionCore`, and the 12 modular `TorusPhysics.Branch1..3` units extracted from `MilenijneMosty`, `KorytarzPvsNP`, `FizykaStaleZjawiska`, and `LabAbcGRH` including `PastenLocalGlobalWedge`), rejecting any non-dependent explicit `Prop` hypothesis binder dropped without use in the proof term.
 2. **Safeguard B (Zero Custom Structures + Zulip-Grade Honest Naming):** `SafeVerify` enforces **0 custom `structure`/`class`/`inductive` declarations** across authored `LekcjaModulo.*` and `TorusPhysics.*` modules, while [`scripts/audit_ssot.py`](scripts/audit_ssot.py) enforces `Conjecture_*` vs `Goal_*` / `*Corridor*` separation (`≥ 9` calibrations, `≥ 28` targets, `≥ 7` explicit conjectures).
 3. **Safeguard C (Category B Hygiene & One-Way Umbrella Imports):** Both [`scripts/audit_ssot.py`](scripts/audit_ssot.py) and upstream `straznik_ssot.py` forbid any leaf/submodule under `lean4/LekcjaModulo/` or `lean4/TorusPhysics/` from importing umbrella `LekcjaModulo` or `TorusPhysics`, keep numerical parameter fits out of `Spec.lean`, and validate every graph edge epistemic `typ`.
 4. **Safeguard D (Frozen Pure-Mathlib Specification & SHA-256 Pin):** [`Spec.lean`](lean4/TorusPhysics/Spec.lean) may import only `Lean`/`Mathlib.*` modules and is cryptographically pinned against [`Spec.lean.sha256`](lean4/TorusPhysics/Spec.lean.sha256) and mirrored to `docs/Spec.lean`.
-5. **Safeguard E (Dynamic Auto-Discovery & Isolated-Memory C++ Kernel Replay):** `SafeVerify` discovers all public `Spec` calibrations (`≥ 9`) and `Goal_*` boundaries (`≥ 28`) paired with `Main`, tracks `_private.*` dependency cones via module index, and runs a single memoized audit pass inside `@[noinline] loadAuditAndExtractCone` before freeing `fullEnv` prior to loading clean `mathlibBaseEnv` for `Lean.Kernel.Environment.replay`.
+5. **Safeguard E (Dynamic Auto-Discovery & Isolated-Memory C++ Kernel Replay):** `SafeVerify` discovers all public `Spec` calibrations (`≥ 9`) and `Goal_*` boundaries (`≥ 28`) paired with `Main`, tracks `_private.*` dependency cones via module index, and runs a single memoized audit pass inside `@[noinline] loadAuditAndExtractCone` before freeing `fullEnv` prior to loading clean `mathlibBaseEnv` for `Lean.Kernel.Environment.replay` (cross-checked externally by Rust `nanoda_lib` over 94,658+ dependent declarations).
+6. **Safeguard F (Semantic Label, Equation & Relation Grounding):** Both [`scripts/audit_ssot.py`](scripts/audit_ssot.py) and upstream `straznik_ssot.py` enforce a 5-way semantic relation classifier (`dedukcja`, `warunkowa`, `most_strukturalny`, `model_fizyczny`, `kalibracja_kontrprzyklad`), require verbatim `wypowiedz_lean` parity with `graf-aktualny-lean.json`, and reject ungrounded decimals or functional value claims (e.g. `j(1/5)=0` or `57,6` vs Lean's `148176/25 = 5927.04`).
 
 ## 3. Run Verification Locally
 
 ```bash
-./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C/D, 0 sorry) + 45 NumPy pytest
+./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C/D/F, 0 sorry) + 47 NumPy pytest
 cd lean4 && lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify && lake env .lake/build/bin/safeverify  # Full build & C++ kernel replay
 ```

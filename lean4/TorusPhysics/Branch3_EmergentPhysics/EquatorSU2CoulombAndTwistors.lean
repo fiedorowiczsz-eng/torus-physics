@@ -114,6 +114,79 @@ theorem zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma (a b : ℂ)
       rw [show 4 * Real.pi * (1 / 8 : ℝ) = Real.pi / 2 by ring, Real.sin_pi_div_two]
       norm_num
 
+/-- **Doprecyzowanie selekcji fizycznej `χ = ⅛` względem kontrmodelu nieliniowego:**
+1. Dla dowolnej funkcji energii `f : ℝ → ℝ` ściśle malejącej względem `‖detSpinor‖²` na `[0, R⁴]`
+   (atrakcja maksymalnego klina), kompozycja `f ∘ ‖detSpinor‖²` pozostaje niezmiennicza pod `SU(2)`
+   i na przedziale `[0, ¼]` osiąga ścisłe jedyne minimum w `χ = ⅛`.
+2. Sama niezmienniczość pod `SU(2)` nie wystarcza bez zasady monotoniczności: alternatywna energia
+   `(s − ½)²` na tej samej rodzinie znika w `χ = 1/16`, podczas gdy w `χ = ⅛` wynosi `1/4`. -/
+theorem zadanie43_su2_monotonicznosc_vs_kontrmodel :
+    (∀ (f : ℝ → ℝ) (R : ℝ), 0 < R →
+      (∀ x ∈ Set.Icc (0 : ℝ) (R ^ 4), ∀ y ∈ Set.Icc (0 : ℝ) (R ^ 4), x < y → f y < f x) →
+      (∀ a b : ℂ, ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1 → ∀ u v : ℂ × ℂ,
+        f (‖detSpinor (akcjaSU2 a b u) (akcjaSU2 a b v)‖ ^ 2) = f (‖detSpinor u v‖ ^ 2)) ∧
+      (∀ χ : ℝ, 0 ≤ χ → χ ≤ 1 / 4 →
+        let u_chi : ℂ × ℂ := ((R * Real.cos (2 * Real.pi * χ) : ℝ), (R * Real.sin (2 * Real.pi * χ) : ℝ))
+        let v_chi : ℂ × ℂ := ((R * Real.cos (2 * Real.pi * χ) : ℝ), (-(R * Real.sin (2 * Real.pi * χ)) : ℝ))
+        f (R ^ 4) ≤ f (‖detSpinor u_chi v_chi‖ ^ 2) ∧
+        (f (‖detSpinor u_chi v_chi‖ ^ 2) = f (R ^ 4) ↔ χ = 1 / 8))) ∧
+    ((∀ χ : ℝ, 0 ≤ (Real.sin (4 * Real.pi * χ) ^ 2 - 1 / 2) ^ 2) ∧
+     (Real.sin (4 * Real.pi * (1 / 16)) ^ 2 - 1 / 2) ^ 2 = 0 ∧
+     (Real.sin (4 * Real.pi * (1 / 8)) ^ 2 - 1 / 2) ^ 2 = 1 / 4) := by
+  refine ⟨?_, ?_⟩
+  · intro f R hR hf_dec
+    refine ⟨fun a b hdet u v => ?_, fun χ h0 h14 => ?_⟩
+    · rw [(zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma a b hdet u v R 0 hR).1]
+    · dsimp only
+      have hcore := (zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma 1 0 (by norm_num) (0, 0) (0, 0) R χ hR).2
+      have hEk : -(‖detSpinor
+          (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+          (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2) =
+          -(R ^ 4) * Real.sin (4 * Real.pi * χ) ^ 2 := hcore.1
+      have hle_R4 :
+          ‖detSpinor
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2 ≤ R ^ 4 := by
+        linarith [hcore.2.1, hEk]
+      have hmem_s :
+          ‖detSpinor
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2 ∈
+            Set.Icc (0 : ℝ) (R ^ 4) := ⟨sq_nonneg _, hle_R4⟩
+      have hmem_R4 : R ^ 4 ∈ Set.Icc (0 : ℝ) (R ^ 4) := ⟨by positivity, le_rfl⟩
+      have hmin_f :
+          f (R ^ 4) ≤ f (‖detSpinor
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2) := by
+        rcases eq_or_lt_of_le hle_R4 with heq | hlt
+        · rw [heq]
+        · exact (hf_dec _ hmem_s _ hmem_R4 hlt).le
+      refine ⟨hmin_f, ?_⟩
+      constructor
+      · intro heq_f
+        have hs_eq_R4 :
+            ‖detSpinor
+              (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+              (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2 = R ^ 4 := by
+          by_contra hne
+          have hlt := lt_of_le_of_ne hle_R4 hne
+          exact (ne_of_gt (hf_dec _ hmem_s _ hmem_R4 hlt)) heq_f
+        exact (hcore.2.2 h0 h14).mp (by linarith [hcore.1])
+      · intro hχ_eq
+        have hEk_eq : -(‖detSpinor
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2) = -(R ^ 4) :=
+          (hcore.2.2 h0 h14).mpr hχ_eq
+        rw [show ‖detSpinor
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((R * Real.sin (2 * Real.pi * χ) : ℝ) : ℂ))
+            (((R * Real.cos (2 * Real.pi * χ) : ℝ) : ℂ), ((-(R * Real.sin (2 * Real.pi * χ)) : ℝ) : ℂ))‖ ^ 2 = R ^ 4 by linarith]
+  · refine ⟨fun _ => sq_nonneg _, ?_, ?_⟩
+    · rw [show 4 * Real.pi * (1 / 16 : ℝ) = Real.pi / 4 by ring, Real.sin_pi_div_four,
+        div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+      norm_num
+    · rw [show 4 * Real.pi * (1 / 8 : ℝ) = Real.pi / 2 by ring, Real.sin_pi_div_two]
+      norm_num
+
 /-! ## 3. Wektor Laplace'a–Rungego–Lenza i Algebra Pauliego `SO(4)` Atomu Wodoru -/
 
 /-- Wektor trójwymiarowy `ℝ³`. -/

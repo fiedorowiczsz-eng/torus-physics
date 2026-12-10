@@ -62,6 +62,7 @@ private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors ||
   m == `TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge ||
   m == `TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge ||
+  m == `TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge ||
   m == `TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi ||
   m == `TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH ||
   m == `TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge ||

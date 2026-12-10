@@ -17,7 +17,7 @@ All GitHub directories and Python modules in this repository use clean English n
 | [`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`](lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean) | SU(N) Wilson Loops, 3D Skyrme, Runge-Lenz SO(4) H-Spectrum, Fock S3 Shells (118) & PPN Clock Gravity +4.63% (Bands P10-P12) |
 | [`TorusPhysics.Part7_MillenniumAndEmergentConstants`](lean4/TorusPhysics/Part7_MillenniumAndEmergentConstants.lean) | All 7 Clay Millennium Corridors, Domino II (Lagarias/Tijdeman/Baker/sigma(p^k)) & Canonical Physics / Matrix TT Waves (Bands P13-P14) |
 
-## 1b. Wave 2.0 Modular Proof Hierarchy (`TorusPhysics/Branch1..3/`, All `< 820` LOC)
+## 1b. Wave 2.1 Modular Proof Hierarchy (`TorusPhysics/Branch1..3/`, 20 Files, All `< 820` LOC)
 
 | Modular Proof Unit (`TorusPhysics v2`) | Focus & Closed Spec Anchors | File |
 |---|---|---|
@@ -33,7 +33,8 @@ All GitHub directories and Python modules in this repository use clean English n
 | `TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi` | Track B: Dirichlet critical strip, `‖gaussSum‖ = √N`, off-line Weil–Li blow-up (`Goal_24`) | [`lean4/TorusPhysics/Branch2_CarryCollision/DirichletStripAndWeilLi.lean`](lean4/TorusPhysics/Branch2_CarryCollision/DirichletStripAndWeilLi.lean) |
 | `TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH` | `{log p}` independence, integer Mason–Stothers, Reyssat wall, `GRH ⇔ Weil–Li` (`Goal_25`) | [`lean4/TorusPhysics/Branch2_CarryCollision/WronskianAndPrimitiveGRH.lean`](lean4/TorusPhysics/Branch2_CarryCollision/WronskianAndPrimitiveGRH.lean) |
 | `TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge` | Mumford–Noether cancellation, `SL₂(ℂ)` infimum, `Δ_add` defect, Euler `Re>0` (`Goal_26`) | [`lean4/TorusPhysics/Branch2_CarryCollision/MumfordNoetherAndSL2CWedge.lean`](lean4/TorusPhysics/Branch2_CarryCollision/MumfordNoetherAndSL2CWedge.lean) |
-| `TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge` | Pólya `2×2`/`3×3` `det` vs `perm`, `2^k` CRT hypercube & `⌈log₂ N⌉` bisection (`Goal_28`) | [`lean4/TorusPhysics/Branch2_CarryCollision/PvsNPWedgeCRTBridge.lean`](lean4/TorusPhysics/Branch2_CarryCollision/PvsNPWedgeCRTBridge.lean) |
+| `TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge` | Local radical ideal `(abc/rad)ℤ` vs global Pasten–Leibniz `G(a,b,c)ℤ` (`8ℤ ⊋ 16ℤ`, `Goal_22` / `E130`) | [`lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean`](lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean) |
+| `TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge` | Pólya `2×2`/`3×3` `det` vs `perm`, Grenet `7×7` lift (`E131`), `2^k` CRT hypercube & `⌈log₂ N⌉` bisection (`Goal_28`) | [`lean4/TorusPhysics/Branch2_CarryCollision/PvsNPWedgeCRTBridge.lean`](lean4/TorusPhysics/Branch2_CarryCollision/PvsNPWedgeCRTBridge.lean) |
 | `TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson` | `MacierzC`, Landau CHSH (`Goal_07`) & operator Tsirelson SOS `2√2` (`Goal_08`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/MatrixHilbertAndTsirelson.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/MatrixHilbertAndTsirelson.lean) |
 | `TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors` | `SU(2)` Open Problem 43 (`Goal_10`), `SO(4)` Hydrogen (`Goal_09`), Wilson loops & Twistors | [`lean4/TorusPhysics/Branch3_EmergentPhysics/EquatorSU2CoulombAndTwistors.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/EquatorSU2CoulombAndTwistors.lean) |
 | `TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow` | `∃!` PPN `(1,1,1)`, horizonless photon sphere & `+4.63%` EHT shadow bracket (`Goal_11`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/ClockGravityPPNAndShadow.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/ClockGravityPPNAndShadow.lean) |

@@ -13,6 +13,7 @@ import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
 import TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi
 import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
 import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge
+import TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge
 import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
@@ -31,6 +32,6 @@ import TorusPhysics.Part7_MillenniumAndEmergentConstants
 /-!
 English umbrella module for Torus Physics (`Lekcja modulo`, Wave 2.0 Modular Core).
 Imports frozen pure-Mathlib `TorusPhysics.Spec`, `TorusPhysics.CompactionCore`,
-`TorusPhysics.Main` (28 verified targets), all 19 modular `Branch1..3` proof
+`TorusPhysics.Main` (28 verified targets), all 20 modular `Branch1..3` proof
 modules, and all seven thematic entry facades covering Bands P1..P14 with `0 sorry`.
 -/

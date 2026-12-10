@@ -120,9 +120,9 @@ def redukcja_do_gpe(N: int = 64, kappa: float = 1.0, mu: float = 20.0, dt: float
     psi_b0 = np.zeros((N, 2), dtype=complex)
     psi_b0[:, 0] = psi_c0
 
-    # Dokładne rzutowanie na gałąź dodatnich częstości Warstwy B
+    # Dokładne rzutowanie na gałąź dodatnich częstości Warstwy B (odstęp sieci d=1.0 -> k = 2πm/N)
     hat_c0 = np.fft.fft(psi_c0)
-    k_grid = 2.0 * math.pi * np.fft.fftfreq(N, d=1.0 / N)
+    k_grid = 2.0 * math.pi * np.fft.fftfreq(N, d=1.0)
     omega_b = np.sqrt(mu ** 2 + 4.0 * kappa * np.sin(0.5 * k_grid) ** 2)
     pi_b0 = np.zeros((N, 2), dtype=complex)
     pi_b0[:, 0] = np.fft.ifft(-1j * omega_b * hat_c0)
@@ -141,6 +141,7 @@ def redukcja_do_gpe(N: int = 64, kappa: float = 1.0, mu: float = 20.0, dt: float
         "T": t_real,
         "mu": mu,
         "blad_wzgledny_L2": blad_l2,
+        "omega_c_mod1": float((4.0 * kappa * math.sin(math.pi / N) ** 2) / (2.0 * mu)),
     }
 
 

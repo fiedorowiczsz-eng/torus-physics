@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Szymon Fiedorowicz
 -/
 import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
+import TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge
 import TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi
 import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
 import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge

@@ -34,7 +34,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_id_unitarna_i_zerowa_akcja
 -- Edge [E91] SU(N) Wilson Plaquette Loop -> Yang–Mills U(N) Corridor: Wilson S_W≥0 ⇒ Δm≥σR
 #check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
--- Edge [E117] Effective Fermat (n ≥ 4) -> BSD Congruent Curve Corridor: BSD Rank 0: n=1,2 non-congruent
+-- Edge [E117] Effective Fermat (n ≥ 4) -> BSD Congruent Curve Corridor: BSD Rank 0: n=1, 2 non-congruent
 #check @_root_.LekcjaModulo.MilenijneMosty.bsd_fermat_n1_n2_nieprzystajace_i_rzad_zero
 -- Edge [E92] Full Weil RH over F_p -> BSD Congruent Curve Corridor: BSD: Δ_n ↔ E_n & Hasse
 #check @_root_.LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej
@@ -64,19 +64,23 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.KorytarzPvsNP.crt_hiperszescian_2_do_k_i_siodla_faktoryzacji
 -- Edge [E129] AKS & Witness ½ + GRH⇒2(log n)² -> P vs NP CRT Roots Corridor: O(log N) Winding-Threshold Bisection ⇒ Factor
 #check @_root_.LekcjaModulo.KorytarzPvsNP.most_progu_mandersa_adlemana_faktoryzuje_crt
+-- Edge [E131] Canonical Wedge Ω(u,v) -> P vs NP CRT Roots Corridor: Grenet 7×7 det=perm₃
+#check @_root_.LekcjaModulo.KorytarzPvsNP.grenet_perm3_jako_wyznacznik_7x7
 -- Node [korytarz_p_vs_np] P vs NP CRT Roots Corridor
 #check @_root_.LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw
 -- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.energia_wlasna_kuli_wspolczynnik_trzy_piate
 -- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.unifikacja_weinberg_trzy_osme_iff_trzy_kolory
--- Edge [E98] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: 3/5, sin²θ_W=3/8 & N=3
+-- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
+-- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.koide_okno_dodatnosci_i_kontrmodel_czterech_mas
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_kwantowego
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_swiadek_lustra
--- Edge [E99] Weyl Dual ⟹ Uncertainty -> No-Cloning, Robertson & Optical: No-Clone, ΔAΔB & Opt. Thm
+-- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.twierdzenie_optyczne_macierzy_s
@@ -84,24 +88,34 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.kramers_spinor_hopf_antypoda
 -- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.twierdzenie_kramersa_degeneracja_widma
--- Edge [E100] Spin ½ (4π) & Pauli Exclusion -> Kramers T²=−I & Dirac g = 2: Kramers, g=2 & Dirac H²
+-- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
 -- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc
 -- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_andersona_higgsa_u1
--- Edge [E101] SU(2) Equator χ = 1/8 -> SU(2) Higgs, Cooper & Monopole: Higgs, h/(2e) & Monopole
+-- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
 -- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.dirac_monopol_cooper_hall_kwantyzacja
 -- Node [hurwitz_16d_su3_casimir] Hurwitz 1..8D vs 16D & SU(3) 4/3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.hurwitz_kompozycja_i_dzielniki_zera_16d
--- Edge [E102] SU(N) Wilson Plaquette Loop -> Hurwitz 1..8D vs 16D & SU(3) 4/3: Hurwitz 1..8D vs 16D & C_F=4/3
+-- Node [hurwitz_16d_su3_casimir] Hurwitz 1..8D vs 16D & SU(3) 4/3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
 -- Edge [E103] PPN γ=β=1 & Photon Sphere -> Throat b=2R, 16/15 & 2 TT Modes: Throat b=2R, 16/15 & 2 TT
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
 -- Node [gardziel_ugiecie2_fale_tt] Throat b=2R, 16/15 & 2 TT Modes
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt
+-- Edge [E98] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: 3/5, sin²θ_W=3/8 & N=3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_kula_weinberg_koide3
+-- Edge [E99] Weyl Dual ⟹ Uncertainty -> No-Cloning, Robertson & Optical: No-Clone, ΔAΔB & Opt. Thm
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_no_cloning_robertson_optyczne
+-- Edge [E100] Spin ½ (4π) & Pauli Exclusion -> Kramers T²=−I & Dirac g = 2: Kramers, g=2 & Dirac H²
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_kramers_pauli_dirac
+-- Edge [E101] SU(2) Equator χ = 1/8 -> SU(2) Higgs, Cooper & Monopole: Higgs, h/(2e) & Monopole
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_higgs_monopol_cooper_hall
+-- Edge [E102] SU(N) Wilson Plaquette Loop -> Hurwitz 1..8D vs 16D & SU(3) 4/3: Hurwitz 1..8D vs 16D & C_F=4/3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_hurwitz_16d_i_su3_casimir
 -- Edge [E121] Uncond. SL(2,ℤ) Skolem -> Tijdeman, Lagarias & Baker: Arbitrary-Order Dominant Skolem
 #check @_root_.LekcjaModulo.MilenijneMosty.skolem_dominujacy_pierwiastek_dowolny_rzad_bezwarunkowy
 

@@ -207,6 +207,35 @@ theorem kodowanieSolenoidu_bijekcja :
     have hfin : d₁ = d₂ := Fin.ext hd
     rw [hfin, ih hr]
 
+/-- Kodowanie wieży solenoidowej o dowolnej liście krotności `ms` jest też surjektywne
+na skończonym poziomie wieży `Fin ms.prod`. -/
+theorem kodowanieSolenoidu_surjekcja :
+    ∀ ms : List ℕ, Function.Surjective (@kodujSolenoid ms) := by
+  intro ms
+  induction ms with
+  | nil =>
+    intro i
+    exact ⟨(), Fin.ext (by have := i.isLt; simp_all [kodujSolenoid])⟩
+  | cons m ms ih =>
+    intro i
+    have hi : i.val < m * ms.prod := by simpa using i.isLt
+    have hp : 0 < ms.prod := by
+      by_contra h
+      have hz : ms.prod = 0 := by omega
+      simp [hz] at hi
+    let d : Fin m := ⟨i.val / ms.prod, (Nat.div_lt_iff_lt_mul hp).2 hi⟩
+    let r : Fin ms.prod := ⟨i.val % ms.prod, Nat.mod_lt _ hp⟩
+    obtain ⟨rest, hrest⟩ := ih r
+    refine ⟨(d, rest), Fin.ext ?_⟩
+    change d.val * ms.prod + (kodujSolenoid rest).val = i.val
+    rw [hrest]
+    exact Nat.div_add_mod' _ _
+
+/-- Pełna bijekcja kodowania dyskretnych adresów wieży solenoidowej dla każdej listy podstaw `ms`. -/
+theorem kodowanieSolenoidu_pelna_bijekcja (ms : List ℕ) :
+    Function.Bijective (@kodujSolenoid ms) :=
+  ⟨kodowanieSolenoidu_bijekcja ms, kodowanieSolenoidu_surjekcja ms⟩
+
 /-- Wieża 17 pięter podwajania rozróżnia dokładnie `2¹⁷ = 131 072` adresów historii. -/
 theorem kodowanie17Bitow_rozmiar :
     (List.replicate 17 2).prod = 2 ^ 17 ∧ 2 ^ 17 = 131072 := by

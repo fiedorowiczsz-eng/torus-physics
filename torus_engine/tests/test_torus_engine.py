@@ -168,7 +168,95 @@ def test_warstwa_b_dwa_znaki_ladunku_czastka_antyczastka() -> None:
 
 def test_warstwa_b_redukcja_do_gpe() -> None:
     res = redukcja_do_gpe(N=64, kappa=1.0, mu=25.0, dt=0.0005, T=1.2)
-    assert res["blad_wzgledny_L2"] < 0.005
+    assert res["blad_wzgledny_L2"] < 0.001
+    assert res["omega_c_mod1"] > 0.0
+
+
+def test_warstwa_b_redukcja_do_gpe_audyt_dyspersji_mody_i_zbieznosc_dt() -> None:
+    """Regresja audytu Wave 2.0: poprawna siatka k=2πm/N, faza niezerowego modu m=1 oraz zbieżność dt/μ."""
+    # Przypadek stresowy z audytu (przed naprawą d=1/N: 10,574%; po naprawie d=1: ~0,053%)
+    res_aud = redukcja_do_gpe(N=16, kappa=1.0, mu=5.0, dt=0.001, T=4.0)
+    assert res_aud["omega_c_mod1"] > 0.015
+    assert res_aud["blad_wzgledny_L2"] < 0.001
+
+    # Test pojedynczego niezerowego modu m=1 oraz zbieżność O(dt²) względem dokładnego modowego B
+    N, kappa, mu, T = 16, 1.0, 5.0, 4.0
+    x = np.arange(N)
+    k1 = 2.0 * math.pi / N
+    psi0_1 = np.exp(1j * k1 * x) / math.sqrt(N)
+    omega_b1 = math.sqrt(mu ** 2 + 4.0 * kappa * math.sin(0.5 * k1) ** 2)
+    omega_c1 = (4.0 * kappa * math.sin(0.5 * k1) ** 2) / (2.0 * mu)
+    psi_b0 = np.zeros((N, 2), dtype=complex)
+    psi_b0[:, 0] = psi0_1
+    pi_b0 = np.zeros((N, 2), dtype=complex)
+    pi_b0[:, 0] = -1j * omega_b1 * psi0_1
+
+    silnik = KowariantnySilnikFazowy(N=N, kappa=kappa, mu=mu, lam=0.0)
+    psi_c, _ = silnik.ewoluuj(psi_b0, pi_b0, 0.001, int(round(T / 0.001)))
+    psi_f, _ = silnik.ewoluuj(psi_b0, pi_b0, 0.00025, int(round(T / 0.00025)))
+    env_c = np.exp(1j * mu * T) * psi_c[:, 0]
+    env_f = np.exp(1j * mu * T) * psi_f[:, 0]
+    exact_b = np.exp(-1j * (omega_b1 - mu) * T) * psi0_1
+    exact_c = np.exp(-1j * omega_c1 * T) * psi0_1
+
+    # Faza obwiedni m=1 przesuwa się nietrywialnie (> 5%), a mimo to zgadza się z GPE (< 1e-3)
+    assert float(np.linalg.norm(env_f - psi0_1) / np.linalg.norm(psi0_1)) > 0.05
+    assert float(np.linalg.norm(env_f - exact_c) / np.linalg.norm(exact_c)) < 1e-3
+    # Zbieżność O(dt²) integratora Verleta do ścisłego rozwiązania Warstwy B
+    err_verlet_c = float(np.linalg.norm(env_c - exact_b))
+    err_verlet_f = float(np.linalg.norm(env_f - exact_b))
+    assert err_verlet_c > 10.0 * err_verlet_f and err_verlet_f < 5e-6
+
+    # Skalowanie błędu redukcji przy zwiększaniu μ (1/μ³ między μ=5 a μ=10 przy tym samym dt)
+    res_mu5 = redukcja_do_gpe(N=16, kappa=1.0, mu=5.0, dt=0.00025, T=2.0)
+    res_mu10 = redukcja_do_gpe(N=16, kappa=1.0, mu=10.0, dt=0.00025, T=2.0)
+    assert res_mu5["blad_wzgledny_L2"] > 6.0 * res_mu10["blad_wzgledny_L2"]
+
+
+def test_audyt_lokalny_klin_vs_globalna_pochodna_pastena() -> None:
+    """Audyt 3+13=16: lokalny ideał Dℤ (8) kontra globalny ideał trzech minorów Pastena (16)."""
+    def factorize(n: int) -> dict[int, int]:
+        out: dict[int, int] = {}
+        d = 2
+        m = n
+        while d * d <= m:
+            while m % d == 0:
+                out[d] = out.get(d, 0) + 1
+                m //= d
+            d += 1
+        if m > 1:
+            out[m] = out.get(m, 0) + 1
+        return out
+
+    def h_pasten(n: int) -> int:
+        if n <= 1:
+            return 0
+        fac = factorize(n)
+        g = 0
+        for p, vp in fac.items():
+            g = math.gcd(g, (n // p) * vp)
+        return g
+
+    def d_local(a: int, b: int, c: int) -> int:
+        return (a * b * c) // (radykal_int(a) * radykal_int(b) * radykal_int(c))
+
+    def g_global_pasten(a: int, b: int, c: int) -> int:
+        A, B, C = h_pasten(a), h_pasten(b), h_pasten(c)
+        return math.gcd(c * A * B, math.gcd(b * A * C, a * B * C)) // math.gcd(A, math.gcd(B, C))
+
+    assert d_local(3, 13, 16) == 8
+    assert g_global_pasten(3, 13, 16) == 16
+
+    wagi = {2: 0, 3: -1, 13: 1}
+    d_val = lambda n: sum((n // p) * vp * wagi.get(p, 0) for p, vp in factorize(n).items())
+    assert (d_val(3), d_val(13), d_val(16)) == (-1, 1, 0)
+    assert d_val(3) + d_val(13) == d_val(16)
+    assert 3 * d_val(13) - 13 * d_val(3) == 16
+
+    for a, b, c in ((1, 8, 9), (3, 13, 16), (5, 27, 32), (1, 80, 81), (2, (3 ** 10) * 109, 23 ** 5)):
+        dl = d_local(a, b, c)
+        gg = g_global_pasten(a, b, c)
+        assert dl > 0 and gg % dl == 0
 
 
 def test_warstwa_b_derrick_vs_skyrme_3d() -> None:

@@ -523,6 +523,79 @@ theorem most_progu_mandersa_adlemana_faktoryzuje_crt
     exact hn_dvd2 (hcop.dvd_of_dvd_mul_left hdvd0)
   exact ⟨h2x0, hx0N, hmod0, hmin, hgcd_gt1, hgcd_lt, hdvd_N⟩
 
+/-- Jawna `7 × 7` projekcja wyznacznikowa Greneta reprezentująca dokładnie permanent macierzy `3 × 3`
+nad dowolnym pierścieniem przemiennym `R` (`det(projekcjaGrenetaDet7Perm3 A) = perm(A)`). Pokazuje dokładny
+zakres przeszkody Pólyi: brak stałych mnożników znakowych `3 × 3`, natomiast istnieje ogólne
+zanurzenie wyznacznikowe wymiaru `7` (Grenet 2011 / Alper–Bogart–Velasco 2015). -/
+def projekcjaGrenetaDet7Perm3 {R : Type} [CommRing R] (A : Matrix (Fin 3) (Fin 3) R) :
+    Matrix (Fin 7) (Fin 7) R := ![
+  ![0, -A 0 0, -A 0 1, -A 0 2, 0, 0, 0],
+  ![0, 1, 0, 0, -A 1 1, -A 1 2, 0],
+  ![0, 0, 1, 0, -A 1 0, 0, -A 1 2],
+  ![0, 0, 0, 1, 0, -A 1 0, -A 1 1],
+  ![A 2 2, 0, 0, 0, 1, 0, 0],
+  ![A 2 1, 0, 0, 0, 0, 1, 0],
+  ![A 2 0, 0, 0, 0, 0, 0, 1]
+]
+
+/-- Bezwarunkowa równość `det(projekcjaGrenetaDet7Perm3 A) = A.permanent` dla dowolnej macierzy
+`A : Matrix (Fin 3) (Fin 3) R` nad dowolnym pierścieniem przemiennym `R` (dowód przez jawny
+rozklad Gaussa `L * M` sprowadzający podmacierz `6 × 6` do macierzy górnotrójkątnej o śladzie `1`). -/
+theorem grenet_perm3_jako_wyznacznik_7x7 {R : Type} [CommRing R]
+    (A : Matrix (Fin 3) (Fin 3) R) :
+    (projekcjaGrenetaDet7Perm3 A).det = A.permanent := by
+  let L : Matrix (Fin 7) (Fin 7) R := ![
+    ![1, A 0 0, A 0 1, A 0 2, A 0 0 * A 1 1 + A 0 1 * A 1 0,
+      A 0 0 * A 1 2 + A 0 2 * A 1 0, A 0 1 * A 1 2 + A 0 2 * A 1 1],
+    ![0, 1, 0, 0, 0, 0, 0],
+    ![0, 0, 1, 0, 0, 0, 0],
+    ![0, 0, 0, 1, 0, 0, 0],
+    ![0, 0, 0, 0, 1, 0, 0],
+    ![0, 0, 0, 0, 0, 1, 0],
+    ![0, 0, 0, 0, 0, 0, 1]
+  ]
+  have hL_ut : L.IsUpperTriangular := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [L]
+  have hL_det : L.det = 1 := by
+    rw [Matrix.det_of_isUpperTriangular hL_ut]
+    simp [L, Fin.prod_univ_succ]
+  have hdet_mul : (projekcjaGrenetaDet7Perm3 A).det = (L * projekcjaGrenetaDet7Perm3 A).det := by
+    rw [Matrix.det_mul, hL_det, one_mul]
+  let P := L * projekcjaGrenetaDet7Perm3 A
+  have hP00 : P 0 0 =
+      A 0 0 * A 1 1 * A 2 2 + A 0 0 * A 1 2 * A 2 1 +
+      A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0 +
+      A 0 2 * A 1 0 * A 2 1 + A 0 2 * A 1 1 * A 2 0 := by
+    change (L * projekcjaGrenetaDet7Perm3 A) 0 0 = _
+    rw [Matrix.mul_apply, Fin.sum_univ_succ]
+    simp [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]
+    ring
+  have hP0s : ∀ j : Fin 6, P 0 j.succ = 0 := by
+    intro j
+    change (L * projekcjaGrenetaDet7Perm3 A) 0 j.succ = 0
+    rw [Matrix.mul_apply]
+    fin_cases j <;> simp [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]
+  have hsub_ut : (P.submatrix Fin.succ Fin.succ).IsUpperTriangular := by
+    intro i j hij
+    dsimp only [Matrix.submatrix_apply]
+    change (L * projekcjaGrenetaDet7Perm3 A) i.succ j.succ = 0
+    rw [Matrix.mul_apply]
+    fin_cases i <;> fin_cases j <;> simp_all [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]
+  have hsub_diag : ∀ i : Fin 6, (P.submatrix Fin.succ Fin.succ) i i = 1 := by
+    intro i
+    dsimp only [Matrix.submatrix_apply]
+    change (L * projekcjaGrenetaDet7Perm3 A) i.succ i.succ = 1
+    rw [Matrix.mul_apply]
+    fin_cases i <;> simp [L, projekcjaGrenetaDet7Perm3, Fin.sum_univ_succ]
+  have hsub_det : (P.submatrix Fin.succ Fin.succ).det = 1 := by
+    rw [Matrix.det_of_isUpperTriangular hsub_ut]
+    exact Finset.prod_eq_one (fun i _ => hsub_diag i)
+  rw [hdet_mul]
+  change P.det = A.permanent
+  rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+  simp [hP0s, hsub_det, hP00, perm_fin_three]
+
 /-- **Zbiorcze twierdzenie pośrednie Korytarza `P vs NP` (`Goal_28`):**
 łączy zgodność klina `2×2` i przeszkodę Pólyi (1913) `3×3` nad `ℝ` oraz `ℂ`, pełną eksplozję `2^k`
 arkuszy na torze CRT oraz redukcję bisekcji `O(log N)` faktoryzacji (faza `a = 1`) na progu Mandersa–Adlemana. -/
