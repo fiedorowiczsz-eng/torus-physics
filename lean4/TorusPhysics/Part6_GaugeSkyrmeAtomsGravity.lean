@@ -1,12 +1,14 @@
 import LekcjaModulo.AtomyMendelejew
 import LekcjaModulo.Czesc4
 import LekcjaModulo.EpilogDodatki
-import LekcjaModulo.FizykaNoweMosty
-import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.GrafPokrycWynikan
-import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.TorusFraktalHolonomia
+import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
+import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
+import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
+import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
+import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 
 /-
 Torus Physics (`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`)

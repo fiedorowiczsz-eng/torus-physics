@@ -1,6 +1,25 @@
 import TorusPhysics.Spec
 import TorusPhysics.CompactionCore
 import TorusPhysics.Main
+import TorusPhysics.Branch1_CarryFree.SkolemSL2Z
+import TorusPhysics.Branch1_CarryFree.CatalanAndLebesgue
+import TorusPhysics.Branch1_CarryFree.AKSHurwitzAndEllipticSkolem
+import TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT
+import TorusPhysics.Branch1_CarryFree.FermatAndBSDRankZero
+import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
+import TorusPhysics.Branch2_CarryCollision.LiouvilleFreySzpiroAndMordell
+import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
+import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
+import TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi
+import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
+import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge
+import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
+import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
+import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
+import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
+import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
+import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
+import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Part1_Geometry3DMandelbrot
 import TorusPhysics.Part2_ArithmeticCRT
 import TorusPhysics.Part3_OperatorAtlasWeilRH
@@ -10,8 +29,8 @@ import TorusPhysics.Part6_GaugeSkyrmeAtomsGravity
 import TorusPhysics.Part7_MillenniumAndEmergentConstants
 
 /-!
-English umbrella module for Torus Physics (`Lekcja modulo`).
+English umbrella module for Torus Physics (`Lekcja modulo`, Wave 2.0 Modular Core).
 Imports frozen pure-Mathlib `TorusPhysics.Spec`, `TorusPhysics.CompactionCore`,
-`TorusPhysics.Main` (28 verified targets), and all seven thematic entry points
-covering Bands P1..P14 with `0 sorry`.
+`TorusPhysics.Main` (28 verified targets), all 19 modular `Branch1..3` proof
+modules, and all seven thematic entry facades covering Bands P1..P14 with `0 sorry`.
 -/

@@ -57,6 +57,17 @@ private def isPublicModuleDecl (n : Name) : Bool :=
 private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Main ||
   m == `TorusPhysics.CompactionCore ||
+  m == `TorusPhysics.Branch1_CarryFree.FermatAndBSDRankZero ||
+  m == `TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT ||
+  m == `TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors ||
+  m == `TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge ||
+  m == `TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge ||
+  m == `TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi ||
+  m == `TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH ||
+  m == `TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme ||
   m == `LekcjaModulo.MilenijneMosty ||
   m == `LekcjaModulo.FizykaStaleZjawiska ||
   m == `LekcjaModulo.LabAbcGRH ||
@@ -248,8 +259,7 @@ private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO Repla
             excludedProjectConsts := excludedProjectConsts.insert ci.name
           else
             allProjectConsts := allProjectConsts.insert ci.name ci
-            if modName == `TorusPhysics.Spec || modName == `TorusPhysics.Main ||
-               modName == `TorusPhysics.CompactionCore ||
+            if ((`TorusPhysics).isPrefixOf modName && modName != `TorusPhysics) ||
                modName == `LekcjaModulo.MilenijneMosty || modName == `LekcjaModulo.FizykaStaleZjawiska ||
                modName == `LekcjaModulo.LabAbcGRH || modName == `LekcjaModulo.KorytarzPvsNP then
               seedNames := seedNames.push ci.name

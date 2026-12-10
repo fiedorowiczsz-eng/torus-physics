@@ -4,12 +4,14 @@ import LekcjaModulo.EpilogDodatki
 import LekcjaModulo.FrobeniusAnalityka
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.JednoLustro
-import LekcjaModulo.LabAbcGRH
-import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.Naprawy
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
-import LekcjaModulo.SkolemDomino
+import TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT
+import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
+import TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi
+import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
+import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
 
 /-
 Torus Physics (`TorusPhysics.Part3_OperatorAtlasWeilRH`)

@@ -5,12 +5,20 @@ import LekcjaModulo.DodatekE_Atlas
 import LekcjaModulo.EpilogDodatki
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.Kandydaci
-import LekcjaModulo.KorytarzPvsNP
-import LekcjaModulo.LabAbcGRH
-import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
-import LekcjaModulo.SkolemDomino
+import TorusPhysics.Branch1_CarryFree.AKSHurwitzAndEllipticSkolem
+import TorusPhysics.Branch1_CarryFree.CatalanAndLebesgue
+import TorusPhysics.Branch1_CarryFree.FermatAndBSDRankZero
+import TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT
+import TorusPhysics.Branch1_CarryFree.SkolemSL2Z
+import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
+import TorusPhysics.Branch2_CarryCollision.LiouvilleFreySzpiroAndMordell
+import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge
+import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
+import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
+import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
+import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
 
 /-
 Torus Physics (`TorusPhysics.Part2_ArithmeticCRT`)

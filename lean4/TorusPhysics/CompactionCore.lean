@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Szymon Fiedorowicz
 -/
 import TorusPhysics.Spec
-import LekcjaModulo.FizykaNoweMosty
+import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

@@ -1,6 +1,10 @@
-import LekcjaModulo.FizykaStaleZjawiska
-import LekcjaModulo.KorytarzPvsNP
-import LekcjaModulo.MilenijneMosty
+import TorusPhysics.Branch1_CarryFree.FermatAndBSDRankZero
+import TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT
+import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
+import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
+import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
+import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
+import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 
 /-
 Torus Physics (`TorusPhysics.Part7_MillenniumAndEmergentConstants`)

@@ -1,13 +1,14 @@
 import LekcjaModulo.AtomyMendelejew
 import LekcjaModulo.Czesc4
-import LekcjaModulo.FizykaNoweMosty
-import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.JednoLustro
 import LekcjaModulo.Odzysk
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.Stozek
 import LekcjaModulo.TorusFraktalHolonomia
+import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
+import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
+import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
 import TorusPhysics.CompactionCore
 
 /-

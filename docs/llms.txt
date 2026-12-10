@@ -11,7 +11,7 @@
 - [README.md](https://torusphysics.com/README.md): Overview, epistemic hygiene table, verification commands.
 - [TRANSITIONS.md](https://torusphysics.com/TRANSITIONS.md): Band-by-band mathematical and physical transitions + Category A vs B table.
 - [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 129 Lean 4 theorem edges with GitHub line links.
-- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 53 core + 4 external + 7 thematic entry Lean modules.
+- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 72 core + 4 external + 7 thematic entry Lean modules.
 - [proof_graph_ssot.json](https://torusphysics.com/proof_graph_ssot.json): Full machine-readable JSON graph with Lean signatures and source code.
 - [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 45/45 NumPy tests.
 
