@@ -152,6 +152,10 @@ theorem main_goal_24_dirichlet_critical_strip_weil_li :
     Goal_24_DirichletCriticalStripGaussSqrtAndWeilLiInstability :=
   LabAbcGRH.dirichlet_grh_czworka_zestaw
 
+theorem main_goal_25_full_torus_collider :
+    Goal_25_FullTorusColliderAbcWronskianAndPrimitiveGRHEquivalence :=
+  LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw
+
 -- Single-pass batched kernel compile-time axiom guard (`0 sorryAx`, standard axioms only):
 #assert_clean_axioms
   main_goal_01_skolem_sl2z
@@ -178,5 +182,6 @@ theorem main_goal_24_dirichlet_critical_strip_weil_li :
   main_goal_22_bidirectional_wedge_compaction
   main_goal_23_abc_unary_no_go
   main_goal_24_dirichlet_critical_strip_weil_li
+  main_goal_25_full_torus_collider
 
 end TorusPhysics.Main

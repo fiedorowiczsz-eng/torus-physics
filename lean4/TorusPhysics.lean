@@ -12,6 +12,6 @@ import TorusPhysics.Part7_MillenniumAndEmergentConstants
 /-!
 English umbrella module for Torus Physics (`Lekcja modulo`).
 Imports frozen pure-Mathlib `TorusPhysics.Spec`, `TorusPhysics.CompactionCore`,
-`TorusPhysics.Main` (24 verified targets), and all seven thematic entry points
+`TorusPhysics.Main` (25 verified targets), and all seven thematic entry points
 covering Bands P1..P14 with `0 sorry`.
 -/

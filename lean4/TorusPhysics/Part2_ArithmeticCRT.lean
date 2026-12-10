@@ -33,7 +33,11 @@ namespace TorusPhysics
 #check @LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal
 #check @LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa
 #check @LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu
+#check @LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_podzielnosc_ab
+#check @LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_domyka_abc_gdy_addytywna
+#check @LekcjaModulo.LabAbcGRH.reyssat_wronskian_bariera_addytywna
 #check @LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw
+#check @LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw
 #check @LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie
 #check @LekcjaModulo.RzutLustra.pierwsze_w_dzecie
 #check @RHObwarzanek.hasse_bound

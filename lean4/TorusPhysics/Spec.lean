@@ -69,6 +69,10 @@ noncomputable def rad (n : ℕ) : ℕ :=
 def c4Frey (a b : ℕ) : ℕ :=
   16 * (a ^ 2 + a * b + b ^ 2)
 
+/-- Classical arithmetic derivative `n' = ∑_{p ∣ n} v_p(n) · (n / p)` on `ℕ` (pure Mathlib). -/
+def arithDeriv (n : ℕ) : ℕ :=
+  n.factorization.sum (fun p k => k * (n / p))
+
 /-- Naïve linear `abc` statement (`c ≤ rad(abc)`), formally refuted below. -/
 def NaiveLinearAbc : Prop :=
   ∀ a b c : ℕ, 1 ≤ a → 1 ≤ b → Nat.Coprime a b → a + b = c → c ≤ rad (a * b * c)
@@ -209,6 +213,70 @@ theorem sigma_div_12_and_manders_adleman_15 :
   match x, hx with
   | 0, _ => norm_num at hmod
   | 1, _ => norm_num at hmod
+
+/-- Calibration / Anti-Tautology Test 8:
+    the imprimitive trivial Dirichlet character mod `N = 2` has off-critical-line Euler-factor
+    zeros `1 - 2^(-s) = 0` on the imaginary axis `Re s = 0` (witnessed by `s = 2πi / log 2`),
+    refuting any unfiltered GRH statement lacking `χ.IsPrimitive`. -/
+theorem imprimitive_mod2_refutes_unfiltered_grh :
+    ¬ (∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+        DirichletCharacter.LFunction χ s = 0 →
+        (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
+        (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
+        (N ≠ 1 → s ≠ 0) →
+        s ≠ 1 → s.re = 1 / 2) := by
+  intro hunfilt
+  let s₀ : ℂ := ((2 * Real.pi / Real.log 2 : ℝ) : ℂ) * Complex.I
+  have hlog2_pos : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  have hpi_pos : (0 : ℝ) < Real.pi := Real.pi_pos
+  have hs0_im_pos : 0 < s₀.im := by
+    simp only [s₀, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      mul_zero, add_zero, mul_one]
+    positivity
+  have hs0_ne1 : s₀ ≠ 1 := by
+    intro h
+    have hre := congrArg Complex.re h
+    simp only [s₀, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      mul_zero, Complex.one_re] at hre
+    norm_num at hre
+  have h2pow : ((2 : ℕ) : ℂ) ^ (-s₀) = 1 := by
+    rw [Complex.cpow_def_of_ne_zero (by norm_num : ((2 : ℕ) : ℂ) ≠ 0)]
+    have hlog2C : Complex.log ((2 : ℕ) : ℂ) = (Real.log 2 : ℂ) := by
+      simp [Complex.ofReal_log (by norm_num : (0 : ℝ) ≤ 2)]
+    rw [hlog2C]
+    have hC_ne : (Real.log 2 : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hlog2_pos.ne'
+    have hexp : (Real.log 2 : ℂ) * (-s₀) = -(2 * (Real.pi : ℂ) * Complex.I) := by
+      dsimp [s₀]
+      push_cast
+      field_simp [hC_ne]
+    rw [hexp, Complex.exp_neg, Complex.exp_two_pi_mul_I, inv_one]
+  have hL0 : DirichletCharacter.LFunction (1 : DirichletCharacter ℂ 2) s₀ = 0 := by
+    change DirichletCharacter.LFunctionTrivChar 2 s₀ = 0
+    rw [DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta hs0_ne1,
+      Nat.prime_two.primeFactors, Finset.prod_singleton, h2pow, sub_self, zero_mul]
+  have hte : ¬ ∃ n : ℕ, s₀ = -2 * (n + 1) := by
+    rintro ⟨n, hn⟩
+    have him := congrArg Complex.im hn
+    simp only [Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.re_ofNat, Complex.im_ofNat,
+      Complex.add_re, Complex.add_im, Complex.natCast_re, Complex.natCast_im, Complex.one_re,
+      Complex.one_im, neg_zero, add_zero, mul_zero, zero_mul] at him
+    linarith
+  have hto : (2 : ℕ) ≠ 1 → ¬ ∃ n : ℕ, s₀ = -2 * n - 1 := by
+    intro _
+    rintro ⟨n, hn⟩
+    have him := congrArg Complex.im hn
+    simp only [Complex.sub_im, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.re_ofNat,
+      Complex.im_ofNat, Complex.natCast_re, Complex.natCast_im, Complex.one_im, neg_zero, mul_zero,
+      zero_mul, add_zero, sub_zero] at him
+    linarith
+  have hne0 : (2 : ℕ) ≠ 1 → s₀ ≠ 0 := by
+    intro _ hz
+    rw [hz, Complex.zero_im] at hs0_im_pos
+    exact lt_irrefl _ hs0_im_pos
+  have hhalf := hunfilt 2 (1 : DirichletCharacter ℂ 2) s₀ hL0 hte hto hne0 hs0_ne1
+  simp only [s₀, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+    mul_zero] at hhalf
+  norm_num at hhalf
 
 /-! ## Section 2: Unconditional Pure-Mathlib Target Theorems (Goals 01–11) -/
 
@@ -382,14 +450,18 @@ def Conjecture_ModifiedFreySzpiro (p q K : ℕ) : Prop :=
 
 abbrev ModifiedFreySzpiro := Conjecture_ModifiedFreySzpiro
 
-/-- Generalized Riemann Hypothesis for Dirichlet L-functions (`Prop` only). -/
+/-- Generalized Riemann Hypothesis for all primitive Dirichlet L-functions (`Prop` only).
+    The `χ.IsPrimitive` hypothesis excludes imprimitive trivial Euler factors such as `N = 2, χ = 1`,
+    which generate off-critical-line imaginary zeros `2^(-s) = 1` (refuted by Calibration Test 8). -/
 def Conjecture_DirichletGRH : Prop :=
-  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
-    DirichletCharacter.LFunction χ s = 0 →
-    (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
-    (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
-    (N ≠ 1 → s ≠ 0) →
-    s ≠ 1 → s.re = 1 / 2
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
+    χ.IsPrimitive →
+    ∀ (s : ℂ),
+      DirichletCharacter.LFunction χ s = 0 →
+      (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
+      (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
+      (N ≠ 1 → s ≠ 0) →
+      s ≠ 1 → s.re = 1 / 2
 
 abbrev DirichletGRH := Conjecture_DirichletGRH
 
@@ -668,6 +740,40 @@ def Goal_24_DirichletCriticalStripGaussSqrtAndWeilLiInstability : Prop :=
     (ρ.re ≠ 1 / 2 → ∀ B : ℝ, ∃ n : ℕ,
       ((1 - (1 - 1 / ρ) ^ n) + (1 - (1 - 1 / (1 - ρ)) ^ n)).re < -B))
 
+/-- Goal 25 (Wave 1.8 Full Torus Collider):
+    unites unconditional multiplicative integer Mason–Stothers Wronskian divisibility
+    `((a*b)/rad(a*b)) ∣ (a*b' - a'*b)`, conditional integer `abc` closure under zero additivity
+    defect `c' = a' + b'`, Reyssat additivity barrier `c' ≠ a' + b'`, full finite-prime-set linear
+    independence of `{Real.log p}`, exact bidirectional `Conjecture_DirichletGRH ↔ Weil–Li ≥ 0`,
+    and explicit analytic mirror+strip off-line counterexample `P(1-s)=P(s)`. -/
+def Goal_25_FullTorusColliderAbcWronskianAndPrimitiveGRHEquivalence : Prop :=
+  (∀ (a b : ℕ), 0 < a → 0 < b → Nat.Coprime a b →
+    (((a * b) / rad (a * b) : ℕ) : ℤ) ∣
+      ((a : ℤ) * (arithDeriv b : ℤ) - (arithDeriv a : ℤ) * (b : ℤ))) ∧
+  (∀ (a b c K : ℕ), 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+    arithDeriv c = arithDeriv a + arithDeriv b →
+    (a : ℤ) * (arithDeriv b : ℤ) - (arithDeriv a : ℤ) * (b : ℤ) ≠ 0 →
+    ((a : ℤ) * (arithDeriv b : ℤ) - (arithDeriv a : ℤ) * (b : ℤ)).natAbs < K * a * b →
+    c < K * rad (a * b * c)) ∧
+  (arithDeriv (23 ^ 5) ≠ arithDeriv 2 + arithDeriv (3 ^ 10 * 109)) ∧
+  (∀ (S : Finset ℕ), (∀ p ∈ S, p.Prime) → ∀ (w : ℕ → ℤ),
+    ∑ p ∈ S, (w p : ℝ) * Real.log (p : ℝ) = 0 → ∀ p ∈ S, w p = 0) ∧
+  (Conjecture_DirichletGRH ↔
+    (∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
+      χ.IsPrimitive →
+      ∀ (s : ℂ),
+        DirichletCharacter.LFunction χ s = 0 →
+        (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
+        (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
+        (N ≠ 1 → s ≠ 0) →
+        s ≠ 1 →
+        ∀ n : ℕ, 0 ≤ ((1 - (1 - 1 / s) ^ n) + (1 - (1 - 1 / (1 - s)) ^ n)).re)) ∧
+  (∃ P : ℂ → ℂ,
+    (∀ s : ℂ, P (1 - s) = P s) ∧
+    (∀ t : ℝ, (P (1 / 2 + (t : ℂ) * Complex.I)).im = 0) ∧
+    (∀ s : ℂ, P s = 0 → 0 < s.re ∧ s.re < 1) ∧
+    (∃ s : ℂ, P s = 0 ∧ s.re ≠ 1 / 2))
+
 -- Single-pass batched kernel axiom self-check on all local calibration & anti-tautology Spec proofs:
 #assert_clean_axioms
   rad_12_eq_6
@@ -677,5 +783,6 @@ def Goal_24_DirichletCriticalStripGaussSqrtAndWeilLiInstability : Prop :=
   reyssat_refutes_unit_frey_szpiro
   reyssat_refutes_unit_modified_frey_szpiro
   sigma_div_12_and_manders_adleman_15
+  imprimitive_mod2_refutes_unfiltered_grh
 
 end TorusPhysics.Spec

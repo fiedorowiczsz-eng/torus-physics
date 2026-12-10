@@ -2,8 +2,8 @@
   "statystyki": {
     "liczba_modulow_lean": 49,
     "liczba_modulow_zewnetrznych": 4,
-    "liczba_stalych_lean": 2259,
-    "liczba_twierdzen_lean": 1744,
+    "liczba_stalych_lean": 2272,
+    "liczba_twierdzen_lean": 1757,
     "liczba_wezlow": 76,
     "liczba_krawedzi": 107,
     "krawedzie_udowodnione_lean": 107,
@@ -545,25 +545,29 @@
       "status": "✅",
       "pas": "P2",
       "tytul_pl": "Wieża LTE, zakaz K[X] & klin",
-      "podtytul_pl": "p^(k+1)∥(1+xp^k)^p−1 & a·db−b·da=1",
-      "tytul_en": "LTE Tower & Unary abc No-Go",
-      "podtytul_en": "rad(p^(k+1))=p, X^n-1 & Bézout 1",
+      "podtytul_pl": "p^(k+1)∥(1+xp^k)^p−1 & W_ℤ(a,b)",
+      "tytul_en": "LTE Tower & Wronskian Collider",
+      "podtytul_en": "rad=p, W_ℤ divisibility & Bézout",
       "silnik": "laboratorium_abc_grh.py (Lean 4)",
       "twierdzenia": [
         "LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal",
         "LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa",
         "LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu",
-        "LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw"
+        "LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_podzielnosc_ab",
+        "LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_domyka_abc_gdy_addytywna",
+        "LekcjaModulo.LabAbcGRH.reyssat_wronskian_bariera_addytywna",
+        "LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw",
+        "LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw"
       ],
       "tytul": "Wieża LTE, zakaz K[X] & klin",
-      "podtytul": "p^(k+1)∥(1+xp^k)^p−1 & a·db−b·da=1",
+      "podtytul": "p^(k+1)∥(1+xp^k)^p−1 & W_ℤ(a,b)",
       "status_code": "proved",
       "szczegoly_twierdzen": [
         {
           "nazwa": "LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 95,
+          "linia": 97,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -575,7 +579,7 @@
           "nazwa": "LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 172,
+          "linia": 174,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -587,7 +591,7 @@
           "nazwa": "LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 213,
+          "linia": 215,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -596,16 +600,64 @@
           "wypowiedz": "∀ (a b c : ℕ),\n  0 < a →\n    0 < b →\n      a + b = c →\n        a.Coprime b →\n          (∃ da db, 0 ≤ da ∧ da < ↑a ∧ 1 ≤ db ∧ db ≤ ↑b ∧ ↑a * db - ↑b * da = 1 ∧ ↑a * (da + db) - ↑c * da = 1) ∧\n            ∀ (x y : ℤ), ↑a * y - ↑b * x ≠ 0 → 1 ≤ |↑a * y - ↑b * x|"
         },
         {
+          "nazwa": "LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_podzielnosc_ab",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 793,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {a b : ℕ},\n  0 < a →\n    0 < b →\n      a.Coprime b →\n        ↑(a * b / LekcjaModulo.GrafPokrycWynikan.radykal (a * b)) ∣\n          ↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_domyka_abc_gdy_addytywna",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 824,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {a b c K : ℕ},\n  0 < a →\n    0 < b →\n      a + b = c →\n        a.Coprime b →\n          LekcjaModulo.GrafPokrycWynikan.pochodnaArytm c = LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a + LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b →\n            ↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b ≠ 0 →\n              (↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b).natAbs < K * a * b →\n                c < K * LekcjaModulo.GrafPokrycWynikan.radykal (a * b * c)"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.reyssat_wronskian_bariera_addytywna",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 898,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "have a := 2;\nhave b := 3 ^ 10 * 109;\nhave c := 23 ^ 5;\nhave W := ↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b;\nLekcjaModulo.GrafPokrycWynikan.pochodnaArytm a = 1 ∧\n  LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b = 21513519 ∧\n    LekcjaModulo.GrafPokrycWynikan.pochodnaArytm c = 1399205 ∧\n      LekcjaModulo.GrafPokrycWynikan.pochodnaArytm c ≠ LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a + LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b ∧\n        b < LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b ∧ ↑(3 ^ 9) ∣ W ∧ ¬↑(23 ^ 4) ∣ W"
+        },
+        {
           "nazwa": "LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 269,
+          "linia": 271,
           "axioms": [
             "propext",
             "Classical.choice",
             "Quot.sound"
           ],
           "wypowiedz": "(∀ (p k : ℕ),\n    Nat.Prime p →\n      2 < p →\n        1 ≤ k →\n          ∀ (x : ℤ),\n            ↑p ^ (k + 2) ∣ (1 + x * ↑p ^ k) ^ p - (1 + x * ↑p ^ (k + 1)) ∧\n              (¬↑p ∣ x →\n                ↑p ^ (k + 1) ∣ (1 + x * ↑p ^ k) ^ p - 1 ∧\n                  ¬↑p ^ (k + 2) ∣ (1 + x * ↑p ^ k) ^ p - 1 ∧ LekcjaModulo.GrafPokrycWynikan.radykal (p ^ (k + 1)) = p)) ∧\n  ((∀ (K : Type) [inst : Field K] (a b : K) (m : ℕ),\n        have A := Polynomial.C a * Polynomial.X ^ m;\n        have B := Polynomial.C b * Polynomial.X ^ m;\n        A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n      ∀ (K : Type) [inst : Field K] [CharZero K] (n : ℕ), 1 ≤ n → IsCoprime (Polynomial.X ^ n - 1) (Polynomial.derivative (Polynomial.X ^ n - 1))) ∧\n    ∀ (a b c : ℕ), 0 < a → 0 < b → a + b = c → a.Coprime b → ∃ da db, 0 ≤ da ∧ da < ↑a ∧ 1 ≤ db ∧ db ≤ ↑b ∧ ↑a * db - ↑b * da = 1 ∧ ↑a * (da + db) - ↑c * da = 1"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 1073,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (a b : ℕ),\n    0 < a →\n      0 < b →\n        a.Coprime b →\n          ↑(a * b / LekcjaModulo.GrafPokrycWynikan.radykal (a * b)) ∣\n            ↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b) ∧\n  (∀ (a b c K : ℕ),\n      0 < a →\n        0 < b →\n          a + b = c →\n            a.Coprime b →\n              LekcjaModulo.GrafPokrycWynikan.pochodnaArytm c = LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a + LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b →\n                ↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b ≠ 0 →\n                  (↑a * ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm b) - ↑(LekcjaModulo.GrafPokrycWynikan.pochodnaArytm a) * ↑b).natAbs < K * a * b →\n                    c < K * LekcjaModulo.GrafPokrycWynikan.radykal (a * b * c)) ∧\n    LekcjaModulo.GrafPokrycWynikan.pochodnaArytm (23 ^ 5) ≠\n        LekcjaModulo.GrafPokrycWynikan.pochodnaArytm 2 + LekcjaModulo.GrafPokrycWynikan.pochodnaArytm (3 ^ 10 * 109) ∧\n      (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ (w : ℕ → ℤ), ∑ p ∈ S, ↑(w p) * Real.log ↑p = 0 → ∀ p ∈ S, w p = 0) ∧\n        (LekcjaModulo.GrafPokrycWynikan.UogolnionaHipotezaRiemannaDirichlet ↔\n            ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n              χ.IsPrimitive →\n                ∀ (s : ℂ),\n                  DirichletCharacter.LFunction χ s = 0 →\n                    (¬∃ n, s = -2 * (↑n + 1)) →\n                      (N ≠ 1 → ¬∃ n, s = -2 * ↑n - 1) → (N ≠ 1 → s ≠ 0) → s ≠ 1 → ∀ (n : ℕ), 0 ≤ (1 - (1 - 1 / s) ^ n + (1 - (1 - 1 / (1 - s)) ^ n)).re) ∧\n          ∃ P,\n            (∀ (s : ℂ), P (1 - s) = P s) ∧\n              (∀ (t : ℝ), (P (1 / 2 + ↑t * Complex.I)).im = 0) ∧ (∀ (s : ℂ), P s = 0 → 0 < s.re ∧ s.re < 1) ∧ ∃ s, P s = 0 ∧ s.re ≠ 1 / 2"
         }
       ]
     },
@@ -857,7 +909,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_weil_fp_pelna_hipoteza_riemanna",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 586,
+          "linia": 590,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -898,27 +950,31 @@
       "cols": 6,
       "status": "✅",
       "pas": "P3",
-      "tytul_pl": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
-      "podtytul_pl": "0<Re<1, szufladka M^d i ucieczka Li",
-      "tytul_en": "Dirichlet √N & Weil–Li",
-      "podtytul_en": "0<Re<1, M^d & off-line Li < -B",
+      "tytul_pl": "Pas L(s,χ), ‖τ‖=√N & GRH⇔Li",
+      "podtytul_pl": "0<Re<1, {log p} indep. & Li≥0",
+      "tytul_en": "Dirichlet √N, Strip & GRH⇔Li",
+      "podtytul_en": "0<Re<1, {log p} indep. & GRH⇔Li",
       "silnik": "laboratorium_abc_grh.py (Lean 4)",
       "twierdzenia": [
         "LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa",
         "LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie",
         "LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa",
         "LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta",
+        "LekcjaModulo.LabAbcGRH.niezaleznosc_liniowa_log_pierwszych",
+        "LekcjaModulo.LabAbcGRH.dirichlet_lfunction_nietrywialne_zera_w_pasie",
+        "LekcjaModulo.LabAbcGRH.dirichlet_grh_iff_weil_li_dodatniosc",
+        "LekcjaModulo.LabAbcGRH.lustro_i_pas_krytyczny_nie_wymuszaja_prostej",
         "LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw"
       ],
-      "tytul": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
-      "podtytul": "0<Re<1, szufladka M^d i ucieczka Li",
+      "tytul": "Pas L(s,χ), ‖τ‖=√N & GRH⇔Li",
+      "podtytul": "0<Re<1, {log p} indep. & Li≥0",
       "status_code": "proved",
       "szczegoly_twierdzen": [
         {
           "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 296,
+          "linia": 298,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -930,7 +986,7 @@
           "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 366,
+          "linia": 368,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -942,7 +998,7 @@
           "nazwa": "LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 430,
+          "linia": 432,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -954,7 +1010,7 @@
           "nazwa": "LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 539,
+          "linia": 541,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -963,10 +1019,58 @@
           "wypowiedz": "∀ (ρ : ℂ),\n  0 < ρ.re →\n    ρ.re < 1 →\n      (ρ.re = 1 / 2 → ∀ (n : ℕ), 0 ≤ LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n) ∧\n        (ρ.re ≠ 1 / 2 → ∀ (B : ℝ), ∃ n, LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n < -B)"
         },
         {
+          "nazwa": "LekcjaModulo.LabAbcGRH.niezaleznosc_liniowa_log_pierwszych",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 634,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∀ (w : ℕ → ℤ), ∑ p ∈ S, ↑(w p) * Real.log ↑p = 0 → ∀ p ∈ S, w p = 0"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_lfunction_nietrywialne_zera_w_pasie",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 939,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n  χ.IsPrimitive →\n    ∀ (s : ℂ),\n      DirichletCharacter.LFunction χ s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → (N ≠ 1 → ¬∃ n, s = -2 * ↑n - 1) → (N ≠ 1 → s ≠ 0) → s ≠ 1 → 0 < s.re ∧ s.re < 1"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_grh_iff_weil_li_dodatniosc",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 986,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "LekcjaModulo.GrafPokrycWynikan.UogolnionaHipotezaRiemannaDirichlet ↔\n  ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n    χ.IsPrimitive →\n      ∀ (s : ℂ),\n        DirichletCharacter.LFunction χ s = 0 →\n          (¬∃ n, s = -2 * (↑n + 1)) → (N ≠ 1 → ¬∃ n, s = -2 * ↑n - 1) → (N ≠ 1 → s ≠ 0) → s ≠ 1 → ∀ (n : ℕ), 0 ≤ LekcjaModulo.LabAbcGRH.wkladCzworakiLi s n"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.lustro_i_pas_krytyczny_nie_wymuszaja_prostej",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 1012,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∃ P, (∀ (s : ℂ), P (1 - s) = P s) ∧ (∀ (t : ℝ), (P (1 / 2 + ↑t * Complex.I)).im = 0) ∧ (∀ (s : ℂ), P s = 0 → 0 < s.re ∧ s.re < 1) ∧ ∃ s, P s = 0 ∧ s.re ≠ 1 / 2"
+        },
+        {
           "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw",
           "modul": "LekcjaModulo.LabAbcGRH",
           "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-          "linia": 605,
+          "linia": 607,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1538,7 +1642,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 472,
+          "linia": 476,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1571,7 +1675,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 483,
+          "linia": 487,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1604,7 +1708,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 472,
+          "linia": 476,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1638,7 +1742,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 544,
+          "linia": 548,
           "axioms": [
             "propext",
             "Quot.sound"
@@ -1649,7 +1753,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 556,
+          "linia": 560,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1761,7 +1865,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 666,
+          "linia": 670,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1794,7 +1898,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 697,
+          "linia": 701,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -1827,7 +1931,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 727,
+          "linia": 731,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -2211,7 +2315,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 607,
+          "linia": 611,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -2257,7 +2361,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 759,
+          "linia": 763,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -2521,7 +2625,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 570,
+          "linia": 574,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -2705,7 +2809,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 628,
+          "linia": 632,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -2964,7 +3068,7 @@
           "nazwa": "LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift",
           "modul": "LekcjaModulo.GrafPokrycWynikan",
           "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-          "linia": 643,
+          "linia": 647,
           "axioms": [
             "propext",
             "Classical.choice",
@@ -4325,14 +4429,14 @@
       "do_tytul_en": "Full Weil RH over F_p",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 586,
+      "linia": 590,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ (p : ℕ) [hp : Fact (Nat.Prime p)],\n  p ≠ 2 →\n    RHObwarzanek.ap p ^ 2 ≤ 4 * ↑p ∧\n      LekcjaModulo.FrobeniusPunktyDzeta.curveZeta p =\n          (1 - PowerSeries.C ↑(RHObwarzanek.ap p) * PowerSeries.X + PowerSeries.C ↑p * PowerSeries.X ^ 2) *\n            ((1 - PowerSeries.X) * (1 - PowerSeries.C ↑p * PowerSeries.X))⁻¹ ∧\n        (∀ {u : ℂ},\n            ‖u‖ < (↑p)⁻¹ →\n              HasSum (fun n => (PowerSeries.coeff n) (LekcjaModulo.FrobeniusPunktyDzeta.curveZeta p) * u ^ n)\n                (LekcjaModulo.FrobeniusAnalityka.analyticZeta p u)) ∧\n          ∀ {s : ℂ},\n            LekcjaModulo.FrobeniusAnalityka.Regular p (LekcjaModulo.FrobeniusAnalityka.sParameter p s) →\n              LekcjaModulo.FrobeniusAnalityka.zetaS p s = 0 → s.re = 1 / 2",
-      "kod_dowodu": " 586 | /-- **Most II → III (Hipoteza Riemanna Weila nad `𝔽_p`):** dla każdej nieparzystej liczby\n 587 | pierwszej `p` wiąże ograniczenie Hassego `a_p² ≤ 4p`, postać wymierną dzety krzywej\n 588 | `y² = x³ − x`, zbieżny szereg analityczny i leżenie wszystkich zer na prostej `Re s = ½`. -/\n 589 | theorem most_weil_fp_pelna_hipoteza_riemanna (p : ℕ) [hp : Fact p.Prime] (hodd : p ≠ 2) :\n 590 |     RHObwarzanek.ap p ^ 2 ≤ 4 * (p : ℤ) ∧\n 591 |     FrobeniusPunktyDzeta.curveZeta p =\n 592 |       (1 - PowerSeries.C (RHObwarzanek.ap p : ℂ) * PowerSeries.X +\n 593 |           PowerSeries.C (p : ℂ) * PowerSeries.X ^ 2) *\n 594 |         ((1 - PowerSeries.X) * (1 - PowerSeries.C (p : ℂ) * PowerSeries.X))⁻¹ ∧\n 595 |     (∀ {u : ℂ}, ‖u‖ < (p : ℝ)⁻¹ →\n 596 |       HasSum (fun n => PowerSeries.coeff n (FrobeniusPunktyDzeta.curveZeta p) * u ^ n)\n 597 |         (FrobeniusAnalityka.analyticZeta p u)) ∧\n 598 |     (∀ {s : ℂ}, FrobeniusAnalityka.Regular p (FrobeniusAnalityka.sParameter p s) →\n 599 |       FrobeniusAnalityka.zetaS p s = 0 → s.re = 1 / 2) := by\n 600 |   refine ⟨RHObwarzanek.hasse_bound hodd,\n 601 |     FrobeniusDzetaKrzywej.curveZeta_eq_rational p hodd, ?_, ?_⟩\n 602 |   · intro u hu\n 603 |     exact FrobeniusSzeregZbiezny.curveZeta_coeff_hasSum_analytic p hodd hu\n 604 |   · intro s hreg hz\n 605 |     exact FrobeniusAnalityka.zetaS_zero_re p hodd hreg hz\n 606 | "
+      "kod_dowodu": " 590 | /-- **Most II → III (Hipoteza Riemanna Weila nad `𝔽_p`):** dla każdej nieparzystej liczby\n 591 | pierwszej `p` wiąże ograniczenie Hassego `a_p² ≤ 4p`, postać wymierną dzety krzywej\n 592 | `y² = x³ − x`, zbieżny szereg analityczny i leżenie wszystkich zer na prostej `Re s = ½`. -/\n 593 | theorem most_weil_fp_pelna_hipoteza_riemanna (p : ℕ) [hp : Fact p.Prime] (hodd : p ≠ 2) :\n 594 |     RHObwarzanek.ap p ^ 2 ≤ 4 * (p : ℤ) ∧\n 595 |     FrobeniusPunktyDzeta.curveZeta p =\n 596 |       (1 - PowerSeries.C (RHObwarzanek.ap p : ℂ) * PowerSeries.X +\n 597 |           PowerSeries.C (p : ℂ) * PowerSeries.X ^ 2) *\n 598 |         ((1 - PowerSeries.X) * (1 - PowerSeries.C (p : ℂ) * PowerSeries.X))⁻¹ ∧\n 599 |     (∀ {u : ℂ}, ‖u‖ < (p : ℝ)⁻¹ →\n 600 |       HasSum (fun n => PowerSeries.coeff n (FrobeniusPunktyDzeta.curveZeta p) * u ^ n)\n 601 |         (FrobeniusAnalityka.analyticZeta p u)) ∧\n 602 |     (∀ {s : ℂ}, FrobeniusAnalityka.Regular p (FrobeniusAnalityka.sParameter p s) →\n 603 |       FrobeniusAnalityka.zetaS p s = 0 → s.re = 1 / 2) := by\n 604 |   refine ⟨RHObwarzanek.hasse_bound hodd,\n 605 |     FrobeniusDzetaKrzywej.curveZeta_eq_rational p hodd, ?_, ?_⟩\n 606 |   · intro u hu\n 607 |     exact FrobeniusSzeregZbiezny.curveZeta_coeff_hasSum_analytic p hodd hu\n 608 |   · intro s hreg hz\n 609 |     exact FrobeniusAnalityka.zetaS_zero_re p hodd hreg hz\n 610 | "
     },
     {
       "id": "E19",
@@ -4625,14 +4729,14 @@
       "do_tytul_en": "Matrix Loop & Bounded Skolem",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 556,
+      "linia": 560,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ {u : ℕ → ℤ} {B : ℕ}, (∀ (n : ℕ), u n = 0 → n ≤ B) → ((∃ n, u n = 0) ↔ ∃ n ∈ Finset.range (B + 1), u n = 0)",
-      "kod_dowodu": " 556 | /-- **Krawędź rozstrzygalności problemu Skolema:** efektywna granica `B` na indeksy zer\n 557 | redukuje nieskończone pytanie „czy ciąg (lub pętla) trafi w zero” do skończonej pętli\n 558 | sprawdzającej `n ≤ B`. -/\n 559 | theorem krawedz_skolem_rozstrzygalnosc_petli {u : ℕ → ℤ} {B : ℕ}\n 560 |     (hB : ∀ n, u n = 0 → n ≤ B) :\n 561 |     (∃ n : ℕ, u n = 0) ↔ ∃ n ∈ Finset.range (B + 1), u n = 0 := by\n 562 |   constructor\n 563 |   · rintro ⟨n, hn⟩\n 564 |     exact ⟨n, Finset.mem_range.mpr (Nat.lt_succ_of_le (hB n hn)), hn⟩\n 565 |   · rintro ⟨n, _, hn⟩\n 566 |     exact ⟨n, hn⟩\n 567 | "
+      "kod_dowodu": " 560 | /-- **Krawędź rozstrzygalności problemu Skolema:** efektywna granica `B` na indeksy zer\n 561 | redukuje nieskończone pytanie „czy ciąg (lub pętla) trafi w zero” do skończonej pętli\n 562 | sprawdzającej `n ≤ B`. -/\n 563 | theorem krawedz_skolem_rozstrzygalnosc_petli {u : ℕ → ℤ} {B : ℕ}\n 564 |     (hB : ∀ n, u n = 0 → n ≤ B) :\n 565 |     (∃ n : ℕ, u n = 0) ↔ ∃ n ∈ Finset.range (B + 1), u n = 0 := by\n 566 |   constructor\n 567 |   · rintro ⟨n, hn⟩\n 568 |     exact ⟨n, Finset.mem_range.mpr (Nat.lt_succ_of_le (hB n hn)), hn⟩\n 569 |   · rintro ⟨n, _, hn⟩\n 570 |     exact ⟨n, hn⟩\n 571 | "
     },
     {
       "id": "E29",
@@ -4676,7 +4780,7 @@
       "opis_en": "Specializing modulus N=1 yields the official Mathlib.RiemannHypothesis with zero sorry.",
       "etykieta": "GRH ⇒ Mathlib RH",
       "opis": "Dla mod 1 i charakteru χ = 1 z UogolnionaHRDirichlet wynika wprost Mathlib.RiemannHypothesis.",
-      "docstring": "**Krawędź `GRH → RH`:** oficjalna `RiemannHypothesis` z Mathlib wynika w jednym kroku z `UogolnionaHipotezaRiemannaDirichlet` przez podstawienie `N = 1` i `χ = 1`.",
+      "docstring": "**Krawędź `GRH → RH`:** oficjalna `RiemannHypothesis` z Mathlib wynika w jednym kroku z `UogolnionaHipotezaRiemannaDirichlet` przez podstawienie prymitywnego charakteru `N = 1` i `χ = 1`.",
       "mech_en": "🔗 Explicit Conditional Implication (P → Q) — proved unconditionally without assuming P as an axiom; P stays an ordinary Prop predicate. Mechanism: Verified step-by-step by Lean 4 tactics (`calc`, `ring`, `linarith`, `field_simp`, lattice/measure/algebraic invariants) directly from first principles. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "🔗 Jawna implikacja warunkowa (P → Q) — udowodniona bezwarunkowo bez przyjmowania P za aksjomat; P pozostaje zwykłym predykatem Prop. Mechanizm: Zweryfikowane krok po kroku taktykami Lean 4 (`calc`, `ring`, `linarith`, `field_simp`, niezmienniki algebraiczno-geometryczne) od samych podstaw. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
       "z_tytul": "Cel otwarty: GRH Dirichleta",
@@ -4685,14 +4789,14 @@
       "do_tytul_en": "Mathlib RiemannHypothesis",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 472,
+      "linia": 476,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "LekcjaModulo.GrafPokrycWynikan.UogolnionaHipotezaRiemannaDirichlet → RiemannHypothesis",
-      "kod_dowodu": " 472 | /-- **Krawędź `GRH → RH`:** oficjalna `RiemannHypothesis` z Mathlib wynika w jednym kroku\n 473 | z `UogolnionaHipotezaRiemannaDirichlet` przez podstawienie `N = 1` i `χ = 1`. -/\n 474 | theorem krawedz_grh_do_klasycznej_rh\n 475 |     (hgrh : UogolnionaHipotezaRiemannaDirichlet) : RiemannHypothesis := by\n 476 |   intro s hzeta htriv hne1\n 477 |   have hL : DirichletCharacter.LFunction (1 : DirichletCharacter ℂ 1) s = 0 := by\n 478 |     rw [DirichletCharacter.LFunction_modOne_eq]\n 479 |     exact hzeta\n 480 |   exact hgrh 1 (1 : DirichletCharacter ℂ 1) s hL htriv\n 481 |     (fun h => False.elim (h rfl)) (fun h => False.elim (h rfl)) hne1\n 482 | "
+      "kod_dowodu": " 476 | /-- **Krawędź `GRH → RH`:** oficjalna `RiemannHypothesis` z Mathlib wynika w jednym kroku\n 477 | z `UogolnionaHipotezaRiemannaDirichlet` przez podstawienie prymitywnego charakteru `N = 1` i `χ = 1`. -/\n 478 | theorem krawedz_grh_do_klasycznej_rh\n 479 |     (hgrh : UogolnionaHipotezaRiemannaDirichlet) : RiemannHypothesis := by\n 480 |   intro s hzeta htriv hne1\n 481 |   have hL : DirichletCharacter.LFunction (1 : DirichletCharacter ℂ 1) s = 0 := by\n 482 |     rw [DirichletCharacter.LFunction_modOne_eq]\n 483 |     exact hzeta\n 484 |   exact hgrh 1 (1 : DirichletCharacter ℂ 1) DirichletCharacter.isPrimitive_one_level_one s hL htriv\n 485 |     (fun h => False.elim (h rfl)) (fun h => False.elim (h rfl)) hne1\n 486 | "
     },
     {
       "id": "E31",
@@ -4745,14 +4849,14 @@
       "do_tytul_en": "Mathlib RiemannHypothesis",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 483,
+      "linia": 487,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ {n : ℕ} (H : Fin n → Fin n → ℂ),\n  (∀ (i j : Fin n), H j i = star (H i j)) →\n    ∀ (ψ : Fin n → ℂ), ∑ i, ‖ψ i‖ ^ 2 ≠ 0 → ∀ (E : ℂ), (∀ (i : Fin n), ∑ j, H i j * ψ j = E * ψ i) → E.im = 0 ∧ (1 / 2 + Complex.I * E).re = 1 / 2",
-      "kod_dowodu": " 483 | /-- **Krawędź spektralna Hilberta–Pólyi:** wartość własna `E` macierzy hermitowskiej\n 484 | (`Hᵀ = H*`) ma `E.im = 0`, skąd `s = ½ + i·E` leży na prostej krytycznej `Re s = ½`. -/\n 485 | theorem krawedz_hilbert_polya_spektralna {n : ℕ}\n 486 |     (H : Fin n → Fin n → ℂ) (hH : ∀ i j, H j i = star (H i j))\n 487 |     (ψ : Fin n → ℂ) (hψ : ∑ i : Fin n, ‖ψ i‖ ^ 2 ≠ 0)\n 488 |     (E : ℂ) (heig : ∀ i, (∑ j : Fin n, H i j * ψ j) = E * ψ i) :\n 489 |     E.im = 0 ∧ (1 / 2 + Complex.I * E).re = 1 / 2 := by\n 490 |   let S : ℂ := ∑ i : Fin n, star (ψ i) * ∑ j : Fin n, H i j * ψ j\n 491 |   let N : ℂ := ((∑ i : Fin n, ‖ψ i‖ ^ 2 : ℝ) : ℂ)\n 492 |   have hnorm_sum : ∑ i : Fin n, star (ψ i) * ψ i = N := by\n 493 |     dsimp [N]\n 494 |     rw [Complex.ofReal_sum]\n 495 |     refine Finset.sum_congr rfl (fun i _ => ?_)\n 496 |     rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]\n 497 |   have hS_eq : S = E * N := by\n 498 |     dsimp [S]\n 499 |     calc\n 500 |       ∑ i : Fin n, star (ψ i) * ∑ j : Fin n, H i j * ψ j\n 501 |         = ∑ i : Fin n, star (ψ i) * (E * ψ i) :=\n 502 |           Finset.sum_congr rfl (fun i _ => by rw [heig i])\n 503 |       _ = E * ∑ i : Fin n, star (ψ i) * ψ i := by\n 504 |           rw [Finset.mul_sum]\n 505 |           refine Finset.sum_congr rfl (fun i _ => by ring)\n 506 |       _ = E * N := by rw [hnorm_sum]\n 507 |   have hS_star : star S = S := by\n 508 |     dsimp [S]\n 509 |     simp only [Complex.star_def, map_sum, map_mul]\n 510 |     simp_rw [Finset.mul_sum]\n 511 |     rw [Finset.sum_comm]\n 512 |     refine Finset.sum_congr rfl (fun j _ => ?_)\n 513 |     refine Finset.sum_congr rfl (fun i _ => ?_)\n 514 |     have hHij : H j i = (starRingEnd ℂ) (H i j) := by\n 515 |       simpa only [Complex.star_def] using hH i j\n 516 |     rw [Complex.conj_conj (ψ i), hHij]\n 517 |     ring\n 518 |   have hE_star : star E * N = E * N := by\n 519 |     have hN_star : star N = N := by\n 520 |       dsimp [N]\n 521 |       exact Complex.conj_ofReal _\n 522 |     calc\n 523 |       star E * N = star E * star N := by rw [hN_star]\n 524 |       _ = star N * star E := mul_comm _ _\n 525 |       _ = star (E * N) := (star_mul E N).symm\n 526 |       _ = star S := by rw [hS_eq]\n 527 |       _ = S := hS_star\n 528 |       _ = E * N := hS_eq\n 529 |   have hN_ne : N ≠ 0 := by\n 530 |     dsimp [N]\n 531 |     exact Complex.ofReal_ne_zero.mpr hψ\n 532 |   have hE_conj : star E = E := mul_right_cancel₀ hN_ne hE_star\n 533 |   have him : E.im = 0 := by\n 534 |     have h := congrArg Complex.im hE_conj\n 535 |     simp only [Complex.star_def, Complex.conj_im] at h\n 536 |     linarith\n 537 |   refine ⟨him, ?_⟩\n 538 |   simp [him]\n 539 | "
+      "kod_dowodu": " 487 | /-- **Krawędź spektralna Hilberta–Pólyi:** wartość własna `E` macierzy hermitowskiej\n 488 | (`Hᵀ = H*`) ma `E.im = 0`, skąd `s = ½ + i·E` leży na prostej krytycznej `Re s = ½`. -/\n 489 | theorem krawedz_hilbert_polya_spektralna {n : ℕ}\n 490 |     (H : Fin n → Fin n → ℂ) (hH : ∀ i j, H j i = star (H i j))\n 491 |     (ψ : Fin n → ℂ) (hψ : ∑ i : Fin n, ‖ψ i‖ ^ 2 ≠ 0)\n 492 |     (E : ℂ) (heig : ∀ i, (∑ j : Fin n, H i j * ψ j) = E * ψ i) :\n 493 |     E.im = 0 ∧ (1 / 2 + Complex.I * E).re = 1 / 2 := by\n 494 |   let S : ℂ := ∑ i : Fin n, star (ψ i) * ∑ j : Fin n, H i j * ψ j\n 495 |   let N : ℂ := ((∑ i : Fin n, ‖ψ i‖ ^ 2 : ℝ) : ℂ)\n 496 |   have hnorm_sum : ∑ i : Fin n, star (ψ i) * ψ i = N := by\n 497 |     dsimp [N]\n 498 |     rw [Complex.ofReal_sum]\n 499 |     refine Finset.sum_congr rfl (fun i _ => ?_)\n 500 |     rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]\n 501 |   have hS_eq : S = E * N := by\n 502 |     dsimp [S]\n 503 |     calc\n 504 |       ∑ i : Fin n, star (ψ i) * ∑ j : Fin n, H i j * ψ j\n 505 |         = ∑ i : Fin n, star (ψ i) * (E * ψ i) :=\n 506 |           Finset.sum_congr rfl (fun i _ => by rw [heig i])\n 507 |       _ = E * ∑ i : Fin n, star (ψ i) * ψ i := by\n 508 |           rw [Finset.mul_sum]\n 509 |           refine Finset.sum_congr rfl (fun i _ => by ring)\n 510 |       _ = E * N := by rw [hnorm_sum]\n 511 |   have hS_star : star S = S := by\n 512 |     dsimp [S]\n 513 |     simp only [Complex.star_def, map_sum, map_mul]\n 514 |     simp_rw [Finset.mul_sum]\n 515 |     rw [Finset.sum_comm]\n 516 |     refine Finset.sum_congr rfl (fun j _ => ?_)\n 517 |     refine Finset.sum_congr rfl (fun i _ => ?_)\n 518 |     have hHij : H j i = (starRingEnd ℂ) (H i j) := by\n 519 |       simpa only [Complex.star_def] using hH i j\n 520 |     rw [Complex.conj_conj (ψ i), hHij]\n 521 |     ring\n 522 |   have hE_star : star E * N = E * N := by\n 523 |     have hN_star : star N = N := by\n 524 |       dsimp [N]\n 525 |       exact Complex.conj_ofReal _\n 526 |     calc\n 527 |       star E * N = star E * star N := by rw [hN_star]\n 528 |       _ = star N * star E := mul_comm _ _\n 529 |       _ = star (E * N) := (star_mul E N).symm\n 530 |       _ = star S := by rw [hS_eq]\n 531 |       _ = S := hS_star\n 532 |       _ = E * N := hS_eq\n 533 |   have hN_ne : N ≠ 0 := by\n 534 |     dsimp [N]\n 535 |     exact Complex.ofReal_ne_zero.mpr hψ\n 536 |   have hE_conj : star E = E := mul_right_cancel₀ hN_ne hE_star\n 537 |   have him : E.im = 0 := by\n 538 |     have h := congrArg Complex.im hE_conj\n 539 |     simp only [Complex.star_def, Complex.conj_im] at h\n 540 |     linarith\n 541 |   refine ⟨him, ?_⟩\n 542 |   simp [him]\n 543 | "
     },
     {
       "id": "E33",
@@ -4775,14 +4879,14 @@
       "do_tytul_en": "Compact S¹ ⟹ Mom. Quanta",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 666,
+      "linia": 670,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ (k L : ℝ), Complex.exp (Complex.I * (↑k * ↑L)) = 1 ↔ ∃ n, k * L = 2 * Real.pi * ↑n",
-      "kod_dowodu": " 666 | /-- **Most M⟹F 1 (Zwarcie okręgu kwantuje pęd):** jednokrotna faza `exp(i·k·L) = 1`\n 667 | na zwartym okręgu długości `L` wymusza dyskretną drabinę liczb falowych `k·L = 2πn`. -/\n 668 | theorem przejscie_mat_fiz_zwarcie_kwantuje_ped (k L : ℝ) :\n 669 |     Complex.exp (Complex.I * ((k : ℂ) * (L : ℂ))) = 1 ↔\n 670 |       ∃ n : ℤ, k * L = 2 * Real.pi * (n : ℝ) := by\n 671 |   rw [Complex.exp_eq_one_iff]\n 672 |   constructor\n 673 |   · rintro ⟨n, hn⟩\n 674 |     refine ⟨n, ?_⟩\n 675 |     have hmul :\n 676 |         Complex.I * ((k : ℂ) * (L : ℂ)) =\n 677 |           Complex.I * ((2 * Real.pi * (n : ℝ) : ℝ) : ℂ) := by\n 678 |       rw [hn]\n 679 |       push_cast\n 680 |       ring\n 681 |     have hEq := mul_left_cancel₀ Complex.I_ne_zero hmul\n 682 |     exact_mod_cast hEq\n 683 |   · rintro ⟨n, hn⟩\n 684 |     refine ⟨n, ?_⟩\n 685 |     have hc : ((k * L : ℝ) : ℂ) = ((2 * Real.pi * (n : ℝ) : ℝ) : ℂ) := by\n 686 |       exact_mod_cast hn\n 687 |     calc\n 688 |       Complex.I * ((k : ℂ) * (L : ℂ)) = ((k * L : ℝ) : ℂ) * Complex.I := by\n 689 |         push_cast; ring\n 690 |       _ = ((2 * Real.pi * (n : ℝ) : ℝ) : ℂ) * Complex.I := by rw [hc]\n 691 |       _ = (n : ℂ) * (2 * ↑Real.pi * Complex.I) := by push_cast; ring\n 692 | "
+      "kod_dowodu": " 670 | /-- **Most M⟹F 1 (Zwarcie okręgu kwantuje pęd):** jednokrotna faza `exp(i·k·L) = 1`\n 671 | na zwartym okręgu długości `L` wymusza dyskretną drabinę liczb falowych `k·L = 2πn`. -/\n 672 | theorem przejscie_mat_fiz_zwarcie_kwantuje_ped (k L : ℝ) :\n 673 |     Complex.exp (Complex.I * ((k : ℂ) * (L : ℂ))) = 1 ↔\n 674 |       ∃ n : ℤ, k * L = 2 * Real.pi * (n : ℝ) := by\n 675 |   rw [Complex.exp_eq_one_iff]\n 676 |   constructor\n 677 |   · rintro ⟨n, hn⟩\n 678 |     refine ⟨n, ?_⟩\n 679 |     have hmul :\n 680 |         Complex.I * ((k : ℂ) * (L : ℂ)) =\n 681 |           Complex.I * ((2 * Real.pi * (n : ℝ) : ℝ) : ℂ) := by\n 682 |       rw [hn]\n 683 |       push_cast\n 684 |       ring\n 685 |     have hEq := mul_left_cancel₀ Complex.I_ne_zero hmul\n 686 |     exact_mod_cast hEq\n 687 |   · rintro ⟨n, hn⟩\n 688 |     refine ⟨n, ?_⟩\n 689 |     have hc : ((k * L : ℝ) : ℂ) = ((2 * Real.pi * (n : ℝ) : ℝ) : ℂ) := by\n 690 |       exact_mod_cast hn\n 691 |     calc\n 692 |       Complex.I * ((k : ℂ) * (L : ℂ)) = ((k * L : ℝ) : ℂ) * Complex.I := by\n 693 |         push_cast; ring\n 694 |       _ = ((2 * Real.pi * (n : ℝ) : ℝ) : ℂ) * Complex.I := by rw [hc]\n 695 |       _ = (n : ℂ) * (2 * ↑Real.pi * Complex.I) := by push_cast; ring\n 696 | "
     },
     {
       "id": "E34",
@@ -4805,14 +4909,14 @@
       "do_tytul_en": "Weyl Dual ⟹ Uncertainty",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 697,
+      "linia": 701,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ {N : ℕ} [inst : NeZero N] (χ : ZMod N → ℂ),\n  (∀ (x : ZMod N), ‖χ x‖ = 1) →\n    ∀ (x₀ : ZMod N),\n      ∑ x, ‖LekcjaModulo.GrafPokrycWynikan.stanLokalny x₀ x‖ ^ 2 = 1 ∧\n        LekcjaModulo.DodatekE_Atlas.fourierChar χ (LekcjaModulo.GrafPokrycWynikan.stanLokalny x₀) = χ (-x₀) ∧\n          ‖LekcjaModulo.DodatekE_Atlas.fourierChar χ (LekcjaModulo.GrafPokrycWynikan.stanLokalny x₀)‖ = 1",
-      "kod_dowodu": " 697 | /-- **Most M⟹F 2 (Algebra tarczy Weyla ⟹ nieoznaczoność):** stan skupiony w jednym\n 698 | punkcie `x₀` jest znormalizowany do `1`, ale jego transformata Fouriera ma stały moduł `1`\n 699 | w każdym charakterze pędu `χ` (maksymalne rozmycie w bazie pędów). -/\n 700 | theorem przejscie_mat_fiz_lokalizacja_rozmywa_ped {N : ℕ} [NeZero N]\n 701 |     (χ : ZMod N → ℂ) (hχ : ∀ x, ‖χ x‖ = 1) (x₀ : ZMod N) :\n 702 |     (∑ x : ZMod N, ‖stanLokalny x₀ x‖ ^ 2) = 1 ∧\n 703 |     DodatekE_Atlas.fourierChar χ (stanLokalny x₀) = χ (-x₀) ∧\n 704 |     ‖DodatekE_Atlas.fourierChar χ (stanLokalny x₀)‖ = 1 := by\n 705 |   have hnorm_sum : (∑ x : ZMod N, ‖stanLokalny x₀ x‖ ^ 2) = 1 := by\n 706 |     have hterm :\n 707 |         ∀ x : ZMod N, ‖stanLokalny x₀ x‖ ^ 2 = if x = x₀ then (1 : ℝ) else 0 := by\n 708 |       intro x\n 709 |       unfold stanLokalny\n 710 |       split_ifs <;> simp\n 711 |     simp_rw [hterm]\n 712 |     simp\n 713 |   have hfour : DodatekE_Atlas.fourierChar χ (stanLokalny x₀) = χ (-x₀) := by\n 714 |     unfold DodatekE_Atlas.fourierChar stanLokalny\n 715 |     simp\n 716 |   refine ⟨hnorm_sum, hfour, ?_⟩\n 717 |   rw [hfour]\n 718 |   exact hχ (-x₀)\n 719 | "
+      "kod_dowodu": " 701 | /-- **Most M⟹F 2 (Algebra tarczy Weyla ⟹ nieoznaczoność):** stan skupiony w jednym\n 702 | punkcie `x₀` jest znormalizowany do `1`, ale jego transformata Fouriera ma stały moduł `1`\n 703 | w każdym charakterze pędu `χ` (maksymalne rozmycie w bazie pędów). -/\n 704 | theorem przejscie_mat_fiz_lokalizacja_rozmywa_ped {N : ℕ} [NeZero N]\n 705 |     (χ : ZMod N → ℂ) (hχ : ∀ x, ‖χ x‖ = 1) (x₀ : ZMod N) :\n 706 |     (∑ x : ZMod N, ‖stanLokalny x₀ x‖ ^ 2) = 1 ∧\n 707 |     DodatekE_Atlas.fourierChar χ (stanLokalny x₀) = χ (-x₀) ∧\n 708 |     ‖DodatekE_Atlas.fourierChar χ (stanLokalny x₀)‖ = 1 := by\n 709 |   have hnorm_sum : (∑ x : ZMod N, ‖stanLokalny x₀ x‖ ^ 2) = 1 := by\n 710 |     have hterm :\n 711 |         ∀ x : ZMod N, ‖stanLokalny x₀ x‖ ^ 2 = if x = x₀ then (1 : ℝ) else 0 := by\n 712 |       intro x\n 713 |       unfold stanLokalny\n 714 |       split_ifs <;> simp\n 715 |     simp_rw [hterm]\n 716 |     simp\n 717 |   have hfour : DodatekE_Atlas.fourierChar χ (stanLokalny x₀) = χ (-x₀) := by\n 718 |     unfold DodatekE_Atlas.fourierChar stanLokalny\n 719 |     simp\n 720 |   refine ⟨hnorm_sum, hfour, ?_⟩\n 721 |   rw [hfour]\n 722 |   exact hχ (-x₀)\n 723 | "
     },
     {
       "id": "E35",
@@ -4865,14 +4969,14 @@
       "do_tytul_en": "ℂ² Spinor ⟹ 3+1D Cone & U(1)",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 727,
+      "linia": 731,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ (z₁ z₂ u : ℂ),\n  ‖u‖ = 1 →\n    have v := LekcjaModulo.GrafPokrycWynikan.czterowektorFaz z₁ z₂;\n    0 ≤ v.1 ∧\n      v.1 ^ 2 - v.2.1 ^ 2 - v.2.2.1 ^ 2 - v.2.2.2 ^ 2 = 0 ∧\n        LekcjaModulo.GrafPokrycWynikan.czterowektorFaz (u * z₁) (u * z₂) = LekcjaModulo.GrafPokrycWynikan.czterowektorFaz z₁ z₂",
-      "kod_dowodu": " 727 | /-- **Most M⟹F 3 (Dwie fazy ℂ² ⟹ stożek światła 3+1D i cechowanie U(1)):**\n 728 | z dowolnej pary liczb zespolonych `(z₁, z₂)` powstaje nieujemny czterowektor zerowy\n 729 | `t² − x² − y² − z² = 0`, ślepy na wspólną fazę `‖u‖ = 1` (włókno Hopfa). -/\n 730 | theorem przejscie_mat_fiz_fazy_tworza_stozek_swiatla (z₁ z₂ u : ℂ) (hu : ‖u‖ = 1) :\n 731 |     let v := czterowektorFaz z₁ z₂\n 732 |     0 ≤ v.1 ∧\n 733 |     v.1 ^ 2 - v.2.1 ^ 2 - v.2.2.1 ^ 2 - v.2.2.2 ^ 2 = 0 ∧\n 734 |     czterowektorFaz (u * z₁) (u * z₂) = czterowektorFaz z₁ z₂ := by\n 735 |   dsimp only\n 736 |   unfold czterowektorFaz\n 737 |   have hpos : 0 ≤ Complex.normSq z₁ + Complex.normSq z₂ :=\n 738 |     add_nonneg (Complex.normSq_nonneg z₁) (Complex.normSq_nonneg z₂)\n 739 |   have hcone :\n 740 |       (Complex.normSq z₁ + Complex.normSq z₂) ^ 2 - (2 * (z₁ * star z₂).re) ^ 2 -\n 741 |           (2 * (z₁ * star z₂).im) ^ 2 -\n 742 |           (Complex.normSq z₁ - Complex.normSq z₂) ^ 2 = 0 := by\n 743 |     simp only [Complex.normSq_apply, mul_re, mul_im, Complex.star_def,\n 744 |       Complex.conj_re, Complex.conj_im]\n 745 |     ring\n 746 |   have hu_ns : Complex.normSq u = 1 := by\n 747 |     rw [Complex.normSq_eq_norm_sq, hu, one_pow]\n 748 |   have hmul_u : (u * z₁) * star (u * z₂) = z₁ * star z₂ := by\n 749 |     have hus : u * star u = (Complex.normSq u : ℂ) := by\n 750 |       simpa only [Complex.star_def] using Complex.mul_conj u\n 751 |     calc\n 752 |       (u * z₁) * star (u * z₂) = (u * star u) * (z₁ * star z₂) := by\n 753 |         rw [star_mul]; ring\n 754 |       _ = (Complex.normSq u : ℂ) * (z₁ * star z₂) := by rw [hus]\n 755 |       _ = z₁ * star z₂ := by rw [hu_ns, Complex.ofReal_one, one_mul]\n 756 |   refine ⟨hpos, hcone, ?_⟩\n 757 |   rw [Complex.normSq_mul u z₁, Complex.normSq_mul u z₂, hu_ns, one_mul, one_mul, hmul_u]\n 758 | "
+      "kod_dowodu": " 731 | /-- **Most M⟹F 3 (Dwie fazy ℂ² ⟹ stożek światła 3+1D i cechowanie U(1)):**\n 732 | z dowolnej pary liczb zespolonych `(z₁, z₂)` powstaje nieujemny czterowektor zerowy\n 733 | `t² − x² − y² − z² = 0`, ślepy na wspólną fazę `‖u‖ = 1` (włókno Hopfa). -/\n 734 | theorem przejscie_mat_fiz_fazy_tworza_stozek_swiatla (z₁ z₂ u : ℂ) (hu : ‖u‖ = 1) :\n 735 |     let v := czterowektorFaz z₁ z₂\n 736 |     0 ≤ v.1 ∧\n 737 |     v.1 ^ 2 - v.2.1 ^ 2 - v.2.2.1 ^ 2 - v.2.2.2 ^ 2 = 0 ∧\n 738 |     czterowektorFaz (u * z₁) (u * z₂) = czterowektorFaz z₁ z₂ := by\n 739 |   dsimp only\n 740 |   unfold czterowektorFaz\n 741 |   have hpos : 0 ≤ Complex.normSq z₁ + Complex.normSq z₂ :=\n 742 |     add_nonneg (Complex.normSq_nonneg z₁) (Complex.normSq_nonneg z₂)\n 743 |   have hcone :\n 744 |       (Complex.normSq z₁ + Complex.normSq z₂) ^ 2 - (2 * (z₁ * star z₂).re) ^ 2 -\n 745 |           (2 * (z₁ * star z₂).im) ^ 2 -\n 746 |           (Complex.normSq z₁ - Complex.normSq z₂) ^ 2 = 0 := by\n 747 |     simp only [Complex.normSq_apply, mul_re, mul_im, Complex.star_def,\n 748 |       Complex.conj_re, Complex.conj_im]\n 749 |     ring\n 750 |   have hu_ns : Complex.normSq u = 1 := by\n 751 |     rw [Complex.normSq_eq_norm_sq, hu, one_pow]\n 752 |   have hmul_u : (u * z₁) * star (u * z₂) = z₁ * star z₂ := by\n 753 |     have hus : u * star u = (Complex.normSq u : ℂ) := by\n 754 |       simpa only [Complex.star_def] using Complex.mul_conj u\n 755 |     calc\n 756 |       (u * z₁) * star (u * z₂) = (u * star u) * (z₁ * star z₂) := by\n 757 |         rw [star_mul]; ring\n 758 |       _ = (Complex.normSq u : ℂ) * (z₁ * star z₂) := by rw [hus]\n 759 |       _ = z₁ * star z₂ := by rw [hu_ns, Complex.ofReal_one, one_mul]\n 760 |   refine ⟨hpos, hcone, ?_⟩\n 761 |   rw [Complex.normSq_mul u z₁, Complex.normSq_mul u z₂, hu_ns, one_mul, one_mul, hmul_u]\n 762 | "
     },
     {
       "id": "E37",
@@ -5163,14 +5267,14 @@
       "do_tytul_en": "SL(2,ℂ): Sky Sphere = Qubit",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 607,
+      "linia": 611,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "(∀ (c s : ℝ),\n    0 ≤ c →\n      0 ≤ s → ((∀ (x : Fin 4 → ℝ), LekcjaModulo.JednoLustro.torus c s x → LekcjaModulo.JednoLustro.torus c s (LekcjaModulo.JednoLustro.Pz.mulVec x)) ↔ c = s)) ∧\n  (∀ (x1 y1 x2 y2 : ℝ),\n      have s3 := x1 ^ 2 + y1 ^ 2 + x2 ^ 2 + y2 ^ 2;\n      have hx := 2 * (x1 * x2 + y1 * y2);\n      have hy := 2 * (x1 * y2 - y1 * x2);\n      have hz := x1 ^ 2 + y1 ^ 2 - (x2 ^ 2 + y2 ^ 2);\n      hx ^ 2 + hy ^ 2 + hz ^ 2 = s3 ^ 2 ∧ - -x1 = x1) ∧\n    ∀ (A X : Matrix (Fin 2) (Fin 2) ℂ), A.det = 1 → (A * X * A.conjTranspose).det = X.det",
-      "kod_dowodu": " 607 | /-- **Most IV → V:** samodualny punkt stały lustra (`c = s`), podwójny obieg spinora\n 608 | na rzucie Hopfa `S³ → S²` oraz niezmienniczość interwału Minkowskiego pod `SL(2,ℂ)`\n 609 | spotykają się w jednej trójce faktów bezwarunkowych. -/\n 610 | theorem most_lustro_spinor_stozek_lorentza :\n 611 |     (∀ c s : ℝ, 0 ≤ c → 0 ≤ s →\n 612 |       ((∀ x : Fin 4 → ℝ, JednoLustro.torus c s x →\n 613 |         JednoLustro.torus c s (JednoLustro.Pz.mulVec x)) ↔ c = s)) ∧\n 614 |     (∀ x1 y1 x2 y2 : ℝ,\n 615 |       have s3 := x1 ^ 2 + y1 ^ 2 + x2 ^ 2 + y2 ^ 2\n 616 |       have hx := 2 * (x1 * x2 + y1 * y2)\n 617 |       have hy := 2 * (x1 * y2 - y1 * x2)\n 618 |       have hz := x1 ^ 2 + y1 ^ 2 - (x2 ^ 2 + y2 ^ 2)\n 619 |       hx ^ 2 + hy ^ 2 + hz ^ 2 = s3 ^ 2 ∧ - -x1 = x1) ∧\n 620 |     (∀ A X : Matrix (Fin 2) (Fin 2) ℂ,\n 621 |       A.det = 1 → (A * X * A.conjTranspose).det = X.det) := by\n 622 |   refine ⟨fun c s hc hs => JednoLustro.zamiana_faz_punkt_staly hc hs, ?_,\n 623 |     JednoLustro.det_lorentz⟩\n 624 |   intro x1 y1 x2 y2\n 625 |   have hsp := TorusFraktalHolonomia.podwojny_obieg_spinora_hopf x1 y1 x2 y2\n 626 |   exact ⟨hsp.1, hsp.2.2.1⟩\n 627 | "
+      "kod_dowodu": " 611 | /-- **Most IV → V:** samodualny punkt stały lustra (`c = s`), podwójny obieg spinora\n 612 | na rzucie Hopfa `S³ → S²` oraz niezmienniczość interwału Minkowskiego pod `SL(2,ℂ)`\n 613 | spotykają się w jednej trójce faktów bezwarunkowych. -/\n 614 | theorem most_lustro_spinor_stozek_lorentza :\n 615 |     (∀ c s : ℝ, 0 ≤ c → 0 ≤ s →\n 616 |       ((∀ x : Fin 4 → ℝ, JednoLustro.torus c s x →\n 617 |         JednoLustro.torus c s (JednoLustro.Pz.mulVec x)) ↔ c = s)) ∧\n 618 |     (∀ x1 y1 x2 y2 : ℝ,\n 619 |       have s3 := x1 ^ 2 + y1 ^ 2 + x2 ^ 2 + y2 ^ 2\n 620 |       have hx := 2 * (x1 * x2 + y1 * y2)\n 621 |       have hy := 2 * (x1 * y2 - y1 * x2)\n 622 |       have hz := x1 ^ 2 + y1 ^ 2 - (x2 ^ 2 + y2 ^ 2)\n 623 |       hx ^ 2 + hy ^ 2 + hz ^ 2 = s3 ^ 2 ∧ - -x1 = x1) ∧\n 624 |     (∀ A X : Matrix (Fin 2) (Fin 2) ℂ,\n 625 |       A.det = 1 → (A * X * A.conjTranspose).det = X.det) := by\n 626 |   refine ⟨fun c s hc hs => JednoLustro.zamiana_faz_punkt_staly hc hs, ?_,\n 627 |     JednoLustro.det_lorentz⟩\n 628 |   intro x1 y1 x2 y2\n 629 |   have hsp := TorusFraktalHolonomia.podwojny_obieg_spinora_hopf x1 y1 x2 y2\n 630 |   exact ⟨hsp.1, hsp.2.2.1⟩\n 631 | "
     },
     {
       "id": "E47",
@@ -5223,14 +5327,14 @@
       "do_tytul_en": "Schur (n,1) & B→C GPE Limit",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 759,
+      "linia": 763,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ (μ k ω : ℝ),\n  0 < μ → 0 < ω → ω ^ 2 - k ^ 2 = μ ^ 2 → μ ≤ ω ∧ ω - μ = k ^ 2 / (ω + μ) ∧ 0 ≤ k ^ 2 / (2 * μ) - (ω - μ) ∧ k ^ 2 / (2 * μ) - (ω - μ) ≤ k ^ 4 / (8 * μ ^ 3)",
-      "kod_dowodu": " 759 | /-- **Most M⟹F 4 (Redukcja Warstwy B ⟹ Warstwy C GPE):** dla relacji dyspersji\n 760 | `ω² − k² = μ²` przy `μ > 0, ω > 0`, energia kinetyczna `ω − μ` pokrywa się z pędem\n 761 | `k² / (2μ)` z jednoznacznym, małym błędem rzędu `k⁴ / (8μ³)`. -/\n 762 | theorem przejscie_warstwa_b_do_warstwy_c_dyspersja (μ k ω : ℝ)\n 763 |     (hμ : 0 < μ) (hω : 0 < ω) (hdisp : ω ^ 2 - k ^ 2 = μ ^ 2) :\n 764 |     μ ≤ ω ∧\n 765 |     ω - μ = k ^ 2 / (ω + μ) ∧\n 766 |     0 ≤ k ^ 2 / (2 * μ) - (ω - μ) ∧\n 767 |     k ^ 2 / (2 * μ) - (ω - μ) ≤ k ^ 4 / (8 * μ ^ 3) := by\n 768 |   have hsum_pos : 0 < ω + μ := add_pos hω hμ\n 769 |   have hsq : μ ^ 2 ≤ ω ^ 2 := by nlinarith [sq_nonneg k]\n 770 |   have hmul : 0 ≤ (ω - μ) * (ω + μ) := by nlinarith\n 771 |   have hle : μ ≤ ω := by\n 772 |     by_contra hlt\n 773 |     have hneg : ω - μ < 0 := by linarith\n 774 |     have hprod_neg : (ω - μ) * (ω + μ) < 0 := mul_neg_of_neg_of_pos hneg hsum_pos\n 775 |     linarith\n 776 |   have hkin : ω - μ = k ^ 2 / (ω + μ) := by\n 777 |     field_simp [hsum_pos.ne']\n 778 |     linarith [hdisp]\n 779 |   have hdiff : k ^ 2 / (2 * μ) - (ω - μ) = k ^ 4 / (2 * μ * (ω + μ) ^ 2) := by\n 780 |     rw [hkin]\n 781 |     field_simp [hμ.ne', hsum_pos.ne']\n 782 |     linear_combination k ^ 2 * hdisp\n 783 |   have hnonneg : 0 ≤ k ^ 2 / (2 * μ) - (ω - μ) := by\n 784 |     rw [hdiff]\n 785 |     positivity\n 786 |   have hden : 8 * μ ^ 3 ≤ 2 * μ * (ω + μ) ^ 2 := by\n 787 |     have h2 : 2 * μ ≤ ω + μ := by linarith\n 788 |     have h2sq : (2 * μ) ^ 2 ≤ (ω + μ) ^ 2 := by nlinarith\n 789 |     nlinarith\n 790 |   have hbound : k ^ 2 / (2 * μ) - (ω - μ) ≤ k ^ 4 / (8 * μ ^ 3) := by\n 791 |     rw [hdiff]\n 792 |     exact div_le_div_of_nonneg_left (by positivity) (by positivity) hden\n 793 |   exact ⟨hle, hkin, hnonneg, hbound⟩\n 794 | "
+      "kod_dowodu": " 763 | /-- **Most M⟹F 4 (Redukcja Warstwy B ⟹ Warstwy C GPE):** dla relacji dyspersji\n 764 | `ω² − k² = μ²` przy `μ > 0, ω > 0`, energia kinetyczna `ω − μ` pokrywa się z pędem\n 765 | `k² / (2μ)` z jednoznacznym, małym błędem rzędu `k⁴ / (8μ³)`. -/\n 766 | theorem przejscie_warstwa_b_do_warstwy_c_dyspersja (μ k ω : ℝ)\n 767 |     (hμ : 0 < μ) (hω : 0 < ω) (hdisp : ω ^ 2 - k ^ 2 = μ ^ 2) :\n 768 |     μ ≤ ω ∧\n 769 |     ω - μ = k ^ 2 / (ω + μ) ∧\n 770 |     0 ≤ k ^ 2 / (2 * μ) - (ω - μ) ∧\n 771 |     k ^ 2 / (2 * μ) - (ω - μ) ≤ k ^ 4 / (8 * μ ^ 3) := by\n 772 |   have hsum_pos : 0 < ω + μ := add_pos hω hμ\n 773 |   have hsq : μ ^ 2 ≤ ω ^ 2 := by nlinarith [sq_nonneg k]\n 774 |   have hmul : 0 ≤ (ω - μ) * (ω + μ) := by nlinarith\n 775 |   have hle : μ ≤ ω := by\n 776 |     by_contra hlt\n 777 |     have hneg : ω - μ < 0 := by linarith\n 778 |     have hprod_neg : (ω - μ) * (ω + μ) < 0 := mul_neg_of_neg_of_pos hneg hsum_pos\n 779 |     linarith\n 780 |   have hkin : ω - μ = k ^ 2 / (ω + μ) := by\n 781 |     field_simp [hsum_pos.ne']\n 782 |     linarith [hdisp]\n 783 |   have hdiff : k ^ 2 / (2 * μ) - (ω - μ) = k ^ 4 / (2 * μ * (ω + μ) ^ 2) := by\n 784 |     rw [hkin]\n 785 |     field_simp [hμ.ne', hsum_pos.ne']\n 786 |     linear_combination k ^ 2 * hdisp\n 787 |   have hnonneg : 0 ≤ k ^ 2 / (2 * μ) - (ω - μ) := by\n 788 |     rw [hdiff]\n 789 |     positivity\n 790 |   have hden : 8 * μ ^ 3 ≤ 2 * μ * (ω + μ) ^ 2 := by\n 791 |     have h2 : 2 * μ ≤ ω + μ := by linarith\n 792 |     have h2sq : (2 * μ) ^ 2 ≤ (ω + μ) ^ 2 := by nlinarith\n 793 |     nlinarith\n 794 |   have hbound : k ^ 2 / (2 * μ) - (ω - μ) ≤ k ^ 4 / (8 * μ ^ 3) := by\n 795 |     rw [hdiff]\n 796 |     exact div_le_div_of_nonneg_left (by positivity) (by positivity) hden\n 797 |   exact ⟨hle, hkin, hnonneg, hbound⟩\n 798 | "
     },
     {
       "id": "E49",
@@ -5433,14 +5537,14 @@
       "do_tytul_en": "j(1/5)→α⁻¹ & Koide 1/8↔2/3",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 570,
+      "linia": 574,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "have delta_s := LekcjaModulo.TorusFraktalHolonomia.kardioidaNormKw (1 / 6) - LekcjaModulo.TorusFraktalHolonomia.kardioidaNormKw 0;\nhave delta_t := LekcjaModulo.TorusFraktalHolonomia.kardioidaNormKw (1 / 2) - LekcjaModulo.TorusFraktalHolonomia.kardioidaNormKw 0;\ndelta_s / (delta_s + delta_t) = 1 / 5 ∧\n  Real.sin (Real.pi / 6) ^ 2 / (Real.sin (Real.pi / 6) ^ 2 + Real.sin (Real.pi / 2) ^ 2) = 1 / 5 ∧ LekcjaModulo.SilnikFizyczny.jModularny (1 / 5) = 148176 / 25",
-      "kod_dowodu": " 570 | /-- **Most I → VI:** ułamek pączkowania `1/5` na kardioidzie Mandelbrota 3D\n 571 | (`TorusFraktalHolonomia`) pokrywa się dokładnie z punktem wymuszonym stałej struktury\n 572 | subtelnej `j(1/5) = 148176/25` (`SilnikFizyczny`). -/\n 573 | theorem most_holonomia_jedna_piata_do_j288 :\n 574 |     let delta_s := TorusFraktalHolonomia.kardioidaNormKw (1 / 6) -\n 575 |       TorusFraktalHolonomia.kardioidaNormKw 0\n 576 |     let delta_t := TorusFraktalHolonomia.kardioidaNormKw (1 / 2) -\n 577 |       TorusFraktalHolonomia.kardioidaNormKw 0\n 578 |     delta_s / (delta_s + delta_t) = 1 / 5 ∧\n 579 |     Real.sin (Real.pi / 6) ^ 2 /\n 580 |       (Real.sin (Real.pi / 6) ^ 2 + Real.sin (Real.pi / 2) ^ 2) = 1 / 5 ∧\n 581 |     SilnikFizyczny.jModularny (1 / 5) = 148176 / 25 := by\n 582 |   have h1 := TorusFraktalHolonomia.kardioida_holonomii_jedna_piata\n 583 |   have h2 := SilnikFizyczny.lancuch_wymuszony_jedna_piata_j\n 584 |   exact ⟨h1.2.2, h2.1, h2.2.2⟩\n 585 | "
+      "kod_dowodu": " 574 | /-- **Most I → VI:** ułamek pączkowania `1/5` na kardioidzie Mandelbrota 3D\n 575 | (`TorusFraktalHolonomia`) pokrywa się dokładnie z punktem wymuszonym stałej struktury\n 576 | subtelnej `j(1/5) = 148176/25` (`SilnikFizyczny`). -/\n 577 | theorem most_holonomia_jedna_piata_do_j288 :\n 578 |     let delta_s := TorusFraktalHolonomia.kardioidaNormKw (1 / 6) -\n 579 |       TorusFraktalHolonomia.kardioidaNormKw 0\n 580 |     let delta_t := TorusFraktalHolonomia.kardioidaNormKw (1 / 2) -\n 581 |       TorusFraktalHolonomia.kardioidaNormKw 0\n 582 |     delta_s / (delta_s + delta_t) = 1 / 5 ∧\n 583 |     Real.sin (Real.pi / 6) ^ 2 /\n 584 |       (Real.sin (Real.pi / 6) ^ 2 + Real.sin (Real.pi / 2) ^ 2) = 1 / 5 ∧\n 585 |     SilnikFizyczny.jModularny (1 / 5) = 148176 / 25 := by\n 586 |   have h1 := TorusFraktalHolonomia.kardioida_holonomii_jedna_piata\n 587 |   have h2 := SilnikFizyczny.lancuch_wymuszony_jedna_piata_j\n 588 |   exact ⟨h1.2.2, h2.1, h2.2.2⟩\n 589 | "
     },
     {
       "id": "E56",
@@ -5553,14 +5657,14 @@
       "do_tytul_en": "Madelung ⟹ 118 Elements",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 628,
+      "linia": 632,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "(∀ (p : ℝ × ℝ × ℝ) (p0 : ℝ),\n    p0 ≠ 0 →\n      have u := LekcjaModulo.AtomyMendelejew.rzutFockaS3 p p0;\n      u.1 ^ 2 + u.2.1 ^ 2 + u.2.2.1 ^ 2 + u.2.2.2 ^ 2 = 1) ∧\n  (∀ (n : ℕ), LekcjaModulo.AtomyMendelejew.pojemnoscPowloki n = 2 * n ^ 2) ∧\n    LekcjaModulo.AtomyMendelejew.dlugosciOkresow = [2, 8, 8, 18, 18, 32, 32] ∧\n      LekcjaModulo.AtomyMendelejew.sumyCzesciowe 0 LekcjaModulo.AtomyMendelejew.dlugosciOkresow = [2, 10, 18, 36, 54, 86, 118]",
-      "kod_dowodu": " 628 | /-- **Most IV + VI → VII (Atomy i Tablica Mendelejewa):** rzut Focka pędów na sferę Hopfa\n 629 | `S³`, liczba orbitali `n²`, zakaz Pauliego, pojemności powłok `2n²`, okresy Madelunga\n 630 | `[2, 8, 8, 18, 18, 32, 32]` oraz liczby atomowe gazów szlachetnych do `118` (Og). -/\n 631 | theorem most_s3_fock_pauli_mendelejew_118 :\n 632 |     (∀ (p : ℝ × ℝ × ℝ) (p0 : ℝ), p0 ≠ 0 →\n 633 |       let u := AtomyMendelejew.rzutFockaS3 p p0\n 634 |       u.1 ^ 2 + u.2.1 ^ 2 + u.2.2.1 ^ 2 + u.2.2.2 ^ 2 = 1) ∧\n 635 |     (∀ n : ℕ, AtomyMendelejew.pojemnoscPowloki n = 2 * n ^ 2) ∧\n 636 |     AtomyMendelejew.dlugosciOkresow = [2, 8, 8, 18, 18, 32, 32] ∧\n 637 |     AtomyMendelejew.sumyCzesciowe 0 AtomyMendelejew.dlugosciOkresow =\n 638 |       [2, 10, 18, 36, 54, 86, 118] := by\n 639 |   refine ⟨AtomyMendelejew.rzutFocka_lezy_na_S3, AtomyMendelejew.pojemnoscPowloki_eq_2n_kw,\n 640 |     AtomyMendelejew.dlugosci_okresow_mendelejewa,\n 641 |     AtomyMendelejew.liczby_atomowe_gazow_szlachetnych⟩\n 642 | "
+      "kod_dowodu": " 632 | /-- **Most IV + VI → VII (Atomy i Tablica Mendelejewa):** rzut Focka pędów na sferę Hopfa\n 633 | `S³`, liczba orbitali `n²`, zakaz Pauliego, pojemności powłok `2n²`, okresy Madelunga\n 634 | `[2, 8, 8, 18, 18, 32, 32]` oraz liczby atomowe gazów szlachetnych do `118` (Og). -/\n 635 | theorem most_s3_fock_pauli_mendelejew_118 :\n 636 |     (∀ (p : ℝ × ℝ × ℝ) (p0 : ℝ), p0 ≠ 0 →\n 637 |       let u := AtomyMendelejew.rzutFockaS3 p p0\n 638 |       u.1 ^ 2 + u.2.1 ^ 2 + u.2.2.1 ^ 2 + u.2.2.2 ^ 2 = 1) ∧\n 639 |     (∀ n : ℕ, AtomyMendelejew.pojemnoscPowloki n = 2 * n ^ 2) ∧\n 640 |     AtomyMendelejew.dlugosciOkresow = [2, 8, 8, 18, 18, 32, 32] ∧\n 641 |     AtomyMendelejew.sumyCzesciowe 0 AtomyMendelejew.dlugosciOkresow =\n 642 |       [2, 10, 18, 36, 54, 86, 118] := by\n 643 |   refine ⟨AtomyMendelejew.rzutFocka_lezy_na_S3, AtomyMendelejew.pojemnoscPowloki_eq_2n_kw,\n 644 |     AtomyMendelejew.dlugosci_okresow_mendelejewa,\n 645 |     AtomyMendelejew.liczby_atomowe_gazow_szlachetnych⟩\n 646 | "
     },
     {
       "id": "E60",
@@ -5733,14 +5837,14 @@
       "do_tytul_en": "Redshift e^(ΔΦ) & Epilogue",
       "modul": "LekcjaModulo.GrafPokrycWynikan",
       "plik": "lean4/LekcjaModulo/GrafPokrycWynikan.lean",
-      "linia": 643,
+      "linia": 647,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "(∀ (dt : ℝ) (F : ℝ → ℝ) (q p : ℝ), LekcjaModulo.SilnikFizyczny.krokVerleta (-dt) F (LekcjaModulo.SilnikFizyczny.krokVerleta dt F (q, p)) = (q, p)) ∧\n  (∀ (Φ₁ Φ₂ : ℝ), LekcjaModulo.SilnikFizyczny.tempoZegara (Φ₁ + Φ₂) = LekcjaModulo.SilnikFizyczny.tempoZegara Φ₁ * LekcjaModulo.SilnikFizyczny.tempoZegara Φ₂) ∧\n    (∀ (rs r : ℝ), 0 < rs → 0 < r → Real.exp 1 * rs ≤ LekcjaModulo.SilnikFizyczny.parametrZderzeniaYilmaza rs r ∧ 3 * √3 < 2 * Real.exp 1) ∧\n      ∀ (Φ₁ Φ₂ Φ₃ : ℝ),\n        LekcjaModulo.SilnikFizyczny.jedynkaPlusZ Φ₁ Φ₂ * LekcjaModulo.SilnikFizyczny.jedynkaPlusZ Φ₂ Φ₃ = LekcjaModulo.SilnikFizyczny.jedynkaPlusZ Φ₁ Φ₃",
-      "kod_dowodu": " 643 | /-- **Most V → VIII (Grawitacja, czarne dziury i kosmologia):** odwracalny krok Verleta,\n 644 | przekładnia zegarów `exp(-Φ)`, cień Yilmaza większy niż Einsteina (`2e > 3√3`),\n 645 | stożki rzeki Painlevégo–Gullstranda oraz składanie redshiftu `1 + z`. -/\n 646 | theorem most_zegar_cien_rzeka_redshift :\n 647 |     (∀ (dt : ℝ) (F : ℝ → ℝ) (q p : ℝ),\n 648 |       SilnikFizyczny.krokVerleta (-dt) F (SilnikFizyczny.krokVerleta dt F (q, p)) = (q, p)) ∧\n 649 |     (∀ Φ₁ Φ₂ : ℝ,\n 650 |       SilnikFizyczny.tempoZegara (Φ₁ + Φ₂) =\n 651 |         SilnikFizyczny.tempoZegara Φ₁ * SilnikFizyczny.tempoZegara Φ₂) ∧\n 652 |     (∀ rs r : ℝ, 0 < rs → 0 < r →\n 653 |       Real.exp 1 * rs ≤ SilnikFizyczny.parametrZderzeniaYilmaza rs r ∧\n 654 |         3 * Real.sqrt 3 < 2 * Real.exp 1) ∧\n 655 |     (∀ Φ₁ Φ₂ Φ₃ : ℝ,\n 656 |       SilnikFizyczny.jedynkaPlusZ Φ₁ Φ₂ * SilnikFizyczny.jedynkaPlusZ Φ₂ Φ₃ =\n 657 |         SilnikFizyczny.jedynkaPlusZ Φ₁ Φ₃) := by\n 658 |   refine ⟨SilnikFizyczny.krokVerleta_odwracalnosc, ?_,\n 659 |     SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina,\n 660 |     SilnikFizyczny.kosmologiczny_redshift_skladanie⟩\n 661 |   intro Φ₁ Φ₂\n 662 |   exact (SilnikFizyczny.przekladnia_zegarow_wykladnicza Φ₁ Φ₂).1\n 663 | "
+      "kod_dowodu": " 647 | /-- **Most V → VIII (Grawitacja, czarne dziury i kosmologia):** odwracalny krok Verleta,\n 648 | przekładnia zegarów `exp(-Φ)`, cień Yilmaza większy niż Einsteina (`2e > 3√3`),\n 649 | stożki rzeki Painlevégo–Gullstranda oraz składanie redshiftu `1 + z`. -/\n 650 | theorem most_zegar_cien_rzeka_redshift :\n 651 |     (∀ (dt : ℝ) (F : ℝ → ℝ) (q p : ℝ),\n 652 |       SilnikFizyczny.krokVerleta (-dt) F (SilnikFizyczny.krokVerleta dt F (q, p)) = (q, p)) ∧\n 653 |     (∀ Φ₁ Φ₂ : ℝ,\n 654 |       SilnikFizyczny.tempoZegara (Φ₁ + Φ₂) =\n 655 |         SilnikFizyczny.tempoZegara Φ₁ * SilnikFizyczny.tempoZegara Φ₂) ∧\n 656 |     (∀ rs r : ℝ, 0 < rs → 0 < r →\n 657 |       Real.exp 1 * rs ≤ SilnikFizyczny.parametrZderzeniaYilmaza rs r ∧\n 658 |         3 * Real.sqrt 3 < 2 * Real.exp 1) ∧\n 659 |     (∀ Φ₁ Φ₂ Φ₃ : ℝ,\n 660 |       SilnikFizyczny.jedynkaPlusZ Φ₁ Φ₂ * SilnikFizyczny.jedynkaPlusZ Φ₂ Φ₃ =\n 661 |         SilnikFizyczny.jedynkaPlusZ Φ₁ Φ₃) := by\n 662 |   refine ⟨SilnikFizyczny.krokVerleta_odwracalnosc, ?_,\n 663 |     SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina,\n 664 |     SilnikFizyczny.kosmologiczny_redshift_skladanie⟩\n 665 |   intro Φ₁ Φ₂\n 666 |   exact (SilnikFizyczny.przekladnia_zegarow_wykladnicza Φ₁ Φ₂).1\n 667 | "
     },
     {
       "id": "E66",
@@ -6898,17 +7002,17 @@
       "z_tytul": "Mason–Stothers (abc w K[t])",
       "do_tytul": "Wieża LTE, zakaz K[X] & klin",
       "z_tytul_en": "Mason–Stothers (abc in K[t])",
-      "do_tytul_en": "LTE Tower & Unary abc No-Go",
+      "do_tytul_en": "LTE Tower & Wronskian Collider",
       "modul": "LekcjaModulo.LabAbcGRH",
       "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-      "linia": 172,
+      "linia": 174,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "(∀ (K : Type) [inst : Field K] (a b : K) (m : ℕ),\n    have A := Polynomial.C a * Polynomial.X ^ m;\n    have B := Polynomial.C b * Polynomial.X ^ m;\n    A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n  ∀ (K : Type) [inst : Field K] [CharZero K] (n : ℕ), 1 ≤ n → IsCoprime (Polynomial.X ^ n - 1) (Polynomial.derivative (Polynomial.X ^ n - 1))",
-      "kod_dowodu": " 172 | /-- **Zakaz unarnego podniesienia do twierdzenia Masona–Stothersa:**\n 173 | 1. Każde podniesienie jednorodnomianowe `(C a · X^m, C b · X^m)` nad dowolnym ciałem `K`\n 174 |    zeruje Wronskian Masona–Stothersa tożsamościowo (`W = 0`).\n 175 | 2. Nad dowolnym ciałem o charakterystyce `0`, wielomian `X^n - 1` (`1 ≤ n`) jest zawsze\n 176 |    względnie pierwszy ze swoją pochodną (zero wielokrotności / zero zapadu radykału),\n 177 |    w ostrym kontraście do wieży LTE w `ℤ` (część 1) i trójki Reyssata. -/\n 178 | theorem zakaz_unarnego_podniesienia_masona_stothersa :\n 179 |     (∀ (K : Type) [Field K] (a b : K) (m : ℕ),\n 180 |       let A : Polynomial K := Polynomial.C a * Polynomial.X ^ m\n 181 |       let B : Polynomial K := Polynomial.C b * Polynomial.X ^ m\n 182 |       A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n 183 |     (∀ (K : Type) [Field K] [CharZero K] (n : ℕ), 1 ≤ n →\n 184 |       IsCoprime (Polynomial.X ^ n - 1 : Polynomial K)\n 185 |         (Polynomial.derivative (Polynomial.X ^ n - 1))) := by\n 186 |   constructor\n 187 |   · intro K _ a b m\n 188 |     simp only [Polynomial.derivative_mul, Polynomial.derivative_C, zero_mul, zero_add,\n 189 |       Polynomial.derivative_X_pow]\n 190 |     ring\n 191 |   · intro K _ _ n hn\n 192 |     have hder :\n 193 |         Polynomial.derivative (Polynomial.X ^ n - 1 : Polynomial K) =\n 194 |           Polynomial.C (n : K) * Polynomial.X ^ (n - 1) := by\n 195 |       simp [Polynomial.derivative_sub, Polynomial.derivative_X_pow]\n 196 |     have hn_ne : (n : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)\n 197 |     refine ⟨-1, Polynomial.C (n : K)⁻¹ * Polynomial.X, ?_⟩\n 198 |     rw [hder]\n 199 |     have hxpow : Polynomial.X * Polynomial.X ^ (n - 1) = (Polynomial.X ^ n : Polynomial K) := by\n 200 |       conv_rhs => rw [show n = (n - 1) + 1 by omega, pow_succ']\n 201 |     calc\n 202 |       (-1 : Polynomial K) * (Polynomial.X ^ n - 1) +\n 203 |           (Polynomial.C (n : K)⁻¹ * Polynomial.X) *\n 204 |             (Polynomial.C (n : K) * Polynomial.X ^ (n - 1))\n 205 |         = -Polynomial.X ^ n + 1 +\n 206 |             (Polynomial.C ((n : K)⁻¹ * (n : K))) *\n 207 |               (Polynomial.X * Polynomial.X ^ (n - 1)) := by\n 208 |             rw [map_mul]; ring\n 209 |       _ = -Polynomial.X ^ n + 1 + 1 * Polynomial.X ^ n := by\n 210 |             rw [inv_mul_cancel₀ hn_ne, map_one, hxpow]\n 211 |       _ = 1 := by ring\n 212 | "
+      "kod_dowodu": " 174 | /-- **Zakaz unarnego podniesienia do twierdzenia Masona–Stothersa:**\n 175 | 1. Każde podniesienie jednorodnomianowe `(C a · X^m, C b · X^m)` nad dowolnym ciałem `K`\n 176 |    zeruje Wronskian Masona–Stothersa tożsamościowo (`W = 0`).\n 177 | 2. Nad dowolnym ciałem o charakterystyce `0`, wielomian `X^n - 1` (`1 ≤ n`) jest zawsze\n 178 |    względnie pierwszy ze swoją pochodną (zero wielokrotności / zero zapadu radykału),\n 179 |    w ostrym kontraście do wieży LTE w `ℤ` (część 1) i trójki Reyssata. -/\n 180 | theorem zakaz_unarnego_podniesienia_masona_stothersa :\n 181 |     (∀ (K : Type) [Field K] (a b : K) (m : ℕ),\n 182 |       let A : Polynomial K := Polynomial.C a * Polynomial.X ^ m\n 183 |       let B : Polynomial K := Polynomial.C b * Polynomial.X ^ m\n 184 |       A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n 185 |     (∀ (K : Type) [Field K] [CharZero K] (n : ℕ), 1 ≤ n →\n 186 |       IsCoprime (Polynomial.X ^ n - 1 : Polynomial K)\n 187 |         (Polynomial.derivative (Polynomial.X ^ n - 1))) := by\n 188 |   constructor\n 189 |   · intro K _ a b m\n 190 |     simp only [Polynomial.derivative_mul, Polynomial.derivative_C, zero_mul, zero_add,\n 191 |       Polynomial.derivative_X_pow]\n 192 |     ring\n 193 |   · intro K _ _ n hn\n 194 |     have hder :\n 195 |         Polynomial.derivative (Polynomial.X ^ n - 1 : Polynomial K) =\n 196 |           Polynomial.C (n : K) * Polynomial.X ^ (n - 1) := by\n 197 |       simp [Polynomial.derivative_sub, Polynomial.derivative_X_pow]\n 198 |     have hn_ne : (n : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)\n 199 |     refine ⟨-1, Polynomial.C (n : K)⁻¹ * Polynomial.X, ?_⟩\n 200 |     rw [hder]\n 201 |     have hxpow : Polynomial.X * Polynomial.X ^ (n - 1) = (Polynomial.X ^ n : Polynomial K) := by\n 202 |       conv_rhs => rw [show n = (n - 1) + 1 by omega, pow_succ']\n 203 |     calc\n 204 |       (-1 : Polynomial K) * (Polynomial.X ^ n - 1) +\n 205 |           (Polynomial.C (n : K)⁻¹ * Polynomial.X) *\n 206 |             (Polynomial.C (n : K) * Polynomial.X ^ (n - 1))\n 207 |         = -Polynomial.X ^ n + 1 +\n 208 |             (Polynomial.C ((n : K)⁻¹ * (n : K))) *\n 209 |               (Polynomial.X * Polynomial.X ^ (n - 1)) := by\n 210 |             rw [map_mul]; ring\n 211 |       _ = -Polynomial.X ^ n + 1 + 1 * Polynomial.X ^ n := by\n 212 |             rw [inv_mul_cancel₀ hn_ne, map_one, hxpow]\n 213 |       _ = 1 := by ring\n 214 | "
     },
     {
       "id": "E105",
@@ -6927,18 +7031,18 @@
       "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
       "z_tytul": "Wieża LTE, zakaz K[X] & klin",
       "do_tytul": "Cel otwarty: Efektywna abc",
-      "z_tytul_en": "LTE Tower & Unary abc No-Go",
+      "z_tytul_en": "LTE Tower & Wronskian Collider",
       "do_tytul_en": "Open Goal: Effective abc",
       "modul": "LekcjaModulo.LabAbcGRH",
       "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-      "linia": 213,
+      "linia": 215,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ (a b c : ℕ),\n  0 < a →\n    0 < b →\n      a + b = c →\n        a.Coprime b →\n          (∃ da db, 0 ≤ da ∧ da < ↑a ∧ 1 ≤ db ∧ db ≤ ↑b ∧ ↑a * db - ↑b * da = 1 ∧ ↑a * (da + db) - ↑c * da = 1) ∧\n            ∀ (x y : ℤ), ↑a * y - ↑b * x ≠ 0 → 1 ≤ |↑a * y - ↑b * x|",
-      "kod_dowodu": " 213 | /-- **Ograniczony minimalny klin Bézouta (indeks obrotu `±1` dla trójki `abc`):**\n 214 | dla każdej względnie pierwszej trójki `a + b = c` (`a, b > 0`):\n 215 | 1. Istnieją ograniczeni sąsiedzi Bézouta `(da, db : ℤ)` spełniający `0 ≤ da < a`, `1 ≤ db ≤ b`,\n 216 |    minimalny klin jednostkowy `a · db - b · da = 1` oraz zachowanie klina pod operacją `c = a + b`:\n 217 |    `a · (da + db) - c · da = 1`.\n 218 | 2. Każdy niezerowy klin kratowy `(x, y)` ma pole co najmniej `1` (kwantyzacja powierzchni). -/\n 219 | theorem bezout_minimalny_klin_indeks_obrotu (a b c : ℕ)\n 220 |     (ha : 0 < a) (hb : 0 < b) (habc : a + b = c) (hcop : Nat.Coprime a b) :\n 221 |     (∃ da db : ℤ,\n 222 |       0 ≤ da ∧ da < (a : ℤ) ∧\n 223 |       1 ≤ db ∧ db ≤ (b : ℤ) ∧\n 224 |       (a : ℤ) * db - (b : ℤ) * da = 1 ∧\n 225 |       (a : ℤ) * (da + db) - (c : ℤ) * da = 1) ∧\n 226 |     (∀ x y : ℤ, (a : ℤ) * y - (b : ℤ) * x ≠ 0 → 1 ≤ |(a : ℤ) * y - (b : ℤ) * x|) := by\n 227 |   constructor\n 228 |   · have hgcd : ((Nat.gcd a b : ℕ) : ℤ) = 1 := by\n 229 |       exact_mod_cast hcop.gcd_eq_one\n 230 |     have hbez : (1 : ℤ) = (a : ℤ) * Int.gcdA a b + (b : ℤ) * Int.gcdB a b := by\n 231 |       simpa [hgcd] using Int.gcd_eq_gcd_ab a b\n 232 |     let da0 : ℤ := -Int.gcdB a b\n 233 |     let db0 : ℤ := Int.gcdA a b\n 234 |     have hwedge0 : (a : ℤ) * db0 - (b : ℤ) * da0 = 1 := by\n 235 |       dsimp [da0, db0]\n 236 |       linarith [hbez]\n 237 |     have haZ : (0 : ℤ) < (a : ℤ) := Int.natCast_pos.mpr ha\n 238 |     have hbZ : (1 : ℤ) ≤ (b : ℤ) := Int.natCast_pos.mpr hb\n 239 |     let q : ℤ := da0 / (a : ℤ)\n 240 |     let da : ℤ := da0 % (a : ℤ)\n 241 |     let db : ℤ := db0 - (b : ℤ) * q\n 242 |     have hdecomp : (a : ℤ) * q + da = da0 := Int.mul_ediv_add_emod da0 (a : ℤ)\n 243 |     have hda_nonneg : 0 ≤ da := Int.emod_nonneg da0 haZ.ne'\n 244 |     have hda_lt : da < (a : ℤ) := Int.emod_lt_of_pos da0 haZ\n 245 |     have hwedge : (a : ℤ) * db - (b : ℤ) * da = 1 := by\n 246 |       calc\n 247 |         (a : ℤ) * db - (b : ℤ) * da\n 248 |           = (a : ℤ) * (db0 - (b : ℤ) * q) - (b : ℤ) * (da0 - (a : ℤ) * q) := by\n 249 |               rw [← hdecomp]; ring\n 250 |         _ = (a : ℤ) * db0 - (b : ℤ) * da0 := by ring\n 251 |         _ = 1 := hwedge0\n 252 |     have ha_db : (a : ℤ) * db = 1 + (b : ℤ) * da := by linarith [hwedge]\n 253 |     have hdb_pos : 0 < (a : ℤ) * db := by nlinarith\n 254 |     have hdb_pos' : 0 < db := pos_of_mul_pos_right hdb_pos haZ.le\n 255 |     have hdb_ge1 : 1 ≤ db := by omega\n 256 |     have hmul_ub : (a : ℤ) * db ≤ (a : ℤ) * (b : ℤ) := by nlinarith\n 257 |     have hdb_le_b : db ≤ (b : ℤ) := le_of_mul_le_mul_left hmul_ub haZ\n 258 |     have hwedge_c : (a : ℤ) * (da + db) - (c : ℤ) * da = 1 := by\n 259 |       have hcZ : (c : ℤ) = (a : ℤ) + (b : ℤ) := by exact_mod_cast habc.symm\n 260 |       rw [hcZ]\n 261 |       linarith [hwedge]\n 262 |     exact ⟨da, db, hda_nonneg, hda_lt, hdb_ge1, hdb_le_b, hwedge, hwedge_c⟩\n 263 |   · intro x y hne\n 264 |     rcases lt_trichotomy ((a : ℤ) * y - (b : ℤ) * x) 0 with hlt | heq | hgt\n 265 |     · rw [abs_of_neg hlt]; omega\n 266 |     · exact False.elim (hne heq)\n 267 |     · rw [abs_of_pos hgt]; omega\n 268 | "
+      "kod_dowodu": " 215 | /-- **Ograniczony minimalny klin Bézouta (indeks obrotu `±1` dla trójki `abc`):**\n 216 | dla każdej względnie pierwszej trójki `a + b = c` (`a, b > 0`):\n 217 | 1. Istnieją ograniczeni sąsiedzi Bézouta `(da, db : ℤ)` spełniający `0 ≤ da < a`, `1 ≤ db ≤ b`,\n 218 |    minimalny klin jednostkowy `a · db - b · da = 1` oraz zachowanie klina pod operacją `c = a + b`:\n 219 |    `a · (da + db) - c · da = 1`.\n 220 | 2. Każdy niezerowy klin kratowy `(x, y)` ma pole co najmniej `1` (kwantyzacja powierzchni). -/\n 221 | theorem bezout_minimalny_klin_indeks_obrotu (a b c : ℕ)\n 222 |     (ha : 0 < a) (hb : 0 < b) (habc : a + b = c) (hcop : Nat.Coprime a b) :\n 223 |     (∃ da db : ℤ,\n 224 |       0 ≤ da ∧ da < (a : ℤ) ∧\n 225 |       1 ≤ db ∧ db ≤ (b : ℤ) ∧\n 226 |       (a : ℤ) * db - (b : ℤ) * da = 1 ∧\n 227 |       (a : ℤ) * (da + db) - (c : ℤ) * da = 1) ∧\n 228 |     (∀ x y : ℤ, (a : ℤ) * y - (b : ℤ) * x ≠ 0 → 1 ≤ |(a : ℤ) * y - (b : ℤ) * x|) := by\n 229 |   constructor\n 230 |   · have hgcd : ((Nat.gcd a b : ℕ) : ℤ) = 1 := by\n 231 |       exact_mod_cast hcop.gcd_eq_one\n 232 |     have hbez : (1 : ℤ) = (a : ℤ) * Int.gcdA a b + (b : ℤ) * Int.gcdB a b := by\n 233 |       simpa [hgcd] using Int.gcd_eq_gcd_ab a b\n 234 |     let da0 : ℤ := -Int.gcdB a b\n 235 |     let db0 : ℤ := Int.gcdA a b\n 236 |     have hwedge0 : (a : ℤ) * db0 - (b : ℤ) * da0 = 1 := by\n 237 |       dsimp [da0, db0]\n 238 |       linarith [hbez]\n 239 |     have haZ : (0 : ℤ) < (a : ℤ) := Int.natCast_pos.mpr ha\n 240 |     have hbZ : (1 : ℤ) ≤ (b : ℤ) := Int.natCast_pos.mpr hb\n 241 |     let q : ℤ := da0 / (a : ℤ)\n 242 |     let da : ℤ := da0 % (a : ℤ)\n 243 |     let db : ℤ := db0 - (b : ℤ) * q\n 244 |     have hdecomp : (a : ℤ) * q + da = da0 := Int.mul_ediv_add_emod da0 (a : ℤ)\n 245 |     have hda_nonneg : 0 ≤ da := Int.emod_nonneg da0 haZ.ne'\n 246 |     have hda_lt : da < (a : ℤ) := Int.emod_lt_of_pos da0 haZ\n 247 |     have hwedge : (a : ℤ) * db - (b : ℤ) * da = 1 := by\n 248 |       calc\n 249 |         (a : ℤ) * db - (b : ℤ) * da\n 250 |           = (a : ℤ) * (db0 - (b : ℤ) * q) - (b : ℤ) * (da0 - (a : ℤ) * q) := by\n 251 |               rw [← hdecomp]; ring\n 252 |         _ = (a : ℤ) * db0 - (b : ℤ) * da0 := by ring\n 253 |         _ = 1 := hwedge0\n 254 |     have ha_db : (a : ℤ) * db = 1 + (b : ℤ) * da := by linarith [hwedge]\n 255 |     have hdb_pos : 0 < (a : ℤ) * db := by nlinarith\n 256 |     have hdb_pos' : 0 < db := pos_of_mul_pos_right hdb_pos haZ.le\n 257 |     have hdb_ge1 : 1 ≤ db := by omega\n 258 |     have hmul_ub : (a : ℤ) * db ≤ (a : ℤ) * (b : ℤ) := by nlinarith\n 259 |     have hdb_le_b : db ≤ (b : ℤ) := le_of_mul_le_mul_left hmul_ub haZ\n 260 |     have hwedge_c : (a : ℤ) * (da + db) - (c : ℤ) * da = 1 := by\n 261 |       have hcZ : (c : ℤ) = (a : ℤ) + (b : ℤ) := by exact_mod_cast habc.symm\n 262 |       rw [hcZ]\n 263 |       linarith [hwedge]\n 264 |     exact ⟨da, db, hda_nonneg, hda_lt, hdb_ge1, hdb_le_b, hwedge, hwedge_c⟩\n 265 |   · intro x y hne\n 266 |     rcases lt_trichotomy ((a : ℤ) * y - (b : ℤ) * x) 0 with hlt | heq | hgt\n 267 |     · rw [abs_of_neg hlt]; omega\n 268 |     · exact False.elim (hne heq)\n 269 |     · rw [abs_of_pos hgt]; omega\n 270 | "
     },
     {
       "id": "E106",
@@ -6956,19 +7060,19 @@
       "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Two-track frontier laboratory (`0 sorryAx`): proves odd-prime LTE tower (`p^{k+1} || (1+x p^k)^p - 1`, `rad = p`), monomial-lift Wronskian collapse & squarefree char-0 `X^n - 1`, bounded Bézout torus wedge (`0 <= da < a, 1 <= db <= b`), primitive Dirichlet `L(s,χ)` critical-strip confinement `0 < Re s < 1` & `‖τ(χ)‖ = √N`, `M^d` pigeonhole phase return, and unbounded off-line Weil–Li negativity. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
       "z_tytul": "Dzeta C: Lustro & Hardy Z(t)",
-      "do_tytul": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
+      "do_tytul": "Pas L(s,χ), ‖τ‖=√N & GRH⇔Li",
       "z_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
-      "do_tytul_en": "Dirichlet √N & Weil–Li",
+      "do_tytul_en": "Dirichlet √N, Strip & GRH⇔Li",
       "modul": "LekcjaModulo.LabAbcGRH",
       "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-      "linia": 296,
+      "linia": 298,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n  χ.IsPrimitive →\n    (∀ (s : ℂ), 1 ≤ s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s ≠ 0) ∧\n      (∀ (s : ℂ), χ ≠ 1 ∨ s ≠ 0 ∧ s ≠ 1 → DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n        (∀ (s : ℂ), DirichletCharacter.completedLFunction χ s = 0 ↔ DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n          ‖χ.rootNumber‖ = 1 ∧ ‖gaussSum χ ZMod.stdAddChar‖ = √↑N",
-      "kod_dowodu": " 296 | /-- **Pas krytyczny i suma Gaussa dla prymitywnych charakterów Dirichleta `L(s, χ)`:**\n 297 | 1. Na prawej półpłaszczyźnie `Re s ≥ 1` funkcja `L(s, χ)` nie zeruje się (poza biegunem `χ = 1, s = 1`).\n 298 | 2. Wszystkie zera uzupełnionej funkcji `completedLFunction χ s` (dla `χ ≠ 1` — wszystkie; dla `χ = 1`\n 299 |    przy `s ≠ 0, s ≠ 1`) są ściśle uwięzione w pasie krytycznym `0 < Re s < 1`.\n 300 | 3. Równanie funkcyjne ustala ścisłą symetrię zer: `Λ(s, χ) = 0 ↔ Λ(1 - s, χ⁻¹) = 0`.\n 301 | 4. Liczba główna leży dokładnie na okręgu jednostkowym `‖rootNumber χ‖ = 1`, zaś norma sumy Gaussa\n 302 |    wynosi dokładnie `‖gaussSum χ stdAddChar‖ = √N`. -/\n 303 | theorem dirichlet_pas_krytyczny_i_suma_gaussa {N : ℕ} [NeZero N]\n 304 |     (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) :\n 305 |     (∀ s : ℂ, 1 ≤ s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) ∧\n 306 |     (∀ s : ℂ, (χ ≠ 1 ∨ (s ≠ 0 ∧ s ≠ 1)) →\n 307 |       DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n 308 |     (∀ s : ℂ,\n 309 |       DirichletCharacter.completedLFunction χ s = 0 ↔\n 310 |         DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n 311 |     ‖DirichletCharacter.rootNumber χ‖ = 1 ∧\n 312 |     ‖gaussSum χ ZMod.stdAddChar‖ = Real.sqrt N := by\n 313 |   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)\n 314 |   have hroot0 : DirichletCharacter.rootNumber χ ≠ 0 :=\n 315 |     DirichletCharacter.rootNumber_ne_zero hχ\n 316 |   have hsymm :\n 317 |       ∀ s : ℂ,\n 318 |         DirichletCharacter.completedLFunction χ s = 0 ↔\n 319 |           DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 := by\n 320 |     intro s\n 321 |     have hfe := DirichletCharacter.IsPrimitive.completedLFunction_one_sub hχ (1 - s)\n 322 |     rw [sub_sub_cancel] at hfe\n 323 |     rw [hfe]\n 324 |     have hpow0 : (N : ℂ) ^ ((1 - s) - 1 / 2) ≠ 0 :=\n 325 |       Complex.cpow_ne_zero_iff.mpr (Or.inl hN0)\n 326 |     have hpref0 : (N : ℂ) ^ ((1 - s) - 1 / 2) * DirichletCharacter.rootNumber χ ≠ 0 :=\n 327 |       mul_ne_zero hpow0 hroot0\n 328 |     constructor\n 329 |     · intro hprod\n 330 |       rcases mul_eq_zero.mp hprod with hpre | hres\n 331 |       · exact False.elim (hpref0 hpre)\n 332 |       · exact hres\n 333 |     · intro hres\n 334 |       rw [hres, mul_zero]\n 335 |   refine ⟨fun s hs hχs => χ.LFunction_ne_zero_of_one_le_re hχs hs, ?_, hsymm,\n 336 |     DirichletCharacter.norm_rootNumber hχ,\n 337 |     DirichletCharacter.norm_gaussSum_stdAddChar hχ⟩\n 338 |   intro s hvalid hzero\n 339 |   have hlt1 : s.re < 1 := by\n 340 |     by_contra hge\n 341 |     have hs1 : 1 ≤ s.re := not_lt.mp hge\n 342 |     have hχs1 : χ ≠ 1 ∨ s ≠ 1 := by\n 343 |       rcases hvalid with hne | ⟨_, hne1⟩\n 344 |       · exact Or.inl hne\n 345 |       · exact Or.inr hne1\n 346 |     exact χ.completedLFunction_ne_zero_of_one_le_re hχs1 hs1 hzero\n 347 |   have hgt0 : 0 < s.re := by\n 348 |     by_contra hle\n 349 |     have hs0 : s.re ≤ 0 := not_lt.mp hle\n 350 |     have hs1_re : 1 ≤ (1 - s).re := by\n 351 |       simp only [sub_re, one_re]\n 352 |       linarith\n 353 |     have hχs1_inv : χ⁻¹ ≠ 1 ∨ (1 - s) ≠ 1 := by\n 354 |       rcases hvalid with hne | ⟨hne0, _⟩\n 355 |       · exact Or.inl (fun hinv => hne (inv_eq_one.mp hinv))\n 356 |       · exact Or.inr (fun heq1 => hne0 (by\n 357 |           have : s = 0 := by\n 358 |             have := congrArg (fun z : ℂ => 1 - z) heq1\n 359 |             simpa using this\n 360 |           exact this))\n 361 |     have hzero_inv : DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 :=\n 362 |       (hsymm s).mp hzero\n 363 |     exact χ⁻¹.completedLFunction_ne_zero_of_one_le_re hχs1_inv hs1_re hzero_inv\n 364 |   exact ⟨hgt0, hlt1⟩\n 365 | "
+      "kod_dowodu": " 298 | /-- **Pas krytyczny i suma Gaussa dla prymitywnych charakterów Dirichleta `L(s, χ)`:**\n 299 | 1. Na prawej półpłaszczyźnie `Re s ≥ 1` funkcja `L(s, χ)` nie zeruje się (poza biegunem `χ = 1, s = 1`).\n 300 | 2. Wszystkie zera uzupełnionej funkcji `completedLFunction χ s` (dla `χ ≠ 1` — wszystkie; dla `χ = 1`\n 301 |    przy `s ≠ 0, s ≠ 1`) są ściśle uwięzione w pasie krytycznym `0 < Re s < 1`.\n 302 | 3. Równanie funkcyjne ustala ścisłą symetrię zer: `Λ(s, χ) = 0 ↔ Λ(1 - s, χ⁻¹) = 0`.\n 303 | 4. Liczba główna leży dokładnie na okręgu jednostkowym `‖rootNumber χ‖ = 1`, zaś norma sumy Gaussa\n 304 |    wynosi dokładnie `‖gaussSum χ stdAddChar‖ = √N`. -/\n 305 | theorem dirichlet_pas_krytyczny_i_suma_gaussa {N : ℕ} [NeZero N]\n 306 |     (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) :\n 307 |     (∀ s : ℂ, 1 ≤ s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) ∧\n 308 |     (∀ s : ℂ, (χ ≠ 1 ∨ (s ≠ 0 ∧ s ≠ 1)) →\n 309 |       DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n 310 |     (∀ s : ℂ,\n 311 |       DirichletCharacter.completedLFunction χ s = 0 ↔\n 312 |         DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n 313 |     ‖DirichletCharacter.rootNumber χ‖ = 1 ∧\n 314 |     ‖gaussSum χ ZMod.stdAddChar‖ = Real.sqrt N := by\n 315 |   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)\n 316 |   have hroot0 : DirichletCharacter.rootNumber χ ≠ 0 :=\n 317 |     DirichletCharacter.rootNumber_ne_zero hχ\n 318 |   have hsymm :\n 319 |       ∀ s : ℂ,\n 320 |         DirichletCharacter.completedLFunction χ s = 0 ↔\n 321 |           DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 := by\n 322 |     intro s\n 323 |     have hfe := DirichletCharacter.IsPrimitive.completedLFunction_one_sub hχ (1 - s)\n 324 |     rw [sub_sub_cancel] at hfe\n 325 |     rw [hfe]\n 326 |     have hpow0 : (N : ℂ) ^ ((1 - s) - 1 / 2) ≠ 0 :=\n 327 |       Complex.cpow_ne_zero_iff.mpr (Or.inl hN0)\n 328 |     have hpref0 : (N : ℂ) ^ ((1 - s) - 1 / 2) * DirichletCharacter.rootNumber χ ≠ 0 :=\n 329 |       mul_ne_zero hpow0 hroot0\n 330 |     constructor\n 331 |     · intro hprod\n 332 |       rcases mul_eq_zero.mp hprod with hpre | hres\n 333 |       · exact False.elim (hpref0 hpre)\n 334 |       · exact hres\n 335 |     · intro hres\n 336 |       rw [hres, mul_zero]\n 337 |   refine ⟨fun s hs hχs => χ.LFunction_ne_zero_of_one_le_re hχs hs, ?_, hsymm,\n 338 |     DirichletCharacter.norm_rootNumber hχ,\n 339 |     DirichletCharacter.norm_gaussSum_stdAddChar hχ⟩\n 340 |   intro s hvalid hzero\n 341 |   have hlt1 : s.re < 1 := by\n 342 |     by_contra hge\n 343 |     have hs1 : 1 ≤ s.re := not_lt.mp hge\n 344 |     have hχs1 : χ ≠ 1 ∨ s ≠ 1 := by\n 345 |       rcases hvalid with hne | ⟨_, hne1⟩\n 346 |       · exact Or.inl hne\n 347 |       · exact Or.inr hne1\n 348 |     exact χ.completedLFunction_ne_zero_of_one_le_re hχs1 hs1 hzero\n 349 |   have hgt0 : 0 < s.re := by\n 350 |     by_contra hle\n 351 |     have hs0 : s.re ≤ 0 := not_lt.mp hle\n 352 |     have hs1_re : 1 ≤ (1 - s).re := by\n 353 |       simp only [sub_re, one_re]\n 354 |       linarith\n 355 |     have hχs1_inv : χ⁻¹ ≠ 1 ∨ (1 - s) ≠ 1 := by\n 356 |       rcases hvalid with hne | ⟨hne0, _⟩\n 357 |       · exact Or.inl (fun hinv => hne (inv_eq_one.mp hinv))\n 358 |       · exact Or.inr (fun heq1 => hne0 (by\n 359 |           have : s = 0 := by\n 360 |             have := congrArg (fun z : ℂ => 1 - z) heq1\n 361 |             simpa using this\n 362 |           exact this))\n 363 |     have hzero_inv : DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 :=\n 364 |       (hsymm s).mp hzero\n 365 |     exact χ⁻¹.completedLFunction_ne_zero_of_one_le_re hχs1_inv hs1_re hzero_inv\n 366 |   exact ⟨hgt0, hlt1⟩\n 367 | "
     },
     {
       "id": "E107",
@@ -6985,20 +7089,20 @@
       "docstring": "**Ostra niestabilność kryterium Weila–Li poza prostą krytyczną:** dla dowolnego punktu `ρ` w pasie krytycznym (`0 < Re ρ < 1`): 1. Jeśli `Re ρ = 1/2`, sparowany wkład `wkladCzworakiLi ρ n` jest nieujemny dla każdego `n` (złożone z `RHObwarzanek.norm_one_sub_inv_eq_one_iff`). 2. Jeśli `Re ρ ≠ 1/2`, dla dowolnego `B : ℝ` istnieje `n : ℕ`, dla którego `wkladCzworakiLi ρ n < -B` (również przy dowolnie dużym wykładniku, dzięki powrotowi fazy Dirichleta).",
       "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Two-track frontier laboratory (`0 sorryAx`): proves odd-prime LTE tower (`p^{k+1} || (1+x p^k)^p - 1`, `rad = p`), monomial-lift Wronskian collapse & squarefree char-0 `X^n - 1`, bounded Bézout torus wedge (`0 <= da < a, 1 <= db <= b`), primitive Dirichlet `L(s,χ)` critical-strip confinement `0 < Re s < 1` & `‖τ(χ)‖ = √N`, `M^d` pigeonhole phase return, and unbounded off-line Weil–Li negativity. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
       "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
-      "z_tytul": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
+      "z_tytul": "Pas L(s,χ), ‖τ‖=√N & GRH⇔Li",
       "do_tytul": "Kryterium Li na okręgu S¹",
-      "z_tytul_en": "Dirichlet √N & Weil–Li",
+      "z_tytul_en": "Dirichlet √N, Strip & GRH⇔Li",
       "do_tytul_en": "Weil–Li Unit Circle S¹",
       "modul": "LekcjaModulo.LabAbcGRH",
       "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
-      "linia": 539,
+      "linia": 541,
       "axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
       "wypowiedz": "∀ (ρ : ℂ),\n  0 < ρ.re →\n    ρ.re < 1 →\n      (ρ.re = 1 / 2 → ∀ (n : ℕ), 0 ≤ LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n) ∧\n        (ρ.re ≠ 1 / 2 → ∀ (B : ℝ), ∃ n, LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n < -B)",
-      "kod_dowodu": " 539 | /-- **Ostra niestabilność kryterium Weila–Li poza prostą krytyczną:**\n 540 | dla dowolnego punktu `ρ` w pasie krytycznym (`0 < Re ρ < 1`):\n 541 | 1. Jeśli `Re ρ = 1/2`, sparowany wkład `wkladCzworakiLi ρ n` jest nieujemny dla każdego `n`\n 542 |    (złożone z `RHObwarzanek.norm_one_sub_inv_eq_one_iff`).\n 543 | 2. Jeśli `Re ρ ≠ 1/2`, dla dowolnego `B : ℝ` istnieje `n : ℕ`, dla którego `wkladCzworakiLi ρ n < -B`\n 544 |    (również przy dowolnie dużym wykładniku, dzięki powrotowi fazy Dirichleta). -/\n 545 | theorem weil_li_niestabilnosc_poza_prosta (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :\n 546 |     (ρ.re = 1 / 2 → ∀ n : ℕ, 0 ≤ wkladCzworakiLi ρ n) ∧\n 547 |     (ρ.re ≠ 1 / 2 → ∀ B : ℝ, ∃ n : ℕ, wkladCzworakiLi ρ n < -B) := by\n 548 |   have hρ0 : ρ ≠ 0 := by\n 549 |     intro hz\n 550 |     rw [hz, Complex.zero_re] at h0\n 551 |     exact lt_irrefl _ h0\n 552 |   have h1ρ0 : 1 - ρ ≠ 0 := by\n 553 |     intro hz\n 554 |     have heq : ρ = 1 := sub_eq_zero.mp hz |>.symm\n 555 |     rw [heq, Complex.one_re] at h1\n 556 |     exact lt_irrefl _ h1\n 557 |   constructor\n 558 |   · intro hhalf n\n 559 |     have hnorm1 : ‖1 - 1 / ρ‖ = 1 :=\n 560 |       (RHObwarzanek.norm_one_sub_inv_eq_one_iff hρ0).mpr hhalf\n 561 |     have hhalf2 : (1 - ρ).re = 1 / 2 := by\n 562 |       simp only [sub_re, one_re, hhalf]\n 563 |       norm_num\n 564 |     have hnorm2 : ‖1 - 1 / (1 - ρ)‖ = 1 :=\n 565 |       (RHObwarzanek.norm_one_sub_inv_eq_one_iff h1ρ0).mpr hhalf2\n 566 |     have ht1 : 0 ≤ (1 - (1 - 1 / ρ) ^ n).re :=\n 567 |       (RHObwarzanek.pure_rotation hnorm1 n).2\n 568 |     have ht2 : 0 ≤ (1 - (1 - 1 / (1 - ρ)) ^ n).re :=\n 569 |       (RHObwarzanek.pure_rotation hnorm2 n).2\n 570 |     dsimp [wkladCzworakiLi]\n 571 |     exact add_nonneg ht1 ht2\n 572 |   · intro hne B\n 573 |     rcases lt_or_gt_of_ne hne with hlt | hgt\n 574 |     · have hgt1 : 1 < ‖1 - 1 / ρ‖ := by\n 575 |         by_contra hle\n 576 |         rcases lt_or_eq_of_le (not_lt.mp hle) with hlt_n | heq_n\n 577 |         · have hre_gt := (RHObwarzanek.norm_one_sub_inv_lt_one_iff hρ0).mp hlt_n\n 578 |           linarith\n 579 |         · have hre_eq := (RHObwarzanek.norm_one_sub_inv_eq_one_iff hρ0).mp heq_n\n 580 |           linarith\n 581 |       have hre_sym : 1 / 2 < (1 - ρ).re := by\n 582 |         simp only [sub_re, one_re]\n 583 |         linarith\n 584 |       have hlt2 : ‖1 - 1 / (1 - ρ)‖ ≤ 1 :=\n 585 |         ((RHObwarzanek.norm_one_sub_inv_lt_one_iff h1ρ0).mpr hre_sym).le\n 586 |       exact weil_li_ucieczka_jednostronna hgt1 hlt2 B\n 587 |     · have hlt1 : ‖1 - 1 / ρ‖ ≤ 1 :=\n 588 |         ((RHObwarzanek.norm_one_sub_inv_lt_one_iff hρ0).mpr hgt).le\n 589 |       have hre_sym : (1 - ρ).re < 1 / 2 := by\n 590 |         simp only [sub_re, one_re]\n 591 |         linarith\n 592 |       have hgt2 : 1 < ‖1 - 1 / (1 - ρ)‖ := by\n 593 |         by_contra hle\n 594 |         rcases lt_or_eq_of_le (not_lt.mp hle) with hlt_n | heq_n\n 595 |         · have hre_gt := (RHObwarzanek.norm_one_sub_inv_lt_one_iff h1ρ0).mp hlt_n\n 596 |           linarith\n 597 |         · have hre_eq := (RHObwarzanek.norm_one_sub_inv_eq_one_iff h1ρ0).mp heq_n\n 598 |           linarith\n 599 |       obtain ⟨n, hn⟩ := weil_li_ucieczka_jednostronna hgt2 hlt1 B\n 600 |       refine ⟨n, ?_⟩\n 601 |       dsimp [wkladCzworakiLi]\n 602 |       rw [add_comm]\n 603 |       exact hn\n 604 | "
+      "kod_dowodu": " 541 | /-- **Ostra niestabilność kryterium Weila–Li poza prostą krytyczną:**\n 542 | dla dowolnego punktu `ρ` w pasie krytycznym (`0 < Re ρ < 1`):\n 543 | 1. Jeśli `Re ρ = 1/2`, sparowany wkład `wkladCzworakiLi ρ n` jest nieujemny dla każdego `n`\n 544 |    (złożone z `RHObwarzanek.norm_one_sub_inv_eq_one_iff`).\n 545 | 2. Jeśli `Re ρ ≠ 1/2`, dla dowolnego `B : ℝ` istnieje `n : ℕ`, dla którego `wkladCzworakiLi ρ n < -B`\n 546 |    (również przy dowolnie dużym wykładniku, dzięki powrotowi fazy Dirichleta). -/\n 547 | theorem weil_li_niestabilnosc_poza_prosta (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :\n 548 |     (ρ.re = 1 / 2 → ∀ n : ℕ, 0 ≤ wkladCzworakiLi ρ n) ∧\n 549 |     (ρ.re ≠ 1 / 2 → ∀ B : ℝ, ∃ n : ℕ, wkladCzworakiLi ρ n < -B) := by\n 550 |   have hρ0 : ρ ≠ 0 := by\n 551 |     intro hz\n 552 |     rw [hz, Complex.zero_re] at h0\n 553 |     exact lt_irrefl _ h0\n 554 |   have h1ρ0 : 1 - ρ ≠ 0 := by\n 555 |     intro hz\n 556 |     have heq : ρ = 1 := sub_eq_zero.mp hz |>.symm\n 557 |     rw [heq, Complex.one_re] at h1\n 558 |     exact lt_irrefl _ h1\n 559 |   constructor\n 560 |   · intro hhalf n\n 561 |     have hnorm1 : ‖1 - 1 / ρ‖ = 1 :=\n 562 |       (RHObwarzanek.norm_one_sub_inv_eq_one_iff hρ0).mpr hhalf\n 563 |     have hhalf2 : (1 - ρ).re = 1 / 2 := by\n 564 |       simp only [sub_re, one_re, hhalf]\n 565 |       norm_num\n 566 |     have hnorm2 : ‖1 - 1 / (1 - ρ)‖ = 1 :=\n 567 |       (RHObwarzanek.norm_one_sub_inv_eq_one_iff h1ρ0).mpr hhalf2\n 568 |     have ht1 : 0 ≤ (1 - (1 - 1 / ρ) ^ n).re :=\n 569 |       (RHObwarzanek.pure_rotation hnorm1 n).2\n 570 |     have ht2 : 0 ≤ (1 - (1 - 1 / (1 - ρ)) ^ n).re :=\n 571 |       (RHObwarzanek.pure_rotation hnorm2 n).2\n 572 |     dsimp [wkladCzworakiLi]\n 573 |     exact add_nonneg ht1 ht2\n 574 |   · intro hne B\n 575 |     rcases lt_or_gt_of_ne hne with hlt | hgt\n 576 |     · have hgt1 : 1 < ‖1 - 1 / ρ‖ := by\n 577 |         by_contra hle\n 578 |         rcases lt_or_eq_of_le (not_lt.mp hle) with hlt_n | heq_n\n 579 |         · have hre_gt := (RHObwarzanek.norm_one_sub_inv_lt_one_iff hρ0).mp hlt_n\n 580 |           linarith\n 581 |         · have hre_eq := (RHObwarzanek.norm_one_sub_inv_eq_one_iff hρ0).mp heq_n\n 582 |           linarith\n 583 |       have hre_sym : 1 / 2 < (1 - ρ).re := by\n 584 |         simp only [sub_re, one_re]\n 585 |         linarith\n 586 |       have hlt2 : ‖1 - 1 / (1 - ρ)‖ ≤ 1 :=\n 587 |         ((RHObwarzanek.norm_one_sub_inv_lt_one_iff h1ρ0).mpr hre_sym).le\n 588 |       exact weil_li_ucieczka_jednostronna hgt1 hlt2 B\n 589 |     · have hlt1 : ‖1 - 1 / ρ‖ ≤ 1 :=\n 590 |         ((RHObwarzanek.norm_one_sub_inv_lt_one_iff hρ0).mpr hgt).le\n 591 |       have hre_sym : (1 - ρ).re < 1 / 2 := by\n 592 |         simp only [sub_re, one_re]\n 593 |         linarith\n 594 |       have hgt2 : 1 < ‖1 - 1 / (1 - ρ)‖ := by\n 595 |         by_contra hle\n 596 |         rcases lt_or_eq_of_le (not_lt.mp hle) with hlt_n | heq_n\n 597 |         · have hre_gt := (RHObwarzanek.norm_one_sub_inv_lt_one_iff h1ρ0).mp hlt_n\n 598 |           linarith\n 599 |         · have hre_eq := (RHObwarzanek.norm_one_sub_inv_eq_one_iff h1ρ0).mp heq_n\n 600 |           linarith\n 601 |       obtain ⟨n, hn⟩ := weil_li_ucieczka_jednostronna hgt2 hlt1 B\n 602 |       refine ⟨n, ?_⟩\n 603 |       dsimp [wkladCzworakiLi]\n 604 |       rw [add_comm]\n 605 |       exact hn\n 606 | "
     }
   ],
   "moduly_lean": [

@@ -459,25 +459,29 @@ theorem krawedz_abc_do_halla {K : ℕ}
     rw [show y ^ 27 = y ^ 2 * y ^ 25 by ring] at hlt
     exact Nat.lt_of_mul_lt_mul_right hlt
 
-/-- Predykat Uogólnionej Hipotezy Riemanna dla wszystkich funkcji `L(s, χ)` Dirichleta.
-Zdefiniowany wyłącznie jako `Prop` (nie jest zakładany jako aksjomat). -/
+/-- Predykat Uogólnionej Hipotezy Riemanna dla wszystkich prymitywnych funkcji `L(s, χ)` Dirichleta.
+Zdefiniowany wyłącznie jako `Prop` (nie jest zakładany jako aksjomat). Warunek `χ.IsPrimitive`
+wyklucza nieprymitywne trywialne charaktery (np. `N = 2, χ = 1`), dla których czynnik Eulera
+`(1 - 2^(-s))` generuje pozakrytyczne zera na osi urojonej `Re s = 0`. -/
 def UogolnionaHipotezaRiemannaDirichlet : Prop :=
-  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
-    DirichletCharacter.LFunction χ s = 0 →
-    (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
-    (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
-    (N ≠ 1 → s ≠ 0) →
-    s ≠ 1 → s.re = 1 / 2
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
+    χ.IsPrimitive →
+    ∀ (s : ℂ),
+      DirichletCharacter.LFunction χ s = 0 →
+      (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
+      (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
+      (N ≠ 1 → s ≠ 0) →
+      s ≠ 1 → s.re = 1 / 2
 
 /-- **Krawędź `GRH → RH`:** oficjalna `RiemannHypothesis` z Mathlib wynika w jednym kroku
-z `UogolnionaHipotezaRiemannaDirichlet` przez podstawienie `N = 1` i `χ = 1`. -/
+z `UogolnionaHipotezaRiemannaDirichlet` przez podstawienie prymitywnego charakteru `N = 1` i `χ = 1`. -/
 theorem krawedz_grh_do_klasycznej_rh
     (hgrh : UogolnionaHipotezaRiemannaDirichlet) : RiemannHypothesis := by
   intro s hzeta htriv hne1
   have hL : DirichletCharacter.LFunction (1 : DirichletCharacter ℂ 1) s = 0 := by
     rw [DirichletCharacter.LFunction_modOne_eq]
     exact hzeta
-  exact hgrh 1 (1 : DirichletCharacter ℂ 1) s hL htriv
+  exact hgrh 1 (1 : DirichletCharacter ℂ 1) DirichletCharacter.isPrimitive_one_level_one s hL htriv
     (fun h => False.elim (h rfl)) (fun h => False.elim (h rfl)) hne1
 
 /-- **Krawędź spektralna Hilberta–Pólyi:** wartość własna `E` macierzy hermitowskiej

@@ -277,10 +277,10 @@ private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO Repla
 
   let cals := boundary.calibrations.qsort (·.toString < ·.toString)
   let goals := boundary.specGoals.qsort (·.toString < ·.toString)
-  if cals.size < 7 then
-    throw <| IO.userError s!"Expected at least 7 Spec calibration theorems, found {cals.size}!"
-  if goals.size < 24 then
-    throw <| IO.userError s!"Expected at least 24 Spec Goal_* anchors, found {goals.size}!"
+  if cals.size < 8 then
+    throw <| IO.userError s!"Expected at least 8 Spec calibration theorems, found {cals.size}!"
+  if goals.size < 25 then
+    throw <| IO.userError s!"Expected at least 25 Spec Goal_* anchors, found {goals.size}!"
   IO.println s!"[SafeVerify] Safeguard B — Verified 0 custom structure/class/inductive declarations in LekcjaModulo.* and TorusPhysics.*."
 
   let mut targetPairs : Array (Name × Name) := #[]

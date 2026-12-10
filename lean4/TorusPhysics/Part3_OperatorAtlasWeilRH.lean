@@ -39,6 +39,10 @@ namespace TorusPhysics
 #check @LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie
 #check @LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa
 #check @LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta
+#check @LekcjaModulo.LabAbcGRH.niezaleznosc_liniowa_log_pierwszych
+#check @LekcjaModulo.LabAbcGRH.dirichlet_lfunction_nietrywialne_zera_w_pasie
+#check @LekcjaModulo.LabAbcGRH.dirichlet_grh_iff_weil_li_dodatniosc
+#check @LekcjaModulo.LabAbcGRH.lustro_i_pas_krytyczny_nie_wymuszaja_prostej
 #check @LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw
 #check @LekcjaModulo.GrafPokrycWynikan.mason_stothers_wielomiany
 #check @LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped
