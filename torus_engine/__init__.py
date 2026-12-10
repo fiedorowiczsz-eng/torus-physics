@@ -51,6 +51,7 @@ from .lab_abc_grh import (
     audyt_ataku_eulera_hadamarda_grh,
     audyt_ekstremalnych_trojek_abc,
     audyt_klina_mumforda_noethera_sl2c,
+    audyt_mostu_posredniego_p_vs_np,
     audyt_sum_gaussa_dirichleta,
     audyt_wiezy_eulera_lte,
     bezout_minimalny_klin,
@@ -94,4 +95,5 @@ __all__ = [
     "analiza_czworki_weila_li",
     "audyt_klina_mumforda_noethera_sl2c",
     "audyt_ataku_eulera_hadamarda_grh",
+    "audyt_mostu_posredniego_p_vs_np",
 ]

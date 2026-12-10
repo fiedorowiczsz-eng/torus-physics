@@ -8,6 +8,7 @@ import LekcjaModulo.Odzysk
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.Stozek
 import LekcjaModulo.TorusFraktalHolonomia
+import TorusPhysics.CompactionCore
 
 /-
 Torus Physics (`TorusPhysics.Part5_QuantumHopfSpacetime`)
@@ -19,32 +20,61 @@ theorems (`0 sorryAx`, standard axioms `{propext, Classical.choice, Quot.sound}`
 
 namespace TorusPhysics
 
-#check @LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu
-#check @LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi
-#check @LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf
-#check @LekcjaModulo.AtomyMendelejew.zakaz_pauliego_antysymetria
-#check @LekcjaModulo.JednoLustro.lustro_S_punkt_staly
-#check @LekcjaModulo.JednoLustro.dodB_cena_eq_HB
-#check @LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada
-#check @LekcjaModulo.Czesc4.IV_13_8
-#check @LekcjaModulo.FizykaNoweMosty.cirelson_landau_kwadrat_komutatora
-#check @LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe
-#check @LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma
-#check @LekcjaModulo.Stozek.lancuch_ram_predkosci
-#check @LekcjaModulo.JednoLustro.lorentz_SL2C
-#check @LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza
-#check @LekcjaModulo.Odzysk.Q_schur
-#check @LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja
-#check @LekcjaModulo.SilnikFizyczny.krokVerleta_odwracalnosc
-#check @LekcjaModulo.Stozek.wick
-#check @LekcjaModulo.Stozek.euklid_najmniejszy
-#check @LekcjaModulo.FizykaNoweMosty.twistor_incydencja_zerowa_helikalnosc
-#check @LekcjaModulo.FizykaNoweMosty.twistor_incydencja_promien_hopfa
-#check @LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza
-#check @LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme
-#check @LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3
-#check @LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
-#check @LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
-#check @LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
+-- Edge [E39] Compact S¹ ⟹ Mom. Quanta -> Hopf S³→S² & SU(2) Norm: SU(2) norm
+#check @_root_.LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu
+-- Node [hopf_su2_faza] Hopf S³→S² & SU(2) Norm
+#check @_root_.LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi
+-- Edge [E41] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Hopf S³→S² & SU(2) Norm: Hopf 4π fiber
+#check @_root_.LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf
+-- Edge [E42] Hopf S³→S² & SU(2) Norm -> Spin ½ (4π) & Pauli Exclusion: Pauli exclusion
+#check @_root_.LekcjaModulo.AtomyMendelejew.zakaz_pauliego_antysymetria
+-- Edge [E43] Mirror χ=1/8 ⟹ Physics Pivot -> Bell 2√2 & Bit Cost (HB): Tsirelson 2√2
+#check @_root_.LekcjaModulo.JednoLustro.lustro_S_punkt_staly
+-- Edge [E44] Spin ½ (4π) & Pauli Exclusion -> Bell 2√2 & Bit Cost (HB): HB bit cost
+#check @_root_.LekcjaModulo.JednoLustro.dodB_cena_eq_HB
+-- Edge [E40] Weyl Dual ⟹ Uncertainty -> Passive Outflow: 1st/2nd Law: Outflow law
+#check @_root_.LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada
+-- Node [odplyw_termodynamika] Passive Outflow: 1st/2nd Law
+#check @_root_.LekcjaModulo.Czesc4.IV_13_8
+-- Edge [E78] Bell 2√2 & Bit Cost (HB) -> Operator Tsirelson ‖S‖≤2√2: Landau S² identity
+#check @_root_.LekcjaModulo.FizykaNoweMosty.cirelson_landau_kwadrat_komutatora
+-- Edge [E79] Operator Tsirelson ‖S‖≤2√2 -> SL(2,ℂ): Sky Sphere = Qubit: SOS: |⟨S⟩|≤2√2‖ψ‖²
+#check @_root_.LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe
+-- Edge [E80] Hopf S³→S² & SU(2) Norm -> SU(2) Equator χ = 1/8: SU(2) wedge ⟹ χ=1/8
+#check @_root_.LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma
+-- Edge [E45] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Light Cone & Speed Limit: Limit c=1
+#check @_root_.LekcjaModulo.Stozek.lancuch_ram_predkosci
+-- Edge [E47] Light Cone & Speed Limit -> SL(2,ℂ): Sky Sphere = Qubit: SL(2,ℂ) action
+#check @_root_.LekcjaModulo.JednoLustro.lorentz_SL2C
+-- Edge [E46] Bell 2√2 & Bit Cost (HB) -> SL(2,ℂ): Sky Sphere = Qubit: Sky = Qubit
+#check @_root_.LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza
+-- Edge [E49] SL(2,ℂ): Sky Sphere = Qubit -> Schur (n,1) & B→C GPE Limit: Schur (n,1)
+#check @_root_.LekcjaModulo.Odzysk.Q_schur
+-- Edge [E48] Light Cone & Speed Limit -> Schur (n,1) & B→C GPE Limit: B ⟹ C GPE limit
+#check @_root_.LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja
+-- Edge [E50] Passive Outflow: 1st/2nd Law -> Reversible Verlet & Unruh: Exact Verlet
+#check @_root_.LekcjaModulo.SilnikFizyczny.krokVerleta_odwracalnosc
+-- Edge [E51] Schur (n,1) & B→C GPE Limit -> Reversible Verlet & Unruh: Wick & Unruh
+#check @_root_.LekcjaModulo.Stozek.wick
+-- Node [verlet_wick_unruh] Reversible Verlet & Unruh
+#check @_root_.LekcjaModulo.Stozek.euklid_najmniejszy
+-- Edge [E82] SL(2,ℂ): Sky Sphere = Qubit -> Penrose Twistor & Hopf Ray: Zero helicity ω=iXπ
+#check @_root_.LekcjaModulo.FizykaNoweMosty.twistor_incydencja_zerowa_helikalnosc
+-- Edge [E81] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Penrose Twistor & Hopf Ray: Twistor Hopf ray
+#check @_root_.LekcjaModulo.FizykaNoweMosty.twistor_incydencja_promien_hopfa
+-- Edge [E52] Hopf S³→S² & SU(2) Norm -> Lattice U(1) Gauge Link: Covariant U_{x,μ}
+#check @_root_.LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza
+-- Edge [E54] Reversible Verlet & Unruh -> Noether ± Charge & 3D Skyrme: Skyrme 3D knot
+#check @_root_.LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme
+-- Edge [E57] Spin ½ (4π) & Pauli Exclusion -> Fock Map ℝ³→S³ & n² States: Fock ℝ³→S³
+#check @_root_.LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3
+-- Edge [E62] Reversible Verlet & Unruh -> Clock Metric e^(-Φ) & Newton: Clock metric e^(-Φ)
+#check @_root_.LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
+-- Edge [E100] Spin ½ (4π) & Pauli Exclusion -> Kramers T²=−I & Dirac g = 2: Kramers, g=2 & Dirac H²
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
+-- Edge [E101] SU(2) Equator χ = 1/8 -> SU(2) Higgs, Cooper & Monopole: Higgs, h/(2e) & Monopole
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
+-- Edge [E114] Canonical Wedge Ω(u,v) -> SU(2) Equator χ = 1/8: Unified Wedge Ω ⟹ SU(2) χ = 1/8
+#check @_root_.TorusPhysics.CompactionCore.canonicalWedge_su2_invariant
 
 end TorusPhysics

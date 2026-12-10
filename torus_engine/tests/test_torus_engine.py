@@ -771,5 +771,31 @@ def test_lab_euler_frobenius_hadamard_i_weila_li_pakiety() -> None:
     assert float(res["weil_li_off_line_min"]) < 0.0
 
 
+def test_lab_p_vs_np_polya_2x2_vs_3x3_przeszkoda() -> None:
+    """Korytarz `P vs NP` (`Goal_27`): `2×2` permanent = det ze zmianą znaku, a `0/512` dla `3×3`."""
+    from torus_engine import audyt_mostu_posredniego_p_vs_np
+
+    res = audyt_mostu_posredniego_p_vs_np()
+    assert float(res["max_2x2_err"]) < 1e-12
+    assert res["polya_3x3_total_sign_matrices_checked"] == 512
+    assert res["polya_3x3_passing_sign_matrices"] == 0
+
+
+def test_lab_p_vs_np_crt_hiperszescian_2k_i_bisekcja_mandersa_adlemana() -> None:
+    """Korytarz `P vs NP` (`Goal_27`): `2^k` pierwiastków CRT (`N=15,105,1155`) oraz bisekcja `O(log N)`."""
+    from torus_engine import audyt_mostu_posredniego_p_vs_np
+
+    res = audyt_mostu_posredniego_p_vs_np()
+    cases = list(res["crt_cases"])  # type: ignore[arg-type]
+    assert len(cases) == 3
+    for row in cases:
+        assert row["root_count"] == row["expected_root_count"]
+        assert row["nontriv_count"] == int(row["expected_root_count"]) - 2
+        assert row["all_nontriv_factor"] is True
+        assert row["bisect_x0"] == row["expected_min_x0"]
+        assert row["bisect_factors_N"] is True
+
+
+
 
 

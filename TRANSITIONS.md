@@ -1,6 +1,6 @@
 # Math ⟹ Physics Transitions & Formulas (Lean 4 SSOT)
 
-Technical reference of all **14 bands (`P1`–`P14`)**, **77 nodes**, and **111 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
+Technical reference of all **14 bands (`P1`–`P14`)**, **78 nodes**, and **129 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
 
 ---
 
@@ -19,20 +19,33 @@ Per Safeguard C, phenomenological numerical fits are **strictly excluded** from 
 | **Spinors & Dirac** | Kramers `T² = -I`, Pauli `g_s = 2`, 4×4 chiral Dirac `H_D² = (p²+m²)I₄`, and `[H_D(p,0), γ₅] = 0` | [`twierdzenie_kramersa_degeneracja_widma`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean), [`pauli_dirac_czynnik_zyromagnetyczny_dwa`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean), [`rownanie_diraca_kwadrat_widmo_i_chiralnosc`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
 | **Higgs & Topology** | `U(1)` & `SU(2)` unitary-gauge `(0,v)` Higgs mass, Cooper flux `h/(2e)`, Dirac monopole `2qg/ħ ∈ ℤ`, Hall `e²/h` | [`mechanizm_higgsa_dublet_su2_cechowanie_unitarne`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean), [`dirac_monopol_cooper_hall_kwantyzacja`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
 | **Division Algebras & QCD** | Hurwitz composition in `1,2,4,8D` vs 16D sedenion zero divisor; `SU(3)` Gell-Mann orthogonality & Casimir `C_F = 4/3` | [`hurwitz_kompozycja_i_dzielniki_zera_16d`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean), [`su3_gell_mann_casimir_cztery_trzecie`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
-| **Strong-Field Clock GR** | PPN light bending, Shapiro, Mercury, `η_N=0`, throat `b/R=2`, 2nd-order `16/15`, and `d = 3 ⇔ 2` TT GW polarizations | [`metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
+| **Strong-Field Clock GR** | PPN light bending, Shapiro, Mercury, `η_N=0`, throat `b/R=2`, 2nd-order `16/15`, and 3×3 `d=3 ⇔ 2` TT GW polarizations | [`metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean), [`fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
+| **D-dim Derrick & 3-Term Skyrme** | Genuine `HasDerivAt` scaling across arbitrary spatial dimension `D`, `E_0` potential virial, and strict global minimum `E_4 = E_2 + 3 E_0` at `λ = 1` | [`derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
+| **Unconditional Classical Closures (`Goal_27`)** | Fermat `3∣n∨4∣n` & `a⁴±b⁴≠c²`; BSD rank-0 `n=1,2`; Catalan `{2,3}` & `x²+1≠yⁿ`; AKS `(X+a)^n=X^n+a ↔ Prime`; sharp `1/(√5 q²)` Hurwitz & `φ`; elliptic & dominant-root Skolem; Lagarias `n=12` & `p^k`; PNT `ψ(x)/x→1` & Dirichlet AP | [`Goal_27`](lean4/TorusPhysics/Spec.lean) (`MilenijneMosty`, `SkolemDomino`) |
+| **P vs NP Wedge–CRT Bridge (`Goal_28`)** | Pólya (1913) `2×2` `perm = det` sign flip vs `3×3` no-go over `ℝ, ℂ`; exact `2^k` CRT square-root hypercube & `2^k − 2` factor saddles; `⌈log₂ N⌉` winding-threshold bisection factoring `N = pq` (`a = 1` in `NP ∩ co-NP` vs general-`a` MA `NP`-completeness) | [`KorytarzPvsNP.lean`](lean4/LekcjaModulo/KorytarzPvsNP.lean) |
+
+### ★ Author's Original Theorems vs Classical Foundations (Classes I–IV in Lean 4 + Class V in `torus_engine`)
+
+| Class | ★ Original Contribution (`0 sorryAx`, Honest Attribution Included) | Key Declarations |
+|---|---|---|
+| **Class I · Seed Unification** | **Bilinear wedge rigidity & flat `ℤ` collapse vs `K[X]` fiber**; **two-way `Wedge Postulate ⇔ EffectiveAbc`**; **`SU(2)` invariance of the arithmetic wedge**; **5-pillar Math ⟹ Physics bridge** (`S¹` quanta, Weyl uncertainty, `ℂ²` null cone, `χ = 1/8` mirror, `B → C` GPE bound) | [`CompactionCore.lean`](lean4/TorusPhysics/CompactionCore.lean), [`GrafPokrycWynikan.lean`](lean4/LekcjaModulo/GrafPokrycWynikan.lean) |
+| **Class II · Collider & No-Go** | **Unconditional multiplicative integer Mason–Stothers half (`ab/rad(ab) ∣ W_ab`)**; **3-way additivity-defect divisibility law `Δ_add` & Reyssat `-13·23⁴`**; **monomial unary-lift no-go vs LTE**; **bounded unit Bézout triad wedge**; **metric-free `SL₂(ℂ)` Hadamard infimum**; **analytic off-line mirror counterexample `P(1−s)=P(s)` + Reyssat / `mod 2` refutations** | [`LabAbcGRH.lean`](lean4/LekcjaModulo/LabAbcGRH.lean), [`Spec.lean`](lean4/TorusPhysics/Spec.lean) |
+| **Class III · Torus, `χ=1/8`, `N=3`** | **3D cardioid excess `½ sin²(πϑ)` & forced holonomy `1/5` (`j(1/5) = 148176/25`)**; **bijective `2¹⁷` solenoid & `3:1` threshold `K ≥ 13`**; **Open Problem 43 `SU(2)` wedge selector `χ = 1/8`**; **16-state model saturating Hall–Branciard `I_R(S)`**; **strict `N = 3` generation lock** *(Koide 1981 parameterization credited; `N ≠ 3` exclusion proved here)* | [`TorusFraktalHolonomia.lean`](lean4/LekcjaModulo/TorusFraktalHolonomia.lean), [`FizykaNoweMosty.lean`](lean4/LekcjaModulo/FizykaNoweMosty.lean), [`JednoLustro.lean`](lean4/LekcjaModulo/JednoLustro.lean), [`FizykaStaleZjawiska.lean`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
+| **Class IV · Clock Gravity** | *(Isotropic `exp(±2Φ)` background: Yilmaz 1958 / Watt–Misner 1999)* — **Non-vacuous `∃!` derivation of `α = β = γ = 1` (`C = 4`, `1 ≠ 3/4` vs Schwarzschild)** from multiplicative clock rates; **throat `b_min/R_throat = 2`, `η_N = 0`, `16/15`**; **EHT shadow excess bracket `(0.0462, 0.0464)`** | [`FizykaNoweMosty.lean`](lean4/LekcjaModulo/FizykaNoweMosty.lean), [`FizykaStaleZjawiska.lean`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
+| **Class V · Cat. B Fit** | **★ Original model hypothesis `(3/5) · q²⁴ ≈ α_G(e,e)` (`-0.205%`)** at forced holonomy `λ = 1/5` (`q = exp(-π K(4/5)/K(1/5))`), kept strictly outside `Spec.lean` per Safeguard C | [`test_stala_grawitacji_trzy_piate_q24`](torus_engine/tests/test_torus_engine.py) |
 
 ### Category B — Falsifiable Numerical Hypotheses in `torus_engine` (`pytest`, Strictly Outside `Spec.lean`)
 
-| Observable | Model Expression | CODATA / Reference Value | Relative Residual | Engine Test |
+| Observable | Model Expression & Attribution | CODATA / Reference Value | Relative Residual | Engine Test |
 |---|---|---|---|---|
-| **Gravitational coupling `α_G(e,e)`** | `(3/5) · q²⁴` (`q = exp(-π K(4/5)/K(1/5))`) ≈ `1.74821e-45` | `1.75181e-45` | `-0.205%` *(resolves `5/3` residual)* | [`test_stala_grawitacji_trzy_piate_q24`](torus_engine/tests/test_torus_engine.py) |
-| **Proton-electron mass ratio** | `6 π⁵ = 3 · Vol(S³) · Vol(S⁵) ≈ 1836.1181` | `1836.15267` | `-0.00188%` | [`test_proton_elektron_6pi5_i_koide_brannen`](torus_engine/tests/test_torus_engine.py) |
-| **Lepton Koide ratios (`δ = 2/9`)** | `m_μ/m_e ≈ 206.7703`, `m_τ/m_e ≈ 3477.4728` | `206.7683`, `3477.2283` | `+0.00098%`, `+0.00703%` | [`test_proton_elektron_6pi5_i_koide_brannen`](torus_engine/tests/test_torus_engine.py) |
-| **Schwinger & Electroweak IR** | `α/(2π) ≈ 0.0011613`; `sin²θ_W(M_Z) ≈ 3/13`; `sin θ_C ≈ 1/√20` | `0.00115965`; `0.23122`; `0.2250` | `+0.141%`; `-0.195%`; `-0.6%` | [`test_elektroslabe_schwinger_weinberg_cabibbo`](torus_engine/tests/test_torus_engine.py) |
+| **★ Gravitational coupling `α_G(e,e)` *(Authorial)*** | `(3/5) · q²⁴` at forced `λ = 1/5` (`q = exp(-π K(4/5)/K(1/5))`) ≈ `1.74821e-45` | `1.75181e-45` | `-0.205%` *(resolves `5/3` residual)* | [`test_stala_grawitacji_trzy_piate_q24`](torus_engine/tests/test_torus_engine.py) |
+| **Proton-electron mass ratio** *(Lenz 1951 embedded on `S³×S⁵`)* | `6 π⁵ = 3 · Vol(S³) · Vol(S⁵) ≈ 1836.1181` | `1836.15267` | `-0.00188%` | [`test_proton_elektron_6pi5_i_koide_brannen`](torus_engine/tests/test_torus_engine.py) |
+| **Lepton Koide ratios (`δ = 2/9`)** *(Koide 1981 / Brannen 2006 on `χ = 1/8` clock)* | `m_μ/m_e ≈ 206.7703`, `m_τ/m_e ≈ 3477.4728` | `206.7683`, `3477.2283` | `+0.00098%`, `+0.00703%` | [`test_proton_elektron_6pi5_i_koide_brannen`](torus_engine/tests/test_torus_engine.py) |
+| **Schwinger & Electroweak IR** *(Literature baseline comparisons)* | `α/(2π) ≈ 0.0011613`; `sin²θ_W(M_Z) ≈ 3/13`; `sin θ_C ≈ 1/√20` | `0.00115965`; `0.23122`; `0.2250` | `+0.141%`; `-0.195%`; `-0.6%` | [`test_elektroslabe_schwinger_weinberg_cabibbo`](torus_engine/tests/test_torus_engine.py) |
 
 ---
 
-## ⚡ Explicit Math ⟹ Physics Transition Bridge (`Band P7`, `6/6` Proved Edges)
+## ⚡ Explicit Math ⟹ Physics Transition Bridge (`Band P7`, `7/7` Proved Edges)
 
 | ID | Bridge Step | Lean 4 Theorem (`0 sorry`) | Mechanism |
 |---|---|---|---|
@@ -42,26 +55,31 @@ Per Safeguard C, phenomenological numerical fits are **strictly excluded** from 
 | `E36` | **3D Torus in ℝ³ (±4π) $\to$ ℂ² Spinor ⟹ 3+1D Cone & U(1)** | [`LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla`](lean4/LekcjaModulo/GrafPokrycWynikan.lean#L731) | Two complex torus phases inherently build a null 3+1D light-cone 4-vector invariant under U(1). |
 | `E37` | **Zeta C: Mirror & Hardy Z(t) $\to$ Mirror χ=1/8 ⟹ Physics Pivot** | [`LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly`](lean4/LekcjaModulo/JednoLustro.lean#L719) | Exact phase-exchange symmetry fixes χ=1/8 as the self-dual pivot connecting zeta symmetry to physics. |
 | `E38` | **3D Mandelbrot Cardioid $\to$ Mirror χ=1/8 ⟹ Physics Pivot** | [`LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana`](lean4/LekcjaModulo/SilnikFizyczny.lean#L418) | Principle 0 two-phase doublet conserves R² and turns circle holonomy into Hopf base coordinates. |
+| `E114` | **Canonical Wedge Ω(u,v) $\to$ SU(2) Equator χ = 1/8** | [`TorusPhysics.CompactionCore.canonicalWedge_su2_invariant`](lean4/TorusPhysics/CompactionCore.lean#L112) | Unification bridge: the exact same antisymmetric canonical wedge Ω(u,v) = u₁v₂ − u₂v₁ governing number-theoretic Wronskians is strictly SU(2)-invariant on spinor pairs ℂ², locking the physical equator χ = 1/8. |
 
 ---
 
 ## 🔗 Conditional Domino Links, Integer Filters & All 7 Clay Millennium Corridors (`Bands P4–P6, P13`)
 
-Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEllipticSzpiro`, `Conjecture_ModifiedFreySzpiro`, `Conjecture_DirichletGRH`, `Conjecture_LagariasRHCriterion`) are typed strictly as unassumed `Prop` propositions (**Safeguard B**), **never axioms** (`0` custom axioms). Every implication below compiles with `0 sorry` and passes **Safeguard A**:
+Open number-theoretic/algebraic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEllipticSzpiro`, `Conjecture_ModifiedFreySzpiro`, `Conjecture_DirichletGRH`, `Conjecture_LagariasRHCriterion`, `Conjecture_ArithmeticWedgePostulate`, `Conjecture_ValiantPermanentProjectionGap`) are typed strictly as unassumed `Prop` propositions (**Safeguard B**), **never axioms** (`0` custom axioms). Every implication below compiles with `0 sorry` and passes **Safeguard A**:
 
-| ID | From Hypothesis / Filter $\to$ Target | Lean 4 Theorem (`0 sorry`) | Mathematical Statement |
+| ID | From Hypothesis / Filter $\to / \leftrightarrow$ Target | Lean 4 Theorem (`0 sorry`) | Mathematical Statement |
 |---|---|---|---|
 | `E25` | **Open Goal: Effective abc $\to$ Effective Fermat (n ≥ 4)** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`](lean4/LekcjaModulo/GrafPokrycWynikan.lean#L314) | Unconditional Lean 4 implication: effective abc(7/6) bounds Fermat exponent & size z^(6n-21) < K⁶. |
 | `E26` | **Open Goal: Effective abc $\to$ Pillai–Catalan Bound** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana`](lean4/LekcjaModulo/GrafPokrycWynikan.lean#L355) | Unconditional Lean 4 implication: abc(6/5) bounds exponential Pillai–Catalan solutions y^n + c = x^m. |
 | `E27` | **Open Goal: Effective abc $\to$ Hall Separation |x² − y³|** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla`](lean4/LekcjaModulo/GrafPokrycWynikan.lean#L397) | Unconditional Lean 4 implication: abc(10/9) forces explicit lower/upper bounds on |x² − y³| = d. |
 | `E30` | **Open Goal: Dirichlet GRH $\to$ Mathlib RiemannHypothesis** | [`LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`](lean4/LekcjaModulo/GrafPokrycWynikan.lean#L476) | Specializing modulus N=1 yields the official Mathlib.RiemannHypothesis with zero sorry. |
-| `E70` | **Szpiro→abc & Mordell ∞ $\to$ Open Goal: Effective abc** | [`LekcjaModulo.SkolemDomino.krzywa_freya_pelne_szpiro_daje_abc`](lean4/LekcjaModulo/SkolemDomino.lean#L1232) | Full Modified Frey–Szpiro on max(Δ, c₄³) yields an exact rational-exponent p/q (1+ε) equivalence with EffectiveAbc (both directions proved without exponent loss; unit case K=1, ε=0 refuted via Reyssat). |
-| `E71` | **Open Goal: Effective abc $\to$ Non-Wieferich Primes ∞** | [`LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha`](lean4/LekcjaModulo/SkolemDomino.lean#L823) | Silverman's 1988 bridge: effective abc(6/5) forces arbitrarily large non-Wieferich primes satisfying 2^(p−1) ≢ 1 (mod p²). |
-| `E74` | **Open Goal: Effective abc $\to$ Liouville & Power Roth** | [`LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego`](lean4/LekcjaModulo/SkolemDomino.lean#L970) | Effective abc(7/6) sharpens unconditional Liouville into an effective power Thue–Roth separation estimate. |
-| `E77` | **Open Goal: Dirichlet GRH $\to$ Witness ½ & GRH⇒2(log n)²** | [`LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek`](lean4/LekcjaModulo/SkolemDomino.lean#L1605) | Under GRH Prop, Ankeny–Miller–Bach witness bound derandomizes primality testing cleanly to B ≤ 2(log n)². |
-| `E88` | **Open Goal: Effective abc $\to$ Tijdeman, Lagarias & Baker** | [`LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan`](lean4/LekcjaModulo/MilenijneMosty.lean#L132) | Effective abc(11/10) uniformly traps Tijdeman–Catalan solutions x^m + c = z^n (m≥2, n≥3) under (z^n)^5 < K^60 c^66. |
-| `E89` | **Tijdeman, Lagarias & Baker $\to$ Mathlib RiemannHypothesis** | [`LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh`](lean4/LekcjaModulo/MilenijneMosty.lean#L97) | Lagarias divisor-sum inequality σ(n) ≤ H_n + exp(H_n) log H_n bridges divisor arithmetic directly to Mathlib.RiemannHypothesis. |
-| `E90` | **Tijdeman, Lagarias & Baker $\to$ Matrix Loop & Bounded Skolem** | [`LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad`](lean4/LekcjaModulo/MilenijneMosty.lean#L112) | Explicit Baker recurrence horizon yields a sound decidable halting procedure for linear recurrences of arbitrary order d. |
+| `E70` | **Szpiro→abc & Mordell ∞ $\leftrightarrow$ Open Goal: Effective abc** | [`LekcjaModulo.SkolemDomino.krzywa_freya_pelne_szpiro_daje_abc`](lean4/LekcjaModulo/SkolemDomino.lean#L1236) | Full Modified Frey–Szpiro on max(Δ, c₄³) yields an exact two-sided rational-exponent p/q ⇔ p/q (1+ε) equivalence with EffectiveAbc (both directions proved without exponent loss; unit case K=1, ε=0 refuted via Reyssat). |
+| `E71` | **Open Goal: Effective abc $\to$ Non-Wieferich Primes ∞** | [`LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha`](lean4/LekcjaModulo/SkolemDomino.lean#L827) | Silverman's 1988 bridge: effective abc(6/5) forces arbitrarily large non-Wieferich primes satisfying 2^(p−1) ≢ 1 (mod p²). |
+| `E74` | **Open Goal: Effective abc $\to$ Hurwitz 1/√5, Liouville & Roth** | [`LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego`](lean4/LekcjaModulo/SkolemDomino.lean#L974) | Effective abc(7/6) sharpens unconditional Liouville into an effective power Thue–Roth separation estimate. |
+| `E77` | **Open Goal: Dirichlet GRH $\to$ AKS & Witness ½ + GRH⇒2(log n)²** | [`LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek`](lean4/LekcjaModulo/SkolemDomino.lean#L1609) | Under GRH Prop, Ankeny–Miller–Bach witness bound derandomizes primality testing cleanly to B ≤ 2(log n)². |
+| `E88` | **Open Goal: Effective abc $\to$ Tijdeman, Lagarias & Baker** | [`LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan`](lean4/LekcjaModulo/MilenijneMosty.lean#L179) | Effective abc(11/10) uniformly traps Tijdeman–Catalan solutions x^m + c = z^n (m≥2, n≥3) under (z^n)^5 < K^60 c^66. |
+| `E89` | **Tijdeman, Lagarias & Baker $\to$ Mathlib RiemannHypothesis** | [`LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh`](lean4/LekcjaModulo/MilenijneMosty.lean#L144) | Explicit conditional equivalence corridor (MostRownowaznosciLagariasa: σ(n) ≤ H_n + exp(H_n) log H_n ⇔ Mathlib.RiemannHypothesis), paired with the unconditional prime-power theorem σ(p^k) < 2 p^k (E115) and σ(12) = 28 > 24 refutation. |
+| `E90` | **Tijdeman, Lagarias & Baker $\to$ Matrix Loop & Bounded Skolem** | [`LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad`](lean4/LekcjaModulo/MilenijneMosty.lean#L159) | Explicit Baker recurrence horizon yields a sound decidable halting procedure for linear recurrences of arbitrary order d. |
+| `E108` | **SL₂(ℂ) Wedge & 3-Way Δ_add $\to$ Open Goal: Effective abc** | [`LekcjaModulo.LabAbcGRH.mumford_noether_parshin_most_do_abc`](lean4/LekcjaModulo/LabAbcGRH.lean#L1365) | Explicit conditional linear-log reduction (Prop ⇒ Prop): any family supplying node-cancellation invariants (λ₁, λ₂, ω², δ) with q·log c ≤ ω² and λ₂−λ₁ < q·log K + p·log rad(abc) entails Conjecture_EffectiveAbc p q K (unit case K=p=q=1 refuted by Reyssat). |
+| `E109` | **Open Goal: Effective abc $\to$ Effective Fermat (n ≥ 4)** | [`LekcjaModulo.LabAbcGRH.krawedz_abc_wykladnik2_do_fermata_n7`](lean4/LekcjaModulo/LabAbcGRH.lean#L1419) | At exponent 2 (`EffectiveAbc 2 1 K`, mirror of Alpöge's n = 0), any nontrivial Fermat solution of degree n ≥ 7 forces z^(n-6) < K and 2 ≤ K. |
+| `E111` | **SL₂(ℂ) Wedge & 3-Way Δ_add $\to$ Open Goal: Dirichlet GRH** | [`LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh`](lean4/LekcjaModulo/LabAbcGRH.lean#L1480) | Finite Dirichlet Euler products never vanish for Re s > 0, unitary Frobenius roots |α|=√p pin Re s = 1/2, the Hadamard trigonometric kernel factors as 2(1+cos θ)² ≥ 0, and open Conjecture_DirichletGRH equates bidirectionally to positivity of every weighted Weil–Li wavepacket. |
+| `E113` | **Canonical Wedge Ω(u,v) $\leftrightarrow$ Open Goal: Effective abc** | [`TorusPhysics.CompactionCore.arithmetic_wedge_iff_effective_abc`](lean4/TorusPhysics/CompactionCore.lean#L225) | Exact two-sided equivalence (`Goal_22`): for every q > 0, `ArithmeticWedgePostulate p q K ↔ EffectiveAbc p q K` inside `TorusPhysics.CompactionCore`, paired with Reyssat refutation of naive polynomial-magnitude bounds |W| ≤ ab. |
 
 ---
 
@@ -82,13 +100,13 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - ✅ **Fermat, 5=(2+i)(2-i) & PRNG** — `Necklace, Gaussian Z[i] & cycles` | Lean: `LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik`, `LekcjaModulo.EpilogDodatki.E_2`, `LekcjaModulo.Czesc2.II_05_11_pelne`
 - ✅ **Eisenstein Reciprocity** — `Diagonal lines & quadratic char` | Lean: `LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka`, `LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot`
 - ✅ **LTE Tower & Wronskian Collider** — `rad=p, W_ℤ divisibility & Bézout` | Lean: `LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal`, `LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa`, `LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu`, `LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_podzielnosc_ab`, `LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_domyka_abc_gdy_addytywna`, `LekcjaModulo.LabAbcGRH.reyssat_wronskian_bariera_addytywna`, `LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw`, `LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw`
-- ✅ **Mumford–Noether & SL₂(ℂ) Wedge** — `inf SL₂(ℂ)=|W|², Δ_add & Euler/GRH` | Lean: `LekcjaModulo.LabAbcGRH.mumford_noether_kasowanie_wezlow`, `LekcjaModulo.LabAbcGRH.wariacyjny_klin_sl2c_hadamard_infimum`, `LekcjaModulo.LabAbcGRH.wronskian_potrojny_defekt_addytywnosci_abc`, `LekcjaModulo.LabAbcGRH.mumford_noether_parshin_most_do_abc`, `LekcjaModulo.LabAbcGRH.krawedz_abc_wykladnik2_do_fermata_n7`, `LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh`, `LekcjaModulo.LabAbcGRH.atak_mumford_noether_abc_grh_zestaw`
+- ✅ **SL₂(ℂ) Wedge & 3-Way Δ_add** — `inf SL₂=|W|², Δ_add & Euler Re>0` | Lean: `LekcjaModulo.LabAbcGRH.mumford_noether_kasowanie_wezlow`, `LekcjaModulo.LabAbcGRH.wariacyjny_klin_sl2c_hadamard_infimum`, `LekcjaModulo.LabAbcGRH.wronskian_potrojny_defekt_addytywnosci_abc`, `LekcjaModulo.LabAbcGRH.mumford_noether_parshin_most_do_abc`, `LekcjaModulo.LabAbcGRH.krawedz_abc_wykladnik2_do_fermata_n7`, `LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh`, `LekcjaModulo.LabAbcGRH.atak_mumford_noether_abc_grh_zestaw`
 
 ### P3: PART III · Torus Operator Atlas, Complex Zeta & Full Weil RH over 𝔽_p
 
 - ✅ **Torus Atlas: Conv ↔ FFT** — `Modes φ_{m,n} & discrete Δ` | Lean: `LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie`, `LekcjaModulo.DodatekE_Atlas.laplasjan_charakter_wlasny`
 - ✅ **Weyl Algebra & O(1/N) Decay** — `Noncommutativity on ZMod N` | Lean: `LekcjaModulo.DodatekE_Atlas.relacja_weyla_torus_nieprzemienny`, `LekcjaModulo.DodatekE_Atlas.weyl_srednia_strzalek_ograniczenie`
-- ✅ **Zeta C: Mirror & Hardy Z(t)** — `Mellin, Λ(1-s)=Λ(s) & Euler` | Lean: `LekcjaModulo.RzutLustra.dzeta_z_nawiniec`, `LekcjaModulo.RzutLustra.lustro_dzety`, `LekcjaModulo.RzutLustra.pierwsze_w_dzecie`, `LekcjaModulo.RzutLustra.rzut_lustra`
+- ✅ **Zeta C: Mirror & Hardy Z(t)** — `Mellin, Λ(1-s)=Λ(s), Euler, PNT & Dirichlet` | Lean: `LekcjaModulo.RzutLustra.dzeta_z_nawiniec`, `LekcjaModulo.RzutLustra.lustro_dzety`, `LekcjaModulo.RzutLustra.pierwsze_w_dzecie`, `LekcjaModulo.RzutLustra.rzut_lustra`, `LekcjaModulo.MilenijneMosty.pnt_dirichlet_i_dyskretnosc_zer_dzety_bezwarunkowe`
 - ✅ **Orthogonality & ×/+ Barrier** — `Off-line zeros (F) & log p indep.` | Lean: `LekcjaModulo.Czesc3.III_12_18`, `LekcjaModulo.Naprawy.III_12_23_naprawa`, `LekcjaModulo.Czesc3.jacobiTheta_inv`
 - ✅ **Full Weil RH over F_p** — `y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_weil_fp_pelna_hipoteza_riemanna`, `RHObwarzanek.hasse_bound`, `LekcjaModulo.FrobeniusAnalityka.zetaS_zero_re`
 - ✅ **Dirichlet √N, Strip & GRH⇔Li** — `0<Re<1, {log p} indep. & GRH⇔Li` | Lean: `LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa`, `LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie`, `LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa`, `LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta`, `LekcjaModulo.LabAbcGRH.niezaleznosc_liniowa_log_pierwszych`, `LekcjaModulo.LabAbcGRH.dirichlet_lfunction_nietrywialne_zera_w_pasie`, `LekcjaModulo.LabAbcGRH.dirichlet_grh_iff_weil_li_dodatniosc`, `LekcjaModulo.LabAbcGRH.lustro_i_pas_krytyczny_nie_wymuszaja_prostej`, `LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw`
@@ -99,33 +117,34 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - ✅ **Arithmetic Deriv Trap (ℕ)** — `Leibniz holds, (3+5)'=12≠2` | Lean: `LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_mul`, `LekcjaModulo.GrafPokrycWynikan.pochodnaArytm_brak_addytywnosci`
 - ✅ **Reyssat Triple Filter** — `2+3¹⁰·109=23⁵ ⇒ 427·rad < c < rad²` | Lean: `LekcjaModulo.GrafPokrycWynikan.filtr_trojka_reyssata`
 - ✅ **Radical Power Bound** — `rad(x^m·y^n·z^k) ≤ x·y·z` | Lean: `LekcjaModulo.GrafPokrycWynikan.radykal_poteg_iloczynu_le`, `LekcjaModulo.GrafPokrycWynikan.radykal_potega_srodek_le`
-- ✅ **Uncond. SL(2,ℤ) Skolem** — `Explicit B + decidable SL(2,ℤ) loops` | Lean: `LekcjaModulo.SkolemDomino.skolem_rzad2_hiperboliczny_jawna_granica`, `LekcjaModulo.SkolemDomino.skolem_sl2z_bezwarunkowy`, `LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff`
+- ✅ **Uncond. SL(2,ℤ) Skolem** — `Hyperb./parab., elliptic 4 rays & SL(2,ℤ)` | Lean: `LekcjaModulo.SkolemDomino.skolem_rzad2_eliptyczny_promienie_i_krotnosc_bezwarunkowy`, `LekcjaModulo.SkolemDomino.skolem_rzad2_hiperboliczny_jawna_granica`, `LekcjaModulo.SkolemDomino.skolem_sl2z_bezwarunkowy`, `LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff`
 - 🔗 **Szpiro→abc & Mordell ∞** — `Modified Szpiro(c₄)⇔abc + ∞ Mordell` | Lean: `LekcjaModulo.SkolemDomino.krzywa_freya_pelne_szpiro_daje_abc`, `LekcjaModulo.SkolemDomino.abc_daje_pelne_szpiro_freya`, `LekcjaModulo.SkolemDomino.reyssat_obala_naiwne_pelne_szpiro_freya`, `LekcjaModulo.SkolemDomino.krzywa_freya_szpiro_daje_slabe_abc`, `LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina`
 
 ### P5: CONDITIONAL DOMINO (A) · Open `abc` (Prop) ⟹ Fermat, Pillai, Hall, Non-Wieferich & Power Roth
 
 - 🧱 **Open Goal: Effective abc** — `Explicit Prop target (no axiom)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`
-- 🔗 **Effective Fermat (n ≥ 4)** — `z^(6n-21) < K⁶ from abc(7/6)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`
-- 🔗 **Pillai–Catalan Bound** — `x^m, y^n < K⁵·c⁶ from abc(6/5)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana`
+- 🔗 **Effective Fermat (n ≥ 4)** — `Uncond. 3∣n∨4∣n, a⁴±b⁴≠c² + abc⇒Fermat` | Lean: `LekcjaModulo.MilenijneMosty.fermat_bezwarunkowy_3_4_wielokrotnosci`, `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata`
+- 🔗 **Pillai–Catalan Bound** — `Uncond. {2,3} & x²+1≠yⁿ + abc⇒Pillai` | Lean: `LekcjaModulo.SkolemDomino.catalan_levi_ben_gerson_2_3_bezwarunkowy`, `LekcjaModulo.SkolemDomino.catalan_lebesgue_x2_plus_1_bezwarunkowy`, `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_pillai_catalana`
 - 🔗 **Hall Separation |x² − y³|** — `Two-sided bound from abc(10/9)` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_halla`
 - 🔗 **Non-Wieferich Primes ∞** — `abc(6/5) ⇒ ∞ p: 2^(p-1)≢1 (mod p²)` | Lean: `LekcjaModulo.SkolemDomino.czynnik_jednokrotny_nie_wieferich`, `LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczenie_wiele_nie_wiefericha`, `LekcjaModulo.SkolemDomino.krawedz_abc_nieskonczony_zbior_nie_wiefericha`
-- 🔗 **Liouville & Power Roth** — `Uncond. Liouville + abc(7/6)⇒Roth` | Lean: `LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe`, `LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego`
+- 🔗 **Hurwitz 1/√5, Liouville & Roth** — `Sharp Hurwitz √5 & φ + Liouville + abc⇒Roth` | Lean: `LekcjaModulo.SkolemDomino.hurwitz_ostry_zloty_podzial_bezwarunkowy`, `LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe`, `LekcjaModulo.SkolemDomino.krawedz_abc_do_rotha_potegowego`
 
 ### P6: CONDITIONAL DOMINO (B) · Open `GRH`, Weil–Li Unit Circle S¹, Witnesses ≥50% & Bounded Skolem
 
 - 🧱 **Open Goal: Dirichlet GRH** — `Explicit L(s, χ) Prop target` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
 - ✅ **Hermitian Hilbert–Pólya** — `H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna`
 - 🔗 **Mathlib RiemannHypothesis** — `N=1, χ=1 ⇒ RiemannHypothesis` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
-- 🔗 **Matrix Loop & Bounded Skolem** — `Bound B ⇒ decidable halting` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja`, `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli`
+- 🔗 **Matrix Loop & Bounded Skolem** — `Arbitrary-order dominant root + bound B` | Lean: `LekcjaModulo.MilenijneMosty.skolem_dominujacy_pierwiastek_dowolny_rzad_bezwarunkowy`, `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja`, `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli`
 - ✅ **Weil–Li Unit Circle S¹** — `‖1−1/ρ‖=1 ⇔ Re(ρ)=1/2` | Lean: `LekcjaModulo.SkolemDomino.kryterium_li_okrag_jednostkowy`
-- 🔗 **Witness ½ & GRH⇒2(log n)²** — `≥50% uncond. + GRH derand.` | Lean: `LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa`, `LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek`
+- 🔗 **AKS & Witness ½ + GRH⇒2(log n)²** — `Uncond. AKS(X+a)^n + ≥50% + GRH derand.` | Lean: `LekcjaModulo.SkolemDomino.aks_wielomianowe_kryterium_pierwszosci`, `LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa`, `LekcjaModulo.SkolemDomino.krawedz_grh_deterministyczny_swiadek`
 
-### P7: ⚡ TRANSITION BRIDGE: PURE MATHEMATICS ⟹ EMERGENT PHYSICS (4 Lean 4 theorems)
+### P7: ⚡ TRANSITION BRIDGE (5 PILLARS): PURE MATHEMATICS ⟹ EMERGENT PHYSICS (Lean 4)
 
 - ✅ **Compact S¹ ⟹ Mom. Quanta** — `exp(ikL)=1 ⇔ k·L = 2πn` | Lean: `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_zwarcie_kwantuje_ped`
 - ✅ **Weyl Dual ⟹ Uncertainty** — `Localized δ ⇒ flat |FFT| = 1` | Lean: `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_lokalizacja_rozmywa_ped`
 - ✅ **ℂ² Spinor ⟹ 3+1D Cone & U(1)** — `t²−x²−y²−z²=0, fiber invariant` | Lean: `LekcjaModulo.GrafPokrycWynikan.przejscie_mat_fiz_fazy_tworza_stozek_swiatla`
 - ✅ **Mirror χ=1/8 ⟹ Physics Pivot** — `Fixed point across domains` | Lean: `LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly`, `LekcjaModulo.SilnikFizyczny.zasada0_holonomia_i_zamiana`
+- ✅ **Canonical Wedge Ω(u,v)** — `2×2 Rigidity, abc ⇔ Wedge & SU(2)` | Lean: `TorusPhysics.CompactionCore.canonicalWedge_rigidity`, `TorusPhysics.CompactionCore.flat_integer_shadow_collapse`, `TorusPhysics.CompactionCore.polynomial_fiber_wedge_unit`, `TorusPhysics.CompactionCore.canonicalWedge_su2_invariant`, `TorusPhysics.CompactionCore.reyssat_refutes_polynomial_wedge_bound`, `TorusPhysics.CompactionCore.arithmetic_wedge_iff_effective_abc`, `TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master`
 
 ### P8: PART IV · Quantum Mechanics: Hopf S³→S², 4π Spinor, Pauli, Bell 2√2 & Outflow
 
@@ -134,7 +153,7 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - 🔬 **Bell 2√2 & Bit Cost (HB)** — `Tsirelson bound & bit deficit` | Lean: `LekcjaModulo.JednoLustro.lustro_S_punkt_staly`, `LekcjaModulo.JednoLustro.dodB_cena_eq_HB`
 - 🔬 **Passive Outflow: 1st/2nd Law** — `Exact damping energy balance` | Lean: `LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada`, `LekcjaModulo.Czesc4.IV_13_8`
 - 🔬 **Operator Tsirelson ‖S‖≤2√2** — `Landau S² + Hermitian SOS in ℂⁿ` | Lean: `LekcjaModulo.FizykaNoweMosty.cirelson_landau_kwadrat_komutatora`, `LekcjaModulo.FizykaNoweMosty.twierdzenie_cirelsona_operatorowe`
-- 🔬 **Open Prob 43: SU(2) χ = 1/8** — `SU(2)-inv. determinant wedge` | Lean: `LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma`
+- 🔬 **SU(2) Equator χ = 1/8** — `Symplectic spinor wedge (Prob. 43)` | Lean: `LekcjaModulo.FizykaNoweMosty.zadanie43_su2_niezmienniczy_wybor_chi_jedna_osma`
 
 ### P9: PART V · Spacetime: Light Cone, SL(2,ℂ) Sky=Qubit, B→C GPE Limit & Unruh 2π/a
 
@@ -148,7 +167,7 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 
 - 🔬 **Lattice U(1) Gauge Link** — `Exact covariant energy invariance` | Lean: `LekcjaModulo.SilnikFizyczny.kowRoznica_cechowanie`, `LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza`
 - 🔬 **3D Kogut–Susskind Gauss Law** — `Exact lattice div E − ρ invariant` | Lean: `LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d`
-- 🔬 **Noether ± Charge & 3D Skyrme** — `Derrick no-go bypassed at R*` | Lean: `LekcjaModulo.SilnikFizyczny.relatywistyczny_ladunek_dwa_znaki`, `LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme`
+- 🔬 **Noether ± Charge & 3D Skyrme** — `D-dim Derrick HasDerivAt vs E₂+E₄+E₀` | Lean: `LekcjaModulo.SilnikFizyczny.relatywistyczny_ladunek_dwa_znaki`, `LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme`, `LekcjaModulo.FizykaStaleZjawiska.derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal`
 - 🔬 **j(1/5)→α⁻¹ & Koide 1/8↔2/3** — `Forced aspect ratio & lepton mass` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288`, `LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie`
 - 🔬 **SU(N) Wilson Plaquette Loop** — `Non-abelian GxPGx† & inv. Tr P` | Lean: `LekcjaModulo.FizykaNoweMosty.kowRoznicaNieprzemienna_cechowanie`, `LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy`
 
@@ -170,12 +189,12 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 
 ### P13: MILLENNIUM CORRIDORS (7/7) & DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge
 
-- 🔗 **Tijdeman, Lagarias & Baker** — `abc⇒Catalan, σ(n)→RH, Baker⇒Skolem` | Lean: `LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan`, `LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh`, `LekcjaModulo.MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne`, `LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad`
+- 🔗 **Tijdeman, Lagarias & Baker** — `abc⇒Catalan, uncond. Lagarias p^k & n=12, Baker` | Lean: `LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan`, `LekcjaModulo.MilenijneMosty.sigmaDiv_potega_pierwszej_mniejsza_niz_2n`, `LekcjaModulo.MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne`, `LekcjaModulo.MilenijneMosty.lagarias_potega_pierwszej_i_n12_bezwarunkowe`, `LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh`, `LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad`
 - ✅ **Yang–Mills U(N) Corridor** — `Wilson S_W≥0 & area law ⇒ Δm≥σR` | Lean: `LekcjaModulo.MilenijneMosty.yang_mills_plakietka_proznia_i_cechowanie`, `LekcjaModulo.MilenijneMosty.yang_mills_id_unitarna_i_zerowa_akcja`, `LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa`
-- ✅ **BSD Congruent Curve Corridor** — `Triangle bijection (n=6) & Euler>0` | Lean: `LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej`, `LekcjaModulo.MilenijneMosty.bsd_kalibracja_n6_trojkat_3_4_5`, `LekcjaModulo.MilenijneMosty.bsd_czynnik_eulera_hasse_dodatni`, `LekcjaModulo.MilenijneMosty.krawedz_bsd_do_trojkata_przystajacego`
-- ✅ **Navier–Stokes 𝕋³ Corridor** — `Poincaré gap, 2D=0 vs 3D stretch & BKM` | Lean: `LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja`, `LekcjaModulo.MilenijneMosty.navier_stokes_rozciaganie_wirow_2d_zero_vs_3d_produkcja`, `LekcjaModulo.MilenijneMosty.krawedz_bkm_ograniczona_wirowosc_daje_gladkosc`
+- ✅ **BSD Congruent Curve Corridor** — `Rank-0 n=1,2 non-cong. + bijection (3,4,5)` | Lean: `LekcjaModulo.MilenijneMosty.bsd_fermat_n1_n2_nieprzystajace_i_rzad_zero`, `LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej`, `LekcjaModulo.MilenijneMosty.bsd_kalibracja_n6_trojkat_3_4_5`, `LekcjaModulo.MilenijneMosty.bsd_czynnik_eulera_hasse_dodatni`
+- ✅ **Navier–Stokes 𝕋³ Corridor** — `Poincaré gap, 2D=0 vs 3D stretch & BKM` | Lean: `LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja`, `LekcjaModulo.MilenijneMosty.navier_stokes_rozciaganie_wirow_2d_zero_vs_3d_produkcja`
 - ✅ **Poincaré S³ & Hodge Corridors** — `Heegaard Clifford S³ & CM (1,1) split` | Lean: `LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda`, `LekcjaModulo.MilenijneMosty.hodge_cm_automorfizm_i_rozklad_1_1`
-- ✅ **P vs NP CRT Roots Corridor** — `CRT 2^k roots, factoring & Manders–Adl.` | Lean: `LekcjaModulo.MilenijneMosty.p_vs_np_crt_rozszczepienie_kwadratowe`, `LekcjaModulo.MilenijneMosty.p_vs_np_dwa_pierwiastki_zegar_nieparzysty`, `LekcjaModulo.MilenijneMosty.p_vs_np_nietrywialny_pierwiastek_faktoryzuje`, `LekcjaModulo.MilenijneMosty.p_vs_np_kalibracja_manders_adleman`
+- ✅ **P vs NP CRT Roots Corridor** — `Pólya 2×2/3×3, 2^k CRT & O(log N) bisection` | Lean: `LekcjaModulo.MilenijneMosty.p_vs_np_crt_rozszczepienie_kwadratowe`, `LekcjaModulo.MilenijneMosty.p_vs_np_dwa_pierwiastki_zegar_nieparzysty`, `LekcjaModulo.MilenijneMosty.p_vs_np_nietrywialny_pierwiastek_faktoryzuje`, `LekcjaModulo.MilenijneMosty.p_vs_np_kalibracja_manders_adleman`, `LekcjaModulo.KorytarzPvsNP.polya_klin_2x2_vs_przeszkoda_3x3`, `LekcjaModulo.KorytarzPvsNP.crt_hiperszescian_2_do_k_i_siodla_faktoryzacji`, `LekcjaModulo.KorytarzPvsNP.most_progu_mandersa_adlemana_faktoryzuje_crt`, `LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw`
 
 ### P14: PART IX · Canonical Physics & Emergent Structure Identities (SU(3), Weinberg 3/8, Koide N=3, Dirac, Higgs, 16D, Throat)
 
@@ -184,4 +203,4 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - 🔬 **Kramers T²=−I & Dirac g = 2** — `Kramers doublet, Pauli g=2 & Weyl H_D²` | Lean: `LekcjaModulo.FizykaStaleZjawiska.kramers_spinor_hopf_antypoda`, `LekcjaModulo.FizykaStaleZjawiska.twierdzenie_kramersa_degeneracja_widma`, `LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa`, `LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc`
 - 🔬 **SU(2) Higgs, Cooper & Monopole** — `Unitary gauge (0,v), h/2e, 2qg/ħ∈ℤ, e²/h` | Lean: `LekcjaModulo.FizykaStaleZjawiska.mechanizm_andersona_higgsa_u1`, `LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne`, `LekcjaModulo.FizykaStaleZjawiska.dirac_monopol_cooper_hall_kwantyzacja`
 - 🔬 **Hurwitz 1..8D vs 16D & SU(3) 4/3** — `16D zero divisors & Gell-Mann C_F=4/3` | Lean: `LekcjaModulo.FizykaStaleZjawiska.hurwitz_kompozycja_i_dzielniki_zera_16d`, `LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie`
-- 🔬 **Throat b=2R, 16/15 & 2 TT Modes** — `4GM/(c²b) bending, 16/15 & d=3⇔2 TT` | Lean: `LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2`
+- 🔬 **Throat b=2R, 16/15 & 2 TT Modes** — `4GM/(c²b) bending, 16/15 & d=3⇔2 TT` | Lean: `LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2`, `LekcjaModulo.FizykaStaleZjawiska.fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt`

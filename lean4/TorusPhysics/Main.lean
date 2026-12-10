@@ -3,6 +3,8 @@ import TorusPhysics.CompactionCore
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.SkolemDomino
 import LekcjaModulo.FizykaNoweMosty
+import LekcjaModulo.FizykaStaleZjawiska
+import LekcjaModulo.KorytarzPvsNP
 import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.LabAbcGRH
 
@@ -63,9 +65,11 @@ theorem main_goal_08_operator_tsirelson : Goal_08_UnconditionalOperatorTsirelson
       ψ).2.2.2.1
 
 theorem main_goal_09_pauli_so4_hydrogen : Goal_09_UnconditionalPauliSO4HydrogenSpectrum :=
-  fun m k ħ E j n hm hk hħ hn hjn hcas =>
-    (FizykaNoweMosty.pauli_so4_widmo_wodoru
-      (0, 0, 0) (0, 0, 0) m k ħ E j n hm hk hħ hn hjn hcas).2.2
+  ⟨fun m k rad r p hm hrad hr_norm =>
+     FizykaNoweMosty.rungeLenz_prostopadly_i_kwadrat m k rad hm hrad r p hr_norm,
+   fun L A_skal m k ħ E j n hm hk hħ hn hjn hcas =>
+     let h := FizykaNoweMosty.pauli_so4_widmo_wodoru L A_skal m k ħ E j n hm hk hħ hn hjn hcas
+     ⟨h.1, h.2.2⟩⟩
 
 theorem main_goal_10_su2_problem43 : Goal_10_UnconditionalSU2Problem43 :=
   fun a b hdet u v R χ hR =>
@@ -137,8 +141,10 @@ theorem main_goal_21_domino_tijdeman_catalan_and_divisor :
      MilenijneMosty.krawedz_abc_tijdeman_catalan habc x c z m n hx hc hz hm hn hcop heq,
    fun hmost hlag =>
      MilenijneMosty.krawedz_lagarias_do_klasycznej_rh hmost hlag,
-   ⟨MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne.2.2.2.1,
-    MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne.2.2.2.2⟩⟩
+   ⟨⟨MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne.2.2.2.1,
+     MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne.2.2.2.2⟩,
+    fun p k hp =>
+      MilenijneMosty.sigmaDiv_potega_pierwszej_mniejsza_niz_2n p k hp⟩⟩
 
 theorem main_goal_22_bidirectional_wedge_compaction :
     Goal_22_BidirectionalWedgeCompaction :=
@@ -159,6 +165,28 @@ theorem main_goal_25_full_torus_collider :
 theorem main_goal_26_mumford_noether_abc_grh_attack :
     Goal_26_MumfordNoetherSL2CWedgeAndDirectAbcGRHAttack :=
   LabAbcGRH.atak_mumford_noether_abc_grh_zestaw
+
+theorem main_goal_27_unconditional_frontier_closures :
+    Goal_27_UnconditionalFermatBSDCatalanAKSHurwitzSkolemLagariasPNTAndDerrickSkyrme :=
+  let hsk := MilenijneMosty.skolem_dominujacy_pierwiastek_dowolny_rzad_bezwarunkowy
+  ⟨MilenijneMosty.fermat_bezwarunkowy_3_4_wielokrotnosci,
+   MilenijneMosty.bsd_fermat_n1_n2_nieprzystajace_i_rzad_zero,
+   ⟨SkolemDomino.catalan_levi_ben_gerson_2_3_bezwarunkowy,
+    SkolemDomino.catalan_lebesgue_x2_plus_1_bezwarunkowy⟩,
+   SkolemDomino.aks_wielomianowe_kryterium_pierwszosci,
+   SkolemDomino.hurwitz_ostry_zloty_podzial_bezwarunkowy,
+   ⟨SkolemDomino.skolem_rzad2_eliptyczny_promienie_i_krotnosc_bezwarunkowy,
+    ⟨fun k u c₁ r₁ c_sub r_sub S B hexp hS0 hSr hr hrr1 hcut =>
+       let res := hsk.1 k u c₁ r₁ c_sub r_sub S B hexp hS0 hSr hr hrr1 hcut
+       ⟨res.1, res.2.1⟩,
+     hsk.2⟩⟩,
+   MilenijneMosty.lagarias_potega_pierwszej_i_n12_bezwarunkowe,
+   MilenijneMosty.pnt_dirichlet_i_dyskretnosc_zer_dzety_bezwarunkowe,
+   FizykaStaleZjawiska.derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal⟩
+
+theorem main_goal_28_p_vs_np_polya_wedge_crt_bisection :
+    Goal_28_PvsNPPolyaWedgeBarrierCRTHypercubeAndThresholdBisection :=
+  KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw
 
 -- Single-pass batched kernel compile-time axiom guard (`0 sorryAx`, standard axioms only):
 #assert_clean_axioms
@@ -188,5 +216,7 @@ theorem main_goal_26_mumford_noether_abc_grh_attack :
   main_goal_24_dirichlet_critical_strip_weil_li
   main_goal_25_full_torus_collider
   main_goal_26_mumford_noether_abc_grh_attack
+  main_goal_27_unconditional_frontier_closures
+  main_goal_28_p_vs_np_polya_wedge_crt_bisection
 
 end TorusPhysics.Main

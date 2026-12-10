@@ -1,4 +1,5 @@
 import LekcjaModulo.FizykaStaleZjawiska
+import LekcjaModulo.KorytarzPvsNP
 import LekcjaModulo.MilenijneMosty
 
 /-
@@ -11,42 +12,93 @@ theorems (`0 sorryAx`, standard axioms `{propext, Classical.choice, Quot.sound}`
 
 namespace TorusPhysics
 
-#check @LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan
-#check @LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh
-#check @LekcjaModulo.MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne
-#check @LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad
-#check @LekcjaModulo.MilenijneMosty.yang_mills_plakietka_proznia_i_cechowanie
-#check @LekcjaModulo.MilenijneMosty.yang_mills_id_unitarna_i_zerowa_akcja
-#check @LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
-#check @LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej
-#check @LekcjaModulo.MilenijneMosty.bsd_kalibracja_n6_trojkat_3_4_5
-#check @LekcjaModulo.MilenijneMosty.bsd_czynnik_eulera_hasse_dodatni
-#check @LekcjaModulo.MilenijneMosty.krawedz_bsd_do_trojkata_przystajacego
-#check @LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja
-#check @LekcjaModulo.MilenijneMosty.navier_stokes_rozciaganie_wirow_2d_zero_vs_3d_produkcja
-#check @LekcjaModulo.MilenijneMosty.krawedz_bkm_ograniczona_wirowosc_daje_gladkosc
-#check @LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda
-#check @LekcjaModulo.MilenijneMosty.hodge_cm_automorfizm_i_rozklad_1_1
-#check @LekcjaModulo.MilenijneMosty.p_vs_np_crt_rozszczepienie_kwadratowe
-#check @LekcjaModulo.MilenijneMosty.p_vs_np_dwa_pierwiastki_zegar_nieparzysty
-#check @LekcjaModulo.MilenijneMosty.p_vs_np_nietrywialny_pierwiastek_faktoryzuje
-#check @LekcjaModulo.MilenijneMosty.p_vs_np_kalibracja_manders_adleman
-#check @LekcjaModulo.FizykaStaleZjawiska.energia_wlasna_kuli_wspolczynnik_trzy_piate
-#check @LekcjaModulo.FizykaStaleZjawiska.unifikacja_weinberg_trzy_osme_iff_trzy_kolory
-#check @LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
-#check @LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_kwantowego
-#check @LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_swiadek_lustra
-#check @LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona
-#check @LekcjaModulo.FizykaStaleZjawiska.twierdzenie_optyczne_macierzy_s
-#check @LekcjaModulo.FizykaStaleZjawiska.kramers_spinor_hopf_antypoda
-#check @LekcjaModulo.FizykaStaleZjawiska.twierdzenie_kramersa_degeneracja_widma
-#check @LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
-#check @LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc
-#check @LekcjaModulo.FizykaStaleZjawiska.mechanizm_andersona_higgsa_u1
-#check @LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
-#check @LekcjaModulo.FizykaStaleZjawiska.dirac_monopol_cooper_hall_kwantyzacja
-#check @LekcjaModulo.FizykaStaleZjawiska.hurwitz_kompozycja_i_dzielniki_zera_16d
-#check @LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
-#check @LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
+-- Edge [E88] Open Goal: Effective abc -> Tijdeman, Lagarias & Baker: abc(11/10) ⇒ Tijdeman
+#check @_root_.LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan
+-- Edge [E115] Primes from Windings -> Tijdeman, Lagarias & Baker: Prime power σ(p^k) < 2 p^k
+#check @_root_.LekcjaModulo.MilenijneMosty.sigmaDiv_potega_pierwszej_mniejsza_niz_2n
+-- Node [domino_tijdeman_lagarias_baker] Tijdeman, Lagarias & Baker
+#check @_root_.LekcjaModulo.MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne
+-- Edge [E125] Zeta C: Mirror & Hardy Z(t) -> Tijdeman, Lagarias & Baker: Uncond. Lagarias: n=12 & all prime powers
+#check @_root_.LekcjaModulo.MilenijneMosty.lagarias_potega_pierwszej_i_n12_bezwarunkowe
+-- Edge [E89] Tijdeman, Lagarias & Baker -> Mathlib RiemannHypothesis: Lagarias(Prop) ⟹ RH
+#check @_root_.LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh
+-- Edge [E90] Tijdeman, Lagarias & Baker -> Matrix Loop & Bounded Skolem: Baker ⇒ Higher Skolem
+#check @_root_.LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad
+-- Node [korytarz_yang_mills] Yang–Mills U(N) Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_plakietka_proznia_i_cechowanie
+-- Node [korytarz_yang_mills] Yang–Mills U(N) Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_id_unitarna_i_zerowa_akcja
+-- Edge [E91] SU(N) Wilson Plaquette Loop -> Yang–Mills U(N) Corridor: Wilson S_W≥0 ⇒ Δm≥σR
+#check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
+-- Edge [E117] Effective Fermat (n ≥ 4) -> BSD Congruent Curve Corridor: BSD Rank 0: n=1,2 non-congruent
+#check @_root_.LekcjaModulo.MilenijneMosty.bsd_fermat_n1_n2_nieprzystajace_i_rzad_zero
+-- Edge [E92] Full Weil RH over F_p -> BSD Congruent Curve Corridor: BSD: Δ_n ↔ E_n & Hasse
+#check @_root_.LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej
+-- Node [korytarz_bsd] BSD Congruent Curve Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.bsd_kalibracja_n6_trojkat_3_4_5
+-- Node [korytarz_bsd] BSD Congruent Curve Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.bsd_czynnik_eulera_hasse_dodatni
+-- Edge [E93] Torus Atlas: Conv ↔ FFT -> Navier–Stokes 𝕋³ Corridor: 𝕋³ gap & 2D=0 vs 3D
+#check @_root_.LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja
+-- Node [korytarz_navier_stokes] Navier–Stokes 𝕋³ Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.navier_stokes_rozciaganie_wirow_2d_zero_vs_3d_produkcja
+-- Edge [E94] Mirror χ=1/8 ⟹ Physics Pivot -> Poincaré S³ & Hodge Corridors: Heegaard S³ (χ=1/8)
+#check @_root_.LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda
+-- Edge [E95] Full Weil RH over F_p -> Poincaré S³ & Hodge Corridors: CM ℤ[i] & (1,1) split
+#check @_root_.LekcjaModulo.MilenijneMosty.hodge_cm_automorfizm_i_rozklad_1_1
+-- Edge [E96] Carry-Free CRT Tower -> P vs NP CRT Roots Corridor: CRT x²≡a ⇒ 2^k roots
+#check @_root_.LekcjaModulo.MilenijneMosty.p_vs_np_crt_rozszczepienie_kwadratowe
+-- Node [korytarz_p_vs_np] P vs NP CRT Roots Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.p_vs_np_dwa_pierwiastki_zegar_nieparzysty
+-- Edge [E97] P vs NP CRT Roots Corridor -> Primes from Windings: Nontriv. √1 ⇒ factors N
+#check @_root_.LekcjaModulo.MilenijneMosty.p_vs_np_nietrywialny_pierwiastek_faktoryzuje
+-- Node [korytarz_p_vs_np] P vs NP CRT Roots Corridor
+#check @_root_.LekcjaModulo.MilenijneMosty.p_vs_np_kalibracja_manders_adleman
+-- Edge [E127] Canonical Wedge Ω(u,v) -> P vs NP CRT Roots Corridor: Pólya (1913): 2×2 perm=det vs 3×3 No-Go
+#check @_root_.LekcjaModulo.KorytarzPvsNP.polya_klin_2x2_vs_przeszkoda_3x3
+-- Edge [E128] Fermat, 5=(2+i)(2-i) & PRNG -> P vs NP CRT Roots Corridor: 2^k CRT Hypercube & 2^k−2 Factor Saddles
+#check @_root_.LekcjaModulo.KorytarzPvsNP.crt_hiperszescian_2_do_k_i_siodla_faktoryzacji
+-- Edge [E129] AKS & Witness ½ + GRH⇒2(log n)² -> P vs NP CRT Roots Corridor: O(log N) Winding-Threshold Bisection ⇒ Factor
+#check @_root_.LekcjaModulo.KorytarzPvsNP.most_progu_mandersa_adlemana_faktoryzuje_crt
+-- Node [korytarz_p_vs_np] P vs NP CRT Roots Corridor
+#check @_root_.LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw
+-- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.energia_wlasna_kuli_wspolczynnik_trzy_piate
+-- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.unifikacja_weinberg_trzy_osme_iff_trzy_kolory
+-- Edge [E98] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: 3/5, sin²θ_W=3/8 & N=3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
+-- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_kwantowego
+-- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_swiadek_lustra
+-- Edge [E99] Weyl Dual ⟹ Uncertainty -> No-Cloning, Robertson & Optical: No-Clone, ΔAΔB & Opt. Thm
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona
+-- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.twierdzenie_optyczne_macierzy_s
+-- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.kramers_spinor_hopf_antypoda
+-- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.twierdzenie_kramersa_degeneracja_widma
+-- Edge [E100] Spin ½ (4π) & Pauli Exclusion -> Kramers T²=−I & Dirac g = 2: Kramers, g=2 & Dirac H²
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
+-- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc
+-- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_andersona_higgsa_u1
+-- Edge [E101] SU(2) Equator χ = 1/8 -> SU(2) Higgs, Cooper & Monopole: Higgs, h/(2e) & Monopole
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
+-- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.dirac_monopol_cooper_hall_kwantyzacja
+-- Node [hurwitz_16d_su3_casimir] Hurwitz 1..8D vs 16D & SU(3) 4/3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.hurwitz_kompozycja_i_dzielniki_zera_16d
+-- Edge [E102] SU(N) Wilson Plaquette Loop -> Hurwitz 1..8D vs 16D & SU(3) 4/3: Hurwitz 1..8D vs 16D & C_F=4/3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
+-- Edge [E103] PPN γ=β=1 & Photon Sphere -> Throat b=2R, 16/15 & 2 TT Modes: Throat b=2R, 16/15 & 2 TT
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
+-- Node [gardziel_ugiecie2_fale_tt] Throat b=2R, 16/15 & 2 TT Modes
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt
+-- Edge [E121] Uncond. SL(2,ℤ) Skolem -> Tijdeman, Lagarias & Baker: Arbitrary-Order Dominant Skolem
+#check @_root_.LekcjaModulo.MilenijneMosty.skolem_dominujacy_pierwiastek_dowolny_rzad_bezwarunkowy
 
 end TorusPhysics

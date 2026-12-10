@@ -27,18 +27,20 @@ Listę modułów w wyniku odczytuje z jawnych importów poniżej. Ten eksport ni
 nowym dowodem wszystkich źródeł: korzysta z plików `.olean` po `lake build`.
 -/
 import LekcjaModulo
+import TorusPhysics.Main
 import Lean
 
 open Lean Meta
 
 namespace GrafAktualny
 
-/-- Czy stała należy do książki (moduł `LekcjaModulo.*`, poza tym plikiem). -/
+/-- Czy stała należy do projektu (`LekcjaModulo.*` lub `TorusPhysics.*`, poza modułami parasolowymi). -/
 def zKsiazki (env : Environment) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with
   | some idx =>
     let m := env.header.moduleNames[idx.toNat]!
-    (`LekcjaModulo).isPrefixOf m
+    ((`LekcjaModulo).isPrefixOf m && m != `LekcjaModulo) ||
+    ((`TorusPhysics).isPrefixOf m && m != `TorusPhysics)
   | none => false
 
 /-- Jawnie wydzielone źródła zewnętrznego dowodu Hassego–Davenporta.
@@ -55,15 +57,23 @@ def modulStalej (env : Environment) (n : Name) : String :=
   | some idx => (env.header.moduleNames[idx.toNat]!).toString
   | none => "(bieżący)"
 
-/-- Stała pomocnicza: generowana automatycznie (dowód wyciągnięty, matcher, lemat równań). -/
+/-- Stała pomocnicza: generowana automatycznie (dowód wyciągnięty, matcher, lemat równań, makra `#assert_clean_axioms`). -/
 def pomocnicza (env : Environment) (n : Name) : Bool :=
   Lean.isPrivateName n || n.isInternal || n.isInternalDetail ||
   (Lean.Meta.Match.Extension.getMatcherInfo? env n).isSome ||
   isAuxRecursor env n || isNoConfusion env n ||
   (match n with
    | .str _ s => s.startsWith "eq_" || s == "eq_def" || s == "eq_unfold" || s.startsWith "_" ||
-                 s.startsWith "proof_" || s.startsWith "match_"
-   | _ => false)
+                 s.startsWith "proof_" || s.startsWith "match_" ||
+                 s.startsWith "«command" || s.startsWith "_regBuiltin" ||
+                 (s.splitOn "assert_clean_axioms").length > 1
+   | _ => false) ||
+  (match env.find? n with
+   | some ci =>
+     let used := ci.type.getUsedConstants
+     used.contains ``Lean.ParserDescr ||
+     used.contains ``Lean.Elab.Command.CommandElab
+   | none => false)
 
 def rodzaj : ConstantInfo → String
   | .thmInfo _ => "twierdzenie"
@@ -165,7 +175,9 @@ def zrzut (plik : System.FilePath) : MetaM Unit := do
   for c in wszystkie.toArray.qsort (·.toString < ·.toString) do
     stale := stale.push (c.toString, ← opisStalej env c)
   let wynik := Json.mkObj [
-    ("moduly", Json.arr (env.header.moduleNames.filter (fun m => (`LekcjaModulo).isPrefixOf m && m != `LekcjaModulo)
+    ("moduly", Json.arr (env.header.moduleNames.filter (fun m =>
+        ((`LekcjaModulo).isPrefixOf m && m != `LekcjaModulo) ||
+        ((`TorusPhysics).isPrefixOf m && m != `TorusPhysics))
       |>.map (fun m => Json.str m.toString))),
     ("moduly_zewnetrzne", Json.arr (env.header.moduleNames.filter
       (fun m => (`LanglandsFirstMainLemma).isPrefixOf m)

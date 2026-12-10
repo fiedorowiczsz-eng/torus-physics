@@ -18,40 +18,77 @@ theorems (`0 sorryAx`, standard axioms `{propext, Classical.choice, Quot.sound}`
 
 namespace TorusPhysics
 
-#check @LekcjaModulo.SilnikFizyczny.kowRoznica_cechowanie
-#check @LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza
-#check @LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d
-#check @LekcjaModulo.SilnikFizyczny.relatywistyczny_ladunek_dwa_znaki
-#check @LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme
-#check @LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288
-#check @LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie
-#check @LekcjaModulo.FizykaNoweMosty.kowRoznicaNieprzemienna_cechowanie
-#check @LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy
-#check @LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3
-#check @LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat
-#check @LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw
-#check @LekcjaModulo.AtomyMendelejew.pojemnosci_pieciu_powlok
-#check @LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118
-#check @LekcjaModulo.AtomyMendelejew.kolejnosc_podpowlok_madelunga
-#check @LekcjaModulo.EpilogDodatki.E_9
-#check @LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny
-#check @LekcjaModulo.FizykaNoweMosty.rungeLenz_prostopadly_i_kwadrat
-#check @LekcjaModulo.FizykaNoweMosty.rungeLenz_zachowany_w_polu_coulomba
-#check @LekcjaModulo.FizykaNoweMosty.pauli_so4_widmo_wodoru
-#check @LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
-#check @LekcjaModulo.Czesc4.IV_13_16
-#check @LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina
-#check @LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg
-#check @LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift
-#check @LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie
-#check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_istnienie_i_jedynosc
-#check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_jedynosc
-#check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_gamma_beta_jeden
-#check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa
-#check @LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463
-#check @LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
-#check @LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
-#check @LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
-#check @LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
+-- Node [kowariantna_u1] Lattice U(1) Gauge Link
+#check @_root_.LekcjaModulo.SilnikFizyczny.kowRoznica_cechowanie
+-- Edge [E52] Hopf S³→S² & SU(2) Norm -> Lattice U(1) Gauge Link: Covariant U_{x,μ}
+#check @_root_.LekcjaModulo.SilnikFizyczny.energiaLinkow_niezmiennicza
+-- Edge [E53] Lattice U(1) Gauge Link -> 3D Kogut–Susskind Gauss Law: 3D Gauss law
+#check @_root_.LekcjaModulo.SilnikFizyczny.zachowanie_prawa_gaussa_3d
+-- Node [noether_skyrme_3d] Noether ± Charge & 3D Skyrme
+#check @_root_.LekcjaModulo.SilnikFizyczny.relatywistyczny_ladunek_dwa_znaki
+-- Edge [E54] Reversible Verlet & Unruh -> Noether ± Charge & 3D Skyrme: Skyrme 3D knot
+#check @_root_.LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme
+-- Edge [E126] 3D Kogut–Susskind Gauss Law -> Noether ± Charge & 3D Skyrme: D-dim Derrick HasDerivAt & 3-term Skyrme
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal
+-- Edge [E55] 3D Mandelbrot Cardioid -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: 1/5 → j(1/5)=288/5
+#check @_root_.LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288
+-- Edge [E56] Mirror χ=1/8 ⟹ Physics Pivot -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: Koide 1/8 ↔ 2/3
+#check @_root_.LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie
+-- Node [wilson_plaquette_sun] SU(N) Wilson Plaquette Loop
+#check @_root_.LekcjaModulo.FizykaNoweMosty.kowRoznicaNieprzemienna_cechowanie
+-- Edge [E83] Lattice U(1) Gauge Link -> SU(N) Wilson Plaquette Loop: Trace Tr P invariant
+#check @_root_.LekcjaModulo.FizykaNoweMosty.wilsonPlaquette_slad_niezmienniczy
+-- Edge [E57] Spin ½ (4π) & Pauli Exclusion -> Fock Map ℝ³→S³ & n² States: Fock ℝ³→S³
+#check @_root_.LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3
+-- Node [fock_s3_n2] Fock Map ℝ³→S³ & n² States
+#check @_root_.LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat
+-- Edge [E58] Fock Map ℝ³→S³ & n² States -> Closed Shell Capacities 2n²: S³ shells ⇒ 2n²
+#check @_root_.LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw
+-- Node [powloki_2n2] Closed Shell Capacities 2n²
+#check @_root_.LekcjaModulo.AtomyMendelejew.pojemnosci_pieciu_powlok
+-- Edge [E59] Closed Shell Capacities 2n² -> Madelung ⟹ 118 Elements: 118 Elements
+#check @_root_.LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118
+-- Node [madelung_mendelejew_118] Madelung ⟹ 118 Elements
+#check @_root_.LekcjaModulo.AtomyMendelejew.kolejnosc_podpowlok_madelunga
+-- Edge [E60] Torus Atlas: Conv ↔ FFT -> Contact Shrink & Hückel 4m+2: Hückel 4m+2
+#check @_root_.LekcjaModulo.EpilogDodatki.E_9
+-- Edge [E61] 3D Solenoid & 2¹⁷ Tower -> Contact Shrink & Hückel 4m+2: Contact barrier
+#check @_root_.LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny
+-- Node [runge_lenz_so4] Runge–Lenz SO(4) & −1/(2n²)
+#check @_root_.LekcjaModulo.FizykaNoweMosty.rungeLenz_prostopadly_i_kwadrat
+-- Edge [E84] Fock Map ℝ³→S³ & n² States -> Runge–Lenz SO(4) & −1/(2n²): Coulomb dA/dt = 0
+#check @_root_.LekcjaModulo.FizykaNoweMosty.rungeLenz_zachowany_w_polu_coulomba
+-- Edge [E85] Runge–Lenz SO(4) & −1/(2n²) -> Closed Shell Capacities 2n²: Pauli SO(4) ⇒ -1/(2n²)
+#check @_root_.LekcjaModulo.FizykaNoweMosty.pauli_so4_widmo_wodoru
+-- Edge [E62] Reversible Verlet & Unruh -> Clock Metric e^(-Φ) & Newton: Clock metric e^(-Φ)
+#check @_root_.LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
+-- Node [przekladnia_zegarow_newton] Clock Metric e^(-Φ) & Newton
+#check @_root_.LekcjaModulo.Czesc4.IV_13_16
+-- Edge [E63] Clock Metric e^(-Φ) & Newton -> BH Shadow +4.63% (2e>3√3): Shadow +4.63%
+#check @_root_.LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina
+-- Edge [E64] BH Shadow +4.63% (2e>3√3) -> Painlevé–Gullstrand River: PG River Cones
+#check @_root_.LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg
+-- Edge [E65] Painlevé–Gullstrand River -> Redshift e^(ΔΦ) & Epilogue: Redshift exp(ΔΦ)
+#check @_root_.LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift
+-- Node [kosmologia_redshift] Redshift e^(ΔΦ) & Epilogue
+#check @_root_.LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie
+-- Edge [E86] Clock Metric e^(-Φ) & Newton -> PPN γ=β=1 & Photon Sphere: ∃! PPN α=β=γ=1
+#check @_root_.LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_istnienie_i_jedynosc
+-- Node [ppn_sfera_fotonowa] PPN γ=β=1 & Photon Sphere
+#check @_root_.LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_jedynosc
+-- Node [ppn_sfera_fotonowa] PPN γ=β=1 & Photon Sphere
+#check @_root_.LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_gamma_beta_jeden
+-- Node [ppn_sfera_fotonowa] PPN γ=β=1 & Photon Sphere
+#check @_root_.LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa
+-- Edge [E87] PPN γ=β=1 & Photon Sphere -> BH Shadow +4.63% (2e>3√3): EHT (4.62%–4.64%)
+#check @_root_.LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463
+-- Edge [E91] SU(N) Wilson Plaquette Loop -> Yang–Mills U(N) Corridor: Wilson S_W≥0 ⇒ Δm≥σR
+#check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
+-- Edge [E98] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: 3/5, sin²θ_W=3/8 & N=3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
+-- Edge [E102] SU(N) Wilson Plaquette Loop -> Hurwitz 1..8D vs 16D & SU(3) 4/3: Hurwitz 1..8D vs 16D & C_F=4/3
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
+-- Edge [E103] PPN γ=β=1 & Photon Sphere -> Throat b=2R, 16/15 & 2 TT Modes: Throat b=2R, 16/15 & 2 TT
+#check @_root_.LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
 
 end TorusPhysics

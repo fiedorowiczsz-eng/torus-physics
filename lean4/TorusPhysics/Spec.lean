@@ -6,15 +6,22 @@ import Mathlib.Data.ZMod.Units
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.NumberTheory.LSeries.ZetaZeros
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.GaussSum
 import Mathlib.NumberTheory.Divisors
 import Mathlib.NumberTheory.Harmonic.Defs
+import Mathlib.Data.Nat.ModEq
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Permanent
+import Mathlib.Data.Fintype.Card
 
 /-!
 # Frozen Verification Specification (`TorusPhysics/Spec.lean`)
@@ -22,11 +29,26 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 **ZERO-TRUST ISOLATION RULE:**
 1. This file imports ONLY official `Lean` and `Mathlib` modules — **ZERO** imports from `LekcjaModulo`,
    `LanglandsFirstMainLemma`, or any project proof module.
-2. Any independent mathematician needs only read this file to verify:
-   - Calibration & anti-tautology unit tests (Section 1: `0 sorry`), proving hypotheses are non-vacuous.
-   - Exact pure-Mathlib statements of all unconditional theorems (Section 2: `Goals 01–11`, `15–20`).
-   - Explicit `Prop` formulations of open conjectures (`Conjecture_*`, NEVER axioms) & proved implication dominoes (Section 3: `Goals 12–14`, `21`),
-     with **zero** `sorry` and **zero** custom axioms anywhere in the repository.
+2. Any independent mathematician needs only read this file to verify **5 epistemic layers**:
+   - **Section 1 (Unit Calibrations & Anti-Tautology Tests, `9` theorems, `0 sorry`):** explicit refutations
+     proving hypotheses are non-vacuous.
+   - **Section 2 (Unconditional Core Theorems, `Goals 01–11`, `0 sorry`):** `SL(2,ℤ)` Skolem, Mason–Stothers,
+     Liouville, Mordell family, Weil–Li `S¹`, subgroup witnesses `≥ ½`, Landau CHSH, operator Tsirelson `2√2`,
+     3D Runge–Lenz & Pauli `SO(4)`, `SU(2)` symplectic equator `χ = 1/8`, and `∃!` PPN + `+4.63%` clock gravity.
+   - **Section 3 (Honest Clay Millennium Corridors, `Goals 15–20`, `0 sorry`):** Yang–Mills Wilson area law,
+     BSD congruent bijection, `𝕋³` Navier–Stokes gap, Heegaard `S³`, CRT quadratic factoring, CM Hodge `(1,1)`.
+   - **Section 4 (Canonical Wedge Compaction, Two-Track Frontier, Unconditional Closures & `P vs NP` Corridor, `Goals 22–28`, `0 sorry`):**
+     two-way `ArithmeticWedgePostulate ↔ EffectiveAbc` (`Goal_22`), odd-prime LTE / Bézout wedge (`Goal_23`),
+     primitive Dirichlet strip / `‖τ(χ)‖ = √N` / Weil–Li instability (`Goal_24`), arithmetic Wronskian &
+     `DirichletGRH ↔ Weil–Li ≥ 0` (`Goal_25`), Mumford–Noether node cancellation / `SL₂(ℂ)` Hadamard infimum /
+     3-way Wronskian additivity defect / linear-log `abc` & `GRH` accounting (`Goal_26`), full
+     unconditional closures (`Goal_27`: FLT `3,4`/`3∣n∨4∣n`, BSD rank-0 `E₁/E₂` + `n=1,2`, Catalan `{2,3}` + Lebesgue `x²+1=yⁿ`,
+     AKS polynomial primality, sharp Hurwitz `φ`, elliptic order-2 & dominant-root Skolem, Lagarias `n=12` & `p^k`,
+     PNT/Dirichlet/zeta-zeros, and `D`-dimensional Derrick + 3-term Faddeev–Skyrme global minimum), and
+     `P vs NP` Polya `2×2`/`3×3` permanent-vs-determinant obstruction, `2^k` CRT hypercube & `O(log N)` threshold bisection (`Goal_28`).
+   - **Section 5 (Explicit `Conjecture_*` `Prop` Predicates & Proved Conditional Dominoes, `Goals 12–14, 21`):**
+     open conjectures typed strictly as unassumed `Prop` propositions (**never axioms**), driving proved
+     conditional implications (`ModifiedFreySzpiro ↔ EffectiveAbc`, Fermat, Silverman, Tijdeman–Catalan, `Mathlib.RiemannHypothesis`).
 -/
 
 namespace TorusPhysics.Spec
@@ -389,13 +411,40 @@ def Goal_08_UnconditionalOperatorTsirelson : Prop :=
       |(∑ i : Fin n, star (ψ i) * ∑ j : Fin n, S i j * ψ j).re| ≤
         2 * Real.sqrt 2 * (∑ i : Fin n, ‖ψ i‖ ^ 2)
 
-/-- Goal 09: Pauli `SO(4)` Hydrogen Casimir quantization yielding exact Bohr–Pauli energy levels
-    and `n²` orbital degeneracy (`(2j + 1)² = n²`) directly over `ℝ` and `ℕ`. -/
+/-- Goal 09: Full 3D Laplace–Runge–Lenz orthogonality (`L · A = 0`), Casimir sphere identity
+    (`‖A‖² = m²k² + 2m E ‖L‖²`), and Pauli `SO(4) ≃ SU(2) ⊕ SU(2)` quantization yielding exact
+    Bohr–Pauli hydrogen levels and `n²` orbital degeneracy (`(2j + 1)² = n²`) over `ℝ` and `ℕ`. -/
 def Goal_09_UnconditionalPauliSO4HydrogenSpectrum : Prop :=
-  ∀ (m k ħ E j : ℝ) (n : ℕ),
+  (∀ (m k rad : ℝ) (r p : ℝ × ℝ × ℝ),
+    m ≠ 0 → rad ≠ 0 →
+    r.1 * r.1 + r.2.1 * r.2.1 + r.2.2 * r.2.2 = rad ^ 2 →
+    let L : ℝ × ℝ × ℝ :=
+      (r.2.1 * p.2.2 - r.2.2 * p.2.1,
+       r.2.2 * p.1 - r.1 * p.2.2,
+       r.1 * p.2.1 - r.2.1 * p.1)
+    let pL : ℝ × ℝ × ℝ :=
+      (p.2.1 * L.2.2 - p.2.2 * L.2.1,
+       p.2.2 * L.1 - p.1 * L.2.2,
+       p.1 * L.2.1 - p.2.1 * L.1)
+    let A : ℝ × ℝ × ℝ :=
+      (pL.1 - (m * k / rad) * r.1,
+       pL.2.1 - (m * k / rad) * r.2.1,
+       pL.2.2 - (m * k / rad) * r.2.2)
+    let E_coul : ℝ := (p.1 * p.1 + p.2.1 * p.2.1 + p.2.2 * p.2.2) / (2 * m) - k / rad
+    (L.1 * A.1 + L.2.1 * A.2.1 + L.2.2 * A.2.2 = 0) ∧
+    (A.1 * A.1 + A.2.1 * A.2.1 + A.2.2 * A.2.2 =
+      m ^ 2 * k ^ 2 + 2 * m * E_coul * (L.1 * L.1 + L.2.1 * L.2.1 + L.2.2 * L.2.2))) ∧
+  (∀ (L A_skal : ℝ × ℝ × ℝ) (m k ħ E j : ℝ) (n : ℕ),
     0 < m → 0 < k → 0 < ħ → 1 ≤ n → 2 * j + 1 = (n : ℝ) →
     m ^ 2 * k ^ 2 + 2 * m * E * (4 * ħ ^ 2 * j * (j + 1) + ħ ^ 2) = 0 →
-    E = -(m * k ^ 2) / (2 * ħ ^ 2 * (n : ℝ) ^ 2) ∧ (2 * j + 1) ^ 2 = (n : ℝ) ^ 2
+    (((1 / 2 * (L.1 + A_skal.1)) * (1 / 2 * (L.1 + A_skal.1)) +
+      (1 / 2 * (L.2.1 + A_skal.2.1)) * (1 / 2 * (L.2.1 + A_skal.2.1)) +
+      (1 / 2 * (L.2.2 + A_skal.2.2)) * (1 / 2 * (L.2.2 + A_skal.2.2)) =
+      (1 / 2 * (L.1 - A_skal.1)) * (1 / 2 * (L.1 - A_skal.1)) +
+      (1 / 2 * (L.2.1 - A_skal.2.1)) * (1 / 2 * (L.2.1 - A_skal.2.1)) +
+      (1 / 2 * (L.2.2 - A_skal.2.2)) * (1 / 2 * (L.2.2 - A_skal.2.2))) ↔
+      L.1 * A_skal.1 + L.2.1 * A_skal.2.1 + L.2.2 * A_skal.2.2 = 0) ∧
+    E = -(m * k ^ 2) / (2 * ħ ^ 2 * (n : ℝ) ^ 2) ∧ (2 * j + 1) ^ 2 = (n : ℝ) ^ 2)
 
 /-- Goal 10: `SU(2)`-invariant solution to Open Problem 43 selecting unique equator `χ = 1/8` on `[0, 1/4]`. -/
 def Goal_10_UnconditionalSU2Problem43 : Prop :=
@@ -642,9 +691,10 @@ def Goal_20_HodgeCorridorCMCurveAutomorphismAndBidegreeDecomposition : Prop :=
       (∀ a b, β (J a) (J b) = -β a b) →
       α u v = ω₁₁ u v ∧ β u v = ω₂₀ u v))
 
-/-- Goal 21 (Domino Extensions): Uniform Tijdeman–Catalan exponential Diophantine bound from
-    `Conjecture_EffectiveAbc 11 10 K`, Lagarias divisor-sum bridge to `RiemannHypothesis`, and
-    unconditional divisor refutation of `σ(n) ≤ 2n`. -/
+/-- Goal 21 (Domino Extensions & Unconditional Divisor Arithmetic):
+    Uniform Tijdeman–Catalan exponential Diophantine bound from `Conjecture_EffectiveAbc 11 10 K`,
+    Lagarias divisor-sum equivalence corridor to `RiemannHypothesis`, composite `σ(12) > 24`
+    refutation vs unconditional prime-power tower theorem `(p - 1)σ(p^k) = p^(k+1) - 1 ∧ σ(p^k) < 2 p^k`. -/
 def Goal_21_DominoEffectiveAbcUniformTijdemanCatalanAndDivisorCalibration : Prop :=
   (∀ K x c z m n : ℕ,
     EffectiveAbc 11 10 K →
@@ -653,8 +703,11 @@ def Goal_21_DominoEffectiveAbcUniformTijdemanCatalanAndDivisorCalibration : Prop
     (z ^ n) ^ 5 < K ^ 60 * c ^ 66 ∧ (x ^ m) ^ 5 < K ^ 60 * c ^ 66) ∧
   ((Conjecture_LagariasRHCriterion ↔ MillenniumRiemannHypothesis) →
     Conjecture_LagariasRHCriterion → MillenniumRiemannHypothesis) ∧
-  (¬ (∀ n : ℕ, 1 ≤ n → (∑ d ∈ n.divisors, d) ≤ 2 * n) ∧
-   ∀ p : ℕ, p.Prime → (∑ d ∈ p.divisors, d) = p + 1)
+  ((¬ (∀ n : ℕ, 1 ≤ n → (∑ d ∈ n.divisors, d) ≤ 2 * n) ∧
+    ∀ p : ℕ, p.Prime → (∑ d ∈ p.divisors, d) = p + 1) ∧
+   (∀ p k : ℕ, p.Prime →
+     (p - 1) * (∑ d ∈ (p ^ k).divisors, d) = p ^ (k + 1) - 1 ∧
+     (∑ d ∈ (p ^ k).divisors, d) < 2 * p ^ k))
 
 /-- Kanoniczny 2D wyznacznik / dwuliniowa forma klina bez własnych struktur (`R × R`). -/
 def canonicalWedge {R : Type} [CommRing R] (u v : R × R) : R :=
@@ -796,12 +849,13 @@ def Goal_25_FullTorusColliderAbcWronskianAndPrimitiveGRHEquivalence : Prop :=
     (∀ s : ℂ, P s = 0 → 0 < s.re ∧ s.re < 1) ∧
     (∃ s : ℂ, P s = 0 ∧ s.re ≠ 1 / 2))
 
-/-- Goal 26 (Wave 1.9 — Mumford–Noether Cancellation, `SL₂(ℂ)` Wedge Infimum & Direct `abc`/`GRH` Attack):
+/-- Goal 26 — Mumford–Noether Node Cancellation, `SL₂(ℂ)` Variational Wedge Infimum,
+    3-Way Wronskian Additivity Defect & Linear-Log `abc`/`GRH` Accounting:
     unites Mumford–Noether singular-node cancellation `lam2 - lam1 = ω_sq` with `SL_m` closure,
     universal `SL₂(ℂ)` Hadamard wedge infimum attainment via Gram–Schmidt shear,
     3-way Wronskian additivity-defect divisibility + unconditional squarefree `c < 2*rad(abc)` + Reyssat `-13·23⁴`,
-    Mumford–Noether–Parshin bridge to `Conjecture_EffectiveAbc`, exponent-2 Fermat `n ≥ 7` bound,
-    and finite Dirichlet Euler non-vanishing + Frobenius `√p` pinning + Hadamard kernel + Weil–Li `GRH`. -/
+    linear-log Arakelov/Parshin reduction to `Conjecture_EffectiveAbc`, exponent-2 Fermat `n ≥ 7` bound,
+    and finite Dirichlet Euler non-vanishing on `Re s > 0` + Frobenius `√p` pinning + Hadamard kernel + Weil–Li `GRH`. -/
 def Goal_26_MumfordNoetherSL2CWedgeAndDirectAbcGRHAttack : Prop :=
   (∀ (lam1 lam2 ω_sq δ : ℝ),
     lam2 = 13 * lam1 - δ → 12 * lam1 = ω_sq + δ →
@@ -874,6 +928,141 @@ def Goal_26_MumfordNoetherSL2CWedgeAndDirectAbcGRHAttack : Prop :=
         s ≠ 1 →
         ∀ (T : Finset ℕ) (w : ℕ → ℝ), (∀ n ∈ T, 0 ≤ w n) →
           0 ≤ ∑ n ∈ T, w n * ((1 - (1 - 1 / s) ^ n) + (1 - (1 - 1 / (1 - s)) ^ n)).re)))
+
+/-- Goal 27 — Unconditional Frontier Closures across Number Theory, Dynamical Recurrences & Physics:
+    (1) Fermat's Last Theorem for `n = 3, 4` and all multiples `3 ∣ n ∨ 4 ∣ n`, plus `a⁴ + b⁴ ≠ c²`;
+    (2) Fermat descent `a⁴ − b⁴ ≠ c²`, full Mordell–Weil rank-0 point classification on `E₁ : y² = x³ − x`
+        and `E₂ : y² = x³ − 4x`, and non-congruent proof for `n = 1, 2`;
+    (3) Catalan special cases: Levi ben Gerson `{2, 3}` and Lebesgue `x² + 1 ≠ yⁿ` (`x ≥ 1, n ≥ 2`);
+    (4) AKS polynomial primality equivalence `(X + a)^n = X^n + a ↔ n.Prime` in `(ZMod n)[X]`;
+    (5) Sharp Hurwitz `1 / (√5 · q²)` infinite approximations & Golden Ratio `φ = (1 + √5)/2` lower sharpness;
+    (6) Extended unconditional Skolem: order-2 elliptic (`a² + 4b < 0`: 4 cyclotomic rays + ≤ 1 zero off-rays)
+        and arbitrary-order dominant-root exponential horizon cutoff;
+    (7) Unconditional Lagarias RH inequality for composite `n = 12` and all prime powers `p^k`,
+        PNT (`ψ(x)/x → 1`), Dirichlet primes in AP, compact finiteness of `riemannZetaZeros`,
+        and `D`-dimensional Derrick calculus + 3-term Faddeev–Skyrme global strict minimum at `E₄ = E₂ + 3 E₀`. -/
+def Goal_27_UnconditionalFermatBSDCatalanAKSHurwitzSkolemLagariasPNTAndDerrickSkyrme : Prop :=
+  ((∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ 3 + b ^ 3 ≠ c ^ 3) ∧
+   (∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ 4 + b ^ 4 ≠ c ^ 4) ∧
+   (∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → a ^ 4 + b ^ 4 ≠ c ^ 2) ∧
+   (∀ (n : ℕ), 1 ≤ n → (3 ∣ n ∨ 4 ∣ n) →
+     ∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → a ^ n + b ^ n ≠ c ^ n)) ∧
+  ((∀ a b c : ℤ, b ≠ 0 → c ≠ 0 → a ^ 4 - b ^ 4 ≠ c ^ 2) ∧
+   (∀ x y : ℚ, y ^ 2 = x ^ 3 - x ↔ ((x = 0 ∨ x = 1 ∨ x = -1) ∧ y = 0)) ∧
+   (∀ x y : ℚ, y ^ 2 = x ^ 3 - 4 * x ↔ ((x = 0 ∨ x = 2 ∨ x = -2) ∧ y = 0)) ∧
+   (¬ ∃ a b c : ℚ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b = 2 * 1) ∧
+   (¬ ∃ a b c : ℚ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b = 2 * 2)) ∧
+  ((∀ m n : ℕ, 2 ≤ m → 2 ≤ n → ((2 ^ m = 3 ^ n + 1 ∨ 3 ^ n = 2 ^ m + 1) ↔ (m = 3 ∧ n = 2))) ∧
+   (∀ x y n : ℕ, 1 ≤ x → 2 ≤ n → x ^ 2 + 1 ≠ y ^ n)) ∧
+  (∀ n a : ℕ, 2 ≤ n → Nat.Coprime a n →
+    ((Polynomial.X + Polynomial.C (a : ZMod n)) ^ n =
+      Polynomial.X ^ n + Polynomial.C (a : ZMod n) ↔ n.Prime)) ∧
+  ((∀ ξ : ℝ, Irrational ξ →
+     {t : ℚ | |ξ - (t : ℝ)| < 1 / (Real.sqrt 5 * (t.den : ℝ) ^ 2)}.Infinite) ∧
+   (let φ : ℝ := (1 + Real.sqrt 5) / 2
+    φ ^ 2 - φ - 1 = 0 ∧
+    Irrational φ ∧
+    ∀ (ε : ℝ), 0 < ε → ∀ (p : ℤ) (q : ℕ), 0 < q →
+      |φ - (p : ℝ) / (q : ℝ)| ≤ ε →
+      1 / ((Real.sqrt 5 + ε) * (q : ℝ) ^ 2) ≤ |φ - (p : ℝ) / (q : ℝ)|)) ∧
+  ((∀ (a b : ℤ), a ^ 2 + 4 * b < 0 → ∀ (u : ℕ → ℤ),
+     (∀ n, u (n + 2) = a * u (n + 1) + b * u n) →
+     ((a = 0 ∨ a ^ 2 + b = 0 ∨ a ^ 2 + 2 * b = 0 ∨ a ^ 2 + 3 * b = 0) →
+       ((∃ n : ℕ, u n = 0) ↔ ∃ n ∈ Finset.range 6, u n = 0)) ∧
+     (¬ (a = 0 ∨ a ^ 2 + b = 0 ∨ a ^ 2 + 2 * b = 0 ∨ a ^ 2 + 3 * b = 0) →
+       (u 0 ≠ 0 ∨ u 1 ≠ 0) → ∀ m n : ℕ, u m = 0 → u n = 0 → m = n)) ∧
+   ((∀ (k : ℕ) (u : ℕ → ℤ) (c₁ r₁ : ℂ) (c_sub r_sub : Fin k → ℂ) (S : ℝ) (B : ℕ),
+     (∀ n : ℕ, (u n : ℂ) = c₁ * r₁ ^ n + ∑ j : Fin k, c_sub j * (r_sub j) ^ n) →
+     0 ≤ S → S ≤ ‖r₁‖ → (∀ j : Fin k, ‖r_sub j‖ ≤ S) → 0 < ‖r₁‖ →
+     (∑ j : Fin k, ‖c_sub j‖) * S ^ B < ‖c₁‖ * ‖r₁‖ ^ B →
+     (∀ n : ℕ, B ≤ n → u n ≠ 0) ∧ ((∃ n : ℕ, u n = 0) ↔ ∃ n ∈ Finset.range B, u n = 0)) ∧
+    (∀ (C_sub c_min S R : ℝ),
+      0 ≤ C_sub → 0 < c_min → 0 ≤ S → S < R →
+      ∃ B : ℕ, C_sub * S ^ B < c_min * R ^ B))) ∧
+  ((((∑ d ∈ (12 : ℕ).divisors, d : ℕ) : ℝ) ≤
+      (harmonic 12 : ℝ) + Real.exp (harmonic 12 : ℝ) * Real.log (harmonic 12 : ℝ)) ∧
+   (∀ (p k : ℕ), p.Prime →
+     ((∑ d ∈ (p ^ k).divisors, d : ℕ) : ℝ) ≤
+       (harmonic (p ^ k) : ℝ) +
+         Real.exp (harmonic (p ^ k) : ℝ) * Real.log (harmonic (p ^ k) : ℝ))) ∧
+  (Filter.Tendsto (fun x : ℝ => Chebyshev.psi x / x) Filter.atTop (nhds 1) ∧
+   (∀ (n q a : ℕ), q ≠ 0 → Nat.Coprime a q → ∃ p > n, p.Prime ∧ p ≡ a [MOD q]) ∧
+   (∀ (S : Set ℂ), IsCompact S → (S ∩ riemannZetaZeros).Finite)) ∧
+  ((∀ E2 E0 R : ℝ, 0 < E2 → 0 < E0 → 0 < R →
+     2 * Real.sqrt (E2 * E0) ≤ E2 / R + R * E0 ∧
+     (E2 / R + R * E0 = 2 * Real.sqrt (E2 * E0) ↔ R = Real.sqrt (E2 / E0))) ∧
+   (∀ D : ℕ, 3 ≤ D → ∀ E2 E0 R : ℝ, 0 < E2 → 0 ≤ E0 → 0 < R →
+     HasDerivAt (fun r : ℝ => r ^ (D - 2) * E2 + r ^ D * E0)
+       (((D - 2 : ℕ) : ℝ) * R ^ (D - 3) * E2 + (D : ℝ) * R ^ (D - 1) * E0) R ∧
+     0 < ((D - 2 : ℕ) : ℝ) * R ^ (D - 3) * E2 + (D : ℝ) * R ^ (D - 1) * E0) ∧
+   (∀ E2 E4 E0 R : ℝ, 0 < E2 → 0 ≤ E0 → 0 < R →
+     HasDerivAt (fun r : ℝ => r * E2 + E4 / r + r ^ 3 * E0)
+       (E2 - E4 / R ^ 2 + 3 * R ^ 2 * E0) R ∧
+     (E2 - E4 / (1 : ℝ) ^ 2 + 3 * (1 : ℝ) ^ 2 * E0 = 0 ↔ E4 = E2 + 3 * E0) ∧
+     (R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 - (2 * E2 + 4 * E0) =
+         ((R - 1) ^ 2 / R) * (E2 + E0 * ((R + 1) ^ 2 + 2)) ∧
+       2 * E2 + 4 * E0 ≤ R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 ∧
+       (R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 = 2 * E2 + 4 * E0 ↔ R = 1))))
+
+/-- Open algebraic Valiant `VP ≠ VNP` conjecture (`Prop` only, never an axiom):
+    for every polynomial degree exponent `d`, there is a matrix order `n ≥ 1` whose permanent
+    cannot be expressed as the determinant of any affine linear matrix pencil `L₀ + ∑ A_{ij} L_{ij}`
+    of size `m ≤ n^d + d` over `ℚ`. -/
+def Conjecture_ValiantPermanentProjectionGap : Prop :=
+  ∀ d : ℕ, ∃ n : ℕ, 1 ≤ n ∧
+    ∀ m : ℕ, m ≤ n ^ d + d →
+      ¬ ∃ (L₀ : Matrix (Fin m) (Fin m) ℚ) (L : Fin n → Fin n → Matrix (Fin m) (Fin m) ℚ),
+          ∀ A : Matrix (Fin n) (Fin n) ℚ,
+            A.permanent = (L₀ + ∑ i : Fin n, ∑ j : Fin n, A i j • L i j).det
+
+/-- Pure computable binary search over a carry-threshold oracle `2 ≤ x ≤ B ∧ x² ≡ 1 (mod N)`
+    using `Nat.rec` directly (identical definitionally to `KorytarzPvsNP.bisekcjaProguCRT`). -/
+def crtThresholdBisection (oracle : ℕ → Bool) (lo hi steps : ℕ) : ℕ :=
+  Nat.rec (motive := fun _ => ℕ → ℕ → ℕ)
+    (fun _ hi => hi)
+    (fun _ ih lo hi =>
+      let mid := (lo + hi) / 2
+      if oracle mid then ih lo mid else ih (mid + 1) hi)
+    steps lo hi
+
+/-- Goal 28 (`P vs NP` Corridor Intermediate Theorem):
+    (1–2) Polya (1913) 2×2 wedge match (`perm = det` under `(0,1)` sign flip) vs 3×3 obstruction
+          (over `ℝ` and `ℂ`, no matrix weight `S` flattens `permanent` to `det`);
+    (3)   Full `2^k` CRT square-root hypercube `{x : ZMod N // x^2 = 1}` and `2^k - 2` factoring saddles;
+    (4)   `Prop → Prop` `O(log N)` bisection bridge (`crtThresholdBisection`) reducing integer factorization
+          at unit phase `a = 1` (`NP ∩ co-NP`) to `⌈log₂(N-4)⌉` Manders–Adleman threshold queries. -/
+def Goal_28_PvsNPPolyaWedgeBarrierCRTHypercubeAndThresholdBisection : Prop :=
+  ((∀ A : Matrix (Fin 2) (Fin 2) ℝ,
+      A.permanent =
+        (Matrix.of fun i j : Fin 2 => (if i = 0 ∧ j = 1 then (-1 : ℝ) else 1) * A i j).det) ∧
+   (∀ S : Matrix (Fin 3) (Fin 3) ℝ,
+      ¬ ∀ A : Matrix (Fin 3) (Fin 3) ℝ,
+        A.permanent = (Matrix.of fun i j : Fin 3 => S i j * A i j).det)) ∧
+  ((∀ A : Matrix (Fin 2) (Fin 2) ℂ,
+      A.permanent =
+        (Matrix.of fun i j : Fin 2 => (if i = 0 ∧ j = 1 then (-1 : ℂ) else 1) * A i j).det) ∧
+   (∀ S : Matrix (Fin 3) (Fin 3) ℂ,
+      ¬ ∀ A : Matrix (Fin 3) (Fin 3) ℂ,
+        A.permanent = (Matrix.of fun i j : Fin 3 => S i j * A i j).det)) ∧
+  (∀ (primes : List ℕ) (N : ℕ) [NeZero N],
+    N = primes.prod → primes.Nodup → (∀ p ∈ primes, p.Prime ∧ p ≠ 2) →
+    Fintype.card {x : ZMod N // x ^ 2 = 1} = 2 ^ primes.length ∧
+    (2 ≤ primes.length →
+      Fintype.card {x : ZMod N // x ^ 2 = 1 ∧ x ≠ 1 ∧ x ≠ -1} = 2 ^ primes.length - 2 ∧
+      (∃ x : ZMod N, x ^ 2 = 1 ∧ x ≠ 1 ∧ x ≠ -1) ∧
+      ∀ x : ZMod N, x ^ 2 = 1 → x ≠ 1 → x ≠ -1 →
+        2 ≤ x.val ∧ x.val ≤ N - 2 ∧ x.val ^ 2 % N = 1 ∧
+        1 < Nat.gcd (x.val - 1) N ∧ Nat.gcd (x.val - 1) N < N ∧ Nat.gcd (x.val - 1) N ∣ N)) ∧
+  (∀ (primes : List ℕ) (N : ℕ) [NeZero N],
+    N = primes.prod → primes.Nodup → (∀ p ∈ primes, p.Prime ∧ p ≠ 2) → 2 ≤ primes.length →
+    ∀ (steps : ℕ), N - 4 < 2 ^ steps →
+    ∀ (oracle : ℕ → Bool),
+      (∀ B : ℕ, oracle B = true ↔ ∃ x : ℕ, x ≤ B ∧ 2 ≤ x ∧ x ≤ N - 2 ∧ x ^ 2 % N = 1) →
+      let x₀ := crtThresholdBisection oracle 2 (N - 2) steps
+      let d := Nat.gcd (x₀ - 1) N
+      2 ≤ x₀ ∧ x₀ ≤ N - 2 ∧ x₀ ^ 2 % N = 1 ∧
+      (∀ y < x₀, ¬ (2 ≤ y ∧ y ≤ N - 2 ∧ y ^ 2 % N = 1)) ∧
+      1 < d ∧ d < N ∧ d ∣ N)
 
 -- Single-pass batched kernel axiom self-check on all local calibration & anti-tautology Spec proofs:
 #assert_clean_axioms

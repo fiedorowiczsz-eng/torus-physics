@@ -47,6 +47,7 @@ import LekcjaModulo.FizykaNoweMosty
 import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.LabAbcGRH
+import LekcjaModulo.KorytarzPvsNP
 
 /-!
 Zbiorczy moduł książki: domyślny cel `lake build` sprawdza wszystkie moduły

@@ -59,7 +59,8 @@ private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.CompactionCore ||
   m == `LekcjaModulo.MilenijneMosty ||
   m == `LekcjaModulo.FizykaStaleZjawiska ||
-  m == `LekcjaModulo.LabAbcGRH
+  m == `LekcjaModulo.LabAbcGRH ||
+  m == `LekcjaModulo.KorytarzPvsNP
 
 private def allowedAxioms : NameSet :=
   List.foldl (fun s n => s.insert n) {} [``propext, ``Classical.choice, ``Quot.sound]
@@ -250,7 +251,7 @@ private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO Repla
             if modName == `TorusPhysics.Spec || modName == `TorusPhysics.Main ||
                modName == `TorusPhysics.CompactionCore ||
                modName == `LekcjaModulo.MilenijneMosty || modName == `LekcjaModulo.FizykaStaleZjawiska ||
-               modName == `LekcjaModulo.LabAbcGRH then
+               modName == `LekcjaModulo.LabAbcGRH || modName == `LekcjaModulo.KorytarzPvsNP then
               seedNames := seedNames.push ci.name
             if modName == `TorusPhysics.Spec && isPublicTopLevelDecl modName ci.name then
               match ci with

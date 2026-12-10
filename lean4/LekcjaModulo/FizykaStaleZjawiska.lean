@@ -7,6 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.ZMod.Basic
@@ -1430,6 +1431,149 @@ theorem metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
         omega
     · rintro rfl; norm_num
 
+/-- **Macierzowa charakteryzacja 2 polaryzacji poprzecznych bezśladowych (`TT`) w `3+1D`:**
+symetryczny tensor zaburzenia `h : Fin 3 → Fin 3 → ℝ` propagujący wzdłuż osi `e₂` (`h i 2 = 0`)
+i bezśladowy (`h 0 0 + h 1 1 + h 2 2 = 0`) jest jednoznacznie wyznaczony przez dokładnie dwie
+niezależne amplitudy polaryzacji `(h₊, h_×) = (h 0 0, h 0 1)` (`h 1 1 = -h 0 0`, `h 1 0 = h 0 1`)
+o kwadracie normy Frobeniusa `∑ i, ∑ j, (h i j)² = 2 * ((h 0 0)² + (h 0 1)²)`. -/
+theorem fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt
+    (h : Fin 3 → Fin 3 → ℝ)
+    (hsym : ∀ i j : Fin 3, h i j = h j i)
+    (htrans : ∀ i : Fin 3, h i 2 = 0)
+    (htrace : h 0 0 + h 1 1 + h 2 2 = 0) :
+    h 1 1 = -h 0 0 ∧
+    h 1 0 = h 0 1 ∧
+    (∀ j : Fin 3, h 2 j = 0) ∧
+    (∑ i : Fin 3, ∑ j : Fin 3, (h i j) ^ 2) = 2 * ((h 0 0) ^ 2 + (h 0 1) ^ 2) := by
+  have h22 : h 2 2 = 0 := htrans 2
+  have h11 : h 1 1 = -h 0 0 := by linarith
+  have h10 : h 1 0 = h 0 1 := hsym 1 0
+  have h2j : ∀ j : Fin 3, h 2 j = 0 := fun j => (hsym 2 j).trans (htrans j)
+  have h02 : h 0 2 = 0 := htrans 0
+  have h12 : h 1 2 = 0 := htrans 1
+  have h20 : h 2 0 = 0 := h2j 0
+  have h21 : h 2 1 = 0 := h2j 1
+  refine ⟨h11, h10, h2j, ?_⟩
+  simp only [Fin.sum_univ_three]
+  rw [h02, h12, h20, h21, h22, h11, h10]
+  ring
+
+/-- **Twierdzenie Derricka w wymiarze `D` oraz pełna stabilizacja 3-członowa Skyrme'a z potencjałem:**
+(1) Dla `D = 1` kinki/solitony ciemne (`E₁(R) = E₂/R + R·E₀`) mają gładkie minimum bez członu 4. rzędu;
+(2) Dla każdego `D ≥ 3` pochodna skalowania `d/dλ (λ^(D−2) E₂ + λ^D E₀)` jest ściśle dodatnia dla każdego `λ > 0` (zero stanów stacjonarnych w 3D/ND bez stabilizacji);
+(3) Pełny 3-członowy model 3D Faddeeva–Skyrme'a z potencjałem (`E(λ) = λ E₂ + E₄/λ + λ³ E₀`) ma ścisłe minimum globalne przy `R = 1` dokładnie dla `E₄ = E₂ + 3 E₀`. -/
+theorem derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal :
+    (∀ E2 E0 R : ℝ, 0 < E2 → 0 < E0 → 0 < R →
+      2 * Real.sqrt (E2 * E0) ≤ E2 / R + R * E0 ∧
+      (E2 / R + R * E0 = 2 * Real.sqrt (E2 * E0) ↔ R = Real.sqrt (E2 / E0))) ∧
+    (∀ D : ℕ, 3 ≤ D → ∀ E2 E0 R : ℝ, 0 < E2 → 0 ≤ E0 → 0 < R →
+      HasDerivAt (fun r : ℝ => r ^ (D - 2) * E2 + r ^ D * E0)
+        (((D - 2 : ℕ) : ℝ) * R ^ (D - 3) * E2 + (D : ℝ) * R ^ (D - 1) * E0) R ∧
+      0 < ((D - 2 : ℕ) : ℝ) * R ^ (D - 3) * E2 + (D : ℝ) * R ^ (D - 1) * E0) ∧
+    (∀ E2 E4 E0 R : ℝ, 0 < E2 → 0 ≤ E0 → 0 < R →
+      HasDerivAt (fun r : ℝ => r * E2 + E4 / r + r ^ 3 * E0)
+        (E2 - E4 / R ^ 2 + 3 * R ^ 2 * E0) R ∧
+      (E2 - E4 / (1 : ℝ) ^ 2 + 3 * (1 : ℝ) ^ 2 * E0 = 0 ↔ E4 = E2 + 3 * E0) ∧
+      (R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 - (2 * E2 + 4 * E0) =
+          ((R - 1) ^ 2 / R) * (E2 + E0 * ((R + 1) ^ 2 + 2)) ∧
+        2 * E2 + 4 * E0 ≤ R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 ∧
+        (R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 = 2 * E2 + 4 * E0 ↔ R = 1))) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro E2 E0 R hE2 hE0 hR
+    have hsq2 : Real.sqrt E2 ^ 2 = E2 := Real.sq_sqrt hE2.le
+    have hsq0 : Real.sqrt E0 ^ 2 = E0 := Real.sq_sqrt hE0.le
+    have hmul : Real.sqrt (E2 * E0) = Real.sqrt E2 * Real.sqrt E0 := Real.sqrt_mul hE2.le E0
+    have hid : E2 / R + R * E0 - 2 * Real.sqrt (E2 * E0) =
+        (R * Real.sqrt E0 - Real.sqrt E2) ^ 2 / R := by
+      have hnum : E2 + R ^ 2 * E0 - 2 * R * Real.sqrt (E2 * E0) =
+          (R * Real.sqrt E0 - Real.sqrt E2) ^ 2 := by
+        rw [hmul]
+        calc
+          E2 + R ^ 2 * E0 - 2 * R * (Real.sqrt E2 * Real.sqrt E0)
+              = Real.sqrt E2 ^ 2 + R ^ 2 * Real.sqrt E0 ^ 2 -
+                  2 * R * (Real.sqrt E2 * Real.sqrt E0) := by rw [hsq2, hsq0]
+          _ = (R * Real.sqrt E0 - Real.sqrt E2) ^ 2 := by ring
+      field_simp [hR.ne']
+      linarith [hnum]
+    have hle : 2 * Real.sqrt (E2 * E0) ≤ E2 / R + R * E0 := by
+      have hnn : 0 ≤ (R * Real.sqrt E0 - Real.sqrt E2) ^ 2 / R :=
+        div_nonneg (sq_nonneg _) hR.le
+      linarith [hid, hnn]
+    refine ⟨hle, ?_⟩
+    constructor
+    · intro heq
+      have hdiv0 : (R * Real.sqrt E0 - Real.sqrt E2) ^ 2 / R = 0 := by linarith [hid, heq]
+      have hsqz : (R * Real.sqrt E0 - Real.sqrt E2) ^ 2 = 0 := (div_eq_zero_iff.mp hdiv0).resolve_right hR.ne'
+      have hsub0 : R * Real.sqrt E0 = Real.sqrt E2 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsqz)
+      have hs0_pos : 0 < Real.sqrt E0 := Real.sqrt_pos.mpr hE0
+      have hR_eq : R = Real.sqrt E2 / Real.sqrt E0 := (eq_div_iff hs0_pos.ne').mpr hsub0
+      rwa [← Real.sqrt_div hE2.le E0] at hR_eq
+    · intro hR_eq
+      have hs0_pos : 0 < Real.sqrt E0 := Real.sqrt_pos.mpr hE0
+      rw [hR_eq, Real.sqrt_div hE2.le E0]
+      have hsub0 : (Real.sqrt E2 / Real.sqrt E0) * Real.sqrt E0 - Real.sqrt E2 = 0 := by
+        field_simp [hs0_pos.ne']
+        ring
+      have hdiv0 : (Real.sqrt E2 / Real.sqrt E0 * Real.sqrt E0 - Real.sqrt E2) ^ 2 /
+          (Real.sqrt E2 / Real.sqrt E0) = 0 := by rw [hsub0]; simp
+      have hid' := hid
+      rw [hR_eq, Real.sqrt_div hE2.le E0] at hid'
+      linarith [hid', hdiv0]
+  · intro D hD E2 E0 R hE2 hE0 hR
+    have hd1 : HasDerivAt (fun r : ℝ => r ^ (D - 2) * E2)
+        (((D - 2 : ℕ) : ℝ) * R ^ (D - 3) * E2) R := by
+      have hp := (hasDerivAt_pow (D - 2) R).mul_const E2
+      have hexp : D - 2 - 1 = D - 3 := by omega
+      exact hp.congr_deriv (by rw [hexp])
+    have hd2 : HasDerivAt (fun r : ℝ => r ^ D * E0) ((D : ℝ) * R ^ (D - 1) * E0) R :=
+      (hasDerivAt_pow D R).mul_const E0
+    refine ⟨hd1.add hd2, ?_⟩
+    have hD2 : (0 : ℝ) < ((D - 2 : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < D - 2)
+    have h1 : 0 < ((D - 2 : ℕ) : ℝ) * R ^ (D - 3) * E2 :=
+      mul_pos (mul_pos hD2 (pow_pos hR _)) hE2
+    have h2 : 0 ≤ (D : ℝ) * R ^ (D - 1) * E0 := by positivity
+    linarith
+  · intro E2 E4 E0 R hE2 hE0 hR
+    have hda : HasDerivAt (fun r : ℝ => r * E2) E2 R := by
+      simpa using (hasDerivAt_id R).mul_const E2
+    have hdb : HasDerivAt (fun r : ℝ => E4 / r) (-(E4 / R ^ 2)) R := by
+      have hinv := (hasDerivAt_inv hR.ne').const_mul E4
+      have hfun : (fun r : ℝ => E4 * r⁻¹) = (fun r : ℝ => E4 / r) := by
+        funext r; rw [div_eq_mul_inv]
+      rw [hfun] at hinv
+      exact hinv.congr_deriv (by ring)
+    have hdc : HasDerivAt (fun r : ℝ => r ^ 3 * E0) (3 * R ^ 2 * E0) R := by
+      exact ((hasDerivAt_pow 3 R).mul_const E0).congr_deriv (by norm_num)
+    have hder : HasDerivAt (fun r : ℝ => r * E2 + E4 / r + r ^ 3 * E0)
+        (E2 - E4 / R ^ 2 + 3 * R ^ 2 * E0) R :=
+      ((hda.add hdb).add hdc).congr_deriv (by ring)
+    have hcrit : E2 - E4 / (1 : ℝ) ^ 2 + 3 * (1 : ℝ) ^ 2 * E0 = 0 ↔ E4 = E2 + 3 * E0 := by
+      norm_num
+      constructor <;> intro h <;> linarith
+    have hid3 :
+        R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 - (2 * E2 + 4 * E0) =
+          ((R - 1) ^ 2 / R) * (E2 + E0 * ((R + 1) ^ 2 + 2)) := by
+      field_simp [hR.ne']
+      ring
+    have hfac_pos : 0 < E2 + E0 * ((R + 1) ^ 2 + 2) := by
+      have hnn : 0 ≤ E0 * ((R + 1) ^ 2 + 2) := by positivity
+      linarith
+    have hmin3 : 2 * E2 + 4 * E0 ≤ R * E2 + (E2 + 3 * E0) / R + R ^ 3 * E0 := by
+      have hnn : 0 ≤ ((R - 1) ^ 2 / R) * (E2 + E0 * ((R + 1) ^ 2 + 2)) :=
+        mul_nonneg (div_nonneg (sq_nonneg _) hR.le) hfac_pos.le
+      linarith [hid3, hnn]
+    refine ⟨hder, hcrit, hid3, hmin3, ?_⟩
+    constructor
+    · intro heq
+      have hprod0 : ((R - 1) ^ 2 / R) * (E2 + E0 * ((R + 1) ^ 2 + 2)) = 0 := by linarith [hid3, heq]
+      have hdiv0 : (R - 1) ^ 2 / R = 0 := (mul_eq_zero.mp hprod0).resolve_right hfac_pos.ne'
+      have hsq0 : (R - 1) ^ 2 = 0 := (div_eq_zero_iff.mp hdiv0).resolve_right hR.ne'
+      exact sub_eq_zero.mp (sq_eq_zero_iff.mp hsq0)
+    · rintro rfl
+      have h0 : (((1 : ℝ) - 1) ^ 2 / (1 : ℝ)) * (E2 + E0 * (((1 : ℝ) + 1) ^ 2 + 2)) = 0 := by
+        simp
+      linarith [hid3, h0]
+
 end LekcjaModulo.FizykaStaleZjawiska
 
 open LekcjaModulo.FizykaStaleZjawiska in
@@ -1451,4 +1595,6 @@ section
 #print axioms hurwitz_kompozycja_i_dzielniki_zera_16d
 #print axioms su3_gell_mann_casimir_cztery_trzecie
 #print axioms metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
+#print axioms fale_grawitacyjne_3d_dokladnie_dwie_polaryzacje_tt
+#print axioms derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal
 end

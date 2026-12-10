@@ -125,16 +125,16 @@ def main() -> int:
         for imp in imports:
             if not (imp == "Lean" or imp.startswith("Lean.") or imp == "Mathlib" or imp.startswith("Mathlib.")):
                 errors.append(f"Spec.lean imports disallowed non-Mathlib module: {imp}")
-        # Safeguard B: verify >= 9 calibrations, >= 26 Goal_* anchors, and Conjecture_* prefix separation
+        # Safeguard B: verify >= 9 calibrations, >= 28 Goal_* anchors, and Conjecture_* prefix separation
         cal_count = len(re.findall(r"^\s*theorem\s+", spec_cleaned, flags=re.M))
         goal_count = len(re.findall(r"^\s*def\s+Goal_", spec_cleaned, flags=re.M))
         conj_count = len(re.findall(r"^\s*def\s+Conjecture_", spec_cleaned, flags=re.M))
         if cal_count < 9:
             errors.append(f"Safeguard B: expected >= 9 Spec.lean calibration theorems, found {cal_count}")
-        if goal_count < 26:
-            errors.append(f"Safeguard B: expected >= 26 Spec.lean Goal_* targets, found {goal_count}")
-        if conj_count < 6:
-            errors.append(f"Safeguard B: expected >= 6 explicit Conjecture_* defs in Spec.lean, found {conj_count}")
+        if goal_count < 28:
+            errors.append(f"Safeguard B: expected >= 28 Spec.lean Goal_* targets, found {goal_count}")
+        if conj_count < 7:
+            errors.append(f"Safeguard B: expected >= 7 explicit Conjecture_* defs in Spec.lean, found {conj_count}")
         part7 = ROOT / "lean4" / "TorusPhysics" / "Part7_MillenniumAndEmergentConstants.lean"
         if not part7.exists():
             errors.append("Missing lean4/TorusPhysics/Part7_MillenniumAndEmergentConstants.lean")
@@ -148,6 +148,8 @@ def main() -> int:
     edges = graph.get("krawedzie", [])
     nodes = graph.get("wezly", [])
     for k in edges:
+        if k.get("typ") not in {"bezwarunkowe", "domino", "bridge"}:
+            errors.append(f"Edge {k.get('id')} has invalid epistemic type: {k.get('typ')!r}")
         th = k.get("twierdzenie", "")
         e = by_name.get(th)
         if not e:

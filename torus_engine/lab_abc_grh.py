@@ -359,3 +359,101 @@ def audyt_ataku_eulera_hadamarda_grh() -> dict[str, object]:
         "weil_li_on_line_packet": on_packet,
         "weil_li_off_line_min": float(np.min(off_series)),
     }
+
+
+def _perm_small(mat: np.ndarray) -> float:
+    """Permanent małej macierzy kwadratowej `2×2` lub `3×3`."""
+    n = mat.shape[0]
+    if n == 2:
+        return float(mat[0, 0] * mat[1, 1] + mat[0, 1] * mat[1, 0])
+    if n == 3:
+        return float(
+            mat[0, 0] * mat[1, 1] * mat[2, 2]
+            + mat[0, 0] * mat[1, 2] * mat[2, 1]
+            + mat[0, 1] * mat[1, 0] * mat[2, 2]
+            + mat[0, 1] * mat[1, 2] * mat[2, 0]
+            + mat[0, 2] * mat[1, 0] * mat[2, 1]
+            + mat[0, 2] * mat[1, 1] * mat[2, 0]
+        )
+    raise ValueError("Obsługiwane są wymiary 2 i 3.")
+
+
+def audyt_mostu_posredniego_p_vs_np() -> dict[str, object]:
+    """Audyt twierdzenia pośredniego `P vs NP` (`Goal_27`):
+    1. Zgodność klina `2×2` (`perm = det(S⊙A)`) vs pełny test przeszkody Pólyi na `512` macierzach znaków `3×3`.
+    2. Hipersześcian `2^k` pierwiastków `x²≡1 (mod N)` na wieży CRT (`N = 15, 105, 1155`) + faktoryzacja.
+    3. Wykonywalna bisekcja `O(log N)` po progu przeniesień `B` znajdująca minimalne siodło `x₀`.
+    """
+    max_2x2_err = 0.0
+    flip_2x2 = np.array([[1.0, -1.0], [1.0, 1.0]], dtype=float)
+    for row in [(2.0, 3.0, 5.0, 7.0), (-1.5, 4.0, 2.5, -3.0), (11.0, 13.0, 17.0, 19.0)]:
+        a_mat = np.array([[row[0], row[1]], [row[2], row[3]]], dtype=float)
+        p_val = _perm_small(a_mat)
+        d_val = float(round(np.linalg.det(flip_2x2 * a_mat), 12))
+        max_2x2_err = max(max_2x2_err, abs(p_val - d_val))
+
+    s3_mats = [
+        np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=float),
+        np.array([[0, 1, 0], [1, 0, 0], [0, 0, 1]], dtype=float),
+        np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0]], dtype=float),
+        np.array([[0, 0, 1], [0, 1, 0], [1, 0, 0]], dtype=float),
+        np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]], dtype=float),
+        np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], dtype=float),
+    ]
+    polya_passing_signs = 0
+    for mask in range(1 << 9):
+        s_mat = np.array(
+            [[1.0 if ((mask >> (3 * i + j)) & 1) == 0 else -1.0 for j in range(3)] for i in range(3)],
+            dtype=float,
+        )
+        ok = True
+        for p_mat in s3_mats:
+            if abs(_perm_small(p_mat) - float(np.linalg.det(s_mat * p_mat))) > 1e-9:
+                ok = False
+                break
+        if ok:
+            polya_passing_signs += 1
+
+    crt_cases: list[dict[str, object]] = []
+    for primes in ([3, 5], [3, 5, 7], [3, 5, 7, 11]):
+        n_val = 1
+        for p in primes:
+            n_val *= p
+        roots = [x for x in range(n_val) if (x * x) % n_val == 1]
+        nontriv = [x for x in roots if 2 <= x <= n_val - 2]
+        all_factor = all(1 < math.gcd(x - 1, n_val) < n_val and n_val % math.gcd(x - 1, n_val) == 0 for x in nontriv)
+
+        steps = (n_val - 4).bit_length()
+        lo, hi = 2, n_val - 2
+        queries = 0
+        for _ in range(steps):
+            mid = (lo + hi) // 2
+            queries += 1
+            if any((x * x) % n_val == 1 for x in range(2, mid + 1)):
+                hi = mid
+            else:
+                lo = mid + 1
+        x0 = hi
+        d_bis = math.gcd(x0 - 1, n_val)
+        crt_cases.append(
+            {
+                "N": n_val,
+                "k": len(primes),
+                "root_count": len(roots),
+                "expected_root_count": 2 ** len(primes),
+                "nontriv_count": len(nontriv),
+                "all_nontriv_factor": all_factor,
+                "bisect_queries": queries,
+                "bisect_x0": x0,
+                "expected_min_x0": min(nontriv),
+                "bisect_divisor": d_bis,
+                "bisect_factors_N": 1 < d_bis < n_val and n_val % d_bis == 0,
+            }
+        )
+
+    return {
+        "max_2x2_err": float(max_2x2_err),
+        "polya_3x3_total_sign_matrices_checked": 512,
+        "polya_3x3_passing_sign_matrices": polya_passing_signs,
+        "crt_cases": crt_cases,
+    }
