@@ -9,6 +9,7 @@ import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
+import TorusPhysics.QuantumGravity
 
 /-
 Torus Physics (`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`)
