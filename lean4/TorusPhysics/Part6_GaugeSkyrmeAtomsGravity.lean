@@ -11,12 +11,14 @@ import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.QuantumGravity
 import TorusPhysics.QuantumGravity.ArealClockComparison
+import TorusPhysics.QuantumGravity.CoreRegularization
 import TorusPhysics.QuantumGravity.QuantumMediator
 import TorusPhysics.QuantumGravity.RadiationInformation
 import TorusPhysics.QuantumGravity.SupportedMasses
 import TorusPhysics.QuantumGravity.TensorMode
 import TorusPhysics.QuantumGravity.TidalCurvature
 import TorusPhysics.QuantumGravity.TidalDetector
+import TorusPhysics.QuantumGravity.UnifiedActionBridge
 
 /-
 Torus Physics (`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`)
@@ -108,6 +110,14 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.QuantumGravity.equal_area_clock_gap
 -- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
 #check @_root_.TorusPhysics.QuantumGravity.Radiation.same_full_radiation
+-- Edge [E136] 3/5 Self-Energy, 3/8 & N_gen=3 -> Quantum Gravity & TT Detector: Unified Action: TT Weights & G
+#check @_root_.TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv
+-- Edge [E135] Noether ± Charge & 3D Skyrme -> Quantum Gravity & TT Detector: Core ℓ>0: Finite r=0 Tidal Law
+#check @_root_.TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.CoreRegularization.core_null_geodesic_complete
+-- Node [kwantowa_grawitacja_detektor] Quantum Gravity & TT Detector
+#check @_root_.TorusPhysics.QuantumGravity.CoreRegularization.core_critical_impact_eq_2eM
 -- Edge [E91] SU(N) Wilson Plaquette Loop -> Yang–Mills U(N) Corridor: Wilson S_W≥0 ⇒ Δm≥σR
 #check @_root_.LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
 -- Edge [E98] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: 3/5, sin²θ_W=3/8 & N=3

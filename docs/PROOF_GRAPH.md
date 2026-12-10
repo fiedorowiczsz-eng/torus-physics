@@ -2,10 +2,10 @@
 
 Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil RH, Mason–Stothers, domino `abc/GRH/Skolem`) i **cztery twierdzenia mostu Matematyka ⟹ Fizyka**, po mechanikę kwantową, relatywistykę `SL(2,ℂ)`, układ okresowy (`Z=1..118`) oraz grawitację zegarową (`+4,63%`).
 
-- **Lean 4 Modules (`LekcjaModulo`):** `86` (+ `4` Apache-2.0 Hasse–Davenport)
-- **Verified Kernel Constants:** `2618` (`1957` theorems, **`0 sorryAx`**, **`0` custom axioms**)
-- **Verified Graph Edges:** **`134/134` (`100%`)**
-- **Executable Engine (`silnik_modulo`):** **`47/47 PASS`**
+- **Lean 4 Modules (`LekcjaModulo`):** `88` (+ `4` Apache-2.0 Hasse–Davenport)
+- **Verified Kernel Constants:** `2658` (`1984` theorems, **`0 sorryAx`**, **`0` custom axioms**)
+- **Verified Graph Edges:** **`136/136` (`100%`)**
+- **Executable Engine (`silnik_modulo`):** **`48/48 PASS`**
 
 ## 1. All Machine-Verified Links / Wykaz Wszystkich Udowodnionych Łącz
 
@@ -145,3 +145,5 @@ Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil
 | `E132` | `model_fizyczny` | **Throat b=2R, 16/15 & 2 TT Modes** → **Quantum Gravity & TT Detector** *(PL: Gardziel b=2R, 16/15 & 2 mody TT → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights` | [`TidalDetector.lean:41`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/QuantumGravity/TidalDetector.lean#L41) | `propext, Classical.choice, Quot.sound` |
 | `E133` | `model_fizyczny` | **Clock Metric e^(-Φ) & Newton** → **Quantum Gravity & TT Detector** *(PL: Przekładnia e^(-Φ) & Newton → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.supported_masses_entangle` | [`SupportedMasses.lean:32`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/QuantumGravity/SupportedMasses.lean#L32) | `propext, Classical.choice, Quot.sound` |
 | `E134` | `kalibracja_kontrprzyklad` | **PPN γ=β=1 & Photon Sphere** → **Quantum Gravity & TT Detector** *(PL: PPN γ=β=1 & Sfera Fotonowa → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot` | [`TidalCurvature.lean:242`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/QuantumGravity/TidalCurvature.lean#L242) | `propext, Classical.choice, Quot.sound` |
+| `E135` | `model_fizyczny` | **Noether ± Charge & 3D Skyrme** → **Quantum Gravity & TT Detector** *(PL: Noether ±ωA² & Skyrme 3D → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal` | [`CoreRegularization.lean:235`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean#L235) | `propext, Classical.choice, Quot.sound` |
+| `E136` | `model_fizyczny` | **3/5 Self-Energy, 3/8 & N_gen=3** → **Quantum Gravity & TT Detector** *(PL: Kula 3/5, Weinberg 3/8 & N=3 → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv` | [`UnifiedActionBridge.lean:202`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/QuantumGravity/UnifiedActionBridge.lean#L202) | `propext, Classical.choice, Quot.sound` |

@@ -4,6 +4,8 @@ import TorusPhysics.QuantumGravity.SupportedMasses
 import TorusPhysics.QuantumGravity.QuantumMediator
 import TorusPhysics.QuantumGravity.RadiationInformation
 import TorusPhysics.QuantumGravity.TidalDetector
+import TorusPhysics.QuantumGravity.UnifiedActionBridge
+import TorusPhysics.QuantumGravity.CoreRegularization
 
 /-!
 # Quantum gravity research sector

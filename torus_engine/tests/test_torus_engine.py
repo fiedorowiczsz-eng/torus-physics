@@ -884,6 +884,55 @@ def test_lab_p_vs_np_crt_hiperszescian_2k_i_bisekcja_mandersa_adlemana() -> None
         assert row["bisect_factors_N"] is True
 
 
+def test_kwantowa_grawitacja_wspolna_skala_kappa_G_i_rdzen_r0() -> None:
+    """Fala 2.2: wspólne działanie `K` wiąże `G` i `4κ²`, a rdzeń `ℓ > 0` regularyzuje `r → 0⁺`."""
+    import math
+
+    # 1. Wspólna sztywność K -> G (statyczne BMV) i 4κ² (detektor TT)
+    c, hbar, V, omega = 2.99792458e8, 1.054571817e-34, 1.2e-6, 3.5e9
+    K = 1.8e42
+    G = c**4 / (64.0 * math.pi * K)
+    mu_tt = 4.0 * K * V / (c**2)
+    assert math.isclose(mu_tt, (c**2) * V / (16.0 * math.pi * G), rel_tol=1e-12)
+    s_sq = hbar / (2.0 * mu_tt * omega)
+    kappa_sq = s_sq * (omega**4) / 4.0
+    assert math.isclose(4.0 * kappa_sq, 8.0 * math.pi * G * hbar * (omega**3) / ((c**2) * V), rel_tol=1e-12)
+
+    # 2. Regularyzacja rdzeniowa r -> 0+ i test regresji l -> 0+
+    M, E, ell = 1.4, 0.85, 0.45
+
+    def core_R(r: float, core_l: float = ell) -> float:
+        s = math.sqrt(r * r + core_l * core_l)
+        return s * math.exp(M / s)
+
+    def core_tidal_closed(r: float, core_l: float = ell) -> float:
+        u = r * r + core_l * core_l
+        s = math.sqrt(u)
+        return -(E * E) * (M * M * r * r + (core_l**2) * u - M * (core_l**2) * s) / (u**3)
+
+    h = 1e-3
+    for r_pt in (0.0, 0.7, -0.3):
+        R0 = core_R(r_pt)
+        Rpp = (
+            -core_R(r_pt + 2.0 * h)
+            + 16.0 * core_R(r_pt + h)
+            - 30.0 * R0
+            + 16.0 * core_R(r_pt - h)
+            - core_R(r_pt - 2.0 * h)
+        ) / (12.0 * h * h)
+        tidal_num = -(E * E) * Rpp / R0
+        assert math.isclose(tidal_num, core_tidal_closed(r_pt), rel_tol=1e-9)
+
+    assert math.isclose(core_tidal_closed(0.0), (E * E) * (M - ell) / (ell**3), rel_tol=1e-12)
+    assert math.isclose(core_tidal_closed(1.5, 1e-6), -(M * M * E * E) / (1.5**4), rel_tol=1e-9)
+
+    r_ph = math.sqrt(4.0 * M * M - ell * ell)
+    s_ph = math.sqrt(r_ph * r_ph + ell * ell)
+    b_ph = s_ph * math.exp(2.0 * M / s_ph)
+    assert math.isclose(b_ph, 2.0 * math.e * M, rel_tol=1e-12)
+
+
+
 
 
 

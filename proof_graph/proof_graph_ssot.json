@@ -1,24 +1,24 @@
 {
   "statystyki": {
-    "liczba_modulow_lean": 86,
+    "liczba_modulow_lean": 88,
     "liczba_modulow_zewnetrznych": 4,
-    "liczba_stalych_lean": 2618,
-    "liczba_twierdzen_lean": 1957,
+    "liczba_stalych_lean": 2658,
+    "liczba_twierdzen_lean": 1984,
     "liczba_wezlow": 79,
-    "liczba_krawedzi": 134,
-    "krawedzie_udowodnione_lean": 134,
+    "liczba_krawedzi": 136,
+    "krawedzie_udowodnione_lean": 136,
     "rozklad_relacji": {
       "dedukcja": 59,
       "warunkowa": 15,
       "most_strukturalny": 7,
-      "model_fizyczny": 47,
+      "model_fizyczny": 49,
       "kalibracja_kontrprzyklad": 6
     },
     "liczba_autorskich_wezlow": 24,
-    "liczba_autorskich_krawedzi": 37,
+    "liczba_autorskich_krawedzi": 39,
     "sorry_ax": 0,
     "obce_aksjomaty": 0,
-    "testy_silnik_modulo": 47
+    "testy_silnik_modulo": 48
   },
   "pasy": [
     {
@@ -3832,9 +3832,9 @@
       "status": "🔬",
       "pas": "P12",
       "tytul_pl": "Kwantowa grawitacja i detektor TT",
-      "podtytul_pl": "Próżnia 0 i 4κ², splątanie BMV i granica r→0⁺",
+      "podtytul_pl": "Wspólne działanie κ↔G, próżnia 0/4κ², BMV i rdzeń r→0⁺",
       "tytul_en": "Quantum Gravity & TT Detector",
-      "podtytul_en": "0 vs 4κ² vacuum, BMV clock & r→0⁺ tidal limit",
+      "podtytul_en": "Unified κ↔G action, 0/4κ², BMV & r→0⁺ core",
       "silnik": "TorusPhysics.QuantumGravity (Lean 4)",
       "twierdzenia": [
         "TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights",
@@ -3844,13 +3844,17 @@
         "TorusPhysics.QuantumGravity.TidalCurvature.exponential_tidal",
         "TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot",
         "TorusPhysics.QuantumGravity.equal_area_clock_gap",
-        "TorusPhysics.QuantumGravity.Radiation.same_full_radiation"
+        "TorusPhysics.QuantumGravity.Radiation.same_full_radiation",
+        "TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv",
+        "TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal",
+        "TorusPhysics.QuantumGravity.CoreRegularization.core_null_geodesic_complete",
+        "TorusPhysics.QuantumGravity.CoreRegularization.core_critical_impact_eq_2eM"
       ],
       "silnik_en": "TorusPhysics.QuantumGravity (Lean 4)",
       "silnik_pl": "TorusPhysics.QuantumGravity (Lean 4)",
       "autorska_klasa": "IV",
       "tytul": "Kwantowa grawitacja i detektor TT",
-      "podtytul": "Próżnia 0 i 4κ², splątanie BMV i granica r→0⁺",
+      "podtytul": "Wspólne działanie κ↔G, próżnia 0/4κ², BMV i rdzeń r→0⁺",
       "status_code": "physics",
       "szczegoly_twierdzen": [
         {
@@ -3948,6 +3952,54 @@
             "Quot.sound"
           ],
           "wypowiedz": "TorusPhysics.QuantumGravity.Radiation.traceInterior\n      (TorusPhysics.QuantumGravity.Radiation.outer (TorusPhysics.QuantumGravity.Radiation.encode TorusPhysics.QuantumGravity.Radiation.plus)) =\n    TorusPhysics.QuantumGravity.Radiation.mixed ∧\n  TorusPhysics.QuantumGravity.Radiation.traceInterior\n      (TorusPhysics.QuantumGravity.Radiation.outer (TorusPhysics.QuantumGravity.Radiation.encode TorusPhysics.QuantumGravity.Radiation.minus)) =\n    TorusPhysics.QuantumGravity.Radiation.mixed"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv",
+          "modul": "TorusPhysics.QuantumGravity.UnifiedActionBridge",
+          "plik": "lean4/TorusPhysics/QuantumGravity/UnifiedActionBridge.lean",
+          "linia": 202,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (K c ℏ V ω m₁ m₂ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have G := TorusPhysics.QuantumGravity.UnifiedActionBridge.emergentNewtonG K c;\n  have s := TorusPhysics.QuantumGravity.UnifiedActionBridge.zeroPointStrain K c ℏ V ω;\n  have τ := Real.pi / (2 * ↑ω);\n  have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s (↑ω) t u);\n  have phaseScale := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Phi := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  TorusPhysics.QuantumGravity.UnifiedActionBridge.vacuumModeEnergy (TorusPhysics.QuantumGravity.UnifiedActionBridge.ttModalMass K c V) (↑ω) (↑ℏ) s =\n      1 / 2 * ↑ℏ * ↑ω ∧\n    (∀ (v : TorusPhysics.QuantumGravity.TensorMode.State),\n        (TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) ((TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) v) -\n            (TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) ((TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) v) =\n          (Complex.I * ↑↑ℏ) • v) ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ Complex.I = 0 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ (-Complex.I) =\n            8 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n            TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n              phaseScale * TorusPhysics.QuantumGravity.relativePhase Phi = newton ∧\n                ((∀ (i j : TorusPhysics.QuantumGravity.Arm), |Phi i j| ≤ 1) →\n                  TorusPhysics.QuantumGravity.budget phaseScale Phi < newton →\n                    newton + TorusPhysics.QuantumGravity.budget phaseScale Phi < 2 * Real.pi →\n                      ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n                        have θ := fun i j => TorusPhysics.QuantumGravity.clockGate phaseScale Phi i j + l i + q j;\n                        ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n                          |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget phaseScale Phi ∧\n                            ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ))"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal",
+          "modul": "TorusPhysics.QuantumGravity.CoreRegularization",
+          "plik": "lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean",
+          "linia": 235,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {ℓ : ℝ} (M E θ r : ℝ),\n  0 < ℓ →\n    TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ)\n        (TorusPhysics.QuantumGravity.CoreRegularization.coreR M ℓ) E r θ =\n      -E ^ 2 * (M ^ 2 * r ^ 2 + ℓ ^ 2 * (r ^ 2 + ℓ ^ 2) - M * ℓ ^ 2 * TorusPhysics.QuantumGravity.CoreRegularization.coreRadius ℓ r) / (r ^ 2 + ℓ ^ 2) ^ 3"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.CoreRegularization.core_null_geodesic_complete",
+          "modul": "TorusPhysics.QuantumGravity.CoreRegularization",
+          "plik": "lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean",
+          "linia": 117,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {ℓ E : ℝ} (M r₀ : ℝ),\n  0 < ℓ →\n    0 < E →\n      TorusPhysics.QuantumGravity.CoreRegularization.coreNullTime M r₀ E ℓ 0 = 0 ∧\n        TorusPhysics.QuantumGravity.radialLine r₀ E (r₀ / E) = 0 ∧\n          ∀ (s : ℝ),\n            0 < TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ (TorusPhysics.QuantumGravity.radialLine r₀ E s) ∧\n              0 < deriv (TorusPhysics.QuantumGravity.CoreRegularization.coreNullTime M r₀ E ℓ) s ∧\n                HasDerivAt (TorusPhysics.QuantumGravity.radialLine r₀ E) (-E) s ∧\n                  TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ (TorusPhysics.QuantumGravity.radialLine r₀ E s) *\n                        deriv (TorusPhysics.QuantumGravity.CoreRegularization.coreNullTime M r₀ E ℓ) s =\n                      E ∧\n                    -TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ (TorusPhysics.QuantumGravity.radialLine r₀ E s) *\n                          deriv (TorusPhysics.QuantumGravity.CoreRegularization.coreNullTime M r₀ E ℓ) s ^ 2 +\n                        (TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ (TorusPhysics.QuantumGravity.radialLine r₀ E s))⁻¹ *\n                          deriv (TorusPhysics.QuantumGravity.radialLine r₀ E) s ^ 2 =\n                      0"
+        },
+        {
+          "nazwa": "TorusPhysics.QuantumGravity.CoreRegularization.core_critical_impact_eq_2eM",
+          "modul": "TorusPhysics.QuantumGravity.CoreRegularization",
+          "plik": "lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean",
+          "linia": 360,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {M ℓ : ℝ},\n  0 < M →\n    0 < ℓ →\n      ℓ ≤ 2 * M →\n        (∀ (r : ℝ), 2 * Real.exp 1 * M ≤ TorusPhysics.QuantumGravity.CoreRegularization.coreImpact M ℓ r) ∧\n          TorusPhysics.QuantumGravity.CoreRegularization.coreImpact M ℓ √(4 * M ^ 2 - ℓ ^ 2) = 2 * Real.exp 1 * M"
         }
       ]
     },
@@ -9232,6 +9284,72 @@
       "wypowiedz": "∀ {r₀ M E : ℝ} (θ : ℝ),\n  0 < r₀ →\n    M ≠ 0 →\n      0 < E →\n        Filter.Tendsto\n          (fun s =>\n            TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.radialA M) (TorusPhysics.QuantumGravity.arealRadius M) E\n              (TorusPhysics.QuantumGravity.radialLine r₀ E s) θ)\n          (nhdsWithin (r₀ / E) (Set.Iio (r₀ / E))) Filter.atBot",
       "wypowiedz_lean": "∀ {r₀ M E : ℝ} (θ : ℝ),\n  0 < r₀ →\n    M ≠ 0 →\n      0 < E →\n        Filter.Tendsto\n          (fun s =>\n            TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.radialA M) (TorusPhysics.QuantumGravity.arealRadius M) E\n              (TorusPhysics.QuantumGravity.radialLine r₀ E s) θ)\n          (nhdsWithin (r₀ / E) (Set.Iio (r₀ / E))) Filter.atBot",
       "kod_dowodu": " 242 | theorem tidal_tendsto_atBot {r₀ M E : ℝ} (θ : ℝ)\n 243 |     (hr : 0 < r₀) (hM : M ≠ 0) (hE : 0 < E) :\n 244 |     Tendsto (fun s => tidal (radialA M) (arealRadius M) E (radialLine r₀ E s) θ)\n 245 |       (𝓝[<] (r₀ / E)) atBot := by\n 246 |   apply (tendsto_neg_atTop_atBot.comp (radialLine_acceleration_tendsto_atTop hr hM hE)).congr'\n 247 |   filter_upwards [self_mem_nhdsWithin] with s hs\n 248 |   have hp := (radialLine_pos_iff hE).mpr hs\n 249 |   simp [Function.comp_apply, exponential_tidal M E θ hp,\n 250 |     normalizedArealAcceleration_eq hp (Eventually.of_forall (radialLine_hasDerivAt r₀ E))]\n 251 | "
+    },
+    {
+      "id": "E135",
+      "z": "noether_skyrme_3d",
+      "do": "kwantowa_grawitacja_detektor",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Rdzeń ℓ>0: skończone pływy w r=0",
+      "etykieta_en": "Core ℓ>0: Finite r=0 Tidal Law",
+      "twierdzenie": "TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal",
+      "opis_pl": "Regularyzacja rdzeniowa s_ℓ(r) = √(r²+ℓ²) (powiązana ze skalą równowagi Skyrme’a w wymiarze 3) usuwa rozbieżność r → 0⁺ kontrakcji Riemanna: daje wzór dokładny −E²(M²r²+ℓ²(r²+ℓ²)−Mℓ²s_ℓ)/(r²+ℓ²)³ na całej prostej, skończoną wartość E²(M−ℓ)/ℓ³ w r = 0, kompletność promieni zerowych, powrót do −M²E²/r⁴ przy ℓ → 0⁺ oraz zachowanie cienia 2eM.",
+      "opis_en": "Core regularization s_ℓ(r) = √(r²+ℓ²) (linked to the 3D Skyrme equilibrium scale) eliminates the r → 0⁺ Riemann tidal blow-up across all of ℝ: proves exact closed form −E²(M²r²+ℓ²(r²+ℓ²)−Mℓ²s_ℓ)/(r²+ℓ²)³, finite center E²(M−ℓ)/ℓ³ at r = 0, complete null rays, exterior −M²E²/r⁴ recovery as ℓ → 0⁺, and preserved critical shadow 2eM.",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "IV",
+      "etykieta": "Rdzeń ℓ>0: skończone pływy w r=0",
+      "opis": "Regularyzacja rdzeniowa s_ℓ(r) = √(r²+ℓ²) (powiązana ze skalą równowagi Skyrme’a w wymiarze 3) usuwa rozbieżność r → 0⁺ kontrakcji Riemanna: daje wzór dokładny −E²(M²r²+ℓ²(r²+ℓ²)−Mℓ²s_ℓ)/(r²+ℓ²)³ na całej prostej, skończoną wartość E²(M−ℓ)/ℓ³ w r = 0, kompletność promieni zerowych, powrót do −M²E²/r⁴ przy ℓ → 0⁺ oraz zachowanie cienia 2eM.",
+      "docstring": "Exact evaluation of the 4-index Riemann tidal contraction `TidalCurvature.tidal` on the core-regularized exponential Torus metric across the entire real line `r ∈ ℝ`.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Formalizes the resonant quarter-period two-pulse TT gravitational wave detector (0 and 4κ² vacuum weights vs 2κ² for every classical stochastic source), conditional exponential-clock BMV entanglement (`supported_masses_entangle`), single-qubit horizon radiation erasure indistinguishability, and the parallelly-propagated radial null tidal curvature divergence R(e,k,e,k) = −M²E²/r⁴ → −∞ along r → 0⁺. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Formalizuje rezonansowy detektor fali grawitacyjnej TT o dwóch impulsach w odstępie ćwierci okresu (wagi próżni 0 i 4κ² kontra 2κ² dla każdego klasycznego źródła losowego), splątanie dwumasowe BMV w wykładniczym prawie zegara (`supported_masses_entangle`), nierozróżnialność wymazania informacji w promieniowaniu oraz rozbieżność składowej pływowej R(e,k,e,k) = −M²E²/r⁴ → −∞ wzdłuż wpadającego promienia r → 0⁺. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Noether ±ωA² & Skyrme 3D",
+      "do_tytul": "Kwantowa grawitacja i detektor TT",
+      "z_tytul_en": "Noether ± Charge & 3D Skyrme",
+      "do_tytul_en": "Quantum Gravity & TT Detector",
+      "modul": "TorusPhysics.QuantumGravity.CoreRegularization",
+      "plik": "lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean",
+      "linia": 235,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ {ℓ : ℝ} (M E θ r : ℝ),\n  0 < ℓ →\n    TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ)\n        (TorusPhysics.QuantumGravity.CoreRegularization.coreR M ℓ) E r θ =\n      -E ^ 2 * (M ^ 2 * r ^ 2 + ℓ ^ 2 * (r ^ 2 + ℓ ^ 2) - M * ℓ ^ 2 * TorusPhysics.QuantumGravity.CoreRegularization.coreRadius ℓ r) / (r ^ 2 + ℓ ^ 2) ^ 3",
+      "wypowiedz_lean": "∀ {ℓ : ℝ} (M E θ r : ℝ),\n  0 < ℓ →\n    TorusPhysics.QuantumGravity.TidalCurvature.tidal (TorusPhysics.QuantumGravity.CoreRegularization.coreA M ℓ)\n        (TorusPhysics.QuantumGravity.CoreRegularization.coreR M ℓ) E r θ =\n      -E ^ 2 * (M ^ 2 * r ^ 2 + ℓ ^ 2 * (r ^ 2 + ℓ ^ 2) - M * ℓ ^ 2 * TorusPhysics.QuantumGravity.CoreRegularization.coreRadius ℓ r) / (r ^ 2 + ℓ ^ 2) ^ 3",
+      "kod_dowodu": " 235 | /-- Exact evaluation of the 4-index Riemann tidal contraction `TidalCurvature.tidal` on the\n 236 | core-regularized exponential Torus metric across the entire real line `r ∈ ℝ`. -/\n 237 | theorem core_exponential_tidal {ℓ : ℝ} (M E θ r : ℝ) (hℓ : 0 < ℓ) :\n 238 |     TidalCurvature.tidal (coreA M ℓ) (coreR M ℓ) E r θ =\n 239 |       -(E ^ 2) * (M ^ 2 * r ^ 2 + ℓ ^ 2 * (r ^ 2 + ℓ ^ 2) - M * ℓ ^ 2 * coreRadius ℓ r) /\n 240 |         (r ^ 2 + ℓ ^ 2) ^ 3 := by\n 241 |   have hA := (coreA_hasDerivAt M hℓ r).differentiableAt\n 242 |   have hA_ne : coreA M ℓ r ≠ 0 := (coreA_pos M ℓ r).ne'\n 243 |   have hR_ne : coreR M ℓ r ≠ 0 := (coreR_pos M hℓ r).ne'\n 244 |   have hR_ev : ∀ᶠ u in 𝓝 r, DifferentiableAt ℝ (coreR M ℓ) u :=\n 245 |     Eventually.of_forall fun u => (coreR_hasDerivAt M hℓ u).differentiableAt\n 246 |   have hRR : DifferentiableAt ℝ (deriv (coreR M ℓ)) r :=\n 247 |     (coreR_second_hasDerivAt M hℓ r).differentiableAt\n 248 |   rw [TidalCurvature.tidal_eq θ E hA hA_ne hR_ne hR_ev hRR,\n 249 |     (coreR_second_hasDerivAt M hℓ r).deriv]\n 250 |   field_simp [hR_ne]\n 251 | "
+    },
+    {
+      "id": "E136",
+      "z": "stale_kula_weinberg_koide3",
+      "do": "kwantowa_grawitacja_detektor",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Wspólne działanie: wagi TT i stała G",
+      "etykieta_en": "Unified Action: TT Weights & G",
+      "twierdzenie": "TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv",
+      "opis_pl": "Jedna kwadratowa sztywność działania Torusa wyznacza bez wolnych sprzężeń zarówno stałą Newtona G w kontraście fazy i splątaniu 2 mas BMV w oknie (0, 2π), jak i energię punktu zerowego ħω/2 oraz rezonansowe wagi 2 impulsów detektora TT: 0 i 8πGħω³/(c²V) w próżni kwantowej wobec 4πGħω³/(c²V) dla zespołu klasycznego.",
+      "opis_en": "A single quadratic Torus action stiffness locks with 0 free relative couplings both Newton's G in the 2-mass BMV phase contrast and entanglement window (0, 2π) and the ħω/2 ground-state TT detector two-pulse weights: 0 and 8πGħω³/(c²V) in quantum vacuum vs 4πGħω³/(c²V) classical.",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "IV",
+      "etykieta": "Wspólne działanie: wagi TT i stała G",
+      "opis": "Jedna kwadratowa sztywność działania Torusa wyznacza bez wolnych sprzężeń zarówno stałą Newtona G w kontraście fazy i splątaniu 2 mas BMV w oknie (0, 2π), jak i energię punktu zerowego ħω/2 oraz rezonansowe wagi 2 impulsów detektora TT: 0 i 8πGħω³/(c²V) w próżni kwantowej wobec 4πGħω³/(c²V) dla zespołu klasycznego.",
+      "docstring": "Master missing-link theorem: from ONE quadratic Torus stiffness `K > 0`, the emergent Newton constant `G = c⁴/(64πK)` simultaneously fixes: (1) exact TT canonical commutation and harmonic ground-state energy `ħω/2`, (2) parameter-free resonant two-pulse detector weights `0` and `8πGħω³/(c²V)` (quantum) vs `4πGħω³/(c²V)` (classical), and (3) exact agreement with the two-mass Newtonian phase contrast and certified BMV entanglement for any gauge/local phases in the weak-field budget window.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Formalizes the resonant quarter-period two-pulse TT gravitational wave detector (0 and 4κ² vacuum weights vs 2κ² for every classical stochastic source), conditional exponential-clock BMV entanglement (`supported_masses_entangle`), single-qubit horizon radiation erasure indistinguishability, and the parallelly-propagated radial null tidal curvature divergence R(e,k,e,k) = −M²E²/r⁴ → −∞ along r → 0⁺. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Formalizuje rezonansowy detektor fali grawitacyjnej TT o dwóch impulsach w odstępie ćwierci okresu (wagi próżni 0 i 4κ² kontra 2κ² dla każdego klasycznego źródła losowego), splątanie dwumasowe BMV w wykładniczym prawie zegara (`supported_masses_entangle`), nierozróżnialność wymazania informacji w promieniowaniu oraz rozbieżność składowej pływowej R(e,k,e,k) = −M²E²/r⁴ → −∞ wzdłuż wpadającego promienia r → 0⁺. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Kula 3/5, Weinberg 3/8 & N=3",
+      "do_tytul": "Kwantowa grawitacja i detektor TT",
+      "z_tytul_en": "3/5 Self-Energy, 3/8 & N_gen=3",
+      "do_tytul_en": "Quantum Gravity & TT Detector",
+      "modul": "TorusPhysics.QuantumGravity.UnifiedActionBridge",
+      "plik": "lean4/TorusPhysics/QuantumGravity/UnifiedActionBridge.lean",
+      "linia": 202,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ (K c ℏ V ω m₁ m₂ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have G := TorusPhysics.QuantumGravity.UnifiedActionBridge.emergentNewtonG K c;\n  have s := TorusPhysics.QuantumGravity.UnifiedActionBridge.zeroPointStrain K c ℏ V ω;\n  have τ := Real.pi / (2 * ↑ω);\n  have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s (↑ω) t u);\n  have phaseScale := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Phi := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  TorusPhysics.QuantumGravity.UnifiedActionBridge.vacuumModeEnergy (TorusPhysics.QuantumGravity.UnifiedActionBridge.ttModalMass K c V) (↑ω) (↑ℏ) s =\n      1 / 2 * ↑ℏ * ↑ω ∧\n    (∀ (v : TorusPhysics.QuantumGravity.TensorMode.State),\n        (TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) ((TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) v) -\n            (TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) ((TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) v) =\n          (Complex.I * ↑↑ℏ) • v) ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ Complex.I = 0 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ (-Complex.I) =\n            8 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n            TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n              phaseScale * TorusPhysics.QuantumGravity.relativePhase Phi = newton ∧\n                ((∀ (i j : TorusPhysics.QuantumGravity.Arm), |Phi i j| ≤ 1) →\n                  TorusPhysics.QuantumGravity.budget phaseScale Phi < newton →\n                    newton + TorusPhysics.QuantumGravity.budget phaseScale Phi < 2 * Real.pi →\n                      ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n                        have θ := fun i j => TorusPhysics.QuantumGravity.clockGate phaseScale Phi i j + l i + q j;\n                        ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n                          |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget phaseScale Phi ∧\n                            ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ))",
+      "wypowiedz_lean": "∀ (K c ℏ V ω m₁ m₂ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have G := TorusPhysics.QuantumGravity.UnifiedActionBridge.emergentNewtonG K c;\n  have s := TorusPhysics.QuantumGravity.UnifiedActionBridge.zeroPointStrain K c ℏ V ω;\n  have τ := Real.pi / (2 * ↑ω);\n  have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s (↑ω) t u);\n  have phaseScale := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Phi := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  TorusPhysics.QuantumGravity.UnifiedActionBridge.vacuumModeEnergy (TorusPhysics.QuantumGravity.UnifiedActionBridge.ttModalMass K c V) (↑ω) (↑ℏ) s =\n      1 / 2 * ↑ℏ * ↑ω ∧\n    (∀ (v : TorusPhysics.QuantumGravity.TensorMode.State),\n        (TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) ((TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) v) -\n            (TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) ((TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) v) =\n          (Complex.I * ↑↑ℏ) • v) ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ Complex.I = 0 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ (-Complex.I) =\n            8 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n            TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n              phaseScale * TorusPhysics.QuantumGravity.relativePhase Phi = newton ∧\n                ((∀ (i j : TorusPhysics.QuantumGravity.Arm), |Phi i j| ≤ 1) →\n                  TorusPhysics.QuantumGravity.budget phaseScale Phi < newton →\n                    newton + TorusPhysics.QuantumGravity.budget phaseScale Phi < 2 * Real.pi →\n                      ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n                        have θ := fun i j => TorusPhysics.QuantumGravity.clockGate phaseScale Phi i j + l i + q j;\n                        ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n                          |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget phaseScale Phi ∧\n                            ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ))",
+      "kod_dowodu": " 202 | /-- Master missing-link theorem: from ONE quadratic Torus stiffness `K > 0`, the emergent\n 203 | Newton constant `G = c⁴/(64πK)` simultaneously fixes:\n 204 | (1) exact TT canonical commutation and harmonic ground-state energy `ħω/2`,\n 205 | (2) parameter-free resonant two-pulse detector weights `0` and `8πGħω³/(c²V)` (quantum)\n 206 |     vs `4πGħω³/(c²V)` (classical), and\n 207 | (3) exact agreement with the two-mass Newtonian phase contrast and certified BMV entanglement\n 208 |     for any gauge/local phases in the weak-field budget window. -/\n 209 | theorem torus_action_unifies_detector_and_bmv\n 210 |     (K c ℏ V ω m₁ m₂ : PositiveReal) (T : ℝ≥0) (r : Distances) :\n 211 |     let G := emergentNewtonG K c\n 212 |     let s := zeroPointStrain K c ℏ V ω\n 213 |     let τ := Real.pi / (2 * (ω : ℝ))\n 214 |     let C : ℝ → ℝ → ℂ := fun t u => (classicalTidalCovariance s (ω : ℝ) t u : ℂ)\n 215 |     let phaseScale := restPhaseScale m₁ c ℏ T\n 216 |     let Phi := sourceDepth G m₂ c r\n 217 |     let newton := relativePhase (dynamicalPhases (T : ℝ) ℏ (newtonEnergy ((G : ℝ) * m₁ * m₂) r))\n 218 |     vacuumModeEnergy (ttModalMass K c V) (ω : ℝ) (ℏ : ℝ) s = (1 / 2 : ℝ) * (ℏ : ℝ) * (ω : ℝ) ∧\n 219 |     (∀ v : State, strain s (ω : ℝ) 0 (momentum s (ℏ : ℝ) v) -\n 220 |       momentum s (ℏ : ℝ) (strain s (ω : ℝ) 0 v) = (Complex.I * ((ℏ : ℝ) : ℂ)) • v) ∧\n 221 |     pulseWeight (orderedVacuum s (ω : ℝ)) τ Complex.I = 0 ∧\n 222 |     pulseWeight (orderedVacuum s (ω : ℝ)) τ (-Complex.I) =\n 223 |       8 * Real.pi * (G : ℝ) * (ℏ : ℝ) * (ω : ℝ) ^ 3 / ((c : ℝ) ^ 2 * (V : ℝ)) ∧\n 224 |     pulseWeight C τ Complex.I =\n 225 |       4 * Real.pi * (G : ℝ) * (ℏ : ℝ) * (ω : ℝ) ^ 3 / ((c : ℝ) ^ 2 * (V : ℝ)) ∧\n 226 |     pulseWeight C τ (-Complex.I) =\n 227 |       4 * Real.pi * (G : ℝ) * (ℏ : ℝ) * (ω : ℝ) ^ 3 / ((c : ℝ) ^ 2 * (V : ℝ)) ∧\n 228 |     phaseScale * relativePhase Phi = newton ∧\n 229 |     ((∀ i j, |Phi i j| ≤ 1) → budget phaseScale Phi < newton →\n 230 |       newton + budget phaseScale Phi < 2 * Real.pi →\n 231 |       ∀ l q : Arm → ℝ,\n 232 |         let θ : BranchValues := fun i j => clockGate phaseScale Phi i j + l i + q j\n 233 |         (∑ i, ∑ j, ‖phaseState θ i j‖ ^ 2 = 1) ∧\n 234 |         |relativePhase θ - newton| ≤ budget phaseScale Phi ∧\n 235 |         ¬IsProductAmplitude (phaseState θ)) := by\n 236 |   dsimp only\n 237 |   let G := emergentNewtonG K c\n 238 |   let s := zeroPointStrain K c ℏ V ω\n 239 |   have hs_pos : 0 < s := zeroPointStrain_pos K c ℏ V ω\n 240 |   have hμ_pos : 0 < ttModalMass K c V := ttModalMass_pos K c V\n 241 |   have hvac_diff := vacuumModeEnergy_diff_sq (ttModalMass K c V) (ω : ℝ) (ℏ : ℝ) s\n 242 |     hμ_pos.ne' hs_pos.ne'\n 243 |   have hvac : vacuumModeEnergy (ttModalMass K c V) (ω : ℝ) (ℏ : ℝ) s =\n 244 |       (1 / 2 : ℝ) * (ℏ : ℝ) * (ω : ℝ) := by\n 245 |     have hz : 2 * ttModalMass K c V * (ω : ℝ) * s ^ 2 - (ℏ : ℝ) = 0 := by\n 246 |       have hsq : s ^ 2 = (ℏ : ℝ) / (2 * ttModalMass K c V * (ω : ℝ)) := zeroPointStrain_sq K c ℏ V ω\n 247 |       have hm_ne : ttModalMass K c V ≠ 0 := hμ_pos.ne'\n 248 |       have hω_ne : (ω : ℝ) ≠ 0 := ω.property.ne'\n 249 |       rw [hsq]\n 250 |       field_simp [hm_ne, hω_ne]\n 251 |       ring\n 252 |     rw [hz, zero_pow (by norm_num), zero_div] at hvac_diff\n 253 |     linarith\n 254 |   obtain ⟨hw0, hw1, hc0, hc1⟩ := two_pulse_transition_weights s (ω : ℝ) ω.property\n 255 |   have hκ := unified_tidalScale_sq K c ℏ V ω\n 256 |   have hbmv := weak_clock_contrast_eq_newton G m₁ m₂ c ℏ T r\n 257 |   have hent := supported_masses_entangle G m₁ m₂ c ℏ T r\n 258 |   refine ⟨hvac, fun v => canonical_commutator s (ω : ℝ) (ℏ : ℝ) hs_pos.ne' v,\n 259 |     hw0, ?_, ?_, ?_, hbmv, hent⟩\n 260 |   · rw [hw1, hκ]; ring\n 261 |   · rw [hc0, hκ]; ring\n 262 |   · rw [hc1, hκ]; ring\n 263 | "
     }
   ],
   "moduly_lean": [
@@ -9320,6 +9438,8 @@
     "TorusPhysics.QuantumGravity.RadiationInformation",
     "TorusPhysics.QuantumGravity.TensorMode",
     "TorusPhysics.QuantumGravity.TidalDetector",
+    "TorusPhysics.QuantumGravity.UnifiedActionBridge",
+    "TorusPhysics.QuantumGravity.CoreRegularization",
     "TorusPhysics.QuantumGravity"
   ]
 }

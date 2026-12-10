@@ -34,6 +34,6 @@ import TorusPhysics.Part7_MillenniumAndEmergentConstants
 English umbrella module for Torus Physics (`Lekcja modulo`, Wave 2.1 Post-Audit).
 Imports frozen pure-Mathlib `TorusPhysics.Spec`, `TorusPhysics.CompactionCore`,
 `TorusPhysics.Main` (28 verified targets), all 20 modular `Branch1..3` proof
-modules, `TorusPhysics.QuantumGravity` (12 modules), and all seven thematic entry
+modules, `TorusPhysics.QuantumGravity` (14 modules), and all seven thematic entry
 facades covering Bands P1..P14 with `0 sorry`.
 -/

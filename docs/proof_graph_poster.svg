@@ -12,7 +12,7 @@
   <marker id="arr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C27803"/></marker>
 </defs>
 <rect width="1480" height="1842" fill="url(#bg-grad)"/>
-<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (79 nodes · 134/134 edges · 0 sorry)</text>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (79 nodes · 136/136 edges · 0 sorry)</text>
 <rect x="16" y="54" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="70" r="4.5" fill="#0284C7"/>
 <text x="46" y="74" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART I · Modular Turn, 3D Torus in ℝ³ &amp; 3D Mandelbrot Cardioid (1/5)  ·  CZĘŚĆ I · Geometria Obrotu, Torus w ℝ³ i Fraktal Mandelbrota 3D</text>
@@ -189,6 +189,8 @@
 <path d="M 1347.0 1768.0 C 1347.0 1614.0, 1347.0 1614.0, 1347.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 242.0 1488.0 C 739.5 1464.0, 739.5 1464.0, 1237.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1214.0 1488.0 C 1225.5 1464.0, 1225.5 1464.0, 1237.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 740.0 1264.0 C 740.0 1362.0, 1347.0 1362.0, 1347.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 1768.0 C 132.0 1614.0, 1347.0 1614.0, 1347.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <rect x="28.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Modular Turn x = nT + r</text>
 <text x="158.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Compact circle ℝ/ℤ &amp; winding ℤ</text>
@@ -389,7 +391,7 @@
 <text x="1104.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">∃! PPN α=β=γ=1 &amp; EHT (0.0462,0.0464)</text>
 <rect x="1237.0" y="1460.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1347.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Quantum Gravity &amp; TT Detector</text>
-<text x="1347.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">0 vs 4κ² vacuum, BMV clock &amp; r→0⁺ tidal limit</text>
+<text x="1347.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Unified κ↔G action, 0/4κ², BMV &amp; r→0⁺ core</text>
 <rect x="22.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Tijdeman, Lagarias &amp; Baker</text>
 <text x="132.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc⇒Catalan, uncond. Lagarias p^k &amp; n=12, Baker</text>

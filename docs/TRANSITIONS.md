@@ -1,6 +1,6 @@
 # Math ⟹ Physics Transitions & Formulas (Lean 4 SSOT)
 
-Technical reference of all **14 bands (`P1`–`P14`)**, **79 nodes**, and **134 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
+Technical reference of all **14 bands (`P1`–`P14`)**, **79 nodes**, and **136 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
 
 ---
 
@@ -187,7 +187,7 @@ Open number-theoretic/algebraic conjectures (`Conjecture_EffectiveAbc`, `Conject
 - 🔬 **Painlevé–Gullstrand River** — `Outward light cone across r_s` | Lean: `LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg`
 - 🔬 **Redshift e^(ΔΦ) & Epilogue** — `Multiplicative 1+z composition` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift`, `LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie`
 - 🔬 **PPN γ=β=1 & Photon Sphere** — `∃! PPN α=β=γ=1 & EHT (0.0462,0.0464)` | Lean: `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_istnienie_i_jedynosc`, `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_jedynosc`, `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_gamma_beta_jeden`, `LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa`, `LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463`
-- 🔬 **Quantum Gravity & TT Detector** — `0 vs 4κ² vacuum, BMV clock & r→0⁺ tidal limit` | Lean: `TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights`, `TorusPhysics.QuantumGravity.TensorMode.ordering_detectable`, `TorusPhysics.QuantumGravity.supported_masses_entangle`, `TorusPhysics.QuantumGravity.mediator_entangles_plusPlus`, `TorusPhysics.QuantumGravity.TidalCurvature.exponential_tidal`, `TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot`, `TorusPhysics.QuantumGravity.equal_area_clock_gap`, `TorusPhysics.QuantumGravity.Radiation.same_full_radiation`
+- 🔬 **Quantum Gravity & TT Detector** — `Unified κ↔G action, 0/4κ², BMV & r→0⁺ core` | Lean: `TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights`, `TorusPhysics.QuantumGravity.TensorMode.ordering_detectable`, `TorusPhysics.QuantumGravity.supported_masses_entangle`, `TorusPhysics.QuantumGravity.mediator_entangles_plusPlus`, `TorusPhysics.QuantumGravity.TidalCurvature.exponential_tidal`, `TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot`, `TorusPhysics.QuantumGravity.equal_area_clock_gap`, `TorusPhysics.QuantumGravity.Radiation.same_full_radiation`, `TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv`, `TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal`, `TorusPhysics.QuantumGravity.CoreRegularization.core_null_geodesic_complete`, `TorusPhysics.QuantumGravity.CoreRegularization.core_critical_impact_eq_2eM`
 
 ### P13: MILLENNIUM CORRIDORS (7/7) & DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge
 

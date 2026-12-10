@@ -6,6 +6,7 @@ import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.QuantumGravity.TidalDetector
+import TorusPhysics.QuantumGravity.UnifiedActionBridge
 
 /-
 Torus Physics (`TorusPhysics.Part7_MillenniumAndEmergentConstants`)
@@ -121,5 +122,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.MilenijneMosty.skolem_dominujacy_pierwiastek_dowolny_rzad_bezwarunkowy
 -- Edge [E132] Throat b=2R, 16/15 & 2 TT Modes -> Quantum Gravity & TT Detector: TT Detector: 0 & 4κ² vs 2κ²
 #check @_root_.TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights
+-- Edge [E136] 3/5 Self-Energy, 3/8 & N_gen=3 -> Quantum Gravity & TT Detector: Unified Action: TT Weights & G
+#check @_root_.TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv
 
 end TorusPhysics
