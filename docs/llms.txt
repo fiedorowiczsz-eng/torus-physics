@@ -1,19 +1,19 @@
 # Torus Physics (Lekcja modulo) — Lean 4 Scientific Proof Monograph (0 sorry)
 
-> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (74 nodes, 103/103 proved links, 0 sorryAx, 0 custom axioms), and 36/36 NumPy physics engine tests.
+> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (76 nodes, 107/107 proved links, 0 sorryAx, 0 custom axioms), and 40/40 NumPy physics engine tests.
 > Note: This plain-text endpoint on torusphysics.com mirrors every theorem, transition, and module URL without GitHub's robots.txt restrictions.
 
 ## Primary Reading & Machine-Readable Endpoints
-- [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Narrative §1-§7 + 74 nodes + 103/103 interactive proofs across 14 bands (with static no-JS HTML appendix).
+- [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Narrative §1-§7 + 76 nodes + 107/107 interactive proofs across 14 bands (with static no-JS HTML appendix).
 - [Zero-Trust Lean 4 Verification Protocol (PROOF_PROTOCOL.md)](https://torusphysics.com/PROOF_PROTOCOL.md): Pure-Mathlib `Spec.lean`, Four Safeguards A–D, Reyssat anti-tautologies, and dynamic `Lean.Kernel.Environment.replay` (`SafeVerify`).
 - [Frozen Pure-Mathlib Specification (Spec.lean)](https://torusphysics.com/Spec.lean): Complete standalone target definitions (`Goals 01–22`, `Conjecture_*` open hypotheses) and 7 calibration/anti-tautology tests.
-- [Complete Single-File Technical Digest (llms-full.txt)](https://torusphysics.com/llms-full.txt): Full combined README, 14-band architecture, Category A vs B constants table, 103 transitions, and module map in plain Markdown.
+- [Complete Single-File Technical Digest (llms-full.txt)](https://torusphysics.com/llms-full.txt): Full combined README, 14-band architecture, Category A vs B constants table, 107 transitions, and module map in plain Markdown.
 - [README.md](https://torusphysics.com/README.md): Overview, epistemic hygiene table, verification commands.
 - [TRANSITIONS.md](https://torusphysics.com/TRANSITIONS.md): Band-by-band mathematical and physical transitions + Category A vs B table.
-- [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 103 Lean 4 theorem edges with GitHub line links.
-- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 48 core + 4 external + 7 thematic entry Lean modules.
+- [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 107 Lean 4 theorem edges with GitHub line links.
+- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 49 core + 4 external + 7 thematic entry Lean modules.
 - [proof_graph_ssot.json](https://torusphysics.com/proof_graph_ssot.json): Full machine-readable JSON graph with Lean signatures and source code.
-- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 36/36 NumPy tests.
+- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 40/40 NumPy tests.
 
 ## Quick Verification
 ```bash

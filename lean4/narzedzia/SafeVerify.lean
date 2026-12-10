@@ -58,7 +58,8 @@ private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Main ||
   m == `TorusPhysics.CompactionCore ||
   m == `LekcjaModulo.MilenijneMosty ||
-  m == `LekcjaModulo.FizykaStaleZjawiska
+  m == `LekcjaModulo.FizykaStaleZjawiska ||
+  m == `LekcjaModulo.LabAbcGRH
 
 private def allowedAxioms : NameSet :=
   List.foldl (fun s n => s.insert n) {} [``propext, ``Classical.choice, ``Quot.sound]
@@ -248,7 +249,8 @@ private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO Repla
             allProjectConsts := allProjectConsts.insert ci.name ci
             if modName == `TorusPhysics.Spec || modName == `TorusPhysics.Main ||
                modName == `TorusPhysics.CompactionCore ||
-               modName == `LekcjaModulo.MilenijneMosty || modName == `LekcjaModulo.FizykaStaleZjawiska then
+               modName == `LekcjaModulo.MilenijneMosty || modName == `LekcjaModulo.FizykaStaleZjawiska ||
+               modName == `LekcjaModulo.LabAbcGRH then
               seedNames := seedNames.push ci.name
             if modName == `TorusPhysics.Spec && isPublicTopLevelDecl modName ci.name then
               match ci with
@@ -277,8 +279,8 @@ private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO Repla
   let goals := boundary.specGoals.qsort (·.toString < ·.toString)
   if cals.size < 7 then
     throw <| IO.userError s!"Expected at least 7 Spec calibration theorems, found {cals.size}!"
-  if goals.size < 22 then
-    throw <| IO.userError s!"Expected at least 22 Spec Goal_* anchors, found {goals.size}!"
+  if goals.size < 24 then
+    throw <| IO.userError s!"Expected at least 24 Spec Goal_* anchors, found {goals.size}!"
   IO.println s!"[SafeVerify] Safeguard B — Verified 0 custom structure/class/inductive declarations in LekcjaModulo.* and TorusPhysics.*."
 
   let mut targetPairs : Array (Name × Name) := #[]

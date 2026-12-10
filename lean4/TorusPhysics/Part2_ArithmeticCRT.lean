@@ -5,6 +5,7 @@ import LekcjaModulo.DodatekE_Atlas
 import LekcjaModulo.EpilogDodatki
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.Kandydaci
+import LekcjaModulo.LabAbcGRH
 import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
@@ -29,6 +30,10 @@ namespace TorusPhysics
 #check @LekcjaModulo.Czesc2.II_05_11_pelne
 #check @LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka
 #check @LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot
+#check @LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal
+#check @LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa
+#check @LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu
+#check @LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw
 #check @LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie
 #check @LekcjaModulo.RzutLustra.pierwsze_w_dzecie
 #check @RHObwarzanek.hasse_bound

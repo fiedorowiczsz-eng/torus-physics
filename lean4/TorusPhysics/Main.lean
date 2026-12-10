@@ -4,6 +4,7 @@ import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.SkolemDomino
 import LekcjaModulo.FizykaNoweMosty
 import LekcjaModulo.MilenijneMosty
+import LekcjaModulo.LabAbcGRH
 
 /-!
 # Zero-Trust Proof Module (`TorusPhysics/Main.lean`)
@@ -143,6 +144,14 @@ theorem main_goal_22_bidirectional_wedge_compaction :
     Goal_22_BidirectionalWedgeCompaction :=
   TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master
 
+theorem main_goal_23_abc_unary_no_go :
+    Goal_23_AbcUnaryLiftNoGoAndBezoutMinimalWedge :=
+  LabAbcGRH.abc_bariera_unarna_zestaw
+
+theorem main_goal_24_dirichlet_critical_strip_weil_li :
+    Goal_24_DirichletCriticalStripGaussSqrtAndWeilLiInstability :=
+  LabAbcGRH.dirichlet_grh_czworka_zestaw
+
 -- Single-pass batched kernel compile-time axiom guard (`0 sorryAx`, standard axioms only):
 #assert_clean_axioms
   main_goal_01_skolem_sl2z
@@ -167,5 +176,7 @@ theorem main_goal_22_bidirectional_wedge_compaction :
   main_goal_20_hodge_corridor
   main_goal_21_domino_tijdeman_catalan_and_divisor
   main_goal_22_bidirectional_wedge_compaction
+  main_goal_23_abc_unary_no_go
+  main_goal_24_dirichlet_critical_strip_weil_li
 
 end TorusPhysics.Main

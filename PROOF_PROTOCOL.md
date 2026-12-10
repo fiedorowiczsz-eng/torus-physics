@@ -4,7 +4,7 @@ This repository implements an end-to-end zero-trust formal verification boundary
 
 ## 1. Frozen Pure-Mathlib Specification ([`lean4/TorusPhysics/Spec.lean`](lean4/TorusPhysics/Spec.lean))
 
-- **SHA-256 Pin ([`Spec.lean.sha256`](lean4/TorusPhysics/Spec.lean.sha256)):** `fe021aa20fca31399330ab12ea409b99ee518cff6007807164850c644ff770b3`
+- **SHA-256 Pin ([`Spec.lean.sha256`](lean4/TorusPhysics/Spec.lean.sha256)):** `da2071be04942978f4a55de11817bde25d03f1e0abec9a107f8777a3bf890b1d`
 - **Import Isolation Rule:** [`Spec.lean`](lean4/TorusPhysics/Spec.lean) imports **ONLY** official `Lean` and `Mathlib.*` modules — **ZERO** imports from `LekcjaModulo`, `LanglandsFirstMainLemma`, `TorusPhysics.Main`, or any proof helper.
 - **Category B Hygiene (Safeguard C):** Phenomenological numerical fits (such as `(3/5) q^24 ≈ α_G`, `6π⁵ ≈ m_p/m_e`, Brannen `δ = 2/9`, `3/13` IR, Schwinger, Cabibbo) are **strictly excluded** from `Spec.lean` and tested numerically inside [`torus_engine/`](torus_engine/).
 
@@ -14,9 +14,11 @@ This repository implements an end-to-end zero-trust formal verification boundary
    - `reyssat_refutes_naive_abc` (`¬ NaiveLinearAbc`), `reyssat_refutes_unit_constant_1_6`
    - `reyssat_refutes_unit_frey_szpiro` and `reyssat_refutes_unit_modified_frey_szpiro` (`max(Δ, c₄³) ≤ rad(Δ)^6` refuted)
    - `sigma_div_12_and_manders_adleman_15` (`σ(12) = 28 > 24` refuting naive `σ(n) ≤ 2n`, plus non-trivial CRT root `4^2 ≡ 1 (mod 15)` extracting `gcd(4-1, 15) = 3`)
-2. **Section 2 — Unconditional Pure-Mathlib Theorems (`Goals 01–11`, `15–20`, `0 sorry`):**
+2. **Section 2 — Unconditional Pure-Mathlib Theorems (`Goals 01–11`, `15–20`, `23–24`, `0 sorry`):**
    - `Goals 01–11`: `SL(2,ℤ)` Skolem, Mason–Stothers polynomial `abc`, Liouville bound, infinite empty Mordell family, Weil–Li unit circle `S¹`, `≥ 50%` witness density, Landau CHSH, finite-dim operator Tsirelson SOS, Pauli `SO(4)` Hydrogen spectrum, `SU(2)` Open Problem 43 `χ = 1/8`, and `∃!` PPN `(1,1,1)` + EHT shadow bracket `(0.0462, 0.0464)`.
    - `Goals 15–20` (**Millennium Corridors, Safeguard B honest naming**): Yang–Mills Wilson action & area-law mass gap (`Goal_15`), BSD congruent-number bijection & Hasse Euler positivity (`Goal_16`), Navier–Stokes `𝕋³` Poincaré gap & 2D=0 vs 3D vortex stretching (`Goal_17`), Poincaré `S³` Heegaard Clifford torus (`Goal_18`), `P vs NP` CRT quadratic roots & nontrivial factoring (`Goal_19`), and Hodge CM `ℤ[i]` `(1,1)` bidegree decomposition (`Goal_20`).
+   - `Goal_23` (**Track A Frontier: `abc` Unary-Lift No-Go & Bounded Bézout Wedge**, `LabAbcGRH.lean`): odd-prime LTE tower `p^(k+1) ∥ (1 + x p^k)^p - 1` (`rad = p`), polynomial monomial-lift Wronskian collapse, squarefree characteristic-0 `X^n - 1`, and bounded coprime Bézout neighbors `0 ≤ da < a`, `1 ≤ db ≤ b`, `a·db - b·da = 1`.
+   - `Goal_24` (**Track B Frontier: Dirichlet Critical Strip, `‖τ(χ)‖ = √N` & Weil–Li Instability**, `LabAbcGRH.lean`): primitive `L(s, χ)` nonvanishing for `Re s ≥ 1`, completed L-zero trapping in `0 < Re s < 1`, `s ↔ 1 - s` symmetry, `‖rootNumber χ‖ = 1` & `‖gaussSum χ stdAddChar‖ = √N`, `M^d` Dirichlet simultaneous approximation, and unbounded negative Weil–Li divergence off `Re ρ = ½`.
 3. **Section 3 — Explicit Open Conjectures (`Conjecture_*`, Never Axioms) & Proved Dominoes (`Goals 12–14, 21–22`):**
    - `Conjecture_EffectiveAbc`, `Conjecture_FreyEllipticSzpiro`, `Conjecture_ModifiedFreySzpiro`, `Conjecture_DirichletGRH`, `Conjecture_LagariasRHCriterion`, `Conjecture_ArithmeticWedgePostulate`
    - `Goal_12`: Modified Frey–Szpiro `max(Δ, c₄³)` iff `EffectiveAbc`
@@ -27,14 +29,14 @@ This repository implements an end-to-end zero-trust formal verification boundary
 
 ## 2. Four Architectural Safeguards & Dynamic Kernel Replay ([`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean))
 
-1. **Safeguard A (No Fake `True → True` Transitions):** [`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean) runs `checkSafeguardA` via `MetaM.toIO` across all public boundary, corridor, and physics theorems (`TorusPhysics.Main`, `LekcjaModulo.MilenijneMosty`, `LekcjaModulo.FizykaStaleZjawiska`), rejecting any non-dependent explicit `Prop` hypothesis binder dropped without use in the proof term.
+1. **Safeguard A (No Fake `True → True` Transitions):** [`SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean) runs `checkSafeguardA` via `MetaM.toIO` across all public boundary, corridor, frontier-lab, and physics theorems (`TorusPhysics.Main`, `TorusPhysics.CompactionCore`, `LekcjaModulo.MilenijneMosty`, `LekcjaModulo.FizykaStaleZjawiska`, `LekcjaModulo.LabAbcGRH`), rejecting any non-dependent explicit `Prop` hypothesis binder dropped without use in the proof term.
 2. **Safeguard B (Zulip-Grade Honest Naming):** Open hypotheses are strictly prefixed `Conjecture_*` and proved boundary theorems `Goal_*`, naming Millennium Corridors accurately after the exact Mathlib types proved (`*Corridor*`).
 3. **Safeguard C (Category B Hygiene & One-Way Umbrella Imports):** Both [`scripts/audit_ssot.py`](scripts/audit_ssot.py) and upstream `straznik_ssot.py` forbid any leaf/submodule under `lean4/LekcjaModulo/` or `lean4/TorusPhysics/` from importing umbrella `LekcjaModulo` or `TorusPhysics`, and keep numerical parameter fits out of `Spec.lean`.
-4. **Safeguard D (Dynamic Auto-Discovery & Isolated-Memory Replay):** `SafeVerify` discovers all public `Spec` calibrations (`≥ 7`) and `Goal_*` boundaries (`≥ 21`) paired with `Main`, fixes `_private.*` cone tracking via module index, and runs a single memoized audit pass inside `@[noinline] loadAuditAndExtractCone` before freeing `fullEnv` prior to loading clean `mathlibBaseEnv` for `Lean.Kernel.Environment.replay`.
+4. **Safeguard D (Dynamic Auto-Discovery & Isolated-Memory Replay):** `SafeVerify` discovers all public `Spec` calibrations (`≥ 7`) and `Goal_*` boundaries (`≥ 24`) paired with `Main`, fixes `_private.*` cone tracking via module index, and runs a single memoized audit pass inside `@[noinline] loadAuditAndExtractCone` before freeing `fullEnv` prior to loading clean `mathlibBaseEnv` for `Lean.Kernel.Environment.replay`.
 
 ## 3. Run Verification Locally
 
 ```bash
-./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C, 0 sorry) + 36 NumPy pytest
+./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C, 0 sorry) + 40 NumPy pytest
 cd lean4 && lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify && lake env .lake/build/bin/safeverify  # Full build & C++ kernel replay
 ```

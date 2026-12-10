@@ -125,14 +125,14 @@ def main() -> int:
         for imp in imports:
             if not (imp == "Lean" or imp.startswith("Lean.") or imp == "Mathlib" or imp.startswith("Mathlib.")):
                 errors.append(f"Spec.lean imports disallowed non-Mathlib module: {imp}")
-        # Safeguard B: verify >= 7 calibrations, >= 22 Goal_* anchors, and Conjecture_* prefix separation
+        # Safeguard B: verify >= 7 calibrations, >= 24 Goal_* anchors, and Conjecture_* prefix separation
         cal_count = len(re.findall(r"^\s*theorem\s+", spec_cleaned, flags=re.M))
         goal_count = len(re.findall(r"^\s*def\s+Goal_", spec_cleaned, flags=re.M))
         conj_count = len(re.findall(r"^\s*def\s+Conjecture_", spec_cleaned, flags=re.M))
         if cal_count < 7:
             errors.append(f"Safeguard B: expected >= 7 Spec.lean calibration theorems, found {cal_count}")
-        if goal_count < 22:
-            errors.append(f"Safeguard B: expected >= 22 Spec.lean Goal_* targets, found {goal_count}")
+        if goal_count < 24:
+            errors.append(f"Safeguard B: expected >= 24 Spec.lean Goal_* targets, found {goal_count}")
         if conj_count < 6:
             errors.append(f"Safeguard B: expected >= 6 explicit Conjecture_* defs in Spec.lean, found {conj_count}")
         part7 = ROOT / "lean4" / "TorusPhysics" / "Part7_MillenniumAndEmergentConstants.lean"

@@ -3,6 +3,7 @@ import LekcjaModulo.FizykaNoweMosty
 import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.JednoLustro
+import LekcjaModulo.LabAbcGRH
 import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.RzutLustra
 import LekcjaModulo.SilnikFizyczny
@@ -69,5 +70,8 @@ namespace TorusPhysics
 #check @LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad
 #check @LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda
 #check @LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona
+#check @LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa
+#check @LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu
+#check @LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta
 
 end TorusPhysics

@@ -1,6 +1,6 @@
 # Math ⟹ Physics Transitions & Formulas (Lean 4 SSOT)
 
-Technical reference of all **14 bands (`P1`–`P14`)**, **74 nodes**, and **103 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
+Technical reference of all **14 bands (`P1`–`P14`)**, **76 nodes**, and **107 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
 
 ---
 
@@ -81,6 +81,7 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - ✅ **Carry-Free CRT Tower** — `Ring iso ZMod(mn) ≃ ZMod m×n` | Lean: `LekcjaModulo.ArytmetykaObiegow.crt_obwarzanek_izomorfizm`, `LekcjaModulo.ArytmetykaObiegow.crt_rozpad_na_petle`
 - ✅ **Fermat, 5=(2+i)(2-i) & PRNG** — `Necklace, Gaussian Z[i] & cycles` | Lean: `LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik`, `LekcjaModulo.EpilogDodatki.E_2`, `LekcjaModulo.Czesc2.II_05_11_pelne`
 - ✅ **Eisenstein Reciprocity** — `Diagonal lines & quadratic char` | Lean: `LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka`, `LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot`
+- ✅ **LTE Tower & Unary abc No-Go** — `rad(p^(k+1))=p, X^n-1 & Bézout 1` | Lean: `LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal`, `LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa`, `LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu`, `LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw`
 
 ### P3: PART III · Torus Operator Atlas, Complex Zeta & Full Weil RH over 𝔽_p
 
@@ -89,6 +90,7 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - ✅ **Zeta C: Mirror & Hardy Z(t)** — `Mellin, Λ(1-s)=Λ(s) & Euler` | Lean: `LekcjaModulo.RzutLustra.dzeta_z_nawiniec`, `LekcjaModulo.RzutLustra.lustro_dzety`, `LekcjaModulo.RzutLustra.pierwsze_w_dzecie`, `LekcjaModulo.RzutLustra.rzut_lustra`
 - ✅ **Orthogonality & ×/+ Barrier** — `Off-line zeros (F) & log p indep.` | Lean: `LekcjaModulo.Czesc3.III_12_18`, `LekcjaModulo.Naprawy.III_12_23_naprawa`, `LekcjaModulo.Czesc3.jacobiTheta_inv`
 - ✅ **Full Weil RH over F_p** — `y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½` | Lean: `LekcjaModulo.GrafPokrycWynikan.most_weil_fp_pelna_hipoteza_riemanna`, `RHObwarzanek.hasse_bound`, `LekcjaModulo.FrobeniusAnalityka.zetaS_zero_re`
+- ✅ **Dirichlet √N & Weil–Li** — `0<Re<1, M^d & off-line Li < -B` | Lean: `LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa`, `LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie`, `LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa`, `LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta`, `LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw`
 
 ### P4: INTEGER FILTERS · Mason–Stothers abc, Mordell Family & Unconditional Skolem SL(2,ℤ)
 
@@ -110,7 +112,7 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 
 ### P6: CONDITIONAL DOMINO (B) · Open `GRH`, Weil–Li Unit Circle S¹, Witnesses ≥50% & Bounded Skolem
 
-- 🧱 **Open Goal: Dirichlet GRH** — `Generalized L(s, χ) Prop target` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
+- 🧱 **Open Goal: Dirichlet GRH** — `Explicit L(s, χ) Prop target` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
 - ✅ **Hermitian Hilbert–Pólya** — `H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_hilbert_polya_spektralna`
 - 🔗 **Mathlib RiemannHypothesis** — `N=1, χ=1 ⇒ RiemannHypothesis` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh`
 - 🔗 **Matrix Loop & Bounded Skolem** — `Bound B ⇒ decidable halting` | Lean: `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_macierz_rekurencja`, `LekcjaModulo.GrafPokrycWynikan.krawedz_skolem_rozstrzygalnosc_petli`

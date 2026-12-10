@@ -2,10 +2,10 @@
 
 Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil RH, Mason–Stothers, domino `abc/GRH/Skolem`) i **cztery twierdzenia mostu Matematyka ⟹ Fizyka**, po mechanikę kwantową, relatywistykę `SL(2,ℂ)`, układ okresowy (`Z=1..118`) oraz grawitację zegarową (`+4,63%`).
 
-- **Lean 4 Modules (`LekcjaModulo`):** `48` (+ `4` Apache-2.0 Hasse–Davenport)
-- **Verified Kernel Constants:** `2248` (`1734` theorems, **`0 sorryAx`**, **`0` custom axioms**)
-- **Verified Graph Edges:** **`103/103` (`100%`)**
-- **Executable Engine (`silnik_modulo`):** **`36/36 PASS`**
+- **Lean 4 Modules (`LekcjaModulo`):** `49` (+ `4` Apache-2.0 Hasse–Davenport)
+- **Verified Kernel Constants:** `2259` (`1744` theorems, **`0 sorryAx`**, **`0` custom axioms**)
+- **Verified Graph Edges:** **`107/107` (`100%`)**
+- **Executable Engine (`silnik_modulo`):** **`40/40 PASS`**
 
 ## 1. All Machine-Verified Links / Wykaz Wszystkich Udowodnionych Łącz
 
@@ -114,3 +114,7 @@ Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil
 | `E101` | **Open Prob 43: SU(2) χ = 1/8** → **SU(2) Higgs, Cooper & Monopole** *(PL: Zadanie 43: Klin SU(2) χ=⅛ → Higgs SU(2), Cooper & Dirac)* | `LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne` | [`FizykaStaleZjawiska.lean:1084`](../lean4/LekcjaModulo/FizykaStaleZjawiska.lean#L1084) | `propext, Classical.choice, Quot.sound` |
 | `E102` | **SU(N) Wilson Plaquette Loop** → **Hurwitz 1..8D vs 16D & SU(3) 4/3** *(PL: Pętla Wilsona SU(2)/SU(3) → Hurwitz 1/2/4/8D & SU(3) 4/3)* | `LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie` | [`FizykaStaleZjawiska.lean:1331`](../lean4/LekcjaModulo/FizykaStaleZjawiska.lean#L1331) | `propext, Classical.choice, Quot.sound` |
 | `E103` | **PPN γ=β=1 & Photon Sphere** → **Throat b=2R, 16/15 & 2 TT Modes** *(PL: PPN γ=β=1 & Sfera Fotonowa → Gardziel b=2R, 16/15 & 2 mody TT)* | `LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2` | [`FizykaStaleZjawiska.lean:1354`](../lean4/LekcjaModulo/FizykaStaleZjawiska.lean#L1354) | `propext, Classical.choice, Quot.sound` |
+| `E104` | **Mason–Stothers (abc in K[t])** → **LTE Tower & Unary abc No-Go** *(PL: Mason–Stothers (abc w K[t]) → Wieża LTE, zakaz K[X] & klin)* | `LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa` | [`LabAbcGRH.lean:172`](../lean4/LekcjaModulo/LabAbcGRH.lean#L172) | `propext, Classical.choice, Quot.sound` |
+| `E105` | **LTE Tower & Unary abc No-Go** → **Open Goal: Effective abc** *(PL: Wieża LTE, zakaz K[X] & klin → Cel otwarty: Efektywna abc)* | `LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu` | [`LabAbcGRH.lean:213`](../lean4/LekcjaModulo/LabAbcGRH.lean#L213) | `propext, Classical.choice, Quot.sound` |
+| `E106` | **Zeta C: Mirror & Hardy Z(t)** → **Dirichlet √N & Weil–Li** *(PL: Dzeta C: Lustro & Hardy Z(t) → Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B)* | `LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa` | [`LabAbcGRH.lean:296`](../lean4/LekcjaModulo/LabAbcGRH.lean#L296) | `propext, Classical.choice, Quot.sound` |
+| `E107` | **Dirichlet √N & Weil–Li** → **Weil–Li Unit Circle S¹** *(PL: Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B → Kryterium Li na okręgu S¹)* | `LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta` | [`LabAbcGRH.lean:539`](../lean4/LekcjaModulo/LabAbcGRH.lean#L539) | `propext, Classical.choice, Quot.sound` |

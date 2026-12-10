@@ -8,6 +8,8 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.NumberTheory.GaussSum
 import Mathlib.NumberTheory.Divisors
 import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Tactic.NormNum
@@ -615,6 +617,56 @@ def Goal_22_BidirectionalWedgeCompaction : Prop :=
         (ga : ℤ) ∣ da ∧ (gb : ℤ) ∣ db ∧ (gc : ℤ) ∣ dc ∧
         (canonicalWedge ((a : ℤ), da) ((b : ℤ), db)).natAbs ≤ a * b)) ∧
   (∀ p q K : ℕ, 0 < q → (ArithmeticWedgePostulate p q K ↔ EffectiveAbc p q K))
+
+/-- Goal 23 (Track A: `abc` Unary-Lift No-Go & Bounded Bézout Minimal Wedge):
+    proves the odd-prime LTE tower `p^{k+2} ∣ (1 + x p^k)^p - (1 + x p^{k+1})` and exact
+    `p^{k+1} ∥ (1 + x p^k)^p - 1` with invariant `rad(p^{k+1}) = p`, paired with polynomial
+    monomial-lift Wronskian collapse, squarefree characteristic-0 `X^n - 1`, and bounded coprime
+    Bézout torus neighbors `0 ≤ da < a`, `1 ≤ db ≤ b`, `a·db - b·da = 1`, `a·(da+db) - c·da = 1`. -/
+def Goal_23_AbcUnaryLiftNoGoAndBezoutMinimalWedge : Prop :=
+  (∀ (p k : ℕ), p.Prime → 2 < p → 1 ≤ k → ∀ x : ℤ,
+    (p : ℤ) ^ (k + 2) ∣ (1 + x * (p : ℤ) ^ k) ^ p - (1 + x * (p : ℤ) ^ (k + 1)) ∧
+    (¬ ((p : ℤ) ∣ x) →
+      (p : ℤ) ^ (k + 1) ∣ (1 + x * (p : ℤ) ^ k) ^ p - 1 ∧
+      ¬ ((p : ℤ) ^ (k + 2) ∣ (1 + x * (p : ℤ) ^ k) ^ p - 1) ∧
+      rad (p ^ (k + 1)) = p)) ∧
+  ((∀ (K : Type) [Field K] (a b : K) (m : ℕ),
+    let A : Polynomial K := Polynomial.C a * Polynomial.X ^ m
+    let B : Polynomial K := Polynomial.C b * Polynomial.X ^ m
+    A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧
+  (∀ (K : Type) [Field K] [CharZero K] (n : ℕ), 1 ≤ n →
+    IsCoprime (Polynomial.X ^ n - 1 : Polynomial K)
+      (Polynomial.derivative (Polynomial.X ^ n - 1)))) ∧
+  (∀ (a b c : ℕ), 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+    ∃ da db : ℤ,
+      0 ≤ da ∧ da < (a : ℤ) ∧
+      1 ≤ db ∧ db ≤ (b : ℤ) ∧
+      (a : ℤ) * db - (b : ℤ) * da = 1 ∧
+      (a : ℤ) * (da + db) - (c : ℤ) * da = 1)
+
+/-- Goal 24 (Track B: Dirichlet `L(s, χ)` Critical Strip, `‖τ(χ)‖ = √N`, Torus Pigeonhole &
+    Weil–Li Instability): for primitive characters, proves nonvanishing for `Re s ≥ 1`,
+    strict critical-strip trapping `0 < Re s < 1` of completed L-zeros, `s ↔ 1 - s` functional
+    symmetry, `‖rootNumber χ‖ = 1` & `‖gaussSum χ stdAddChar‖ = √N`, `d`-dimensional Dirichlet
+    simultaneous Diophantine approximation, and unbounded negative Weil–Li divergence off `Re ρ = ½`. -/
+def Goal_24_DirichletCriticalStripGaussSqrtAndWeilLiInstability : Prop :=
+  (∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+    (∀ s : ℂ, 1 ≤ s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) ∧
+    (∀ s : ℂ, (χ ≠ 1 ∨ (s ≠ 0 ∧ s ≠ 1)) →
+      DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧
+    (∀ s : ℂ,
+      DirichletCharacter.completedLFunction χ s = 0 ↔
+        DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧
+    ‖DirichletCharacter.rootNumber χ‖ = 1 ∧
+    ‖gaussSum χ ZMod.stdAddChar‖ = Real.sqrt N) ∧
+  (∀ (d M : ℕ), 1 ≤ M → ∀ (α : Fin d → ℝ),
+    ∃ q : ℕ, 1 ≤ q ∧ q ≤ M ^ d ∧
+      ∀ i : Fin d, ∃ n : ℤ, |(q : ℝ) * α i - (n : ℝ)| < 1 / (M : ℝ)) ∧
+  (∀ (ρ : ℂ), 0 < ρ.re → ρ.re < 1 →
+    (ρ.re = 1 / 2 → ∀ n : ℕ,
+      0 ≤ ((1 - (1 - 1 / ρ) ^ n) + (1 - (1 - 1 / (1 - ρ)) ^ n)).re) ∧
+    (ρ.re ≠ 1 / 2 → ∀ B : ℝ, ∃ n : ℕ,
+      ((1 - (1 - 1 / ρ) ^ n) + (1 - (1 - 1 / (1 - ρ)) ^ n)).re < -B))
 
 -- Single-pass batched kernel axiom self-check on all local calibration & anti-tautology Spec proofs:
 #assert_clean_axioms

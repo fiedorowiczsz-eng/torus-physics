@@ -1,15 +1,15 @@
 {
   "statystyki": {
-    "liczba_modulow_lean": 48,
+    "liczba_modulow_lean": 49,
     "liczba_modulow_zewnetrznych": 4,
-    "liczba_stalych_lean": 2248,
-    "liczba_twierdzen_lean": 1734,
-    "liczba_wezlow": 74,
-    "liczba_krawedzi": 103,
-    "krawedzie_udowodnione_lean": 103,
+    "liczba_stalych_lean": 2259,
+    "liczba_twierdzen_lean": 1744,
+    "liczba_wezlow": 76,
+    "liczba_krawedzi": 107,
+    "krawedzie_udowodnione_lean": 107,
     "sorry_ax": 0,
     "obce_aksjomaty": 0,
-    "testy_silnik_modulo": 36
+    "testy_silnik_modulo": 40
   },
   "pasy": [
     {
@@ -346,7 +346,7 @@
       "id": "pierwsze_nawiniecia",
       "row": 1,
       "col": 0,
-      "cols": 4,
+      "cols": 5,
       "status": "✅",
       "pas": "P2",
       "tytul_pl": "Pierwsze z nawinięć",
@@ -392,7 +392,7 @@
       "id": "wieza_crt",
       "row": 1,
       "col": 1,
-      "cols": 4,
+      "cols": 5,
       "status": "✅",
       "pas": "P2",
       "tytul_pl": "Wieża CRT bez przeniesień",
@@ -438,7 +438,7 @@
       "id": "fermat_gauss_2plusi",
       "row": 1,
       "col": 2,
-      "cols": 4,
+      "cols": 5,
       "status": "✅",
       "pas": "P2",
       "tytul_pl": "Fermat, 5=(2+i)(2-i) & PRNG",
@@ -495,7 +495,7 @@
       "id": "eisenstein_wzajemnosc",
       "row": 1,
       "col": 3,
-      "cols": 4,
+      "cols": 5,
       "status": "✅",
       "pas": "P2",
       "tytul_pl": "Nici Eisensteina & reszty",
@@ -538,10 +538,82 @@
       ]
     },
     {
+      "id": "bariera_unarna_abc_lte",
+      "row": 1,
+      "col": 4,
+      "cols": 5,
+      "status": "✅",
+      "pas": "P2",
+      "tytul_pl": "Wieża LTE, zakaz K[X] & klin",
+      "podtytul_pl": "p^(k+1)∥(1+xp^k)^p−1 & a·db−b·da=1",
+      "tytul_en": "LTE Tower & Unary abc No-Go",
+      "podtytul_en": "rad(p^(k+1))=p, X^n-1 & Bézout 1",
+      "silnik": "laboratorium_abc_grh.py (Lean 4)",
+      "twierdzenia": [
+        "LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal",
+        "LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa",
+        "LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu",
+        "LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw"
+      ],
+      "tytul": "Wieża LTE, zakaz K[X] & klin",
+      "podtytul": "p^(k+1)∥(1+xp^k)^p−1 & a·db−b·da=1",
+      "status_code": "proved",
+      "szczegoly_twierdzen": [
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 95,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {p k : ℕ},\n  Nat.Prime p →\n    2 < p →\n      1 ≤ k →\n        ∀ (x : ℤ),\n          ↑p ^ (k + 2) ∣ (1 + x * ↑p ^ k) ^ p - (1 + x * ↑p ^ (k + 1)) ∧\n            (¬↑p ∣ x →\n              ↑p ^ (k + 1) ∣ (1 + x * ↑p ^ k) ^ p - 1 ∧ ¬↑p ^ (k + 2) ∣ (1 + x * ↑p ^ k) ^ p - 1 ∧ LekcjaModulo.GrafPokrycWynikan.radykal (p ^ (k + 1)) = p)"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 172,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (K : Type) [inst : Field K] (a b : K) (m : ℕ),\n    have A := Polynomial.C a * Polynomial.X ^ m;\n    have B := Polynomial.C b * Polynomial.X ^ m;\n    A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n  ∀ (K : Type) [inst : Field K] [CharZero K] (n : ℕ), 1 ≤ n → IsCoprime (Polynomial.X ^ n - 1) (Polynomial.derivative (Polynomial.X ^ n - 1))"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 213,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (a b c : ℕ),\n  0 < a →\n    0 < b →\n      a + b = c →\n        a.Coprime b →\n          (∃ da db, 0 ≤ da ∧ da < ↑a ∧ 1 ≤ db ∧ db ≤ ↑b ∧ ↑a * db - ↑b * da = 1 ∧ ↑a * (da + db) - ↑c * da = 1) ∧\n            ∀ (x y : ℤ), ↑a * y - ↑b * x ≠ 0 → 1 ≤ |↑a * y - ↑b * x|"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 269,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (p k : ℕ),\n    Nat.Prime p →\n      2 < p →\n        1 ≤ k →\n          ∀ (x : ℤ),\n            ↑p ^ (k + 2) ∣ (1 + x * ↑p ^ k) ^ p - (1 + x * ↑p ^ (k + 1)) ∧\n              (¬↑p ∣ x →\n                ↑p ^ (k + 1) ∣ (1 + x * ↑p ^ k) ^ p - 1 ∧\n                  ¬↑p ^ (k + 2) ∣ (1 + x * ↑p ^ k) ^ p - 1 ∧ LekcjaModulo.GrafPokrycWynikan.radykal (p ^ (k + 1)) = p)) ∧\n  ((∀ (K : Type) [inst : Field K] (a b : K) (m : ℕ),\n        have A := Polynomial.C a * Polynomial.X ^ m;\n        have B := Polynomial.C b * Polynomial.X ^ m;\n        A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n      ∀ (K : Type) [inst : Field K] [CharZero K] (n : ℕ), 1 ≤ n → IsCoprime (Polynomial.X ^ n - 1) (Polynomial.derivative (Polynomial.X ^ n - 1))) ∧\n    ∀ (a b c : ℕ), 0 < a → 0 < b → a + b = c → a.Coprime b → ∃ da db, 0 ≤ da ∧ da < ↑a ∧ 1 ≤ db ∧ db ≤ ↑b ∧ ↑a * db - ↑b * da = 1 ∧ ↑a * (da + db) - ↑c * da = 1"
+        }
+      ]
+    },
+    {
       "id": "atlas_splot_fourier",
       "row": 2,
       "col": 0,
-      "cols": 5,
+      "cols": 6,
       "status": "✅",
       "pas": "P3",
       "tytul_pl": "Atlas T²: splot ↔ FFT",
@@ -587,7 +659,7 @@
       "id": "relacja_weyla",
       "row": 2,
       "col": 1,
-      "cols": 5,
+      "cols": 6,
       "status": "✅",
       "pas": "P3",
       "tytul_pl": "Relacja Weyla i zanik O(1/N)",
@@ -633,7 +705,7 @@
       "id": "dzeta_hardy_euler",
       "row": 2,
       "col": 2,
-      "cols": 5,
+      "cols": 6,
       "status": "✅",
       "pas": "P3",
       "tytul_pl": "Dzeta C: Lustro & Hardy Z(t)",
@@ -705,7 +777,7 @@
       "id": "granica_prostopadlosc",
       "row": 2,
       "col": 3,
-      "cols": 5,
+      "cols": 6,
       "status": "✅",
       "pas": "P3",
       "tytul_pl": "Prostopadłość i blokada ×/+",
@@ -764,7 +836,7 @@
       "id": "weil_rh_fp",
       "row": 2,
       "col": 4,
-      "cols": 5,
+      "cols": 6,
       "status": "✅",
       "pas": "P3",
       "tytul_pl": "Pełna HR Weila nad F_p",
@@ -816,6 +888,91 @@
             "Quot.sound"
           ],
           "wypowiedz": "∀ (p : ℕ) [hp : Fact (Nat.Prime p)],\n  p ≠ 2 →\n    ∀ {s : ℂ},\n      LekcjaModulo.FrobeniusAnalityka.Regular p (LekcjaModulo.FrobeniusAnalityka.sParameter p s) → LekcjaModulo.FrobeniusAnalityka.zetaS p s = 0 → s.re = 1 / 2"
+        }
+      ]
+    },
+    {
+      "id": "dirichlet_pas_gaussa",
+      "row": 2,
+      "col": 5,
+      "cols": 6,
+      "status": "✅",
+      "pas": "P3",
+      "tytul_pl": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
+      "podtytul_pl": "0<Re<1, szufladka M^d i ucieczka Li",
+      "tytul_en": "Dirichlet √N & Weil–Li",
+      "podtytul_en": "0<Re<1, M^d & off-line Li < -B",
+      "silnik": "laboratorium_abc_grh.py (Lean 4)",
+      "twierdzenia": [
+        "LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa",
+        "LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie",
+        "LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa",
+        "LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta",
+        "LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw"
+      ],
+      "tytul": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
+      "podtytul": "0<Re<1, szufladka M^d i ucieczka Li",
+      "status_code": "proved",
+      "szczegoly_twierdzen": [
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 296,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n  χ.IsPrimitive →\n    (∀ (s : ℂ), 1 ≤ s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s ≠ 0) ∧\n      (∀ (s : ℂ), χ ≠ 1 ∨ s ≠ 0 ∧ s ≠ 1 → DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n        (∀ (s : ℂ), DirichletCharacter.completedLFunction χ s = 0 ↔ DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n          ‖χ.rootNumber‖ = 1 ∧ ‖gaussSum χ ZMod.stdAddChar‖ = √↑N"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_jednoczesne_przyblizenie",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 366,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (d M : ℕ), 1 ≤ M → ∀ (α : Fin d → ℝ), ∃ q, 1 ≤ q ∧ q ≤ M ^ d ∧ ∀ (i : Fin d), ∃ n, |↑q * α i - ↑n| < 1 / ↑M"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.szufladkowy_powrot_fazy_cos_polowa",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 430,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (d : ℕ) (θ : Fin d → ℝ), ∃ q, 1 ≤ q ∧ q ≤ 6 ^ d ∧ ∀ (i : Fin d), 1 / 2 ≤ Real.cos (↑q * θ i)"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 539,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (ρ : ℂ),\n  0 < ρ.re →\n    ρ.re < 1 →\n      (ρ.re = 1 / 2 → ∀ (n : ℕ), 0 ≤ LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n) ∧\n        (ρ.re ≠ 1 / 2 → ∀ (B : ℝ), ∃ n, LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n < -B)"
+        },
+        {
+          "nazwa": "LekcjaModulo.LabAbcGRH.dirichlet_grh_czworka_zestaw",
+          "modul": "LekcjaModulo.LabAbcGRH",
+          "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+          "linia": 605,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n    χ.IsPrimitive →\n      (∀ (s : ℂ), 1 ≤ s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s ≠ 0) ∧\n        (∀ (s : ℂ), χ ≠ 1 ∨ s ≠ 0 ∧ s ≠ 1 → DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n          (∀ (s : ℂ), DirichletCharacter.completedLFunction χ s = 0 ↔ DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n            ‖χ.rootNumber‖ = 1 ∧ ‖gaussSum χ ZMod.stdAddChar‖ = √↑N) ∧\n  (∀ (d M : ℕ), 1 ≤ M → ∀ (α : Fin d → ℝ), ∃ q, 1 ≤ q ∧ q ≤ M ^ d ∧ ∀ (i : Fin d), ∃ n, |↑q * α i - ↑n| < 1 / ↑M) ∧\n    ∀ (ρ : ℂ),\n      0 < ρ.re →\n        ρ.re < 1 →\n          (ρ.re = 1 / 2 → ∀ (n : ℕ), 0 ≤ (1 - (1 - 1 / ρ) ^ n + (1 - (1 - 1 / (1 - ρ)) ^ n)).re) ∧\n            (ρ.re ≠ 1 / 2 → ∀ (B : ℝ), ∃ n, (1 - (1 - 1 / ρ) ^ n + (1 - (1 - 1 / (1 - ρ)) ^ n)).re < -B)"
         }
       ]
     },
@@ -1368,7 +1525,7 @@
       "tytul_pl": "Cel otwarty: GRH Dirichleta",
       "podtytul_pl": "Uogólniona HR dla L(s, χ) (Prop)",
       "tytul_en": "Open Goal: Dirichlet GRH",
-      "podtytul_en": "Generalized L(s, χ) Prop target",
+      "podtytul_en": "Explicit L(s, χ) Prop target",
       "silnik": "UogolnionaHRDirichlet",
       "twierdzenia": [
         "LekcjaModulo.GrafPokrycWynikan.krawedz_grh_do_klasycznej_rh"
@@ -6722,6 +6879,126 @@
       ],
       "wypowiedz": "∀ (α_ppn β_ppn γ_ppn rs r : ℝ),\n  0 < rs →\n    0 < r →\n      LekcjaModulo.FizykaNoweMosty.DopasowaniePPNMetrykiZegarowej α_ppn β_ppn γ_ppn →\n        LekcjaModulo.FizykaStaleZjawiska.wspUgieciaIShapiroPPN α_ppn γ_ppn = 1 ∧\n          LekcjaModulo.FizykaStaleZjawiska.wspUgieciaIShapiroPPN α_ppn γ_ppn = 2 * LekcjaModulo.FizykaStaleZjawiska.wspUgieciaIShapiroPPN 1 0 ∧\n            LekcjaModulo.FizykaStaleZjawiska.wspPrecesjiPeryheliumPPN α_ppn β_ppn γ_ppn = 1 ∧\n              LekcjaModulo.FizykaStaleZjawiska.parametrNordtvedtaPPN α_ppn β_ppn γ_ppn = 0 ∧\n                (Real.exp 1 / 2 * rs ≤ r * Real.exp (rs / (2 * r)) ∧ (r * Real.exp (rs / (2 * r)) = Real.exp 1 / 2 * rs ↔ r = rs / 2)) ∧\n                  Real.exp 1 * rs / (Real.exp 1 / 2 * rs) = 2 ∧\n                    4 * Real.pi / (15 * Real.pi / 4) = 16 / 15 ∧ ∀ (d : ℕ), 2 ≤ d → (d * (d + 1) / 2 - d - 1 = 2 ↔ d = 3)",
       "kod_dowodu": "1354 | /-- **Obserwable PPN, gardziel wormhole'a `b_min / R_gardziel = 2`, ugięcie 2. rzędu `16/15` oraz `2` polaryzacje `h_ij^TT`:**\n1355 | 1. Z predykatu `DopasowaniePPNMetrykiZegarowej α β γ` wynikają klasyczne wskaźniki Einsteina\n1356 |    (`Eddington = 2× Newton`, `Shapiro = 1`, `Merkury = 1`) oraz dokładnie zerowy efekt Nordtvedta `η_N = 0`.\n1357 | 2. Fizyczny promień powierzchniowy `r · exp(rs/(2r))` osiąga minimum `R_gardziel = (e/2) rs` w `r = rs/2`,\n1358 |    dając dokładny całkowity stosunek cienia do gardzieli `b_min / R_gardziel = 2`.\n1359 | 3. Stosunek współczynnika ugięcia światła 2. rzędu wynosi `(4π) / (15π/4) = 16/15`.\n1360 | 4. Liczba poprzecznych bezśladowych polaryzacji tensora symetrycznego w `d` wymiarach przestrzennych\n1361 |    wynosi `2` wyłącznie dla `d = 3` (`3+1D`). -/\n1362 | theorem metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2\n1363 |     (α_ppn β_ppn γ_ppn rs r : ℝ) (hrs : 0 < rs) (hr : 0 < r)\n1364 |     (hdop : DopasowaniePPNMetrykiZegarowej α_ppn β_ppn γ_ppn) :\n1365 |     wspUgieciaIShapiroPPN α_ppn γ_ppn = 1 ∧\n1366 |     wspUgieciaIShapiroPPN α_ppn γ_ppn = 2 * wspUgieciaIShapiroPPN 1 0 ∧\n1367 |     wspPrecesjiPeryheliumPPN α_ppn β_ppn γ_ppn = 1 ∧\n1368 |     parametrNordtvedtaPPN α_ppn β_ppn γ_ppn = 0 ∧\n1369 |     ((Real.exp 1 / 2) * rs ≤ r * Real.exp (rs / (2 * r)) ∧\n1370 |       (r * Real.exp (rs / (2 * r)) = (Real.exp 1 / 2) * rs ↔ r = rs / 2)) ∧\n1371 |     ((Real.exp 1 * rs) / ((Real.exp 1 / 2) * rs) = 2) ∧\n1372 |     ((4 * Real.pi) / (15 * Real.pi / 4) = 16 / 15) ∧\n1373 |     (∀ d : ℕ, 2 ≤ d → (d * (d + 1) / 2 - d - 1 = 2 ↔ d = 3)) := by\n1374 |   have ⟨hα, hβ, hγ⟩ := metryka_zegarowa_ppn_istnienie_i_jedynosc.2.1 α_ppn β_ppn γ_ppn hdop\n1375 |   have hpi_ne : Real.pi ≠ 0 := Real.pi_pos.ne'\n1376 |   have hrs_ne : rs ≠ 0 := hrs.ne'\n1377 |   have harea : (Real.exp 1 / 2) * rs ≤ r * Real.exp (rs / (2 * r)) ∧\n1378 |       (r * Real.exp (rs / (2 * r)) = (Real.exp 1 / 2) * rs ↔ r = rs / 2) := by\n1379 |     have hr2 : 0 < 2 * r := by linarith\n1380 |     have hexp_ge : 1 + (rs / (2 * r) - 1) ≤ Real.exp (rs / (2 * r) - 1) := by\n1381 |       linarith [Real.add_one_le_exp (rs / (2 * r) - 1)]\n1382 |     have hrew : Real.exp (rs / (2 * r)) = Real.exp 1 * Real.exp (rs / (2 * r) - 1) := by\n1383 |       rw [← Real.exp_add]; congr 1; ring\n1384 |     have hepos : 0 < Real.exp 1 := Real.exp_pos 1\n1385 |     have hle : (Real.exp 1 / 2) * rs ≤ r * Real.exp (rs / (2 * r)) := by\n1386 |       rw [hrew]\n1387 |       have h1 : Real.exp 1 * (rs / (2 * r)) ≤ Real.exp 1 * Real.exp (rs / (2 * r) - 1) :=\n1388 |         mul_le_mul_of_nonneg_left (by linarith) hepos.le\n1389 |       calc (Real.exp 1 / 2) * rs = r * (Real.exp 1 * (rs / (2 * r))) := by field_simp [hr.ne']\n1390 |         _ ≤ r * (Real.exp 1 * Real.exp (rs / (2 * r) - 1)) := mul_le_mul_of_nonneg_left h1 hr.le\n1391 |     refine ⟨hle, ?_⟩\n1392 |     constructor\n1393 |     · intro heq\n1394 |       by_contra hne\n1395 |       have harg_ne : rs / (2 * r) - 1 ≠ 0 := by\n1396 |         intro hz\n1397 |         have h1 : rs / (2 * r) = 1 := by linarith\n1398 |         have := (div_eq_one_iff_eq hr2.ne').mp h1\n1399 |         exact hne (by linarith)\n1400 |       have hstrict : rs / (2 * r) < Real.exp (rs / (2 * r) - 1) := by\n1401 |         linarith [Real.add_one_lt_exp harg_ne]\n1402 |       have hlt : (Real.exp 1 / 2) * rs < r * Real.exp (rs / (2 * r)) := by\n1403 |         rw [hrew]\n1404 |         have h1 : Real.exp 1 * (rs / (2 * r)) < Real.exp 1 * Real.exp (rs / (2 * r) - 1) :=\n1405 |           mul_lt_mul_of_pos_left hstrict hepos\n1406 |         calc (Real.exp 1 / 2) * rs = r * (Real.exp 1 * (rs / (2 * r))) := by field_simp [hr.ne']\n1407 |           _ < r * (Real.exp 1 * Real.exp (rs / (2 * r) - 1)) := mul_lt_mul_of_pos_left h1 hr\n1408 |       linarith\n1409 |     · rintro rfl\n1410 |       rw [show rs / (2 * (rs / 2)) = 1 by field_simp [hrs_ne]]\n1411 |       ring\n1412 |   refine ⟨?_, ?_, ?_, ?_, harea, ?_, ?_, ?_⟩\n1413 |   · unfold wspUgieciaIShapiroPPN; rw [hα, hγ]; norm_num\n1414 |   · unfold wspUgieciaIShapiroPPN; rw [hα, hγ]; norm_num\n1415 |   · unfold wspPrecesjiPeryheliumPPN; rw [hα, hβ, hγ]; norm_num\n1416 |   · unfold parametrNordtvedtaPPN; rw [hα, hβ, hγ]; norm_num\n1417 |   · field_simp [hrs_ne, (Real.exp_pos 1).ne']\n1418 |   · field_simp [hpi_ne]; ring\n1419 |   · intro d hd2\n1420 |     constructor\n1421 |     · intro hdof\n1422 |       by_cases h4 : d ≤ 5\n1423 |       · interval_cases d <;> norm_num at hdof <;> rfl\n1424 |       · have hgt : 6 ≤ d := by omega\n1425 |         have hlt_sq : (d + 4) * 2 ≤ d * (d + 1) := by\n1426 |           have h1 : (d + 4) * 2 ≤ d * 6 := by omega\n1427 |           have h2 : d * 6 ≤ d * (d + 1) := Nat.mul_le_mul_left d (by omega)\n1428 |           exact le_trans h1 h2\n1429 |         have hdiv : d + 4 ≤ d * (d + 1) / 2 := (Nat.le_div_iff_mul_le (by norm_num)).mpr hlt_sq\n1430 |         omega\n1431 |     · rintro rfl; norm_num\n1432 | "
+    },
+    {
+      "id": "E104",
+      "z": "mason_stothers",
+      "do": "bariera_unarna_abc_lte",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "W=0 & bezkwadratowe Xⁿ−1",
+      "etykieta_en": "W=0 & squarefree X^n-1",
+      "twierdzenie": "LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa",
+      "opis_pl": "Podniesienia jednomianowe C(a)·X^m, C(b)·X^m zerują Wronskian Masona–Stothersa, a w K[X] (char 0) wielomian X^n−1 jest zawsze bezkwadratowy ze swoją pochodną — w ostrym kontraście do wieży LTE w ℤ.",
+      "opis_en": "Monomial polynomial lifts C(a)·X^m annihilate the Mason–Stothers Wronskian identically while char-0 X^n-1 remains strictly squarefree, blocking naive polynomial-to-integer abc transfer.",
+      "etykieta": "W=0 & bezkwadratowe Xⁿ−1",
+      "opis": "Podniesienia jednomianowe C(a)·X^m, C(b)·X^m zerują Wronskian Masona–Stothersa, a w K[X] (char 0) wielomian X^n−1 jest zawsze bezkwadratowy ze swoją pochodną — w ostrym kontraście do wieży LTE w ℤ.",
+      "docstring": "**Zakaz unarnego podniesienia do twierdzenia Masona–Stothersa:** 1. Każde podniesienie jednorodnomianowe `(C a · X^m, C b · X^m)` nad dowolnym ciałem `K` zeruje Wronskian Masona–Stothersa tożsamościowo (`W = 0`). 2. Nad dowolnym ciałem o charakterystyce `0`, wielomian `X^n - 1` (`1 ≤ n`) jest zawsze względnie pierwszy ze swoją pochodną (zero wielokrotności / zero zapadu radykału), w ostrym kontraście do wieży LTE w `ℤ` (część 1) i trójki Reyssata.",
+      "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Two-track frontier laboratory (`0 sorryAx`): proves odd-prime LTE tower (`p^{k+1} || (1+x p^k)^p - 1`, `rad = p`), monomial-lift Wronskian collapse & squarefree char-0 `X^n - 1`, bounded Bézout torus wedge (`0 <= da < a, 1 <= db <= b`), primitive Dirichlet `L(s,χ)` critical-strip confinement `0 < Re s < 1` & `‖τ(χ)‖ = √N`, `M^d` pigeonhole phase return, and unbounded off-line Weil–Li negativity. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Mason–Stothers (abc w K[t])",
+      "do_tytul": "Wieża LTE, zakaz K[X] & klin",
+      "z_tytul_en": "Mason–Stothers (abc in K[t])",
+      "do_tytul_en": "LTE Tower & Unary abc No-Go",
+      "modul": "LekcjaModulo.LabAbcGRH",
+      "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+      "linia": 172,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "(∀ (K : Type) [inst : Field K] (a b : K) (m : ℕ),\n    have A := Polynomial.C a * Polynomial.X ^ m;\n    have B := Polynomial.C b * Polynomial.X ^ m;\n    A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n  ∀ (K : Type) [inst : Field K] [CharZero K] (n : ℕ), 1 ≤ n → IsCoprime (Polynomial.X ^ n - 1) (Polynomial.derivative (Polynomial.X ^ n - 1))",
+      "kod_dowodu": " 172 | /-- **Zakaz unarnego podniesienia do twierdzenia Masona–Stothersa:**\n 173 | 1. Każde podniesienie jednorodnomianowe `(C a · X^m, C b · X^m)` nad dowolnym ciałem `K`\n 174 |    zeruje Wronskian Masona–Stothersa tożsamościowo (`W = 0`).\n 175 | 2. Nad dowolnym ciałem o charakterystyce `0`, wielomian `X^n - 1` (`1 ≤ n`) jest zawsze\n 176 |    względnie pierwszy ze swoją pochodną (zero wielokrotności / zero zapadu radykału),\n 177 |    w ostrym kontraście do wieży LTE w `ℤ` (część 1) i trójki Reyssata. -/\n 178 | theorem zakaz_unarnego_podniesienia_masona_stothersa :\n 179 |     (∀ (K : Type) [Field K] (a b : K) (m : ℕ),\n 180 |       let A : Polynomial K := Polynomial.C a * Polynomial.X ^ m\n 181 |       let B : Polynomial K := Polynomial.C b * Polynomial.X ^ m\n 182 |       A * Polynomial.derivative B - Polynomial.derivative A * B = 0) ∧\n 183 |     (∀ (K : Type) [Field K] [CharZero K] (n : ℕ), 1 ≤ n →\n 184 |       IsCoprime (Polynomial.X ^ n - 1 : Polynomial K)\n 185 |         (Polynomial.derivative (Polynomial.X ^ n - 1))) := by\n 186 |   constructor\n 187 |   · intro K _ a b m\n 188 |     simp only [Polynomial.derivative_mul, Polynomial.derivative_C, zero_mul, zero_add,\n 189 |       Polynomial.derivative_X_pow]\n 190 |     ring\n 191 |   · intro K _ _ n hn\n 192 |     have hder :\n 193 |         Polynomial.derivative (Polynomial.X ^ n - 1 : Polynomial K) =\n 194 |           Polynomial.C (n : K) * Polynomial.X ^ (n - 1) := by\n 195 |       simp [Polynomial.derivative_sub, Polynomial.derivative_X_pow]\n 196 |     have hn_ne : (n : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)\n 197 |     refine ⟨-1, Polynomial.C (n : K)⁻¹ * Polynomial.X, ?_⟩\n 198 |     rw [hder]\n 199 |     have hxpow : Polynomial.X * Polynomial.X ^ (n - 1) = (Polynomial.X ^ n : Polynomial K) := by\n 200 |       conv_rhs => rw [show n = (n - 1) + 1 by omega, pow_succ']\n 201 |     calc\n 202 |       (-1 : Polynomial K) * (Polynomial.X ^ n - 1) +\n 203 |           (Polynomial.C (n : K)⁻¹ * Polynomial.X) *\n 204 |             (Polynomial.C (n : K) * Polynomial.X ^ (n - 1))\n 205 |         = -Polynomial.X ^ n + 1 +\n 206 |             (Polynomial.C ((n : K)⁻¹ * (n : K))) *\n 207 |               (Polynomial.X * Polynomial.X ^ (n - 1)) := by\n 208 |             rw [map_mul]; ring\n 209 |       _ = -Polynomial.X ^ n + 1 + 1 * Polynomial.X ^ n := by\n 210 |             rw [inv_mul_cancel₀ hn_ne, map_one, hxpow]\n 211 |       _ = 1 := by ring\n 212 | "
+    },
+    {
+      "id": "E105",
+      "z": "bariera_unarna_abc_lte",
+      "do": "cel_abc",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "LTE rad(p^(k+1))=p & klin 1",
+      "etykieta_en": "LTE rad=p & Bézout wedge 1",
+      "twierdzenie": "LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu",
+      "opis_pl": "Nieparzysta wieża LTE daje p^(k+1) ∥ (1+xp^k)^p−1 przy stałym rad=p, zaś każda względnie pierwsza trójka a+b=c posiada ograniczonych sąsiadów Bézouta 0≤da<a, 1≤db≤b z klinem jednostkowym a·db−b·da=1 otaczającymi otwarty cel abc.",
+      "opis_en": "Odd-prime LTE compresses p^(k+1) multiplicity into fixed rad=p, while bounded coprime Bézout torus neighbors (0<=da<a, 1<=db<=b, unit wedge 1) frame the open integer Effective abc Prop target.",
+      "etykieta": "LTE rad(p^(k+1))=p & klin 1",
+      "opis": "Nieparzysta wieża LTE daje p^(k+1) ∥ (1+xp^k)^p−1 przy stałym rad=p, zaś każda względnie pierwsza trójka a+b=c posiada ograniczonych sąsiadów Bézouta 0≤da<a, 1≤db≤b z klinem jednostkowym a·db−b·da=1 otaczającymi otwarty cel abc.",
+      "docstring": "**Ograniczony minimalny klin Bézouta (indeks obrotu `±1` dla trójki `abc`):** dla każdej względnie pierwszej trójki `a + b = c` (`a, b > 0`): 1. Istnieją ograniczeni sąsiedzi Bézouta `(da, db : ℤ)` spełniający `0 ≤ da < a`, `1 ≤ db ≤ b`, minimalny klin jednostkowy `a · db - b · da = 1` oraz zachowanie klina pod operacją `c = a + b`: `a · (da + db) - c · da = 1`. 2. Każdy niezerowy klin kratowy `(x, y)` ma pole co najmniej `1` (kwantyzacja powierzchni).",
+      "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Two-track frontier laboratory (`0 sorryAx`): proves odd-prime LTE tower (`p^{k+1} || (1+x p^k)^p - 1`, `rad = p`), monomial-lift Wronskian collapse & squarefree char-0 `X^n - 1`, bounded Bézout torus wedge (`0 <= da < a, 1 <= db <= b`), primitive Dirichlet `L(s,χ)` critical-strip confinement `0 < Re s < 1` & `‖τ(χ)‖ = √N`, `M^d` pigeonhole phase return, and unbounded off-line Weil–Li negativity. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Wieża LTE, zakaz K[X] & klin",
+      "do_tytul": "Cel otwarty: Efektywna abc",
+      "z_tytul_en": "LTE Tower & Unary abc No-Go",
+      "do_tytul_en": "Open Goal: Effective abc",
+      "modul": "LekcjaModulo.LabAbcGRH",
+      "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+      "linia": 213,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ (a b c : ℕ),\n  0 < a →\n    0 < b →\n      a + b = c →\n        a.Coprime b →\n          (∃ da db, 0 ≤ da ∧ da < ↑a ∧ 1 ≤ db ∧ db ≤ ↑b ∧ ↑a * db - ↑b * da = 1 ∧ ↑a * (da + db) - ↑c * da = 1) ∧\n            ∀ (x y : ℤ), ↑a * y - ↑b * x ≠ 0 → 1 ≤ |↑a * y - ↑b * x|",
+      "kod_dowodu": " 213 | /-- **Ograniczony minimalny klin Bézouta (indeks obrotu `±1` dla trójki `abc`):**\n 214 | dla każdej względnie pierwszej trójki `a + b = c` (`a, b > 0`):\n 215 | 1. Istnieją ograniczeni sąsiedzi Bézouta `(da, db : ℤ)` spełniający `0 ≤ da < a`, `1 ≤ db ≤ b`,\n 216 |    minimalny klin jednostkowy `a · db - b · da = 1` oraz zachowanie klina pod operacją `c = a + b`:\n 217 |    `a · (da + db) - c · da = 1`.\n 218 | 2. Każdy niezerowy klin kratowy `(x, y)` ma pole co najmniej `1` (kwantyzacja powierzchni). -/\n 219 | theorem bezout_minimalny_klin_indeks_obrotu (a b c : ℕ)\n 220 |     (ha : 0 < a) (hb : 0 < b) (habc : a + b = c) (hcop : Nat.Coprime a b) :\n 221 |     (∃ da db : ℤ,\n 222 |       0 ≤ da ∧ da < (a : ℤ) ∧\n 223 |       1 ≤ db ∧ db ≤ (b : ℤ) ∧\n 224 |       (a : ℤ) * db - (b : ℤ) * da = 1 ∧\n 225 |       (a : ℤ) * (da + db) - (c : ℤ) * da = 1) ∧\n 226 |     (∀ x y : ℤ, (a : ℤ) * y - (b : ℤ) * x ≠ 0 → 1 ≤ |(a : ℤ) * y - (b : ℤ) * x|) := by\n 227 |   constructor\n 228 |   · have hgcd : ((Nat.gcd a b : ℕ) : ℤ) = 1 := by\n 229 |       exact_mod_cast hcop.gcd_eq_one\n 230 |     have hbez : (1 : ℤ) = (a : ℤ) * Int.gcdA a b + (b : ℤ) * Int.gcdB a b := by\n 231 |       simpa [hgcd] using Int.gcd_eq_gcd_ab a b\n 232 |     let da0 : ℤ := -Int.gcdB a b\n 233 |     let db0 : ℤ := Int.gcdA a b\n 234 |     have hwedge0 : (a : ℤ) * db0 - (b : ℤ) * da0 = 1 := by\n 235 |       dsimp [da0, db0]\n 236 |       linarith [hbez]\n 237 |     have haZ : (0 : ℤ) < (a : ℤ) := Int.natCast_pos.mpr ha\n 238 |     have hbZ : (1 : ℤ) ≤ (b : ℤ) := Int.natCast_pos.mpr hb\n 239 |     let q : ℤ := da0 / (a : ℤ)\n 240 |     let da : ℤ := da0 % (a : ℤ)\n 241 |     let db : ℤ := db0 - (b : ℤ) * q\n 242 |     have hdecomp : (a : ℤ) * q + da = da0 := Int.mul_ediv_add_emod da0 (a : ℤ)\n 243 |     have hda_nonneg : 0 ≤ da := Int.emod_nonneg da0 haZ.ne'\n 244 |     have hda_lt : da < (a : ℤ) := Int.emod_lt_of_pos da0 haZ\n 245 |     have hwedge : (a : ℤ) * db - (b : ℤ) * da = 1 := by\n 246 |       calc\n 247 |         (a : ℤ) * db - (b : ℤ) * da\n 248 |           = (a : ℤ) * (db0 - (b : ℤ) * q) - (b : ℤ) * (da0 - (a : ℤ) * q) := by\n 249 |               rw [← hdecomp]; ring\n 250 |         _ = (a : ℤ) * db0 - (b : ℤ) * da0 := by ring\n 251 |         _ = 1 := hwedge0\n 252 |     have ha_db : (a : ℤ) * db = 1 + (b : ℤ) * da := by linarith [hwedge]\n 253 |     have hdb_pos : 0 < (a : ℤ) * db := by nlinarith\n 254 |     have hdb_pos' : 0 < db := pos_of_mul_pos_right hdb_pos haZ.le\n 255 |     have hdb_ge1 : 1 ≤ db := by omega\n 256 |     have hmul_ub : (a : ℤ) * db ≤ (a : ℤ) * (b : ℤ) := by nlinarith\n 257 |     have hdb_le_b : db ≤ (b : ℤ) := le_of_mul_le_mul_left hmul_ub haZ\n 258 |     have hwedge_c : (a : ℤ) * (da + db) - (c : ℤ) * da = 1 := by\n 259 |       have hcZ : (c : ℤ) = (a : ℤ) + (b : ℤ) := by exact_mod_cast habc.symm\n 260 |       rw [hcZ]\n 261 |       linarith [hwedge]\n 262 |     exact ⟨da, db, hda_nonneg, hda_lt, hdb_ge1, hdb_le_b, hwedge, hwedge_c⟩\n 263 |   · intro x y hne\n 264 |     rcases lt_trichotomy ((a : ℤ) * y - (b : ℤ) * x) 0 with hlt | heq | hgt\n 265 |     · rw [abs_of_neg hlt]; omega\n 266 |     · exact False.elim (hne heq)\n 267 |     · rw [abs_of_pos hgt]; omega\n 268 | "
+    },
+    {
+      "id": "E106",
+      "z": "dzeta_hardy_euler",
+      "do": "dirichlet_pas_gaussa",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "0<Re<1, s↔1−s & ‖τ‖=√N",
+      "etykieta_en": "0<Re<1, s↔1-s & ‖τ‖=√N",
+      "twierdzenie": "LekcjaModulo.LabAbcGRH.dirichlet_pas_krytyczny_i_suma_gaussa",
+      "opis_pl": "Dla każdego prymitywnego charakteru L(s,χ) nie zeruje się dla Re s ≥ 1, wszystkie zera completedLFunction siedzą ściśle w pasie 0 < Re s < 1 z symetrią s ↔ 1−s (χ⁻¹), a norma sumy Gaussa wynosi dokładnie √N.",
+      "opis_en": "Primitive Dirichlet L(s,χ) never vanishes for Re s >= 1, completedLFunction zeros are strictly confined to 0 < Re s < 1 with χ⁻¹ reflection s ↔ 1-s, |rootNumber|=1, and |gaussSum|=sqrt(N).",
+      "etykieta": "0<Re<1, s↔1−s & ‖τ‖=√N",
+      "opis": "Dla każdego prymitywnego charakteru L(s,χ) nie zeruje się dla Re s ≥ 1, wszystkie zera completedLFunction siedzą ściśle w pasie 0 < Re s < 1 z symetrią s ↔ 1−s (χ⁻¹), a norma sumy Gaussa wynosi dokładnie √N.",
+      "docstring": "**Pas krytyczny i suma Gaussa dla prymitywnych charakterów Dirichleta `L(s, χ)`:** 1. Na prawej półpłaszczyźnie `Re s ≥ 1` funkcja `L(s, χ)` nie zeruje się (poza biegunem `χ = 1, s = 1`). 2. Wszystkie zera uzupełnionej funkcji `completedLFunction χ s` (dla `χ ≠ 1` — wszystkie; dla `χ = 1` przy `s ≠ 0, s ≠ 1`) są ściśle uwięzione w pasie krytycznym `0 < Re s < 1`. 3. Równanie funkcyjne ustala ścisłą symetrię zer: `Λ(s, χ) = 0 ↔ Λ(1 - s, χ⁻¹) = 0`. 4. Liczba główna leży dokładnie na okręgu jednostkowym `‖rootNumber χ‖ = 1`, zaś norma sumy Gaussa wynosi dokładnie `‖gaussSum χ stdAddChar‖ = √N`.",
+      "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Two-track frontier laboratory (`0 sorryAx`): proves odd-prime LTE tower (`p^{k+1} || (1+x p^k)^p - 1`, `rad = p`), monomial-lift Wronskian collapse & squarefree char-0 `X^n - 1`, bounded Bézout torus wedge (`0 <= da < a, 1 <= db <= b`), primitive Dirichlet `L(s,χ)` critical-strip confinement `0 < Re s < 1` & `‖τ(χ)‖ = √N`, `M^d` pigeonhole phase return, and unbounded off-line Weil–Li negativity. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Dzeta C: Lustro & Hardy Z(t)",
+      "do_tytul": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
+      "z_tytul_en": "Zeta C: Mirror & Hardy Z(t)",
+      "do_tytul_en": "Dirichlet √N & Weil–Li",
+      "modul": "LekcjaModulo.LabAbcGRH",
+      "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+      "linia": 296,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),\n  χ.IsPrimitive →\n    (∀ (s : ℂ), 1 ≤ s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s ≠ 0) ∧\n      (∀ (s : ℂ), χ ≠ 1 ∨ s ≠ 0 ∧ s ≠ 1 → DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n        (∀ (s : ℂ), DirichletCharacter.completedLFunction χ s = 0 ↔ DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n          ‖χ.rootNumber‖ = 1 ∧ ‖gaussSum χ ZMod.stdAddChar‖ = √↑N",
+      "kod_dowodu": " 296 | /-- **Pas krytyczny i suma Gaussa dla prymitywnych charakterów Dirichleta `L(s, χ)`:**\n 297 | 1. Na prawej półpłaszczyźnie `Re s ≥ 1` funkcja `L(s, χ)` nie zeruje się (poza biegunem `χ = 1, s = 1`).\n 298 | 2. Wszystkie zera uzupełnionej funkcji `completedLFunction χ s` (dla `χ ≠ 1` — wszystkie; dla `χ = 1`\n 299 |    przy `s ≠ 0, s ≠ 1`) są ściśle uwięzione w pasie krytycznym `0 < Re s < 1`.\n 300 | 3. Równanie funkcyjne ustala ścisłą symetrię zer: `Λ(s, χ) = 0 ↔ Λ(1 - s, χ⁻¹) = 0`.\n 301 | 4. Liczba główna leży dokładnie na okręgu jednostkowym `‖rootNumber χ‖ = 1`, zaś norma sumy Gaussa\n 302 |    wynosi dokładnie `‖gaussSum χ stdAddChar‖ = √N`. -/\n 303 | theorem dirichlet_pas_krytyczny_i_suma_gaussa {N : ℕ} [NeZero N]\n 304 |     (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) :\n 305 |     (∀ s : ℂ, 1 ≤ s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0) ∧\n 306 |     (∀ s : ℂ, (χ ≠ 1 ∨ (s ≠ 0 ∧ s ≠ 1)) →\n 307 |       DirichletCharacter.completedLFunction χ s = 0 → 0 < s.re ∧ s.re < 1) ∧\n 308 |     (∀ s : ℂ,\n 309 |       DirichletCharacter.completedLFunction χ s = 0 ↔\n 310 |         DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0) ∧\n 311 |     ‖DirichletCharacter.rootNumber χ‖ = 1 ∧\n 312 |     ‖gaussSum χ ZMod.stdAddChar‖ = Real.sqrt N := by\n 313 |   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)\n 314 |   have hroot0 : DirichletCharacter.rootNumber χ ≠ 0 :=\n 315 |     DirichletCharacter.rootNumber_ne_zero hχ\n 316 |   have hsymm :\n 317 |       ∀ s : ℂ,\n 318 |         DirichletCharacter.completedLFunction χ s = 0 ↔\n 319 |           DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 := by\n 320 |     intro s\n 321 |     have hfe := DirichletCharacter.IsPrimitive.completedLFunction_one_sub hχ (1 - s)\n 322 |     rw [sub_sub_cancel] at hfe\n 323 |     rw [hfe]\n 324 |     have hpow0 : (N : ℂ) ^ ((1 - s) - 1 / 2) ≠ 0 :=\n 325 |       Complex.cpow_ne_zero_iff.mpr (Or.inl hN0)\n 326 |     have hpref0 : (N : ℂ) ^ ((1 - s) - 1 / 2) * DirichletCharacter.rootNumber χ ≠ 0 :=\n 327 |       mul_ne_zero hpow0 hroot0\n 328 |     constructor\n 329 |     · intro hprod\n 330 |       rcases mul_eq_zero.mp hprod with hpre | hres\n 331 |       · exact False.elim (hpref0 hpre)\n 332 |       · exact hres\n 333 |     · intro hres\n 334 |       rw [hres, mul_zero]\n 335 |   refine ⟨fun s hs hχs => χ.LFunction_ne_zero_of_one_le_re hχs hs, ?_, hsymm,\n 336 |     DirichletCharacter.norm_rootNumber hχ,\n 337 |     DirichletCharacter.norm_gaussSum_stdAddChar hχ⟩\n 338 |   intro s hvalid hzero\n 339 |   have hlt1 : s.re < 1 := by\n 340 |     by_contra hge\n 341 |     have hs1 : 1 ≤ s.re := not_lt.mp hge\n 342 |     have hχs1 : χ ≠ 1 ∨ s ≠ 1 := by\n 343 |       rcases hvalid with hne | ⟨_, hne1⟩\n 344 |       · exact Or.inl hne\n 345 |       · exact Or.inr hne1\n 346 |     exact χ.completedLFunction_ne_zero_of_one_le_re hχs1 hs1 hzero\n 347 |   have hgt0 : 0 < s.re := by\n 348 |     by_contra hle\n 349 |     have hs0 : s.re ≤ 0 := not_lt.mp hle\n 350 |     have hs1_re : 1 ≤ (1 - s).re := by\n 351 |       simp only [sub_re, one_re]\n 352 |       linarith\n 353 |     have hχs1_inv : χ⁻¹ ≠ 1 ∨ (1 - s) ≠ 1 := by\n 354 |       rcases hvalid with hne | ⟨hne0, _⟩\n 355 |       · exact Or.inl (fun hinv => hne (inv_eq_one.mp hinv))\n 356 |       · exact Or.inr (fun heq1 => hne0 (by\n 357 |           have : s = 0 := by\n 358 |             have := congrArg (fun z : ℂ => 1 - z) heq1\n 359 |             simpa using this\n 360 |           exact this))\n 361 |     have hzero_inv : DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 :=\n 362 |       (hsymm s).mp hzero\n 363 |     exact χ⁻¹.completedLFunction_ne_zero_of_one_le_re hχs1_inv hs1_re hzero_inv\n 364 |   exact ⟨hgt0, hlt1⟩\n 365 | "
+    },
+    {
+      "id": "E107",
+      "z": "dirichlet_pas_gaussa",
+      "do": "li_unit_circle",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Szufladka M^d ⇒ wkład Li < −B",
+      "etykieta_en": "M^d pigeonhole ⇒ Li < -B",
+      "twierdzenie": "LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta",
+      "opis_pl": "Twierdzenie Dirichleta o równoczesnej aproksymacji M^d wymusza harmoniczny powrót fazy cos(q·θᵢ) ≥ ½, skąd każda para sprzężona poza prostą krytyczną (Re ρ ≠ ½) narusza dodatniość Weila–Li poniżej dowolnego −B.",
+      "opis_en": "Multidimensional M^d Dirichlet pigeonhole phase return cos(q·θᵢ) >= 1/2 forces every off-line pair (0 < Re ρ < 1, Re ρ ≠ 1/2) to plunge Weil–Li sums unboundedly below -B.",
+      "etykieta": "Szufladka M^d ⇒ wkład Li < −B",
+      "opis": "Twierdzenie Dirichleta o równoczesnej aproksymacji M^d wymusza harmoniczny powrót fazy cos(q·θᵢ) ≥ ½, skąd każda para sprzężona poza prostą krytyczną (Re ρ ≠ ½) narusza dodatniość Weila–Li poniżej dowolnego −B.",
+      "docstring": "**Ostra niestabilność kryterium Weila–Li poza prostą krytyczną:** dla dowolnego punktu `ρ` w pasie krytycznym (`0 < Re ρ < 1`): 1. Jeśli `Re ρ = 1/2`, sparowany wkład `wkladCzworakiLi ρ n` jest nieujemny dla każdego `n` (złożone z `RHObwarzanek.norm_one_sub_inv_eq_one_iff`). 2. Jeśli `Re ρ ≠ 1/2`, dla dowolnego `B : ℝ` istnieje `n : ℕ`, dla którego `wkladCzworakiLi ρ n < -B` (również przy dowolnie dużym wykładniku, dzięki powrotowi fazy Dirichleta).",
+      "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Two-track frontier laboratory (`0 sorryAx`): proves odd-prime LTE tower (`p^{k+1} || (1+x p^k)^p - 1`, `rad = p`), monomial-lift Wronskian collapse & squarefree char-0 `X^n - 1`, bounded Bézout torus wedge (`0 <= da < a, 1 <= db <= b`), primitive Dirichlet `L(s,χ)` critical-strip confinement `0 < Re s < 1` & `‖τ(χ)‖ = √N`, `M^d` pigeonhole phase return, and unbounded off-line Weil–Li negativity. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Dwutorowe laboratorium graniczne (`0 sorryAx`): dowodzi wieżę LTE dla nieparzystych `p > 2`, kasowanie Wronskiana podniesień jednomianowych i bezkwadratowość `X^n−1`, ograniczony klin Bézouta (`0 ≤ da < a, 1 ≤ db ≤ b`), ścisłe uwięzienie zer prymitywnych `L(s,χ)` w `0 < Re s < 1` wraz z `‖τ(χ)‖ = √N`, twierdzenie szufladkowe `M^d` i nieograniczoną ucieczkę Weila–Li `< -B` poza prostą `Re = ½`. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Pas L(s,χ), ‖τ(χ)‖=√N & Li<−B",
+      "do_tytul": "Kryterium Li na okręgu S¹",
+      "z_tytul_en": "Dirichlet √N & Weil–Li",
+      "do_tytul_en": "Weil–Li Unit Circle S¹",
+      "modul": "LekcjaModulo.LabAbcGRH",
+      "plik": "lean4/LekcjaModulo/LabAbcGRH.lean",
+      "linia": 539,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ (ρ : ℂ),\n  0 < ρ.re →\n    ρ.re < 1 →\n      (ρ.re = 1 / 2 → ∀ (n : ℕ), 0 ≤ LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n) ∧\n        (ρ.re ≠ 1 / 2 → ∀ (B : ℝ), ∃ n, LekcjaModulo.LabAbcGRH.wkladCzworakiLi ρ n < -B)",
+      "kod_dowodu": " 539 | /-- **Ostra niestabilność kryterium Weila–Li poza prostą krytyczną:**\n 540 | dla dowolnego punktu `ρ` w pasie krytycznym (`0 < Re ρ < 1`):\n 541 | 1. Jeśli `Re ρ = 1/2`, sparowany wkład `wkladCzworakiLi ρ n` jest nieujemny dla każdego `n`\n 542 |    (złożone z `RHObwarzanek.norm_one_sub_inv_eq_one_iff`).\n 543 | 2. Jeśli `Re ρ ≠ 1/2`, dla dowolnego `B : ℝ` istnieje `n : ℕ`, dla którego `wkladCzworakiLi ρ n < -B`\n 544 |    (również przy dowolnie dużym wykładniku, dzięki powrotowi fazy Dirichleta). -/\n 545 | theorem weil_li_niestabilnosc_poza_prosta (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :\n 546 |     (ρ.re = 1 / 2 → ∀ n : ℕ, 0 ≤ wkladCzworakiLi ρ n) ∧\n 547 |     (ρ.re ≠ 1 / 2 → ∀ B : ℝ, ∃ n : ℕ, wkladCzworakiLi ρ n < -B) := by\n 548 |   have hρ0 : ρ ≠ 0 := by\n 549 |     intro hz\n 550 |     rw [hz, Complex.zero_re] at h0\n 551 |     exact lt_irrefl _ h0\n 552 |   have h1ρ0 : 1 - ρ ≠ 0 := by\n 553 |     intro hz\n 554 |     have heq : ρ = 1 := sub_eq_zero.mp hz |>.symm\n 555 |     rw [heq, Complex.one_re] at h1\n 556 |     exact lt_irrefl _ h1\n 557 |   constructor\n 558 |   · intro hhalf n\n 559 |     have hnorm1 : ‖1 - 1 / ρ‖ = 1 :=\n 560 |       (RHObwarzanek.norm_one_sub_inv_eq_one_iff hρ0).mpr hhalf\n 561 |     have hhalf2 : (1 - ρ).re = 1 / 2 := by\n 562 |       simp only [sub_re, one_re, hhalf]\n 563 |       norm_num\n 564 |     have hnorm2 : ‖1 - 1 / (1 - ρ)‖ = 1 :=\n 565 |       (RHObwarzanek.norm_one_sub_inv_eq_one_iff h1ρ0).mpr hhalf2\n 566 |     have ht1 : 0 ≤ (1 - (1 - 1 / ρ) ^ n).re :=\n 567 |       (RHObwarzanek.pure_rotation hnorm1 n).2\n 568 |     have ht2 : 0 ≤ (1 - (1 - 1 / (1 - ρ)) ^ n).re :=\n 569 |       (RHObwarzanek.pure_rotation hnorm2 n).2\n 570 |     dsimp [wkladCzworakiLi]\n 571 |     exact add_nonneg ht1 ht2\n 572 |   · intro hne B\n 573 |     rcases lt_or_gt_of_ne hne with hlt | hgt\n 574 |     · have hgt1 : 1 < ‖1 - 1 / ρ‖ := by\n 575 |         by_contra hle\n 576 |         rcases lt_or_eq_of_le (not_lt.mp hle) with hlt_n | heq_n\n 577 |         · have hre_gt := (RHObwarzanek.norm_one_sub_inv_lt_one_iff hρ0).mp hlt_n\n 578 |           linarith\n 579 |         · have hre_eq := (RHObwarzanek.norm_one_sub_inv_eq_one_iff hρ0).mp heq_n\n 580 |           linarith\n 581 |       have hre_sym : 1 / 2 < (1 - ρ).re := by\n 582 |         simp only [sub_re, one_re]\n 583 |         linarith\n 584 |       have hlt2 : ‖1 - 1 / (1 - ρ)‖ ≤ 1 :=\n 585 |         ((RHObwarzanek.norm_one_sub_inv_lt_one_iff h1ρ0).mpr hre_sym).le\n 586 |       exact weil_li_ucieczka_jednostronna hgt1 hlt2 B\n 587 |     · have hlt1 : ‖1 - 1 / ρ‖ ≤ 1 :=\n 588 |         ((RHObwarzanek.norm_one_sub_inv_lt_one_iff hρ0).mpr hgt).le\n 589 |       have hre_sym : (1 - ρ).re < 1 / 2 := by\n 590 |         simp only [sub_re, one_re]\n 591 |         linarith\n 592 |       have hgt2 : 1 < ‖1 - 1 / (1 - ρ)‖ := by\n 593 |         by_contra hle\n 594 |         rcases lt_or_eq_of_le (not_lt.mp hle) with hlt_n | heq_n\n 595 |         · have hre_gt := (RHObwarzanek.norm_one_sub_inv_lt_one_iff h1ρ0).mp hlt_n\n 596 |           linarith\n 597 |         · have hre_eq := (RHObwarzanek.norm_one_sub_inv_eq_one_iff h1ρ0).mp heq_n\n 598 |           linarith\n 599 |       obtain ⟨n, hn⟩ := weil_li_ucieczka_jednostronna hgt2 hlt1 B\n 600 |       refine ⟨n, ?_⟩\n 601 |       dsimp [wkladCzworakiLi]\n 602 |       rw [add_comm]\n 603 |       exact hn\n 604 | "
     }
   ],
   "moduly_lean": [
@@ -6772,6 +7049,7 @@
     "LekcjaModulo.SkolemDomino",
     "LekcjaModulo.FizykaNoweMosty",
     "LekcjaModulo.MilenijneMosty",
-    "LekcjaModulo.FizykaStaleZjawiska"
+    "LekcjaModulo.FizykaStaleZjawiska",
+    "LekcjaModulo.LabAbcGRH"
   ]
 }

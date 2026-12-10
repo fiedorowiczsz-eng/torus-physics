@@ -13,6 +13,11 @@ from torus_engine import (
     SpinorDiraca1D,
     T3CechowanieEM,
     WiezaCRT,
+    analiza_czworki_weila_li,
+    audyt_ekstremalnych_trojek_abc,
+    audyt_sum_gaussa_dirichleta,
+    audyt_wiezy_eulera_lte,
+    bezout_minimalny_klin,
     energia_skalowania_skyrme_3d,
     faza_berry_hopfa,
     harmonika_s3,
@@ -23,11 +28,13 @@ from torus_engine import (
     redshift_kosmologiczny,
     redukcja_do_gpe,
     rura_mandelbrota_3d,
+    radykal_int,
     rzut_focka_s3,
     rzut_hopfa_s2,
     sl2c_dzialanie_na_czterowektor,
     solenoid_binarny,
     stozki_rzeki_painleve_gullstrand,
+    szufladkowy_powrot_fazy,
     tablica_mendelejewa,
     weryfikuj_ortonormalnosc_s3,
     zanurzenie_solenoidu_3d,
@@ -659,5 +666,74 @@ def test_gardziel_ugiecie2_polaryzacje_i_crt_p_vs_np() -> None:
     assert dof_2 == [3]
     assert math.gcd(4 - 1, 15) == 3
     assert [x for x in range(15) if (x * x) % 15 == 1] == [1, 4, 11, 14]
+
+
+# --- Dwutorowe Laboratorium Graniczne: abc (LTE/Bézout) & Dirichlet GRH ---
+
+
+def test_lab_abc_ekstremalne_trojki_i_klin_bezouta() -> None:
+    """Tor A: rekordowe trójki `abc` spełniają `a + b = c`, `c < rad²` i klin Bézouta `1`."""
+    wyniki = audyt_ekstremalnych_trojek_abc()
+    assert len(wyniki) == 5
+    reyssat = wyniki[0]
+    assert reyssat["rad"] == 15042
+    assert float(reyssat["quality"]) > 1.62
+    for row in wyniki:
+        a = int(row["a"])
+        b = int(row["b"])
+        da = int(row["da"])
+        db = int(row["db"])
+        assert row["exceeds_linear_rad"] is True
+        assert row["below_rad_squared"] is True
+        assert 0 <= da < a
+        assert 1 <= db <= b
+        assert row["wedge_ab"] == 1
+        assert row["wedge_ac"] == 1
+    klin = bezout_minimalny_klin(2, (3 ** 10) * 109)
+    assert klin["wedge_ab"] == 1 and radykal_int(int(klin["rad"])) == 15042
+
+
+def test_lab_abc_wieza_lte_nieparzyste_p() -> None:
+    """Tor A: wieża LTE `p^(k+1) ∥ (1 + x p^k)^p - 1` i stały radykał `rad(p^(k+1)) = p`."""
+    for p in (3, 5, 7):
+        for x in (1, 2):
+            rows = audyt_wiezy_eulera_lte(p=p, max_k=4, x=x)
+            assert len(rows) == 4
+            for row in rows:
+                assert row["step_congruent_mod_pk2"] is True
+                assert row["divisible_by_pk1"] is True
+                assert row["not_divisible_by_pk2"] is True
+                assert row["rad_pk1"] == p
+
+
+def test_lab_grh_sumy_gaussa_pierwiastek_z_n() -> None:
+    """Tor B: prymitywne charaktery Dirichleta mod `3,4,5,7,8` dają `|τ(χ)| = √N` i `|W(χ)| = 1`."""
+    wyniki = audyt_sum_gaussa_dirichleta()
+    assert len(wyniki) == 6
+    for row in wyniki:
+        assert math.isclose(float(row["abs_tau"]), float(row["sqrt_N"]), rel_tol=1e-12, abs_tol=1e-12)
+        assert math.isclose(float(row["abs_root_number"]), 1.0, rel_tol=1e-12, abs_tol=1e-12)
+
+
+def test_lab_grh_niestabilnosc_czworki_weila_li_i_szufladka() -> None:
+    """Tor B: nieujemność na `Re ρ = ½`, ujemna dywergencja poza prostą i powrót faz `cos ≥ ½`."""
+    on_line = analiza_czworki_weila_li(0.5 + 14.134725j, max_n=250)
+    assert on_line["on_critical_line"] is True
+    assert on_line["all_nonnegative"] is True
+    assert math.isclose(float(on_line["norm_w"]), 1.0, rel_tol=1e-12, abs_tol=1e-12)
+
+    off_line_hi = analiza_czworki_weila_li(0.42 + 14.134725j, max_n=250)
+    assert off_line_hi["on_critical_line"] is False
+    assert off_line_hi["all_nonnegative"] is False
+    assert float(off_line_hi["min_paired_li"]) < 0.0
+
+    off_line_deep = analiza_czworki_weila_li(0.25 + 2.5j, max_n=200)
+    assert float(off_line_deep["min_paired_li"]) < -50.0
+
+    phas = szufladkowy_powrot_fazy([math.log(2.0), math.log(3.0), math.log(5.0)], res=6)
+    assert 1 <= int(phas["q"]) <= 6 ** 3
+    assert float(phas["max_phase_err"]) < 1.0 / 6.0 + 1e-12
+    assert float(phas["min_cos"]) >= 0.5 - 1e-12
+
 
 

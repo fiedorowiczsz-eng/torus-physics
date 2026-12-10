@@ -46,6 +46,15 @@ from .layer_c_t3_gpe import (
     sl2c_dzialanie_na_czterowektor,
     wektor_na_hermitowska,
 )
+from .lab_abc_grh import (
+    analiza_czworki_weila_li,
+    audyt_ekstremalnych_trojek_abc,
+    audyt_sum_gaussa_dirichleta,
+    audyt_wiezy_eulera_lte,
+    bezout_minimalny_klin,
+    radykal_int,
+    szufladkowy_powrot_fazy,
+)
 
 __all__ = [
     "WiezaCRT",
@@ -74,4 +83,11 @@ __all__ = [
     "harmonika_s3",
     "weryfikuj_ortonormalnosc_s3",
     "tablica_mendelejewa",
+    "radykal_int",
+    "bezout_minimalny_klin",
+    "audyt_ekstremalnych_trojek_abc",
+    "audyt_wiezy_eulera_lte",
+    "audyt_sum_gaussa_dirichleta",
+    "szufladkowy_powrot_fazy",
+    "analiza_czworki_weila_li",
 ]
