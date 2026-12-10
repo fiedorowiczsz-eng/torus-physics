@@ -736,4 +736,40 @@ def test_lab_grh_niestabilnosc_czworki_weila_li_i_szufladka() -> None:
     assert float(phas["min_cos"]) >= 0.5 - 1e-12
 
 
+def test_lab_mumford_noether_i_klin_sl2c_infimum() -> None:
+    """Fala 1.9: kasowanie węzłów Mumforda–Noethera, SL_m oraz infimum klina SL₂(ℂ) przez Grama–Schmidta."""
+    from torus_engine import audyt_klina_mumforda_noethera_sl2c
+
+    res = audyt_klina_mumforda_noethera_sl2c()
+    assert res["mn_cases_ok"] is True
+    assert float(res["sl3_det_err"]) < 1e-12
+    assert float(res["gs_orthogonality_err"]) < 1e-12
+    assert float(res["gs_infimum_attained_err"]) < 1e-12
+    assert float(res["sl2_wedge_preserved_err"]) < 1e-12
+
+
+def test_lab_wronskian_potrojny_defekt_i_bezkwadratowe_abc() -> None:
+    """Fala 1.9: 3-drożna podzielność defektu Wronskiana, Reyssat `-13·23⁴` oraz `c < 2·rad(abc)` bezkwadratowe."""
+    from torus_engine import audyt_klina_mumforda_noethera_sl2c
+
+    res = audyt_klina_mumforda_noethera_sl2c()
+    assert res["reyssat_matches_minus_13_23_4"] is True
+    assert res["three_way_divisibility_ok"] is True
+    assert res["squarefree_linear_abc_ok"] is True
+
+
+def test_lab_euler_frobenius_hadamard_i_weila_li_pakiety() -> None:
+    """Fala 1.9: iloczyn Eulera Re(s) > 0, Frobenius Re(s) = ½, jądro Hadamarda i pakiety falowe Weila–Li."""
+    from torus_engine import audyt_ataku_eulera_hadamarda_grh
+
+    res = audyt_ataku_eulera_hadamarda_grh()
+    assert float(res["min_euler_abs_on_right_halfplane"]) > 1e-3
+    assert float(res["max_frobenius_re_err"]) < 1e-12
+    assert float(res["hadamard_identity_err"]) < 1e-12
+    assert float(res["hadamard_min"]) >= -1e-12
+    assert float(res["weil_li_on_line_packet"]) >= 0.0
+    assert float(res["weil_li_off_line_min"]) < 0.0
+
+
+
 

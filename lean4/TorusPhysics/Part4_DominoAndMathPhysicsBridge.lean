@@ -73,5 +73,9 @@ namespace TorusPhysics
 #check @LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa
 #check @LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu
 #check @LekcjaModulo.LabAbcGRH.weil_li_niestabilnosc_poza_prosta
+#check @LekcjaModulo.LabAbcGRH.mumford_noether_parshin_most_do_abc
+#check @LekcjaModulo.LabAbcGRH.krawedz_abc_wykladnik2_do_fermata_n7
+#check @LekcjaModulo.LabAbcGRH.wronskian_potrojny_defekt_addytywnosci_abc
+#check @LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh
 
 end TorusPhysics

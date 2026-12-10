@@ -48,7 +48,9 @@ from .layer_c_t3_gpe import (
 )
 from .lab_abc_grh import (
     analiza_czworki_weila_li,
+    audyt_ataku_eulera_hadamarda_grh,
     audyt_ekstremalnych_trojek_abc,
+    audyt_klina_mumforda_noethera_sl2c,
     audyt_sum_gaussa_dirichleta,
     audyt_wiezy_eulera_lte,
     bezout_minimalny_klin,
@@ -90,4 +92,6 @@ __all__ = [
     "audyt_sum_gaussa_dirichleta",
     "szufladkowy_powrot_fazy",
     "analiza_czworki_weila_li",
+    "audyt_klina_mumforda_noethera_sl2c",
+    "audyt_ataku_eulera_hadamarda_grh",
 ]

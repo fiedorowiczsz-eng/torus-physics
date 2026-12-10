@@ -6,6 +6,6 @@ This repository uses a strict Zero-Trust Lean 4 architecture with Four Architect
 2. **Safeguard A (No Fake `True → True` Transitions):** Never leave unused non-dependent explicit `Prop` hypothesis binders in public theorems of `TorusPhysics.Main`, `CompactionCore`, `MilenijneMosty`, `FizykaStaleZjawiska`, or `LabAbcGRH` — `SafeVerify` rejects them automatically.
 3. **Safeguard B (Zulip-Grade Honest Naming):** Keep open hypotheses explicitly prefixed `Conjecture_*` (never axioms, never `sorry`) and name partial Millennium results accurately as `*Corridor*` matching their exact Mathlib types.
 4. **Safeguard C (One-Way Umbrella Imports):** Leaf modules inside `lean4/LekcjaModulo/` and `lean4/TorusPhysics/` MUST NEVER `import LekcjaModulo` or `import TorusPhysics`.
-5. **Safeguard D & Vacuum/Axiom Hygiene:** NEVER add `sorry`, `axiom`, `opaque`, `native_decide`, `unsafe`, `partial`, `@[extern]`, or `implemented_by`; keep all `8` calibration/anti-tautology theorems compiling; verify before pushing:
-   - `./verify.sh --fast` (`0 sorry`, SHA-256, Safeguards B/C, relative links, zero local home-path leaks, and `40/40` `pytest`)
+5. **Safeguard D & Vacuum/Axiom Hygiene:** NEVER add `sorry`, `axiom`, `opaque`, `native_decide`, `unsafe`, `partial`, `@[extern]`, or `implemented_by`; keep all `9` calibration/anti-tautology theorems compiling; verify before pushing:
+   - `./verify.sh --fast` (`0 sorry`, SHA-256, Safeguards B/C, relative links, zero local home-path leaks, and `43/43` `pytest`)
    - `cd lean4 && lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify && lake env .lake/build/bin/safeverify`

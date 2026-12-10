@@ -10,8 +10,8 @@ Single-load, memory-isolated, dynamic-discovery verifier:
    `TorusPhysics.Spec` imports only official `Init`/`Std`/`Lean`/`Batteries`/`Aesop`/`Qq`/`Mathlib`
    modules, and rejects any `.axiomInfo`, `.opaqueInfo`, `unsafe`, or non-`._unsafe_rec` `partial`.
 2. Dynamically discovers all public calibration tests and `Goal_*` boundaries in `TorusPhysics.Spec`
-   together with matching theorems in `TorusPhysics.Main` (requiring floors `≥ 7` calibrations and
-   `≥ 21` `Goal_*` anchors).
+   together with matching theorems in `TorusPhysics.Main` (requiring floors `≥ 9` calibrations and
+   `≥ 26` `Goal_*` anchors).
 3. Enforces Safeguard A (`checkNoUnusedHypothesisBinders`): rejects any public theorem in
    `TorusPhysics.Main`, `LekcjaModulo.MilenijneMosty`, or `LekcjaModulo.FizykaStaleZjawiska` that
    drops a non-dependent explicit `Prop` hypothesis binder without using it in the proof body.
@@ -277,10 +277,10 @@ private def loadAuditAndExtractCone (replayAll : Bool) (tStart : Nat) : IO Repla
 
   let cals := boundary.calibrations.qsort (·.toString < ·.toString)
   let goals := boundary.specGoals.qsort (·.toString < ·.toString)
-  if cals.size < 8 then
-    throw <| IO.userError s!"Expected at least 8 Spec calibration theorems, found {cals.size}!"
-  if goals.size < 25 then
-    throw <| IO.userError s!"Expected at least 25 Spec Goal_* anchors, found {goals.size}!"
+  if cals.size < 9 then
+    throw <| IO.userError s!"Expected at least 9 Spec calibration theorems, found {cals.size}!"
+  if goals.size < 26 then
+    throw <| IO.userError s!"Expected at least 26 Spec Goal_* anchors, found {goals.size}!"
   IO.println s!"[SafeVerify] Safeguard B — Verified 0 custom structure/class/inductive declarations in LekcjaModulo.* and TorusPhysics.*."
 
   let mut targetPairs : Array (Name × Name) := #[]

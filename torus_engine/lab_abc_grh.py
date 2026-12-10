@@ -222,3 +222,140 @@ def analiza_czworki_weila_li(rho: complex, max_n: int = 200) -> dict[str, float 
         "on_critical_line": abs(rho.real - 0.5) < 1e-12,
         "all_nonnegative": bool(np.all(paired_terms >= -1e-12)),
     }
+
+
+def _pochodna_arytm(n: int) -> int:
+    """Arytmetyczna pochodna Leibniza `n'` na `ℕ`."""
+    if n <= 1:
+        return 0
+    m = n
+    total = 0
+    d = 2
+    while d * d <= m:
+        while m % d == 0:
+            total += n // d
+            m //= d
+        d += 1
+    if m > 1:
+        total += n // m
+    return total
+
+
+def audyt_klina_mumforda_noethera_sl2c() -> dict[str, object]:
+    """Audyt Fali 1.9: kasowanie węzłów Mumforda–Noethera, infimum klina SL₂(ℂ) oraz 3-drożny defekt Wronskiana."""
+    mn_cases: list[dict[str, float | bool]] = []
+    for lam1, δ in [(3.5, 1.25), (7.0, 4.5), (12.25, 3.75)]:
+        ω_sq = 12.0 * lam1 - δ
+        lam2 = 13.0 * lam1 - δ
+        mn_cases.append(
+            {
+                "lam2_minus_lam1_matches": abs((lam2 - lam1) - ω_sq) < 1e-12,
+                "delta_recovery_matches": abs(δ - (12.0 * lam2 - 13.0 * ω_sq)) < 1e-12,
+            }
+        )
+
+    tau = np.array([[2.0, 1.0, 0.0], [1.0, 1.0, 0.0], [3.0, -2.0, 1.0]], dtype=float)
+    gamma = np.array([[1.0, 0.0, 2.0], [0.0, 1.0, -1.0], [0.0, 0.0, 1.0]], dtype=float)
+    sl3_det_err = abs(float(np.linalg.det(tau @ gamma)) - 1.0)
+
+    u = np.array([1.2 + 0.5j, -0.7 + 1.1j], dtype=complex)
+    v = np.array([0.8 - 0.3j, 1.4 + 0.9j], dtype=complex)
+    wedge_uv = u[0] * v[1] - u[1] * v[0]
+    wedge_sq = abs(wedge_uv) ** 2
+
+    # Jawny ruch ścinający Grama–Schmidta w SL₂(ℂ) osiągający infimum |W|²
+    norm_u_sq = float(np.vdot(u, u).real)
+    shear_mu = -np.vdot(u, v) / norm_u_sq
+    tu = u
+    tv = shear_mu * u + v
+    gs_inner = abs(np.vdot(tu, tv))
+    gs_prod_sq = float(np.vdot(tu, tu).real * np.vdot(tv, tv).real)
+    sl2_mat_err = abs(abs(tu[0] * tv[1] - tu[1] * tv[0]) - abs(wedge_uv))
+
+    # Trójdrożna podzielność defektu Wronskiana na trójce Reyssata + bezkwadratowych parach
+    a_r, b_r, c_r = 2, (3**10) * 109, 23**5
+    W_r = a_r * _pochodna_arytm(b_r) - _pochodna_arytm(a_r) * b_r
+    delta_r = _pochodna_arytm(c_r) - (_pochodna_arytm(a_r) + _pochodna_arytm(b_r))
+    reyssat_W_ac = W_r + a_r * delta_r
+    reyssat_expected = -13 * (23**4)
+
+    squarefree_ok = True
+    divisibility_ok = True
+    for a, b in [(2, 3), (3, 5), (5, 7), (2, 15), (7, 15)]:
+        c = a + b
+        if math.gcd(a, b) == 1:
+            W_ab = a * _pochodna_arytm(b) - _pochodna_arytm(a) * b
+            d_add = _pochodna_arytm(c) - (_pochodna_arytm(a) + _pochodna_arytm(b))
+            k_ab = (a * b) // radykal_int(a * b)
+            k_ac = (a * c) // radykal_int(a * c)
+            k_bc = (b * c) // radykal_int(b * c)
+            if (W_ab % k_ab != 0) or ((W_ab + a * d_add) % k_ac != 0) or ((W_ab - b * d_add) % k_bc != 0):
+                divisibility_ok = False
+            if radykal_int(a) == a and radykal_int(b) == b and not (c < 2 * radykal_int(a * b * c)):
+                squarefree_ok = False
+
+    return {
+        "mn_cases_ok": all(c["lam2_minus_lam1_matches"] and c["delta_recovery_matches"] for c in mn_cases),
+        "sl3_det_err": sl3_det_err,
+        "wedge_sq": float(wedge_sq),
+        "gs_orthogonality_err": float(gs_inner),
+        "gs_infimum_attained_err": float(abs(gs_prod_sq - wedge_sq)),
+        "sl2_wedge_preserved_err": float(sl2_mat_err),
+        "reyssat_W_ac": int(reyssat_W_ac),
+        "reyssat_matches_minus_13_23_4": reyssat_W_ac == reyssat_expected,
+        "three_way_divisibility_ok": divisibility_ok,
+        "squarefree_linear_abc_ok": squarefree_ok,
+    }
+
+
+def audyt_ataku_eulera_hadamarda_grh() -> dict[str, object]:
+    """Audyt Fali 1.9: niezerowość skończonych iloczynów Eulera na Re(s) > 0, Frobenius √p, Hadamard i pakiety Weila–Li."""
+    primes = [2, 3, 5, 7, 11]
+    min_euler_abs = float("inf")
+    for s in [0.15 + 14.13j, 0.5 + 21.02j, 0.85 + 25.01j, 1.2 + 0.0j]:
+        for phase in [1.0, -1.0, 1j, np.exp(2j * np.pi / 3.0)]:
+            prod_val = 1.0 + 0.0j
+            for p in primes:
+                prod_val *= 1.0 - phase * (p ** (-s))
+            min_euler_abs = min(min_euler_abs, abs(prod_val))
+
+    frob_errs: list[float] = []
+    for p in primes:
+        for theta in [0.37, 1.25, 2.71]:
+            zeta = np.exp(1j * theta)
+            alpha = math.sqrt(p) / zeta
+            # 1 - zeta * alpha * p^(-s) = 0  <=> p^s = zeta * alpha, |zeta * alpha| = sqrt(p) => Re(s) = 1/2
+            s_root = complex(math.log(abs(zeta * alpha)) / math.log(p), np.angle(zeta * alpha) / math.log(p))
+            frob_errs.append(abs(s_root.real - 0.5))
+
+    thetas = np.linspace(0.0, 2.0 * np.pi, 361)
+    hadamard = 3.0 + 4.0 * np.cos(thetas) + np.cos(2.0 * thetas)
+    exact_sq = 2.0 * (1.0 + np.cos(thetas)) ** 2
+    hadamard_identity_err = float(np.max(np.abs(hadamard - exact_sq)))
+    hadamard_min = float(np.min(hadamard))
+
+    # Dodatnio ważone pakiety falowe Weila–Li dla Re ρ = 1/2 vs Re ρ ≠ 1/2
+    weights = np.array([1.0, 0.5, 2.0, 1.5], dtype=float)
+    rho_on = 0.5 + 14.134725j
+    rho_off = 0.40 + 14.134725j
+    on_vals = [
+        ((1.0 - (1.0 - 1.0 / rho_on) ** n) + (1.0 - (1.0 - 1.0 / (1.0 - rho_on)) ** n)).real
+        for n in range(1, 5)
+    ]
+    on_packet = float(np.dot(weights, on_vals))
+
+    off_series = np.array(
+        [
+            ((1.0 - (1.0 - 1.0 / rho_off) ** n) + (1.0 - (1.0 - 1.0 / (1.0 - rho_off)) ** n)).real
+            for n in range(1, 201)
+        ],
+        dtype=float,
+    )
+    return {
+        "min_euler_abs_on_right_halfplane": float(min_euler_abs),
+        "max_frobenius_re_err": float(max(frob_errs)),
+        "hadamard_identity_err": hadamard_identity_err,
+        "hadamard_min": hadamard_min,
+        "weil_li_on_line_packet": on_packet,
+        "weil_li_off_line_min": float(np.min(off_series)),
+    }

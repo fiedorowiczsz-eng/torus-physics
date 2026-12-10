@@ -12,7 +12,7 @@
   <marker id="arr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C27803"/></marker>
 </defs>
 <rect width="1480" height="1842" fill="url(#bg-grad)"/>
-<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (76 nodes · 107/107 edges · 0 sorry)</text>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (77 nodes · 111/111 edges · 0 sorry)</text>
 <rect x="16" y="54" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="70" r="4.5" fill="#0284C7"/>
 <text x="46" y="74" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#334155">PART I · Modular Turn, 3D Torus in ℝ³ &amp; 3D Mandelbrot Cardioid (1/5)  ·  CZĘŚĆ I · Geometria Obrotu, Torus w ℝ³ i Fraktal Mandelbrota 3D</text>
@@ -60,22 +60,22 @@
 <path d="M 870.0 102.0 C 885.5 78.0, 885.5 78.0, 901.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 579.0 102.0 C 740.0 78.0, 740.0 78.0, 901.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1161.0 102.0 C 1176.5 78.0, 1176.5 78.0, 1192.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 158.0 130.0 C 158.0 165.0, 158.0 165.0, 158.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 158.0 130.0 C 158.0 165.0, 449.0 165.0, 449.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 288.0 228.0 C 303.5 204.0, 303.5 204.0, 319.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 288.0 228.0 C 449.0 204.0, 449.0 204.0, 610.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 579.0 228.0 C 740.0 204.0, 740.0 204.0, 901.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 870.0 228.0 C 885.5 204.0, 885.5 204.0, 901.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 449.0 256.0 C 449.0 291.0, 132.0 291.0, 132.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 158.0 130.0 C 158.0 165.0, 132.0 165.0, 132.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 158.0 130.0 C 158.0 165.0, 375.0 165.0, 375.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 228.0 C 253.5 204.0, 253.5 204.0, 265.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 228.0 C 375.0 204.0, 375.0 204.0, 508.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 228.0 C 618.0 204.0, 618.0 204.0, 751.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 728.0 228.0 C 739.5 204.0, 739.5 204.0, 751.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 256.0 C 375.0 291.0, 132.0 291.0, 132.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 242.0 354.0 C 253.5 330.0, 253.5 330.0, 265.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 485.0 354.0 C 496.5 330.0, 496.5 330.0, 508.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 740.0 256.0 C 740.0 291.0, 618.0 291.0, 618.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 291.0, 618.0 291.0, 618.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 728.0 354.0 C 739.5 330.0, 739.5 330.0, 751.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1031.0 256.0 C 1031.0 291.0, 1104.0 291.0, 1104.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 256.0 C 861.0 291.0, 1104.0 291.0, 1104.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 971.0 354.0 C 982.5 330.0, 982.5 330.0, 994.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 618.0 382.0 C 618.0 417.0, 132.0 417.0, 132.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 242.0 480.0 C 253.5 456.0, 253.5 456.0, 265.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 740.0 256.0 C 740.0 354.0, 618.0 354.0, 618.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 354.0, 618.0 354.0, 618.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 485.0 480.0 C 618.0 456.0, 618.0 456.0, 751.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 728.0 480.0 C 739.5 456.0, 739.5 456.0, 751.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 861.0 508.0 C 861.0 543.0, 132.0 543.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
@@ -121,16 +121,16 @@
 <path d="M 579.0 1488.0 C 594.5 1464.0, 594.5 1464.0, 610.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 870.0 1488.0 C 885.5 1464.0, 885.5 1464.0, 901.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 971.0 480.0 C 982.5 456.0, 982.5 456.0, 994.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 449.0 256.0 C 449.0 354.0, 1104.0 354.0, 1104.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 256.0 C 375.0 354.0, 1104.0 354.0, 1104.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1104.0 508.0 C 1104.0 606.0, 861.0 606.0, 861.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1031.0 256.0 C 1031.0 354.0, 1347.0 354.0, 1347.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 256.0 C 861.0 354.0, 1347.0 354.0, 1347.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1347.0 508.0 C 1347.0 543.0, 132.0 543.0, 132.0 578.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
 <path d="M 242.0 606.0 C 618.0 582.0, 618.0 582.0, 994.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
-<path d="M 740.0 256.0 C 740.0 417.0, 1104.0 417.0, 1104.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 158.0 256.0 C 158.0 417.0, 1347.0 417.0, 1347.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 417.0, 1104.0 417.0, 1104.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 256.0 C 132.0 417.0, 1347.0 417.0, 1347.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 242.0 606.0 C 739.5 582.0, 739.5 582.0, 1237.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
 <path d="M 618.0 382.0 C 618.0 543.0, 1104.0 543.0, 1104.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 740.0 256.0 C 740.0 480.0, 1347.0 480.0, 1347.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 480.0, 1347.0 480.0, 1347.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 242.0 732.0 C 739.5 708.0, 739.5 708.0, 1237.0 732.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
 <path d="M 728.0 984.0 C 861.0 960.0, 861.0 960.0, 994.0 984.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1104.0 1012.0 C 1104.0 1047.0, 449.0 1047.0, 449.0 1082.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
@@ -150,18 +150,22 @@
 <path d="M 132.0 382.0 C 132.0 984.0, 861.0 984.0, 861.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1287.0 886.0 C 1287.0 1236.0, 1104.0 1236.0, 1104.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1104.0 382.0 C 1104.0 984.0, 1104.0 984.0, 1104.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 449.0 256.0 C 449.0 921.0, 1347.0 921.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1347.0 1642.0 C 1347.0 921.0, 158.0 921.0, 158.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 256.0 C 375.0 921.0, 1347.0 921.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 1642.0 C 1347.0 921.0, 132.0 921.0, 132.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1031.0 1264.0 C 1031.0 1488.0, 132.0 1488.0, 132.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 557.0 886.0 C 557.0 1299.0, 375.0 1299.0, 375.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 375.0 1012.0 C 375.0 1362.0, 618.0 1362.0, 618.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1347.0 1012.0 C 1347.0 1362.0, 861.0 1362.0, 861.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1322.0 1264.0 C 1322.0 1488.0, 1104.0 1488.0, 1104.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1322.0 1516.0 C 1322.0 1614.0, 1347.0 1614.0, 1347.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 132.0 508.0 C 132.0 354.0, 1322.0 354.0, 1322.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
-<path d="M 1322.0 256.0 C 1322.0 417.0, 132.0 417.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 508.0 C 132.0 354.0, 1104.0 354.0, 1104.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 256.0 C 1104.0 417.0, 132.0 417.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 728.0 354.0 C 982.5 330.0, 982.5 330.0, 1237.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 1347.0 382.0 C 1347.0 543.0, 1104.0 543.0, 1104.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 256.0 C 1347.0 417.0, 132.0 417.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 606.0 C 253.5 582.0, 253.5 582.0, 265.0 606.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 256.0 C 1347.0 354.0, 132.0 354.0, 132.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 256.0 C 1347.0 480.0, 132.0 480.0, 132.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <rect x="28.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Modular Turn x = nT + r</text>
 <text x="158.0" y="114.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Compact circle ℝ/ℤ &amp; winding ℤ</text>
@@ -177,21 +181,24 @@
 <rect x="1192.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1322.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ 3D Mandelbrot Cardioid</text>
 <text x="1322.0" y="114.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">z ↦ z² + c(ϑ) yields exact 1/5</text>
-<rect x="28.0" y="200.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="158.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Primes from Windings</text>
-<text x="158.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Irreducible degrees &amp; sieve</text>
-<rect x="319.0" y="200.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="449.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Carry-Free CRT Tower</text>
-<text x="449.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Ring iso ZMod(mn) ≃ ZMod m×n</text>
-<rect x="610.0" y="200.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="740.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Fermat, 5=(2+i)(2-i) &amp; PRNG</text>
-<text x="740.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Necklace, Gaussian Z[i] &amp; cycles</text>
-<rect x="901.0" y="200.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1031.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Eisenstein Reciprocity</text>
-<text x="1031.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Diagonal lines &amp; quadratic char</text>
-<rect x="1192.0" y="200.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1322.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ LTE Tower &amp; Wronskian Collider</text>
-<text x="1322.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">rad=p, W_ℤ divisibility &amp; Bézout</text>
+<rect x="22.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="132.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Primes from Windings</text>
+<text x="132.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Irreducible degrees &amp; sieve</text>
+<rect x="265.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Carry-Free CRT Tower</text>
+<text x="375.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Ring iso ZMod(mn) ≃ ZMod m×n</text>
+<rect x="508.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Fermat, 5=(2+i)(2-i) &amp; PRNG</text>
+<text x="618.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Necklace, Gaussian Z[i] &amp; cycles</text>
+<rect x="751.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Eisenstein Reciprocity</text>
+<text x="861.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Diagonal lines &amp; quadratic char</text>
+<rect x="994.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ LTE Tower &amp; Wronskian Collider</text>
+<text x="1104.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">rad=p, W_ℤ divisibility &amp; Bézout</text>
+<rect x="1237.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1347.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Mumford–Noether &amp; SL₂(ℂ) Wedge</text>
+<text x="1347.0" y="240.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">inf SL₂(ℂ)=|W|², Δ_add &amp; Euler/GRH</text>
 <rect x="22.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="9.7" font-weight="700" fill="#065F46">✅ Torus Atlas: Conv ↔ FFT</text>
 <text x="132.0" y="366.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.3" fill="#475569">Modes φ_{m,n} &amp; discrete Δ</text>

@@ -38,6 +38,13 @@ namespace TorusPhysics
 #check @LekcjaModulo.LabAbcGRH.reyssat_wronskian_bariera_addytywna
 #check @LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw
 #check @LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw
+#check @LekcjaModulo.LabAbcGRH.mumford_noether_kasowanie_wezlow
+#check @LekcjaModulo.LabAbcGRH.wariacyjny_klin_sl2c_hadamard_infimum
+#check @LekcjaModulo.LabAbcGRH.wronskian_potrojny_defekt_addytywnosci_abc
+#check @LekcjaModulo.LabAbcGRH.mumford_noether_parshin_most_do_abc
+#check @LekcjaModulo.LabAbcGRH.krawedz_abc_wykladnik2_do_fermata_n7
+#check @LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh
+#check @LekcjaModulo.LabAbcGRH.atak_mumford_noether_abc_grh_zestaw
 #check @LekcjaModulo.DodatekE_Atlas.twierdzenie_o_splocie
 #check @LekcjaModulo.RzutLustra.pierwsze_w_dzecie
 #check @RHObwarzanek.hasse_bound

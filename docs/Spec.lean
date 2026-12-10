@@ -14,6 +14,7 @@ import Mathlib.NumberTheory.Divisors
 import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Frozen Verification Specification (`TorusPhysics/Spec.lean`)
@@ -277,6 +278,27 @@ theorem imprimitive_mod2_refutes_unfiltered_grh :
   simp only [s₀, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
     mul_zero] at hhalf
   norm_num at hhalf
+
+/-- Calibration / Anti-Tautology Test 9 (Wave 1.9):
+    Reyssat's extremal triple (`2 + 3^10 * 109 = 23^5`, `rad = 15042 < 23^5`) refutes
+    the naive unit-constant (`K = 1, p = 1, q = 1`) Mumford–Noether–Parshin bridge premise
+    (`lam2 = 13 * lam1 - δ`, `12 * lam1 = ω_sq + δ`, `log c ≤ ω_sq`, `lam2 - lam1 ≤ log rad`),
+    proving the Mumford–Noether–Parshin bridge hypothesis in `Goal_26` is non-vacuous. -/
+theorem reyssat_refutes_unit_mumford_noether_parshin :
+    ¬ (∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+        ∃ lam1 lam2 ω_sq δ : ℝ,
+          lam2 = 13 * lam1 - δ ∧
+          12 * lam1 = ω_sq + δ ∧
+          Real.log (c : ℝ) ≤ ω_sq ∧
+          lam2 - lam1 ≤ Real.log (rad (a * b * c) : ℝ)) := by
+  intro h
+  rcases h 2 (3 ^ 10 * 109) (23 ^ 5)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) with
+    ⟨lam1, lam2, ω_sq, δ, hm, hn, hlow, hup⟩
+  rw [rad_reyssat] at hup
+  have hlt : Real.log ((15042 : ℕ) : ℝ) < Real.log ((23 ^ 5 : ℕ) : ℝ) :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  linarith
 
 /-! ## Section 2: Unconditional Pure-Mathlib Target Theorems (Goals 01–11) -/
 
@@ -774,6 +796,85 @@ def Goal_25_FullTorusColliderAbcWronskianAndPrimitiveGRHEquivalence : Prop :=
     (∀ s : ℂ, P s = 0 → 0 < s.re ∧ s.re < 1) ∧
     (∃ s : ℂ, P s = 0 ∧ s.re ≠ 1 / 2))
 
+/-- Goal 26 (Wave 1.9 — Mumford–Noether Cancellation, `SL₂(ℂ)` Wedge Infimum & Direct `abc`/`GRH` Attack):
+    unites Mumford–Noether singular-node cancellation `lam2 - lam1 = ω_sq` with `SL_m` closure,
+    universal `SL₂(ℂ)` Hadamard wedge infimum attainment via Gram–Schmidt shear,
+    3-way Wronskian additivity-defect divisibility + unconditional squarefree `c < 2*rad(abc)` + Reyssat `-13·23⁴`,
+    Mumford–Noether–Parshin bridge to `Conjecture_EffectiveAbc`, exponent-2 Fermat `n ≥ 7` bound,
+    and finite Dirichlet Euler non-vanishing + Frobenius `√p` pinning + Hadamard kernel + Weil–Li `GRH`. -/
+def Goal_26_MumfordNoetherSL2CWedgeAndDirectAbcGRHAttack : Prop :=
+  (∀ (lam1 lam2 ω_sq δ : ℝ),
+    lam2 = 13 * lam1 - δ → 12 * lam1 = ω_sq + δ →
+    ∀ (m : ℕ) (τ γ : Matrix (Fin m) (Fin m) ℝ), τ.det = 1 → γ.det = 1 →
+    (lam2 - lam1 = ω_sq) ∧ (δ = 12 * lam2 - 13 * ω_sq) ∧ ((τ * γ).det = 1)) ∧
+  (∀ u1 u2 v1 v2 : ℂ,
+    (∀ α β μ ν : ℂ, α * ν - β * μ = 1 →
+      let tu1 : ℂ := α * u1 + β * v1
+      let tu2 : ℂ := α * u2 + β * v2
+      let tv1 : ℂ := μ * u1 + ν * v1
+      let tv2 : ℂ := μ * u2 + ν * v2
+      (tu1 * tv2 - tu2 * tv1 = u1 * v2 - u2 * v1) ∧
+      ((‖tu1‖ ^ 2 + ‖tu2‖ ^ 2) * (‖tv1‖ ^ 2 + ‖tv2‖ ^ 2) =
+        ‖u1 * v2 - u2 * v1‖ ^ 2 + ‖star tu1 * tv1 + star tu2 * tv2‖ ^ 2) ∧
+      (‖u1 * v2 - u2 * v1‖ ^ 2 ≤
+        (‖tu1‖ ^ 2 + ‖tu2‖ ^ 2) * (‖tv1‖ ^ 2 + ‖tv2‖ ^ 2))) ∧
+    (u1 * v2 - u2 * v1 ≠ 0 →
+      ∃ α β μ ν : ℂ, α * ν - β * μ = 1 ∧
+        let tu1 : ℂ := α * u1 + β * v1
+        let tu2 : ℂ := α * u2 + β * v2
+        let tv1 : ℂ := μ * u1 + ν * v1
+        let tv2 : ℂ := μ * u2 + ν * v2
+        star tu1 * tv1 + star tu2 * tv2 = 0 ∧
+        (‖tu1‖ ^ 2 + ‖tu2‖ ^ 2) * (‖tv1‖ ^ 2 + ‖tv2‖ ^ 2) = ‖u1 * v2 - u2 * v1‖ ^ 2)) ∧
+  ((∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+    let W_ab : ℤ := (a : ℤ) * (arithDeriv b : ℤ) - (arithDeriv a : ℤ) * (b : ℤ)
+    let Δ_add : ℤ := (arithDeriv c : ℤ) - ((arithDeriv a : ℤ) + (arithDeriv b : ℤ))
+    (((a * b) / rad (a * b) : ℕ) : ℤ) ∣ W_ab ∧
+    (((a * c) / rad (a * c) : ℕ) : ℤ) ∣ (W_ab + (a : ℤ) * Δ_add) ∧
+    (((b * c) / rad (b * c) : ℕ) : ℤ) ∣ (W_ab - (b : ℤ) * Δ_add) ∧
+    (W_ab + (a : ℤ) * Δ_add ≠ 0 →
+      a * c ≤ (W_ab + (a : ℤ) * Δ_add).natAbs * rad (a * b * c))) ∧
+   (∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+    rad a = a → rad b = b → c < 2 * rad (a * b * c)) ∧
+   ((2 : ℤ) * (arithDeriv (3 ^ 10 * 109) : ℤ) -
+      (arithDeriv 2 : ℤ) * ((3 ^ 10 * 109 : ℕ) : ℤ) +
+    2 * ((arithDeriv (23 ^ 5) : ℤ) -
+      ((arithDeriv 2 : ℤ) + (arithDeriv (3 ^ 10 * 109) : ℤ))) = -13 * ((23 ^ 4 : ℕ) : ℤ))) ∧
+  (∀ p q K : ℕ, 0 < K →
+    (∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+      ∃ lam1 lam2 ω_sq δ : ℝ,
+        lam2 = 13 * lam1 - δ ∧
+        12 * lam1 = ω_sq + δ ∧
+        (q : ℝ) * Real.log (c : ℝ) ≤ ω_sq ∧
+        lam2 - lam1 < (q : ℝ) * Real.log (K : ℝ) + (p : ℝ) * Real.log (rad (a * b * c) : ℝ)) →
+    Conjecture_EffectiveAbc p q K) ∧
+  (∀ K x y z n : ℕ,
+    Conjecture_EffectiveAbc 2 1 K →
+    0 < x → 0 < y → 2 ≤ z → 7 ≤ n → Nat.Coprime x y → x ^ n + y ^ n = z ^ n →
+    z ^ (n - 6) < K ∧ 2 ≤ K) ∧
+  ((∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (S : Finset ℕ),
+    (∀ p ∈ S, p.Prime) →
+    ∀ s : ℂ, 0 < s.re →
+      (∏ p ∈ S, (1 - χ p * ((p : ℕ) : ℂ) ^ (-s))) ≠ 0) ∧
+   (∀ (p : ℕ), p.Prime → ∀ (ζ α s : ℂ),
+    ‖ζ‖ = 1 → ‖α‖ = Real.sqrt (p : ℝ) →
+    1 - ζ * α * ((p : ℕ) : ℂ) ^ (-s) = 0 →
+    s.re = 1 / 2) ∧
+   (∀ θ : ℝ,
+    3 + 4 * Real.cos θ + Real.cos (2 * θ) = 2 * (1 + Real.cos θ) ^ 2 ∧
+    0 ≤ 3 + 4 * Real.cos θ + Real.cos (2 * θ)) ∧
+   (Conjecture_DirichletGRH ↔
+    (∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
+      χ.IsPrimitive →
+      ∀ (s : ℂ),
+        DirichletCharacter.LFunction χ s = 0 →
+        (¬ ∃ n : ℕ, s = -2 * (n + 1)) →
+        (N ≠ 1 → ¬ ∃ n : ℕ, s = -2 * n - 1) →
+        (N ≠ 1 → s ≠ 0) →
+        s ≠ 1 →
+        ∀ (T : Finset ℕ) (w : ℕ → ℝ), (∀ n ∈ T, 0 ≤ w n) →
+          0 ≤ ∑ n ∈ T, w n * ((1 - (1 - 1 / s) ^ n) + (1 - (1 - 1 / (1 - s)) ^ n)).re)))
+
 -- Single-pass batched kernel axiom self-check on all local calibration & anti-tautology Spec proofs:
 #assert_clean_axioms
   rad_12_eq_6
@@ -784,5 +885,6 @@ def Goal_25_FullTorusColliderAbcWronskianAndPrimitiveGRHEquivalence : Prop :=
   reyssat_refutes_unit_modified_frey_szpiro
   sigma_div_12_and_manders_adleman_15
   imprimitive_mod2_refutes_unfiltered_grh
+  reyssat_refutes_unit_mumford_noether_parshin
 
 end TorusPhysics.Spec

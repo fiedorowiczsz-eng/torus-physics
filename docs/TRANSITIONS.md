@@ -1,6 +1,6 @@
 # Math ⟹ Physics Transitions & Formulas (Lean 4 SSOT)
 
-Technical reference of all **14 bands (`P1`–`P14`)**, **76 nodes**, and **107 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
+Technical reference of all **14 bands (`P1`–`P14`)**, **77 nodes**, and **111 machine-verified links** (`0 sorryAx`, `0` custom axioms). Interactive EN / PL explorer: **[https://torusphysics.com/](https://torusphysics.com/)**.
 
 ---
 
@@ -82,6 +82,7 @@ Open number-theoretic conjectures (`Conjecture_EffectiveAbc`, `Conjecture_FreyEl
 - ✅ **Fermat, 5=(2+i)(2-i) & PRNG** — `Necklace, Gaussian Z[i] & cycles` | Lean: `LekcjaModulo.ArytmetykaObiegow.male_twierdzenie_fermata_naszyjnik`, `LekcjaModulo.EpilogDodatki.E_2`, `LekcjaModulo.Czesc2.II_05_11_pelne`
 - ✅ **Eisenstein Reciprocity** — `Diagonal lines & quadratic char` | Lean: `LekcjaModulo.ArytmetykaObiegow.eisenstein_podzial_nici_obwarzanka`, `LekcjaModulo.Kandydaci.K4_pekanie_to_cwiercobrot`
 - ✅ **LTE Tower & Wronskian Collider** — `rad=p, W_ℤ divisibility & Bézout` | Lean: `LekcjaModulo.LabAbcGRH.lte_wieza_poteg_i_radykal`, `LekcjaModulo.LabAbcGRH.zakaz_unarnego_podniesienia_masona_stothersa`, `LekcjaModulo.LabAbcGRH.bezout_minimalny_klin_indeks_obrotu`, `LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_podzielnosc_ab`, `LekcjaModulo.LabAbcGRH.wronskian_arytmetyczny_domyka_abc_gdy_addytywna`, `LekcjaModulo.LabAbcGRH.reyssat_wronskian_bariera_addytywna`, `LekcjaModulo.LabAbcGRH.abc_bariera_unarna_zestaw`, `LekcjaModulo.LabAbcGRH.zderzacz_torusa_abc_i_grh_zestaw`
+- ✅ **Mumford–Noether & SL₂(ℂ) Wedge** — `inf SL₂(ℂ)=|W|², Δ_add & Euler/GRH` | Lean: `LekcjaModulo.LabAbcGRH.mumford_noether_kasowanie_wezlow`, `LekcjaModulo.LabAbcGRH.wariacyjny_klin_sl2c_hadamard_infimum`, `LekcjaModulo.LabAbcGRH.wronskian_potrojny_defekt_addytywnosci_abc`, `LekcjaModulo.LabAbcGRH.mumford_noether_parshin_most_do_abc`, `LekcjaModulo.LabAbcGRH.krawedz_abc_wykladnik2_do_fermata_n7`, `LekcjaModulo.LabAbcGRH.skonczony_iloczyn_eulera_i_jadro_hadamarda_grh`, `LekcjaModulo.LabAbcGRH.atak_mumford_noether_abc_grh_zestaw`
 
 ### P3: PART III · Torus Operator Atlas, Complex Zeta & Full Weil RH over 𝔽_p
 
