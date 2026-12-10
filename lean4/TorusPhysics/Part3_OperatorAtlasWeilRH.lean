@@ -4,6 +4,7 @@ import LekcjaModulo.EpilogDodatki
 import LekcjaModulo.FrobeniusAnalityka
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.JednoLustro
+import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.Naprawy
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
@@ -38,5 +39,8 @@ namespace TorusPhysics
 #check @LekcjaModulo.JednoLustro.zamiana_faz_punkt_staly
 #check @LekcjaModulo.EpilogDodatki.E_9
 #check @LekcjaModulo.SkolemDomino.kryterium_li_okrag_jednostkowy
+#check @LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej
+#check @LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja
+#check @LekcjaModulo.MilenijneMosty.hodge_cm_automorfizm_i_rozklad_1_1
 
 end TorusPhysics

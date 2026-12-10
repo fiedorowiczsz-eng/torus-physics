@@ -1,0 +1,52 @@
+import LekcjaModulo.FizykaStaleZjawiska
+import LekcjaModulo.MilenijneMosty
+
+/-
+Torus Physics (`TorusPhysics.Part7_MillenniumAndEmergentConstants`)
+Part IX & Millennium Corridors: All 7 Clay Millennium Corridors, Domino II (Lagarias/Tijdeman/Baker) & Canonical Physics / Emergent Structure Identities
+
+Machine-verified English entry facade re-exporting and checking the core Lean 4
+theorems (`0 sorryAx`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
+-/
+
+namespace TorusPhysics
+
+#check @LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan
+#check @LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh
+#check @LekcjaModulo.MilenijneMosty.sigmaDiv_kalibracja_i_obalenie_naiwne
+#check @LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad
+#check @LekcjaModulo.MilenijneMosty.yang_mills_plakietka_proznia_i_cechowanie
+#check @LekcjaModulo.MilenijneMosty.yang_mills_id_unitarna_i_zerowa_akcja
+#check @LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
+#check @LekcjaModulo.MilenijneMosty.bsd_bijekcja_trojkatow_i_krzywej_przystajacej
+#check @LekcjaModulo.MilenijneMosty.bsd_kalibracja_n6_trojkat_3_4_5
+#check @LekcjaModulo.MilenijneMosty.bsd_czynnik_eulera_hasse_dodatni
+#check @LekcjaModulo.MilenijneMosty.krawedz_bsd_do_trojkata_przystajacego
+#check @LekcjaModulo.MilenijneMosty.navier_stokes_t3_luka_poincare_dyssypacja
+#check @LekcjaModulo.MilenijneMosty.navier_stokes_rozciaganie_wirow_2d_zero_vs_3d_produkcja
+#check @LekcjaModulo.MilenijneMosty.krawedz_bkm_ograniczona_wirowosc_daje_gladkosc
+#check @LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda
+#check @LekcjaModulo.MilenijneMosty.hodge_cm_automorfizm_i_rozklad_1_1
+#check @LekcjaModulo.MilenijneMosty.p_vs_np_crt_rozszczepienie_kwadratowe
+#check @LekcjaModulo.MilenijneMosty.p_vs_np_dwa_pierwiastki_zegar_nieparzysty
+#check @LekcjaModulo.MilenijneMosty.p_vs_np_nietrywialny_pierwiastek_faktoryzuje
+#check @LekcjaModulo.MilenijneMosty.p_vs_np_kalibracja_manders_adleman
+#check @LekcjaModulo.FizykaStaleZjawiska.energia_wlasna_kuli_wspolczynnik_trzy_piate
+#check @LekcjaModulo.FizykaStaleZjawiska.unifikacja_weinberg_trzy_osme_iff_trzy_kolory
+#check @LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
+#check @LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_kwantowego
+#check @LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_swiadek_lustra
+#check @LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona
+#check @LekcjaModulo.FizykaStaleZjawiska.twierdzenie_optyczne_macierzy_s
+#check @LekcjaModulo.FizykaStaleZjawiska.kramers_spinor_hopf_antypoda
+#check @LekcjaModulo.FizykaStaleZjawiska.twierdzenie_kramersa_degeneracja_widma
+#check @LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
+#check @LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc
+#check @LekcjaModulo.FizykaStaleZjawiska.mechanizm_andersona_higgsa_u1
+#check @LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
+#check @LekcjaModulo.FizykaStaleZjawiska.dirac_monopol_cooper_hall_kwantyzacja
+#check @LekcjaModulo.FizykaStaleZjawiska.hurwitz_kompozycja_i_dzielniki_zera_16d
+#check @LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
+#check @LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
+
+end TorusPhysics

@@ -26,51 +26,7 @@ Narzędzie tylko czyta środowisko i zapisuje JSON; nie dodaje twierdzeń do ksi
 Listę modułów w wyniku odczytuje z jawnych importów poniżej. Ten eksport nie jest
 nowym dowodem wszystkich źródeł: korzysta z plików `.olean` po `lake build`.
 -/
-import LekcjaModulo.Czesc1
-import LekcjaModulo.Czesc2
-import LekcjaModulo.Czesc3
-import LekcjaModulo.Czesc4
-import LekcjaModulo.Czesc5
-import LekcjaModulo.EpilogDodatki
-import LekcjaModulo.Naprawy
-import LekcjaModulo.Kandydaci
-import LekcjaModulo.Petla.P1
-import LekcjaModulo.Petla.P2
-import LekcjaModulo.Petla.P3
-import LekcjaModulo.Petla.P4
-import LekcjaModulo.Petla.P5
-import LekcjaModulo.Petla.P6
-import LekcjaModulo.Petla.P7
-import LekcjaModulo.Wnioski
-import LekcjaModulo.Odzysk
-import LekcjaModulo.PetlaN
-import LekcjaModulo.Stozek
-import LekcjaModulo.RHObwarzanek
-import LekcjaModulo.JednoLustro
-import LekcjaModulo.RzutLustra
-import LekcjaModulo.FrobeniusMost
-import LekcjaModulo.FrobeniusNormaPierwsza
-import LekcjaModulo.FrobeniusKlasyfikacja
-import LekcjaModulo.FrobeniusSlad
-import LekcjaModulo.FrobeniusRozszerzenia
-import LekcjaModulo.FrobeniusDzeta
-import LekcjaModulo.FrobeniusPunktyDzeta
-import LekcjaModulo.FrobeniusJacobi
-import LekcjaModulo.FrobeniusSemiprymitywny
-import LekcjaModulo.FrobeniusHasseDavenport
-import LekcjaModulo.FrobeniusRozszerzeniaWzor
-import LekcjaModulo.FrobeniusDzetaKrzywej
-import LekcjaModulo.FrobeniusAnalityka
-import LekcjaModulo.FrobeniusSzeregZbiezny
-import LekcjaModulo.TorusFraktalHolonomia
-import LekcjaModulo.ZanurzenieFraktal3D
-import LekcjaModulo.DodatekE_Atlas
-import LekcjaModulo.AtomyMendelejew
-import LekcjaModulo.SilnikFizyczny
-import LekcjaModulo.ArytmetykaObiegow
-import LekcjaModulo.GrafPokrycWynikan
-import LekcjaModulo.SkolemDomino
-import LekcjaModulo.FizykaNoweMosty
+import LekcjaModulo
 import Lean
 
 open Lean Meta
@@ -101,7 +57,7 @@ def modulStalej (env : Environment) (n : Name) : String :=
 
 /-- Stała pomocnicza: generowana automatycznie (dowód wyciągnięty, matcher, lemat równań). -/
 def pomocnicza (env : Environment) (n : Name) : Bool :=
-  n.isInternal || n.isInternalDetail ||
+  Lean.isPrivateName n || n.isInternal || n.isInternalDetail ||
   (Lean.Meta.Match.Extension.getMatcherInfo? env n).isSome ||
   isAuxRecursor env n || isNoConfusion env n ||
   (match n with
@@ -209,7 +165,7 @@ def zrzut (plik : System.FilePath) : MetaM Unit := do
   for c in wszystkie.toArray.qsort (·.toString < ·.toString) do
     stale := stale.push (c.toString, ← opisStalej env c)
   let wynik := Json.mkObj [
-    ("moduly", Json.arr (env.header.moduleNames.filter (fun m => (`LekcjaModulo).isPrefixOf m)
+    ("moduly", Json.arr (env.header.moduleNames.filter (fun m => (`LekcjaModulo).isPrefixOf m && m != `LekcjaModulo)
       |>.map (fun m => Json.str m.toString))),
     ("moduly_zewnetrzne", Json.arr (env.header.moduleNames.filter
       (fun m => (`LanglandsFirstMainLemma).isPrefixOf m)

@@ -1,6 +1,7 @@
 import LekcjaModulo.AtomyMendelejew
 import LekcjaModulo.Czesc4
 import LekcjaModulo.FizykaNoweMosty
+import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.JednoLustro
 import LekcjaModulo.Odzysk
@@ -43,5 +44,7 @@ namespace TorusPhysics
 #check @LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme
 #check @LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3
 #check @LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
+#check @LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
+#check @LekcjaModulo.FizykaStaleZjawiska.mechanizm_higgsa_dublet_su2_cechowanie_unitarne
 
 end TorusPhysics

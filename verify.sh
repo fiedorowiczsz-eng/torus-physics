@@ -10,10 +10,10 @@ echo "=== 2. Executable NumPy Engine Tests (torus_engine) ==="
 PYTHONPATH="$ROOT" python3 -m pytest -q "$ROOT/torus_engine/tests"
 
 if [[ "${1:-}" != "--fast" ]]; then
-  echo "=== 3. Full Lean 4 Compilation (lake build) ==="
-  (cd "$ROOT/lean4" && lake build)
+  echo "=== 3. Full Lean 4 Compilation + SafeVerify Kernel Replay ==="
+  (cd "$ROOT/lean4" && lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify && lake env .lake/build/bin/safeverify)
 else
-  echo "=== 3. Skipped 'lake build' (--fast mode) ==="
+  echo "=== 3. Skipped 'lake build' + 'safeverify' (--fast mode) ==="
 fi
 
 echo "=== ALL CHECKS PASSED (0 sorry, 0 custom axioms, 100% PASS) ==="

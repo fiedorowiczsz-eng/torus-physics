@@ -84,125 +84,179 @@ def iloczynSkalarnyC {n : ℕ} (φ ψ : Fin n → ℂ) : ℂ :=
 private lemma macierzC_ext {n : ℕ} {A B : MacierzC n} (h : ∀ i j, A i j = B i j) : A = B := by
   funext i j; exact h i j
 
-private lemma mulM_assoc {n : ℕ} (A B C : MacierzC n) :
+lemma mulM_assoc {n : ℕ} (A B C : MacierzC n) :
     mulM (mulM A B) C = mulM A (mulM B C) := by
   ext i l
   dsimp [mulM]
   simp only [Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
-private lemma mulM_id_left {n : ℕ} (A : MacierzC n) : mulM (idM n) A = A := by
+lemma mulM_id_left {n : ℕ} (A : MacierzC n) : mulM (idM n) A = A := by
   ext i k
   dsimp [mulM, idM]
   simp
 
-private lemma mulM_id_right {n : ℕ} (A : MacierzC n) : mulM A (idM n) = A := by
+lemma mulM_id_right {n : ℕ} (A : MacierzC n) : mulM A (idM n) = A := by
   ext i k
   dsimp [mulM, idM]
   simp
 
-private lemma mulM_add_left {n : ℕ} (A B C : MacierzC n) :
+lemma mulM_add_left {n : ℕ} (A B C : MacierzC n) :
     mulM (addM A B) C = addM (mulM A C) (mulM B C) := by
   ext i k
   dsimp [mulM, addM]
   simp only [add_mul, Finset.sum_add_distrib]
 
-private lemma mulM_add_right {n : ℕ} (A B C : MacierzC n) :
+lemma mulM_add_right {n : ℕ} (A B C : MacierzC n) :
     mulM A (addM B C) = addM (mulM A B) (mulM A C) := by
   ext i k
   dsimp [mulM, addM]
   simp only [mul_add, Finset.sum_add_distrib]
 
-private lemma mulM_sub_left {n : ℕ} (A B C : MacierzC n) :
+lemma mulM_sub_left {n : ℕ} (A B C : MacierzC n) :
     mulM (subM A B) C = subM (mulM A C) (mulM B C) := by
   ext i k
   dsimp [mulM, subM]
   simp only [sub_mul, Finset.sum_sub_distrib]
 
-private lemma mulM_sub_right {n : ℕ} (A B C : MacierzC n) :
+lemma mulM_sub_right {n : ℕ} (A B C : MacierzC n) :
     mulM A (subM B C) = subM (mulM A B) (mulM A C) := by
   ext i k
   dsimp [mulM, subM]
   simp only [mul_sub, Finset.sum_sub_distrib]
 
-private lemma dagM_add {n : ℕ} (A B : MacierzC n) :
+lemma dagM_add {n : ℕ} (A B : MacierzC n) :
     dagM (addM A B) = addM (dagM A) (dagM B) := by
   ext i j; simp [dagM, addM]
 
-private lemma dagM_sub {n : ℕ} (A B : MacierzC n) :
+lemma dagM_sub {n : ℕ} (A B : MacierzC n) :
     dagM (subM A B) = subM (dagM A) (dagM B) := by
   ext i j; simp [dagM, subM]
 
-private lemma dagM_smul_real {n : ℕ} (r : ℝ) (A : MacierzC n) :
+lemma dagM_smul_real {n : ℕ} (r : ℝ) (A : MacierzC n) :
     dagM (smulM (r : ℂ) A) = smulM (r : ℂ) (dagM A) := by
   ext i j
   simp [dagM, smulM, Complex.conj_ofReal]
 
-private lemma dagM_mul {n : ℕ} (A B : MacierzC n) :
+lemma dagM_mul {n : ℕ} (A B : MacierzC n) :
     dagM (mulM A B) = mulM (dagM B) (dagM A) := by
   ext i k
   dsimp [dagM, mulM]
   simp only [map_sum, map_mul]
   refine Finset.sum_congr rfl (fun j _ => by ring)
 
-private lemma trM_mul_comm {n : ℕ} (A B : MacierzC n) :
+lemma trM_mul_comm {n : ℕ} (A B : MacierzC n) :
     trM (mulM A B) = trM (mulM B A) := by
   dsimp [trM, mulM]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun i _ => mul_comm _ _))
 
-private lemma wektorDzialaj_add {n : ℕ} (A B : MacierzC n) (ψ : Fin n → ℂ) :
+lemma wektorDzialaj_add {n : ℕ} (A B : MacierzC n) (ψ : Fin n → ℂ) :
     wektorDzialaj (addM A B) ψ = fun i => wektorDzialaj A ψ i + wektorDzialaj B ψ i := by
   funext i; dsimp [wektorDzialaj, addM]; simp only [add_mul, Finset.sum_add_distrib]
 
-private lemma wektorDzialaj_sub {n : ℕ} (A B : MacierzC n) (ψ : Fin n → ℂ) :
+lemma wektorDzialaj_sub {n : ℕ} (A B : MacierzC n) (ψ : Fin n → ℂ) :
     wektorDzialaj (subM A B) ψ = fun i => wektorDzialaj A ψ i - wektorDzialaj B ψ i := by
   funext i; dsimp [wektorDzialaj, subM]; simp only [sub_mul, Finset.sum_sub_distrib]
 
-private lemma wektorDzialaj_smul {n : ℕ} (c : ℂ) (A : MacierzC n) (ψ : Fin n → ℂ) :
+lemma wektorDzialaj_smul {n : ℕ} (c : ℂ) (A : MacierzC n) (ψ : Fin n → ℂ) :
     wektorDzialaj (smulM c A) ψ = fun i => c * wektorDzialaj A ψ i := by
   funext i; dsimp [wektorDzialaj, smulM]; rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun j _ => by ring)
 
-private lemma wektorDzialaj_id {n : ℕ} (ψ : Fin n → ℂ) :
+lemma wektorDzialaj_id {n : ℕ} (ψ : Fin n → ℂ) :
     wektorDzialaj (idM n) ψ = ψ := by
   funext i; dsimp [wektorDzialaj, idM]; simp
 
-private lemma wektorDzialaj_mul {n : ℕ} (A B : MacierzC n) (ψ : Fin n → ℂ) :
+lemma wektorDzialaj_mul {n : ℕ} (A B : MacierzC n) (ψ : Fin n → ℂ) :
     wektorDzialaj (mulM A B) ψ = wektorDzialaj A (wektorDzialaj B ψ) := by
   funext i
   dsimp [wektorDzialaj, mulM]
   simp only [Finset.sum_mul, Finset.mul_sum, mul_assoc]
   exact Finset.sum_comm
 
-private lemma iloczynSkalarnyC_add_right {n : ℕ} (φ ψ₁ ψ₂ : Fin n → ℂ) :
+lemma iloczynSkalarnyC_add_right {n : ℕ} (φ ψ₁ ψ₂ : Fin n → ℂ) :
     iloczynSkalarnyC φ (fun i => ψ₁ i + ψ₂ i) = iloczynSkalarnyC φ ψ₁ + iloczynSkalarnyC φ ψ₂ := by
   dsimp [iloczynSkalarnyC]
   simp only [mul_add, Finset.sum_add_distrib]
 
-private lemma iloczynSkalarnyC_sub_right {n : ℕ} (φ ψ₁ ψ₂ : Fin n → ℂ) :
+lemma iloczynSkalarnyC_sub_right {n : ℕ} (φ ψ₁ ψ₂ : Fin n → ℂ) :
     iloczynSkalarnyC φ (fun i => ψ₁ i - ψ₂ i) = iloczynSkalarnyC φ ψ₁ - iloczynSkalarnyC φ ψ₂ := by
   dsimp [iloczynSkalarnyC]
   simp only [mul_sub, Finset.sum_sub_distrib]
 
-private lemma iloczynSkalarnyC_smul_right {n : ℕ} (c : ℂ) (φ ψ : Fin n → ℂ) :
+lemma iloczynSkalarnyC_smul_right {n : ℕ} (c : ℂ) (φ ψ : Fin n → ℂ) :
     iloczynSkalarnyC φ (fun i => c * ψ i) = c * iloczynSkalarnyC φ ψ := by
   dsimp [iloczynSkalarnyC]
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun i _ => by ring)
 
-private lemma iloczynSkalarnyC_self {n : ℕ} (ψ : Fin n → ℂ) :
+lemma iloczynSkalarnyC_self {n : ℕ} (ψ : Fin n → ℂ) :
     iloczynSkalarnyC ψ ψ = ((∑ i : Fin n, ‖ψ i‖ ^ 2 : ℝ) : ℂ) := by
   dsimp [iloczynSkalarnyC]
   rw [Complex.ofReal_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
 
-private lemma iloczynSkalarnyC_adjoint {n : ℕ} (X : MacierzC n) (φ ψ : Fin n → ℂ) :
+lemma iloczynSkalarnyC_adjoint {n : ℕ} (X : MacierzC n) (φ ψ : Fin n → ℂ) :
     iloczynSkalarnyC φ (wektorDzialaj (dagM X) ψ) = iloczynSkalarnyC (wektorDzialaj X φ) ψ := by
   dsimp [iloczynSkalarnyC, wektorDzialaj, dagM]
   simp only [map_sum, map_mul, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun i _ => by ring))
+
+lemma mul_star_self_C (z : ℂ) :
+    z * star z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
+  rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
+
+lemma star_mul_self_C (z : ℂ) :
+    star z * z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
+  rw [mul_comm]
+  exact mul_star_self_C z
+
+lemma iloczynSkalarnyC_conj_symm {n : ℕ} (u v : Fin n → ℂ) :
+    star (iloczynSkalarnyC u v) = iloczynSkalarnyC v u := by
+  dsimp [iloczynSkalarnyC]
+  simp only [map_sum, map_mul, Complex.conj_conj]
+  refine Finset.sum_congr rfl (fun i _ => mul_comm _ _)
+
+lemma iloczynSkalarnyC_smul_left {n : ℕ} (c : ℂ) (u v : Fin n → ℂ) :
+    iloczynSkalarnyC (fun i => c * u i) v = star c * iloczynSkalarnyC u v := by
+  dsimp [iloczynSkalarnyC]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  simp only [map_mul]
+  ring
+
+lemma iloczynSkalarnyC_add_left {n : ℕ} (u₁ u₂ v : Fin n → ℂ) :
+    iloczynSkalarnyC (fun i => u₁ i + u₂ i) v =
+      iloczynSkalarnyC u₁ v + iloczynSkalarnyC u₂ v := by
+  dsimp [iloczynSkalarnyC]
+  simp only [map_add, add_mul, Finset.sum_add_distrib]
+
+lemma iloczynSkalarnyC_sub_left {n : ℕ} (u₁ u₂ v : Fin n → ℂ) :
+    iloczynSkalarnyC (fun i => u₁ i - u₂ i) v =
+      iloczynSkalarnyC u₁ v - iloczynSkalarnyC u₂ v := by
+  dsimp [iloczynSkalarnyC]
+  simp only [map_sub, sub_mul, Finset.sum_sub_distrib]
+
+lemma mulM_smul_left {n : ℕ} (c : ℂ) (A B : MacierzC n) :
+    mulM (smulM c A) B = smulM c (mulM A B) := by
+  funext i k; dsimp [mulM, smulM]; rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun j _ => by ring)
+
+lemma mulM_smul_right {n : ℕ} (c : ℂ) (A B : MacierzC n) :
+    mulM A (smulM c B) = smulM c (mulM A B) := by
+  funext i k; dsimp [mulM, smulM]; rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun j _ => by ring)
+
+lemma dagM_dagM {n : ℕ} (A : MacierzC n) : dagM (dagM A) = A := by
+  funext i j; dsimp [dagM]; simp only [Complex.conj_conj]
+
+lemma iloczynSkalarnyC_dagM {n : ℕ} (A : MacierzC n) (u v : Fin n → ℂ) :
+    iloczynSkalarnyC (wektorDzialaj A u) v = iloczynSkalarnyC u (wektorDzialaj (dagM A) v) := by
+  dsimp [iloczynSkalarnyC, wektorDzialaj, dagM]
+  simp only [map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun i _ => ?_))
+  ring
 
 private lemma iloczynSkalarnyC_hermitian_sq {n : ℕ} (X : MacierzC n) (hX : dagM X = X) (ψ : Fin n → ℂ) :
     iloczynSkalarnyC ψ (wektorDzialaj (mulM X X) ψ) =
@@ -794,18 +848,10 @@ theorem pauli_so4_widmo_wodoru (L A_skal : Wek3) (m k ħ E j : ℝ) (n : ℕ)
 
 /-! ## 4. Grawitacja zegarowa: PPN `γ = β = 1` + Jedyność Sfery Fotonowej + Pasmo `+4,63%` -/
 
-/-- **Zgodność PPN 2. rzędu metryki zegarowej `dτ² = e^(−2Φ)dt² − e^(2Φ)dx²` ze wszystkimi
-testami Einsteina w Układzie Słonecznym (`γ_PPN = 1`, `β_PPN = 1`):**
-dla dowolnego słabego pola `0 ≤ Φ ≤ ½` oba czynniki metryczne zgadzają się z rozwinięciem Einsteina
-do wyrazu `Φ²` (z jawnym błędem kubicznym), skąd ugięcie światła, opóźnienie Shapiro i precesja
-perihelium Merkurego pokrywają się dokładnie z OTW (`współczynnik = 1`). -/
-theorem metryka_zegarowa_ppn_gamma_beta_jeden (Φ : ℝ) (h0 : 0 ≤ Φ) (hle : Φ ≤ 1 / 2) :
+private lemma exp_ppn_bilateral (Φ : ℝ) (h0 : 0 ≤ Φ) (hle : Φ ≤ 1 / 2) :
     let u := 2 * Φ
     (1 - u + u ^ 2 / 2 - u ^ 3 / 6 ≤ Real.exp (-u) ∧ Real.exp (-u) ≤ 1 - u + u ^ 2 / 2) ∧
-    (1 + u + u ^ 2 / 2 ≤ Real.exp u ∧ Real.exp u ≤ 1 + u + u ^ 2 / 2 + u ^ 3 / 2) ∧
-    (let γ_ppn : ℝ := 1
-     let β_ppn : ℝ := 1
-     (1 + γ_ppn) / 2 = 1 ∧ (2 + 2 * γ_ppn - β_ppn) / 3 = 1) := by
+    (1 + u + u ^ 2 / 2 ≤ Real.exp u ∧ Real.exp u ≤ 1 + u + u ^ 2 / 2 + u ^ 3 / 2) := by
   dsimp only
   let u := 2 * Φ
   have hu0 : 0 ≤ u := by dsimp [u]; linarith
@@ -877,8 +923,224 @@ theorem metryka_zegarowa_ppn_gamma_beta_jeden (Φ : ℝ) (h0 : 0 ≤ Φ) (hle : 
       _ = u ^ 3 := mul_one _
     have hu3_nn : 0 ≤ u ^ 3 := by positivity
     linarith
-  refine ⟨⟨hneg_lower, hneg_upper⟩, ⟨h3_le, hpos_upper⟩, ?_⟩
-  norm_num
+  exact ⟨⟨hneg_lower, hneg_upper⟩, ⟨h3_le, hpos_upper⟩⟩
+
+private lemma lin_elim_zero {A M : ℝ} (hM : 0 < M)
+    (h : ∀ Φ : ℝ, 0 < Φ → Φ ≤ 1 / 2 → 2 * A ≤ M * Φ) (hA0 : 0 ≤ A) : A = 0 := by
+  by_contra hne
+  have hA_pos : 0 < A := lt_of_le_of_ne hA0 (Ne.symm hne)
+  let Φ : ℝ := min (1 / 2) (A / M)
+  have hΦ_pos : 0 < Φ := lt_min (by norm_num) (div_pos hA_pos hM)
+  have hΦ_le12 : Φ ≤ 1 / 2 := min_le_left _ _
+  have hΦ_leAM : Φ ≤ A / M := min_le_right _ _
+  have hMΦ : M * Φ ≤ A := (le_div_iff₀' hM).mp hΦ_leAM
+  have h2A : 2 * A ≤ M * Φ := h Φ hΦ_pos hΦ_le12
+  linarith
+
+/-- **Jednoznaczność parametrów PPN metryki zegarowej (`α_PPN = β_PPN = γ_PPN = 1`):**
+każda para wielomianowych współczynników PPN zgadzająca się z `e^(±2Φ)` z błędem rzędu `O(Φ³)` / `O(Φ²)`
+na `(0, ½]` wymusza jednoznacznie `α_PPN = 1 ∧ β_PPN = 1 ∧ γ_PPN = 1` (zero ręcznego wpisywania stałych). -/
+theorem metryka_zegarowa_ppn_jedynosc (α_ppn β_ppn γ_ppn C : ℝ)
+    (hppn : ∀ Φ : ℝ, 0 < Φ → Φ ≤ 1 / 2 →
+      |Real.exp (-2 * Φ) - (1 - 2 * α_ppn * Φ + 2 * β_ppn * Φ ^ 2)| ≤ C * Φ ^ 3 ∧
+      |Real.exp (2 * Φ) - (1 + 2 * γ_ppn * Φ)| ≤ C * Φ ^ 2) :
+    α_ppn = 1 ∧ β_ppn = 1 ∧ γ_ppn = 1 := by
+  have hγ_bound : ∀ Φ : ℝ, 0 < Φ → Φ ≤ 1 / 2 →
+      2 * |γ_ppn - 1| ≤ (|C| + 4) * Φ := by
+    intro Φ hΦ0 hΦ12
+    have hbil := exp_ppn_bilateral Φ hΦ0.le hΦ12
+    have hexp_pos_err : |Real.exp (2 * Φ) - (1 + 2 * Φ)| ≤ 4 * Φ ^ 2 := by
+      have hL : 1 + 2 * Φ ≤ Real.exp (2 * Φ) := by nlinarith [hbil.2.1, sq_nonneg Φ]
+      have hU : Real.exp (2 * Φ) ≤ 1 + 2 * Φ + 4 * Φ ^ 2 := by
+        have : (2 * Φ) ^ 2 / 2 + (2 * Φ) ^ 3 / 2 ≤ 4 * Φ ^ 2 := by
+          nlinarith [sq_nonneg Φ]
+        linarith [hbil.2.2]
+      rw [abs_le]
+      constructor <;> linarith [sq_nonneg Φ]
+    have hppn2 := (hppn Φ hΦ0 hΦ12).2
+    have htri : |2 * (γ_ppn - 1) * Φ| ≤ (|C| + 4) * Φ ^ 2 := by
+      have hrew : 2 * (γ_ppn - 1) * Φ =
+          (Real.exp (2 * Φ) - (1 + 2 * Φ)) - (Real.exp (2 * Φ) - (1 + 2 * γ_ppn * Φ)) := by ring
+      calc
+        |2 * (γ_ppn - 1) * Φ| ≤ |Real.exp (2 * Φ) - (1 + 2 * Φ)| + |Real.exp (2 * Φ) - (1 + 2 * γ_ppn * Φ)| := by
+          rw [hrew]; exact abs_sub _ _
+        _ ≤ 4 * Φ ^ 2 + C * Φ ^ 2 := add_le_add hexp_pos_err hppn2
+        _ ≤ 4 * Φ ^ 2 + |C| * Φ ^ 2 := by gcongr; exact le_abs_self C
+        _ = (|C| + 4) * Φ ^ 2 := by ring
+    have hrew2 : |2 * (γ_ppn - 1) * Φ| = (2 * |γ_ppn - 1|) * Φ := by
+      rw [abs_mul, abs_mul, abs_of_pos (by norm_num), abs_of_pos hΦ0]
+    rw [hrew2] at htri
+    have htri' : (2 * |γ_ppn - 1|) * Φ ≤ ((|C| + 4) * Φ) * Φ := by linarith [sq Φ]
+    exact le_of_mul_le_mul_right htri' hΦ0
+  have hγ_eq1 : γ_ppn = 1 := by
+    have h0 := lin_elim_zero (A := |γ_ppn - 1|) (M := |C| + 4) (by positivity) hγ_bound (abs_nonneg _)
+    exact sub_eq_zero.mp (abs_eq_zero.mp h0)
+  have hneg_tri : ∀ Φ : ℝ, 0 < Φ → Φ ≤ 1 / 2 →
+      |2 * (α_ppn - 1) * Φ - 2 * (β_ppn - 1) * Φ ^ 2| ≤ (|C| + 2) * Φ ^ 3 := by
+    intro Φ hΦ0 hΦ12
+    have hbil := exp_ppn_bilateral Φ hΦ0.le hΦ12
+    dsimp only at hbil
+    have hexp_neg_err : |Real.exp (-2 * Φ) - (1 - 2 * Φ + 2 * Φ ^ 2)| ≤ 2 * Φ ^ 3 := by
+      have hL : 1 - 2 * Φ + 2 * Φ ^ 2 - 2 * Φ ^ 3 ≤ Real.exp (-2 * Φ) := by
+        have h1L := hbil.1.1
+        have hrewL : -(2 * Φ) = -2 * Φ := by ring
+        have hpow2 : (2 * Φ) ^ 2 / 2 = 2 * Φ ^ 2 := by ring
+        have hpow3 : (2 * Φ) ^ 3 / 6 ≤ 2 * Φ ^ 3 := by
+          have : 0 ≤ Φ ^ 3 := by positivity
+          nlinarith
+        rw [hrewL, hpow2] at h1L
+        linarith [h1L, hpow3]
+      have hU : Real.exp (-2 * Φ) ≤ 1 - 2 * Φ + 2 * Φ ^ 2 := by
+        have h1U := hbil.1.2
+        have hrewL : -(2 * Φ) = -2 * Φ := by ring
+        have hpow2 : (2 * Φ) ^ 2 / 2 = 2 * Φ ^ 2 := by ring
+        rw [hrewL, hpow2] at h1U
+        linarith [h1U]
+      rw [abs_le]
+      constructor <;> linarith
+    have hppn1 := (hppn Φ hΦ0 hΦ12).1
+    have hrew : 2 * (α_ppn - 1) * Φ - 2 * (β_ppn - 1) * Φ ^ 2 =
+        (Real.exp (-2 * Φ) - (1 - 2 * α_ppn * Φ + 2 * β_ppn * Φ ^ 2)) -
+          (Real.exp (-2 * Φ) - (1 - 2 * Φ + 2 * Φ ^ 2)) := by ring
+    calc
+      |2 * (α_ppn - 1) * Φ - 2 * (β_ppn - 1) * Φ ^ 2|
+          ≤ |Real.exp (-2 * Φ) - (1 - 2 * α_ppn * Φ + 2 * β_ppn * Φ ^ 2)| +
+            |Real.exp (-2 * Φ) - (1 - 2 * Φ + 2 * Φ ^ 2)| := by
+        rw [hrew]; exact abs_sub _ _
+      _ ≤ C * Φ ^ 3 + 2 * Φ ^ 3 := add_le_add hppn1 hexp_neg_err
+      _ ≤ |C| * Φ ^ 3 + 2 * Φ ^ 3 := by gcongr; exact le_abs_self C
+      _ = (|C| + 2) * Φ ^ 3 := by ring
+  have hα_bound : ∀ Φ : ℝ, 0 < Φ → Φ ≤ 1 / 2 →
+      2 * |α_ppn - 1| ≤ (|C| + 2 + 2 * |β_ppn - 1|) * Φ := by
+    intro Φ hΦ0 hΦ12
+    have h1 := hneg_tri Φ hΦ0 hΦ12
+    have htri2 : |2 * (α_ppn - 1) * Φ| ≤ (|C| + 2) * Φ ^ 3 + |2 * (β_ppn - 1) * Φ ^ 2| := by
+      have hid : |2 * (α_ppn - 1) * Φ| =
+          |(2 * (α_ppn - 1) * Φ - 2 * (β_ppn - 1) * Φ ^ 2) + 2 * (β_ppn - 1) * Φ ^ 2| := by
+        congr 1; ring
+      calc
+        |2 * (α_ppn - 1) * Φ|
+            = |(2 * (α_ppn - 1) * Φ - 2 * (β_ppn - 1) * Φ ^ 2) + 2 * (β_ppn - 1) * Φ ^ 2| := hid
+        _ ≤ |2 * (α_ppn - 1) * Φ - 2 * (β_ppn - 1) * Φ ^ 2| + |2 * (β_ppn - 1) * Φ ^ 2| :=
+          abs_add_le _ _
+        _ ≤ (|C| + 2) * Φ ^ 3 + |2 * (β_ppn - 1) * Φ ^ 2| := add_le_add h1 le_rfl
+    have hΦ3_le_Φ2 : Φ ^ 3 ≤ Φ ^ 2 := by
+      have hsqnn : 0 ≤ Φ ^ 2 := sq_nonneg Φ
+      nlinarith
+    have hpow_le : (|C| + 2) * Φ ^ 3 ≤ (|C| + 2) * Φ ^ 2 := by
+      have hCn : 0 ≤ |C| + 2 := by positivity
+      exact mul_le_mul_of_nonneg_left hΦ3_le_Φ2 hCn
+    have hbeta_abs : |2 * (β_ppn - 1) * Φ ^ 2| = 2 * |β_ppn - 1| * Φ ^ 2 := by
+      rw [abs_mul, abs_mul, abs_of_pos (by norm_num), abs_of_nonneg (sq_nonneg Φ)]
+    have hrewL : |2 * (α_ppn - 1) * Φ| = (2 * |α_ppn - 1|) * Φ := by
+      rw [abs_mul, abs_mul, abs_of_pos (by norm_num), abs_of_pos hΦ0]
+    have htot : (2 * |α_ppn - 1|) * Φ ≤ ((|C| + 2 + 2 * |β_ppn - 1|) * Φ) * Φ := by
+      calc
+        (2 * |α_ppn - 1|) * Φ = |2 * (α_ppn - 1) * Φ| := hrewL.symm
+        _ ≤ (|C| + 2) * Φ ^ 3 + |2 * (β_ppn - 1) * Φ ^ 2| := htri2
+        _ ≤ (|C| + 2) * Φ ^ 2 + 2 * |β_ppn - 1| * Φ ^ 2 := add_le_add hpow_le hbeta_abs.le
+        _ = ((|C| + 2 + 2 * |β_ppn - 1|) * Φ) * Φ := by ring
+    exact le_of_mul_le_mul_right htot hΦ0
+  have hα_eq1 : α_ppn = 1 := by
+    have h0 := lin_elim_zero (A := |α_ppn - 1|) (M := |C| + 2 + 2 * |β_ppn - 1|)
+      (by positivity) hα_bound (abs_nonneg _)
+    exact sub_eq_zero.mp (abs_eq_zero.mp h0)
+  have hβ_bound : ∀ Φ : ℝ, 0 < Φ → Φ ≤ 1 / 2 →
+      2 * |β_ppn - 1| ≤ (|C| + 2) * Φ := by
+    intro Φ hΦ0 hΦ12
+    have h1 := hneg_tri Φ hΦ0 hΦ12
+    rw [hα_eq1, sub_self, mul_zero, zero_mul, zero_sub, abs_neg] at h1
+    have hrew : |2 * (β_ppn - 1) * Φ ^ 2| = (2 * |β_ppn - 1|) * Φ ^ 2 := by
+      rw [abs_mul, abs_mul, abs_of_pos (by norm_num), abs_of_nonneg (sq_nonneg Φ)]
+    have hrwR : (|C| + 2) * Φ ^ 3 = ((|C| + 2) * Φ) * Φ ^ 2 := by ring
+    rw [hrew, hrwR] at h1
+    exact le_of_mul_le_mul_right h1 (sq_pos_of_pos hΦ0)
+  have hβ_eq1 : β_ppn = 1 := by
+    have h0 := lin_elim_zero (A := |β_ppn - 1|) (M := |C| + 2) (by positivity) hβ_bound (abs_nonneg _)
+    exact sub_eq_zero.mp (abs_eq_zero.mp h0)
+  exact ⟨hα_eq1, hβ_eq1, hγ_eq1⟩
+
+/-- **Zgodność i jednoznaczność PPN 2. rzędu metryki zegarowej `dτ² = e^(−2Φ)dt² − e^(2Φ)dx²`
+ze wszystkimi testami Einsteina w Układzie Słonecznym (`γ_PPN = β_PPN = 1`):**
+(1–2) dwustronne widełki Taylora dla obu składników metryki na `[0, ½]`,
+(3) ścisła jednoznaczność: każda para parametrów PPN aproksymująca `e^(±2Φ)` z błędem kubicznym
+wymusza `α_PPN = 1 ∧ β_PPN = 1 ∧ γ_PPN = 1`. -/
+theorem metryka_zegarowa_ppn_gamma_beta_jeden (Φ : ℝ) (h0 : 0 ≤ Φ) (hle : Φ ≤ 1 / 2) :
+    let u := 2 * Φ
+    (1 - u + u ^ 2 / 2 - u ^ 3 / 6 ≤ Real.exp (-u) ∧ Real.exp (-u) ≤ 1 - u + u ^ 2 / 2) ∧
+    (1 + u + u ^ 2 / 2 ≤ Real.exp u ∧ Real.exp u ≤ 1 + u + u ^ 2 / 2 + u ^ 3 / 2) ∧
+    (∀ α_ppn β_ppn γ_ppn C : ℝ,
+      (∀ Φ' : ℝ, 0 < Φ' → Φ' ≤ 1 / 2 →
+        |Real.exp (-2 * Φ') - (1 - 2 * α_ppn * Φ' + 2 * β_ppn * Φ' ^ 2)| ≤ C * Φ' ^ 3 ∧
+        |Real.exp (2 * Φ') - (1 + 2 * γ_ppn * Φ')| ≤ C * Φ' ^ 2) →
+      α_ppn = 1 ∧ β_ppn = 1 ∧ γ_ppn = 1) := by
+  exact ⟨(exp_ppn_bilateral Φ h0 hle).1, (exp_ppn_bilateral Φ h0 hle).2,
+    fun α β γ C hppn => metryka_zegarowa_ppn_jedynosc α β γ C hppn⟩
+
+/-- Predykat dopasowania PPN metryki wykładniczej na `[0, ½]`
+(z właściwym rzędem reszty `O(Φ³)` w czasie i `O(Φ²)` w przestrzeni, bez ryzyka Vacuous Truth). -/
+def DopasowaniePPNMetrykiZegarowej (α_ppn β_ppn γ_ppn : ℝ) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ Φ : ℝ, 0 ≤ Φ → Φ ≤ 1 / 2 →
+      |Real.exp (-2 * Φ) - (1 - 2 * α_ppn * Φ + 2 * β_ppn * Φ ^ 2)| ≤ C * Φ ^ 3 ∧
+      |Real.exp (2 * Φ) - (1 + 2 * γ_ppn * Φ)| ≤ C * Φ ^ 2
+
+/-- **Pełne `∃!` (istnienie świadka + ścisła jednoznaczność + separacja 2. rzędu od Schwarzschilda):**
+1. Metryka zegarowa spełnia `DopasowaniePPNMetrykiZegarowej 1 1 1` ze świadkiem `C = 4` (gwarancja braku prawdy pustej).
+2. Każda trójka `(α, β, γ)` spełniająca `DopasowaniePPNMetrykiZegarowej α β γ` musi spełniać `α = 1 ∧ β = 1 ∧ γ = 1`.
+3. Składnik przestrzenny 2. rzędu ma dokładny współczynnik `2 · Φ²` (w porównaniu do `3/2 · Φ²` Schwarzschilda: `δ_exp = 1 ≠ 3/4`). -/
+theorem metryka_zegarowa_ppn_istnienie_i_jedynosc :
+    DopasowaniePPNMetrykiZegarowej 1 1 1 ∧
+    (∀ α_ppn β_ppn γ_ppn : ℝ,
+      DopasowaniePPNMetrykiZegarowej α_ppn β_ppn γ_ppn →
+      α_ppn = 1 ∧ β_ppn = 1 ∧ γ_ppn = 1) ∧
+    (∀ Φ : ℝ, 0 ≤ Φ → Φ ≤ 1 / 2 →
+      |Real.exp (2 * Φ) - (1 + 2 * Φ + 2 * Φ ^ 2)| ≤ 4 * Φ ^ 3) ∧
+    (1 : ℝ) ≠ 3 / 4 := by
+  refine ⟨⟨4, by norm_num, ?_⟩, ?_, ?_, by norm_num⟩
+  · intro Φ h0 hle
+    have hbil := exp_ppn_bilateral Φ h0 hle
+    dsimp only at hbil
+    have hrewL : -(2 * Φ) = -2 * Φ := by ring
+    have hpow2 : (2 * Φ) ^ 2 / 2 = 2 * Φ ^ 2 := by ring
+    have h1L := hbil.1.1
+    have h1U := hbil.1.2
+    rw [hrewL, hpow2] at h1L h1U
+    have hΦ3_nonneg : 0 ≤ Φ ^ 3 := pow_nonneg h0 3
+    have hpow3 : (2 * Φ) ^ 3 / 6 ≤ 4 * Φ ^ 3 := by
+      calc
+        (2 * Φ) ^ 3 / 6 = (4 / 3 : ℝ) * Φ ^ 3 := by ring
+        _ ≤ 4 * Φ ^ 3 := mul_le_mul_of_nonneg_right (by norm_num) hΦ3_nonneg
+    have hneg_abs : |Real.exp (-2 * Φ) - (1 - 2 * 1 * Φ + 2 * 1 * Φ ^ 2)| ≤ 4 * Φ ^ 3 :=
+      abs_le.mpr ⟨by linarith, by linarith⟩
+    have h2L := hbil.2.1
+    have h2U := hbil.2.2
+    rw [hpow2] at h2L h2U
+    have h2pow3 : (2 * Φ) ^ 3 / 2 = 4 * Φ ^ 3 := by ring
+    rw [h2pow3] at h2U
+    have hΦsq_nonneg : 0 ≤ Φ ^ 2 := sq_nonneg Φ
+    have hΦ3_le : 4 * Φ ^ 3 ≤ 2 * Φ ^ 2 := by
+      calc
+        4 * Φ ^ 3 = (4 * Φ) * Φ ^ 2 := by ring
+        _ ≤ (4 * (1 / 2 : ℝ)) * Φ ^ 2 := mul_le_mul_of_nonneg_right (by linarith) hΦsq_nonneg
+        _ = 2 * Φ ^ 2 := by ring
+    have hpos_abs : |Real.exp (2 * Φ) - (1 + 2 * 1 * Φ)| ≤ 4 * Φ ^ 2 :=
+      abs_le.mpr ⟨by linarith, by linarith⟩
+    exact ⟨hneg_abs, hpos_abs⟩
+  · intro α_ppn β_ppn γ_ppn ⟨C, _hCpos, hbound⟩
+    exact metryka_zegarowa_ppn_jedynosc α_ppn β_ppn γ_ppn C
+      (fun Φ hΦ0 hΦ12 => hbound Φ hΦ0.le hΦ12)
+  · intro Φ h0 hle
+    have hbil := exp_ppn_bilateral Φ h0 hle
+    dsimp only at hbil
+    have h2L := hbil.2.1
+    have h2U := hbil.2.2
+    have hpow2 : (2 * Φ) ^ 2 / 2 = 2 * Φ ^ 2 := by ring
+    have h2pow3 : (2 * Φ) ^ 3 / 2 = 4 * Φ ^ 3 := by ring
+    rw [hpow2] at h2L h2U
+    rw [h2pow3] at h2U
+    have hΦ3_nonneg : 0 ≤ Φ ^ 3 := pow_nonneg h0 3
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 /-- **Brak horyzontu osobliwych zer oraz ścisła jedyność sfery fotonowej (`r = r_s`):**
 (1) Oba składniki metryki wykładniczej `e^(−rs/r)` i `e^(rs/r)` są ściśle dodatnie dla każdego `r > 0`,
@@ -1119,7 +1381,9 @@ section
 #print axioms rungeLenz_prostopadly_i_kwadrat
 #print axioms rungeLenz_zachowany_w_polu_coulomba
 #print axioms pauli_so4_widmo_wodoru
+#print axioms metryka_zegarowa_ppn_jedynosc
 #print axioms metryka_zegarowa_ppn_gamma_beta_jeden
+#print axioms metryka_zegarowa_ppn_istnienie_i_jedynosc
 #print axioms metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa
 #print axioms cien_yilmaza_pasmo_procentowe_463
 #print axioms kowRoznicaNieprzemienna_cechowanie

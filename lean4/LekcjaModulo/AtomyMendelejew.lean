@@ -123,19 +123,23 @@ theorem pojemnosci_pieciu_powlok :
 
 /-! ## 4. Reguła `(n + l, n)` i pełna Tablica Mendelejewa (`Z = 1..118`) -/
 
-/-- Podpowłoka opisana główną liczbą kwantową `n` (piętro na `S³`) i orbitalną `l`. -/
-structure Podpowloka where
-  n : ℕ
-  l : ℕ
-  deriving DecidableEq, Repr
+/-- Podpowłoka opisana główną liczbą kwantową `n` (piętro na `S³`) i orbitalną `l`
+    jako para `(n, l) : ℕ × ℕ` (bez własnej deklaracji `structure`). -/
+abbrev Podpowloka := ℕ × ℕ
+
+/-- Główna liczba kwantowa `n` podpowłoki `(n, l)`. -/
+def Podpowloka.n (s : Podpowloka) : ℕ := s.1
+
+/-- Orbitalna liczba kwantowa `l` podpowłoki `(n, l)`. -/
+def Podpowloka.l (s : Podpowloka) : ℕ := s.2
 
 /-- Pojemność podpowłoki z podwojeniem spinorowym: `2(2l + 1)`. -/
 def Podpowloka.pojemnosc (s : Podpowloka) : ℕ :=
-  2 * (2 * s.l + 1)
+  2 * (2 * s.2 + 1)
 
 /-- Klucz porządku Madelunga–Kleczkowskiego: mniejsze `n + l`, przy remisie mniejsze `n`. -/
 def leKluczMadelunga (a b : Podpowloka) : Bool :=
-  a.n + a.l < b.n + b.l || (a.n + a.l == b.n + b.l && a.n ≤ b.n)
+  a.1 + a.2 < b.1 + b.2 || (a.1 + a.2 == b.1 + b.2 && a.1 ≤ b.1)
 
 /-- Wstawienie podpowłoki z zachowaniem porządku Madelunga. -/
 def wstawPodpowloke (x : Podpowloka) : List Podpowloka → List Podpowloka
@@ -163,7 +167,7 @@ stan `s` (`l = 0`). -/
 def zbierzOkresy (biezacy : List Podpowloka) : List Podpowloka → List (List Podpowloka)
   | [] => if biezacy.isEmpty then [] else [biezacy]
   | s :: ss =>
-    if s.l == 0 then
+    if s.2 == 0 then
       if biezacy.isEmpty then zbierzOkresy [s] ss
       else biezacy :: zbierzOkresy [s] ss
     else zbierzOkresy (biezacy ++ [s]) ss

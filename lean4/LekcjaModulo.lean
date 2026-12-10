@@ -44,6 +44,8 @@ import LekcjaModulo.ArytmetykaObiegow
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.SkolemDomino
 import LekcjaModulo.FizykaNoweMosty
+import LekcjaModulo.MilenijneMosty
+import LekcjaModulo.FizykaStaleZjawiska
 
 /-!
 Zbiorczy moduł książki: domyślny cel `lake build` sprawdza wszystkie moduły

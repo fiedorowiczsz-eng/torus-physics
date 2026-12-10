@@ -1,7 +1,9 @@
 import LekcjaModulo.DodatekE_Atlas
 import LekcjaModulo.FizykaNoweMosty
+import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.JednoLustro
+import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.RzutLustra
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.SkolemDomino
@@ -27,6 +29,9 @@ namespace TorusPhysics
 #check @LekcjaModulo.SkolemDomino.skolem_rzad2_hiperboliczny_jawna_granica
 #check @LekcjaModulo.SkolemDomino.skolem_sl2z_bezwarunkowy
 #check @LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff
+#check @LekcjaModulo.SkolemDomino.krzywa_freya_pelne_szpiro_daje_abc
+#check @LekcjaModulo.SkolemDomino.abc_daje_pelne_szpiro_freya
+#check @LekcjaModulo.SkolemDomino.reyssat_obala_naiwne_pelne_szpiro_freya
 #check @LekcjaModulo.SkolemDomino.krzywa_freya_szpiro_daje_slabe_abc
 #check @LekcjaModulo.SkolemDomino.mordell_brak_punktow_rodzina
 #check @LekcjaModulo.GrafPokrycWynikan.krawedz_abc_do_fermata
@@ -59,5 +64,10 @@ namespace TorusPhysics
 #check @LekcjaModulo.Stozek.lancuch_ram_predkosci
 #check @LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie
 #check @LekcjaModulo.FizykaNoweMosty.twistor_incydencja_promien_hopfa
+#check @LekcjaModulo.MilenijneMosty.krawedz_abc_tijdeman_catalan
+#check @LekcjaModulo.MilenijneMosty.krawedz_lagarias_do_klasycznej_rh
+#check @LekcjaModulo.MilenijneMosty.krawedz_baker_skolem_wyzszy_rzad
+#check @LekcjaModulo.MilenijneMosty.poincare_s3_rozklad_heegaarda_torus_clifforda
+#check @LekcjaModulo.FizykaStaleZjawiska.zasada_nieoznaczonosci_schrodingera_robertsona
 
 end TorusPhysics

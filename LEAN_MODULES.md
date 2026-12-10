@@ -6,12 +6,16 @@ All GitHub directories and Python modules in this repository use clean English n
 
 | English Entry Module | Topics Covered (Bands) |
 |---|---|
+| [`TorusPhysics.Spec`](lean4/TorusPhysics/Spec.lean) | **Zero-Trust Frozen Specification** (imports ONLY `Lean`/`Mathlib.*`, 7 calibrations/anti-tautologies, Safeguard B `Conjecture_*` defs & Goals 01–22, SHA-256 pinned in [`Spec.lean.sha256`](lean4/TorusPhysics/Spec.lean.sha256)) |
+| [`TorusPhysics.CompactionCore`](lean4/TorusPhysics/CompactionCore.lean) | Bidirectional Wedge Compaction & Double-Cover Core (bilinear rigidity, flat `ℤ` collapse vs `K[X]`, `SU(2)` wedge, Reyssat bound refutation, `ArithmeticWedgePostulate ↔ EffectiveAbc`) |
+| [`TorusPhysics.Main`](lean4/TorusPhysics/Main.lean) | Zero-Trust proof bridge proving all 22 `Spec.Goal_*` theorems (`0 sorryAx`, batched `#assert_clean_axioms`, Safeguard A verified) |
 | [`TorusPhysics.Part1_Geometry3DMandelbrot`](lean4/TorusPhysics/Part1_Geometry3DMandelbrot.lean) | Modular Turn, 3D Bishop Torus, 2^17 Solenoid, 3D Mandelbrot Cardioid 1/5 (Band P1) |
 | [`TorusPhysics.Part2_ArithmeticCRT`](lean4/TorusPhysics/Part2_ArithmeticCRT.lean) | Prime Windings, Carry-Free CRT Tower, Fermat Necklace, Z[i], Eisenstein Reciprocity (Band P2) |
 | [`TorusPhysics.Part3_OperatorAtlasWeilRH`](lean4/TorusPhysics/Part3_OperatorAtlasWeilRH.lean) | Torus Operator Atlas (FFT/Weyl), Zeta Mirror, Full Weil RH over F_p (Band P3) |
 | [`TorusPhysics.Part4_DominoAndMathPhysicsBridge`](lean4/TorusPhysics/Part4_DominoAndMathPhysicsBridge.lean) | Unconditional SL(2,Z) Skolem, Weil-Li S^1, Mason-Stothers abc, Szpiro/Silverman/Roth/GRH Dominoes, 4 Bridges (Bands P4-P7) |
 | [`TorusPhysics.Part5_QuantumHopfSpacetime`](lean4/TorusPhysics/Part5_QuantumHopfSpacetime.lean) | Operator Tsirelson 2sqrt(2), SU(2) Prob 43 chi=1/8, Hopf S3->S2, SL(2,C) Sky=Qubit & Penrose Twistors (Bands P8-P9) |
 | [`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`](lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean) | SU(N) Wilson Loops, 3D Skyrme, Runge-Lenz SO(4) H-Spectrum, Fock S3 Shells (118) & PPN Clock Gravity +4.63% (Bands P10-P12) |
+| [`TorusPhysics.Part7_MillenniumAndEmergentConstants`](lean4/TorusPhysics/Part7_MillenniumAndEmergentConstants.lean) | All 7 Clay Millennium Corridors, Domino II (Lagarias/Tijdeman/Baker) & Canonical Physics / Emergent Structure Identities (Bands P13-P14) |
 
 ## 2. Core Formalization Modules (`lean4/LekcjaModulo/` & `LanglandsFirstMainLemma/`)
 
@@ -45,6 +49,8 @@ All GitHub directories and Python modules in this repository use clean English n
 | `LekcjaModulo.GrafPokrycWynikan` | Mason-Stothers abc, Reyssat/n' filters, Dominoes & 4 Math->Physics bridges | [`lean4/LekcjaModulo/GrafPokrycWynikan.lean`](lean4/LekcjaModulo/GrafPokrycWynikan.lean) |
 | `LekcjaModulo.SkolemDomino` | Unconditional SL(2,Z) Skolem, Silverman non-Wieferich, Frey-Szpiro, Li S^1, GRH witnesses | [`lean4/LekcjaModulo/SkolemDomino.lean`](lean4/LekcjaModulo/SkolemDomino.lean) |
 | `LekcjaModulo.FizykaNoweMosty` | Operator Tsirelson SOS 2sqrt(2), SU(2) Prob 43, Runge-Lenz SO(4), PPN gamma=beta=1, SU(N) Wilson, Twistors | [`lean4/LekcjaModulo/FizykaNoweMosty.lean`](lean4/LekcjaModulo/FizykaNoweMosty.lean) |
+| `LekcjaModulo.MilenijneMosty` | 7 Clay Millennium Corridors (YM, BSD, NS, S^3, P/NP, Hodge, RH), Lagarias->RH, Tijdeman-Catalan & Baker-Skolem | [`lean4/LekcjaModulo/MilenijneMosty.lean`](lean4/LekcjaModulo/MilenijneMosty.lean) |
+| `LekcjaModulo.FizykaStaleZjawiska` | Weinberg 3/8<->N_c=3, 3/5 sphere, Koide N=3, No-Cloning, Robertson, Optical Thm, Kramers, Dirac g=2 & H_D^2, Higgs, 16D, C_F=4/3, Throat/16/15/GW | [`lean4/LekcjaModulo/FizykaStaleZjawiska.lean`](lean4/LekcjaModulo/FizykaStaleZjawiska.lean) |
 | `LekcjaModulo.Czesc4` | Part IV: Quantum correlation bounds & Bell CHSH 2*sqrt(2) | [`lean4/LekcjaModulo/Czesc4.lean`](lean4/LekcjaModulo/Czesc4.lean) |
 | `LekcjaModulo.Czesc5` | Part V: Discrete loop dynamics & spacetime networks | [`lean4/LekcjaModulo/Czesc5.lean`](lean4/LekcjaModulo/Czesc5.lean) |
 | `LekcjaModulo.Stozek` | Causal light-cone geometry | [`lean4/LekcjaModulo/Stozek.lean`](lean4/LekcjaModulo/Stozek.lean) |
@@ -56,4 +62,5 @@ All GitHub directories and Python modules in this repository use clean English n
 | `LekcjaModulo.Naprawy` | Verified technical repairs & bounds | [`lean4/LekcjaModulo/Naprawy.lean`](lean4/LekcjaModulo/Naprawy.lean) |
 | `LekcjaModulo.PetlaN` | N-link loop closure bounds | [`lean4/LekcjaModulo/PetlaN.lean`](lean4/LekcjaModulo/PetlaN.lean) |
 | `LekcjaModulo.Wnioski` | Summary structural corollaries | [`lean4/LekcjaModulo/Wnioski.lean`](lean4/LekcjaModulo/Wnioski.lean) |
+| `SafeVerify Kernel Replay` | Independent Lean.Kernel.Environment.replay verifier (`lake exe safeverify`) | [`lean4/narzedzia/SafeVerify.lean`](lean4/narzedzia/SafeVerify.lean) |
 | `LanglandsFirstMainLemma (4 modules)` | External Apache-2.0 Hasse-Davenport lift by Fukuhiro Ueda | [`lean4/LanglandsFirstMainLemma/provenance.json`](lean4/LanglandsFirstMainLemma/provenance.json) |

@@ -102,10 +102,10 @@ theorem filtr_trojka_reyssata :
     427 * radykal (2 * (3 ^ 10 * 109) * 23 ^ 5) < 23 ^ 5 ∧
     ¬ (23 ^ 5 ≤ radykal (2 * (3 ^ 10 * 109) * 23 ^ 5)) ∧
     23 ^ 5 < radykal (2 * (3 ^ 10 * 109) * 23 ^ 5) ^ 2 := by
-  have h2p : Nat.Prime 2 := by decide
-  have h3p : Nat.Prime 3 := by decide
-  have h109p : Nat.Prime 109 := by decide
-  have h23p : Nat.Prime 23 := by decide
+  have h2p : Nat.Prime 2 := by norm_num
+  have h3p : Nat.Prime 3 := by norm_num
+  have h109p : Nat.Prime 109 := by norm_num
+  have h23p : Nat.Prime 23 := by norm_num
   have hrad : radykal (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042 := by
     unfold radykal
     rw [Nat.primeFactors_mul (by norm_num) (by norm_num)]
@@ -114,10 +114,18 @@ theorem filtr_trojka_reyssata :
     rw [Nat.primeFactors_pow 3 (by norm_num)]
     rw [Nat.primeFactors_pow 23 (by norm_num)]
     rw [h2p.primeFactors, h3p.primeFactors, h109p.primeFactors, h23p.primeFactors]
-    decide
+    have hset : ({2} ∪ ({3} ∪ {109}) ∪ {23} : Finset ℕ) = {2, 3, 109, 23} := by
+      ext p
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, or_assoc]
+    rw [hset,
+        Finset.prod_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num),
+        Finset.prod_insert (by simp only [Finset.mem_insert, Finset.mem_singleton]; norm_num),
+        Finset.prod_insert (by simp only [Finset.mem_singleton]; norm_num),
+        Finset.prod_singleton]
+    norm_num
   have heq : 2 + 3 ^ 10 * 109 = 23 ^ 5 := by norm_num
-  have hcop1 : Nat.Coprime 2 (3 ^ 10 * 109) := by decide
-  have hcop2 : Nat.Coprime (3 ^ 10 * 109) (23 ^ 5) := by decide
+  have hcop1 : Nat.Coprime 2 (3 ^ 10 * 109) := by norm_num
+  have hcop2 : Nat.Coprime (3 ^ 10 * 109) (23 ^ 5) := by norm_num
   refine ⟨heq, hcop1, hcop2, hrad, ?_, ?_, ?_⟩ <;> rw [hrad] <;> norm_num
 
 /-! ## 2. Pochodna arytmetyczna nad `ℕ` vs twierdzenie Masona–Stothersa -/
@@ -179,10 +187,10 @@ theorem pochodnaArytm_brak_addytywnosci :
     pochodnaArytm 5 = 1 ∧
     pochodnaArytm (3 + 5) = 12 ∧
     pochodnaArytm (3 + 5) ≠ pochodnaArytm 3 + pochodnaArytm 5 := by
-  have h3 : pochodnaArytm 3 = 1 := pochodnaArytm_prime (by decide)
-  have h5 : pochodnaArytm 5 = 1 := pochodnaArytm_prime (by decide)
+  have h3 : pochodnaArytm 3 = 1 := pochodnaArytm_prime (by norm_num)
+  have h5 : pochodnaArytm 5 = 1 := pochodnaArytm_prime (by norm_num)
   have h8 : pochodnaArytm 8 = 12 := by
-    have h2p : Nat.Prime 2 := by decide
+    have h2p : Nat.Prime 2 := by norm_num
     unfold pochodnaArytm
     have hfac : (8 : ℕ).factorization = Finsupp.single 2 3 := by
       rw [show (8 : ℕ) = 2 ^ 3 by norm_num, Nat.factorization_pow, h2p.factorization]

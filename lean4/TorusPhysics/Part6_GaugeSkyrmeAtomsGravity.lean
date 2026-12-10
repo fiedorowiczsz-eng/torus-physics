@@ -2,7 +2,9 @@ import LekcjaModulo.AtomyMendelejew
 import LekcjaModulo.Czesc4
 import LekcjaModulo.EpilogDodatki
 import LekcjaModulo.FizykaNoweMosty
+import LekcjaModulo.FizykaStaleZjawiska
 import LekcjaModulo.GrafPokrycWynikan
+import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.TorusFraktalHolonomia
 
@@ -42,8 +44,14 @@ namespace TorusPhysics
 #check @LekcjaModulo.SilnikFizyczny.stozki_rzeki_pg
 #check @LekcjaModulo.GrafPokrycWynikan.most_zegar_cien_rzeka_redshift
 #check @LekcjaModulo.SilnikFizyczny.kosmologiczny_redshift_skladanie
+#check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_istnienie_i_jedynosc
+#check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_jedynosc
 #check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_ppn_gamma_beta_jeden
 #check @LekcjaModulo.FizykaNoweMosty.metryka_zegarowa_brak_horyzontu_i_sfera_fotonowa
 #check @LekcjaModulo.FizykaNoweMosty.cien_yilmaza_pasmo_procentowe_463
+#check @LekcjaModulo.MilenijneMosty.yang_mills_prawo_pola_daje_przerwe_masowa
+#check @LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
+#check @LekcjaModulo.FizykaStaleZjawiska.su3_gell_mann_casimir_cztery_trzecie
+#check @LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
 
 end TorusPhysics

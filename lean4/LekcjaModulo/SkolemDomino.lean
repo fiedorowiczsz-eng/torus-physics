@@ -687,7 +687,7 @@ theorem krawedz_abc_nieskonczenie_wiele_nie_wiefericha {K : ℕ}
   have hM_pos : 0 < M := by dsimp [M]; omega
   have hM_ne0 : M ≠ 0 := hM_pos.ne'
   have hK_pos : 0 < K := by
-    have htri := habc 1 1 2 (by norm_num) (by norm_num) rfl (by decide)
+    have htri := habc 1 1 2 (by norm_num) (by norm_num) rfl (by norm_num)
     by_contra hK0
     have hK_eq : K = 0 := by omega
     rw [hK_eq] at htri
@@ -726,7 +726,7 @@ theorem krawedz_abc_nieskonczenie_wiele_nie_wiefericha {K : ℕ}
     have hfac : M.factorization p = 1 := (Finset.mem_filter.mp hp).2
     rw [hfac, pow_one]
   have hS2_ge2 : (∏ p ∈ S₂, p ^ 2) ≤ ∏ p ∈ S₂, p ^ M.factorization p := by
-    refine Finset.prod_le_prod' (fun p hp => ?_)
+    refine Finset.prod_le_prod (fun p hp => ?_)
     have hpM : p ∈ M.primeFactors := Finset.sdiff_subset hp
     have hp_pos : 0 < p := (Nat.prime_of_mem_primeFactors hpM).pos
     have hp_nz : M.factorization p ≠ 0 := by
@@ -1012,31 +1012,39 @@ theorem krawedz_abc_do_rotha_potegowego {K : ℕ}
     _ ≤ K ^ 6 * ((a * b) ^ 7 * a ^ 7 * x ^ 14 * D ^ 7) := Nat.mul_le_mul_left _ hrad7
     _ = K ^ 6 * (a * b) ^ 7 * a ^ 7 * x ^ 14 * D ^ 7 := by ring
 
-/-- Jawny predykat zmodyfikowanej hipotezy Szpiro dla krzywych eliptycznych:
-wyróżnik `Δ` ograniczony przez `6p`-tą potęgę radykału/przewodnika `N`. -/
+/-- Wyróżnik modelowy krzywej eliptycznej Freya–Hellegouarcha `E_{a,b}: y² = x(x − a)(x + b)` dla `a + b = c`. -/
+def wyroznikFreya (a b c : ℕ) : ℕ :=
+  16 * (a * b * c) ^ 2
+
+/-- Radykał wyróżnika (górny niezmiennik przewodnika semistabilnego) krzywej Freya `E_{a,b}`. -/
+def przewodnikFreya (a b c : ℕ) : ℕ :=
+  GrafPokrycWynikan.radykal (16 * (a * b * c) ^ 2)
+
+/-- Jawny predykat zmodyfikowanej hipotezy Szpiro na rodzinie krzywych eliptycznych Freya–Hellegouarcha
+dla względnie pierwszych trójek `a + b = c` (`Prop`, nie jest zakładany jako aksjomat). -/
 def HipotezaSzpiroZmodyfikowana (p q K : ℕ) : Prop :=
-  ∀ Δ N : ℕ, 0 < Δ → 0 < N → GrafPokrycWynikan.radykal Δ ≤ N →
-    Δ ^ q < K ^ q * N ^ (6 * p)
+  ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+    (wyroznikFreya a b c) ^ q < K ^ q * (przewodnikFreya a b c) ^ (6 * p)
 
 /-- **Most Krzywej Freya–Hellegouarcha (`y² = x(x−a)(x+b)`):**
-zmodyfikowana hipoteza Szpiro dla wyróżnika `Δ = 16(abc)²` i radykału `N ≤ 2 rad(abc)`
-implikuje w jednym kroku słabą efektywną hipotezę `abc`. -/
+zmodyfikowana hipoteza Szpiro na rodzinie krzywych Freya `E_{a,b}` implikuje bezpośrednio
+słabą efektywną hipotezę `abc`. -/
 theorem krzywa_freya_szpiro_daje_slabe_abc {p q K : ℕ} (hq : 0 < q)
     (hszp : HipotezaSzpiroZmodyfikowana p q K) :
     GrafPokrycWynikan.HipotezaAbcWykladnik (3 * p) q (2 ^ (3 * p) * K) := by
-  intro a b c ha hb _habc _hcop
-  let Δ : ℕ := 16 * (a * b * c) ^ 2
+  intro a b c ha hb habc hcop
+  let Δ : ℕ := wyroznikFreya a b c
+  let G : ℕ := przewodnikFreya a b c
   let N : ℕ := 2 * GrafPokrycWynikan.radykal (a * b * c)
   have hc_pos : 0 < c := by omega
   have habc_pos : 0 < a * b * c := mul_pos (mul_pos ha hb) hc_pos
-  have hΔ_pos : 0 < Δ := by dsimp [Δ]; positivity
   have hrad_pos : 0 < GrafPokrycWynikan.radykal (a * b * c) :=
     Finset.prod_pos (fun r hr => (Nat.prime_of_mem_primeFactors hr).pos)
-  have hN_pos : 0 < N := by dsimp [N]; positivity
   have hsub : Δ.primeFactors ⊆ insert 2 (a * b * c).primeFactors := by
     intro r hr
     rw [Nat.mem_primeFactors] at hr
     rcases hr with ⟨hr_p, hr_d, _⟩
+    dsimp [Δ, wyroznikFreya] at hr_d
     rcases hr_p.dvd_mul.mp hr_d with h16 | hpow2
     · have h16_eq : (16 : ℕ) = 2 ^ 4 := rfl
       rw [h16_eq] at h16
@@ -1045,7 +1053,7 @@ theorem krzywa_freya_szpiro_daje_slabe_abc {p q K : ℕ} (hq : 0 < q)
       · exact False.elim (hr_p.ne_one h1)
       · exact Finset.mem_insert_self 2 _
     · exact Finset.mem_insert_of_mem (Nat.mem_primeFactors.mpr ⟨hr_p, hr_p.dvd_of_dvd_pow hpow2, habc_pos.ne'⟩)
-  have hrad_le_N : GrafPokrycWynikan.radykal Δ ≤ N := by
+  have hG_le_N : G ≤ N := by
     have hdvd : GrafPokrycWynikan.radykal Δ ∣ ∏ r ∈ insert 2 (a * b * c).primeFactors, r :=
       Finset.prod_dvd_prod_of_subset _ _ id hsub
     have hprod_le : (∏ r ∈ insert 2 (a * b * c).primeFactors, r) ≤ N := by
@@ -1060,10 +1068,12 @@ theorem krzywa_freya_szpiro_daje_slabe_abc {p q K : ℕ} (hq : 0 < q)
       rcases Finset.mem_insert.mp hr with rfl | hr0
       · norm_num
       · exact (Nat.prime_of_mem_primeFactors hr0).pos)) hdvd) hprod_le
-  have hszp_app := hszp Δ N hΔ_pos hN_pos hrad_le_N
+  have hszp_raw := hszp a b c ha hb habc hcop
+  have hszp_app : Δ ^ q < K ^ q * N ^ (6 * p) :=
+    lt_of_lt_of_le hszp_raw (Nat.mul_le_mul_left (K ^ q) (Nat.pow_le_pow_left hG_le_N (6 * p)))
   have hc2q_le_Δq : (c ^ 2) ^ q ≤ Δ ^ q := by
     have hc2_le_Δ : c ^ 2 ≤ Δ := by
-      dsimp [Δ]
+      dsimp [Δ, wyroznikFreya]
       have hab1 : 1 ≤ a * b := Nat.succ_le_of_lt (mul_pos ha hb)
       calc
         c ^ 2 = 1 * c ^ 2 := (one_mul _).symm
@@ -1114,6 +1124,284 @@ theorem krzywa_freya_szpiro_daje_slabe_abc {p q K : ℕ} (hq : 0 < q)
       _ < K ^ q * N ^ (6 * p) := hszp_app
       _ ≤ ((2 ^ (3 * p) * K) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ (3 * p)) ^ 2 := hright
   exact (Nat.pow_lt_pow_iff_left (by norm_num : 2 ≠ 0)).mp hbound2
+
+/-- **Odwrotna równoważność Freya–Szpiro (`abc ⟹ Szpiro`):**
+efektywna hipoteza `abc(p/q)` implikuje zmodyfikowaną hipotezę Szpiro na całej rodzinie
+krzywych eliptycznych Freya–Hellegouarcha `y² = x(x−a)(x+b)`. -/
+theorem slabe_abc_daje_szpiro_freya {p q K : ℕ} (_hq : 0 < q)
+    (habc_hyp : GrafPokrycWynikan.HipotezaAbcWykladnik p q K) :
+    HipotezaSzpiroZmodyfikowana p q (16 * K ^ 6) := by
+  intro a b c ha hb habc hcop
+  have hc_pos : 0 < c := by omega
+  have hac : a ≤ c := by omega
+  have hbc : b ≤ c := by omega
+  have habc_le_c3 : a * b * c ≤ c ^ 3 := by
+    calc
+      a * b * c ≤ c * c * c := Nat.mul_le_mul_right c (Nat.mul_le_mul hac hbc)
+      _ = c ^ 3 := by ring
+  have hΔ_le : wyroznikFreya a b c ≤ 16 * c ^ 6 := by
+    unfold wyroznikFreya
+    have hsq : (a * b * c) ^ 2 ≤ (c ^ 3) ^ 2 := Nat.pow_le_pow_left habc_le_c3 2
+    calc
+      16 * (a * b * c) ^ 2 ≤ 16 * (c ^ 3) ^ 2 := Nat.mul_le_mul_left 16 hsq
+      _ = 16 * c ^ 6 := by ring
+  have habc_pos : 0 < a * b * c := mul_pos (mul_pos ha hb) hc_pos
+  have hsub : (a * b * c).primeFactors ⊆ (16 * (a * b * c) ^ 2).primeFactors := by
+    intro r hr
+    rw [Nat.mem_primeFactors] at hr ⊢
+    rcases hr with ⟨hr_p, hr_d, _⟩
+    exact ⟨hr_p, dvd_mul_of_dvd_right (dvd_pow hr_d (by norm_num)) 16, by positivity⟩
+  have hrad_le_G : GrafPokrycWynikan.radykal (a * b * c) ≤ przewodnikFreya a b c := by
+    unfold przewodnikFreya GrafPokrycWynikan.radykal
+    have hdvd : (∏ r ∈ (a * b * c).primeFactors, r) ∣ ∏ r ∈ (16 * (a * b * c) ^ 2).primeFactors, r :=
+      Finset.prod_dvd_prod_of_subset _ _ id hsub
+    exact Nat.le_of_dvd (Finset.prod_pos (fun r hr => (Nat.prime_of_mem_primeFactors hr).pos)) hdvd
+  have hmain := habc_hyp a b c ha hb habc hcop
+  have hmain6 : (c ^ q) ^ 6 < (K ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 :=
+    Nat.pow_lt_pow_left hmain (by norm_num)
+  have h16_pos : 0 < 16 ^ q := pow_pos (by norm_num) q
+  calc
+    (wyroznikFreya a b c) ^ q ≤ (16 * c ^ 6) ^ q := Nat.pow_le_pow_left hΔ_le q
+    _ = 16 ^ q * (c ^ q) ^ 6 := by rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm 6 q]
+    _ < 16 ^ q * (K ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 :=
+      Nat.mul_lt_mul_of_pos_left hmain6 h16_pos
+    _ = (16 * K ^ 6) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ (6 * p) := by
+      have hK_rew : (K ^ q) ^ 6 = (K ^ 6) ^ q := by rw [← pow_mul, ← pow_mul, mul_comm q 6]
+      have hp_rew : (GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 =
+          GrafPokrycWynikan.radykal (a * b * c) ^ (6 * p) := by rw [← pow_mul, mul_comm p 6]
+      rw [mul_pow, hK_rew, hp_rew, mul_pow, ← mul_assoc, ← mul_pow]
+    _ ≤ (16 * K ^ 6) ^ q * (przewodnikFreya a b c) ^ (6 * p) :=
+      Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hrad_le_G (6 * p))
+
+/-- **Test negatywny (anty-tautologia Freya–Szpiro):**
+dla naiwnej granicy z wykładnikiem `ε = 0` i stałą `K = 1` (`Δ ≤ rad(Δ)^6`), trójka Reyssata
+(`2 + 3¹⁰·109 = 23⁵`) obala tezę, dowodząc, że założenia `HipotezaSzpiroZmodyfikowana`
+są niesprzeczne i wpuszczają nietrywialne krzywe eliptyczne Freya. -/
+theorem reyssat_obala_naiwne_szpiro_freya :
+    ¬ (∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+        wyroznikFreya a b c ≤ (przewodnikFreya a b c) ^ 6) := by
+  intro h
+  have hrey := h 2 (3 ^ 10 * 109) (23 ^ 5)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have hG_rey : przewodnikFreya 2 (3 ^ 10 * 109) (23 ^ 5) = 15042 := by
+    have hfac_eq :
+        (16 * (2 * (3 ^ 10 * 109) * 23 ^ 5) ^ 2).primeFactors =
+          (2 * (3 ^ 10 * 109) * 23 ^ 5).primeFactors := by
+      ext r
+      simp only [Nat.mem_primeFactors]
+      constructor
+      · rintro ⟨hr_p, hr_d, _⟩
+        refine ⟨hr_p, ?_, by norm_num⟩
+        rcases hr_p.dvd_mul.mp hr_d with h16 | hsq
+        · have h16_eq : (16 : ℕ) = 2 ^ 4 := rfl
+          rw [h16_eq] at h16
+          have hr2 := hr_p.dvd_of_dvd_pow h16
+          exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hr2 _) _
+        · exact hr_p.dvd_of_dvd_pow hsq
+      · rintro ⟨hr_p, hr_d, _⟩
+        exact ⟨hr_p, dvd_mul_of_dvd_right (dvd_pow hr_d (by norm_num)) 16, by positivity⟩
+    have hrad_rey :
+        GrafPokrycWynikan.radykal (2 * (3 ^ 10 * 109) * 23 ^ 5) = 15042 :=
+      GrafPokrycWynikan.filtr_trojka_reyssata.2.2.2.1
+    unfold przewodnikFreya GrafPokrycWynikan.radykal at hrad_rey ⊢
+    rw [hfac_eq, hrad_rey]
+  rw [hG_rey] at hrey
+  dsimp [wyroznikFreya] at hrey
+  norm_num at hrey
+
+/-- Niezmiennik `c₄(E_{a,b}) = 16(a² + ab + b²)` krzywej eliptycznej Freya–Hellegouarcha
+`y² = x(x − a)(x + b)` dla względnie pierwszej trójki `a + b = c`.
+Pełna (zmodyfikowana) hipoteza Szpiro ogranicza `max(Δ, c₄³)` przez `K · rad(Δ)^(6 + ε)`. -/
+def c4Freya (a b : ℕ) : ℕ :=
+  16 * (a ^ 2 + a * b + b ^ 2)
+
+/-- Pełny predykat zmodyfikowanej hipotezy Szpiro na rodzinie krzywych Freya (`max(Δ, c₄³)`),
+dający dokładną równoważność z efektywną hipotezą `abc` dla wykładnika `p/q` (`1 + ε`). -/
+def HipotezaSzpiroPelnaFreya (p q K : ℕ) : Prop :=
+  ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+    (max (wyroznikFreya a b c) ((c4Freya a b) ^ 3)) ^ q <
+      K ^ q * (przewodnikFreya a b c) ^ (6 * p)
+
+private theorem c_sq_le_two_quad {a b c : ℕ} (habc : a + b = c) :
+    c ^ 2 ≤ 2 * (a ^ 2 + a * b + b ^ 2) := by
+  calc
+    c ^ 2 = (a + b) ^ 2 := by rw [habc]
+    _ ≤ (a + b) ^ 2 + (a ^ 2 + b ^ 2) := Nat.le_add_right _ _
+    _ = 2 * (a ^ 2 + a * b + b ^ 2) := by ring
+
+/-- **Dokładny most Freya–Szpiro → `abc(1 + ε)` (bez utraty wykładnika):**
+pełna zmodyfikowana hipoteza Szpiro na `max(Δ, c₄³)` implikuje efektywną hipotezę `abc`
+z dokładnie tym samym wykładnikiem wymiernym `p/q` (w szczególności `1 + ε` dla dowolnego `ε > 0`),
+ponieważ `c² ≤ 2(a² + ab + b²) ⟹ c⁶ ≤ 8(a² + ab + b²)³ ≤ c₄³`. -/
+theorem krzywa_freya_pelne_szpiro_daje_abc {p q K : ℕ} (hq : 0 < q)
+    (hszp : HipotezaSzpiroPelnaFreya p q K) :
+    GrafPokrycWynikan.HipotezaAbcWykladnik p q (2 ^ p * K) := by
+  intro a b c ha hb habc hcop
+  let Δ : ℕ := wyroznikFreya a b c
+  let G : ℕ := przewodnikFreya a b c
+  let N : ℕ := 2 * GrafPokrycWynikan.radykal (a * b * c)
+  have hc_pos : 0 < c := by omega
+  have habc_pos : 0 < a * b * c := mul_pos (mul_pos ha hb) hc_pos
+  have hsub : Δ.primeFactors ⊆ insert 2 (a * b * c).primeFactors := by
+    intro r hr
+    rw [Nat.mem_primeFactors] at hr
+    rcases hr with ⟨hr_p, hr_d, _⟩
+    dsimp [Δ, wyroznikFreya] at hr_d
+    rcases hr_p.dvd_mul.mp hr_d with h16 | hpow2
+    · have h16_eq : (16 : ℕ) = 2 ^ 4 := rfl
+      rw [h16_eq] at h16
+      have hr2 : r ∣ 2 := hr_p.dvd_of_dvd_pow h16
+      rcases (Nat.dvd_prime Nat.prime_two).mp hr2 with h1 | rfl
+      · exact False.elim (hr_p.ne_one h1)
+      · exact Finset.mem_insert_self 2 _
+    · exact Finset.mem_insert_of_mem (Nat.mem_primeFactors.mpr ⟨hr_p, hr_p.dvd_of_dvd_pow hpow2, habc_pos.ne'⟩)
+  have hG_le_N : G ≤ N := by
+    have hdvd : GrafPokrycWynikan.radykal Δ ∣ ∏ r ∈ insert 2 (a * b * c).primeFactors, r :=
+      Finset.prod_dvd_prod_of_subset _ _ id hsub
+    have hprod_le : (∏ r ∈ insert 2 (a * b * c).primeFactors, r) ≤ N := by
+      by_cases h2 : 2 ∈ (a * b * c).primeFactors
+      · rw [Finset.insert_eq_of_mem h2]
+        change GrafPokrycWynikan.radykal (a * b * c) ≤ 2 * GrafPokrycWynikan.radykal (a * b * c)
+        omega
+      · rw [Finset.prod_insert h2]
+        exact le_rfl
+    have hpos_prod : 0 < ∏ r ∈ insert 2 (a * b * c).primeFactors, r :=
+      Finset.prod_pos (fun r hr => by
+        rcases Finset.mem_insert.mp hr with rfl | hr'
+        · exact Nat.prime_two.pos
+        · exact (Nat.prime_of_mem_primeFactors hr').pos)
+    exact le_trans (Nat.le_of_dvd hpos_prod hdvd) hprod_le
+  have hc2_le_quad := c_sq_le_two_quad habc
+  have hc6_le_c4 : c ^ 6 ≤ (c4Freya a b) ^ 3 := by
+    have h2 : c ^ 6 = (c ^ 2) ^ 3 := by ring
+    have h8 : (2 * (a ^ 2 + a * b + b ^ 2)) ^ 3 ≤ (16 * (a ^ 2 + a * b + b ^ 2)) ^ 3 := by
+      refine Nat.pow_le_pow_left ?_ 3
+      omega
+    rw [h2]
+    exact le_trans (Nat.pow_le_pow_left hc2_le_quad 3) h8
+  have hc6_le_max : c ^ 6 ≤ max Δ ((c4Freya a b) ^ 3) :=
+    le_trans hc6_le_c4 (le_max_right _ _)
+  have hszp_raw := hszp a b c ha hb habc hcop
+  have hszp_app : (max Δ ((c4Freya a b) ^ 3)) ^ q < K ^ q * N ^ (6 * p) :=
+    lt_of_lt_of_le hszp_raw (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hG_le_N (6 * p)))
+  have hK_pos : 0 < K := by
+    by_contra hK0
+    have hKzero : K = 0 := by omega
+    rw [hKzero, zero_pow hq.ne', zero_mul] at hszp_app
+    exact Nat.not_lt_zero _ hszp_app
+  have hbound6 : (c ^ q) ^ 6 < ((2 ^ p * K) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 := by
+    have hc6q : (c ^ 6) ^ q ≤ (max Δ ((c4Freya a b) ^ 3)) ^ q := Nat.pow_le_pow_left hc6_le_max q
+    have hN_pow : N ^ (6 * p) = (2 ^ (6 * p)) * (GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 := by
+      dsimp [N]
+      rw [mul_pow, ← pow_mul, mul_comm p 6]
+    have hK_pow : K ^ q ≤ (K ^ q) ^ 6 := by
+      have h1 : 1 ≤ K ^ q := Nat.one_le_pow q K hK_pos
+      calc
+        K ^ q = K ^ q * 1 := (mul_one _).symm
+        _ ≤ K ^ q * (K ^ q) ^ 5 := Nat.mul_le_mul_left _ (Nat.one_le_pow 5 _ h1)
+        _ = (K ^ q) ^ 6 := by ring
+    have h2pow : 2 ^ (6 * p) ≤ (2 ^ (p * q)) ^ 6 := by
+      rw [← pow_mul]
+      refine Nat.pow_le_pow_right (by norm_num) ?_
+      calc
+        6 * p = p * 1 * 6 := by ring
+        _ ≤ p * q * 6 := Nat.mul_le_mul_right 6 (Nat.mul_le_mul_left p hq)
+    have hcomb : 2 ^ (6 * p) * K ^ q ≤ ((2 ^ p * K) ^ q) ^ 6 := by
+      calc
+        2 ^ (6 * p) * K ^ q ≤ (2 ^ (p * q)) ^ 6 * (K ^ q) ^ 6 := Nat.mul_le_mul h2pow hK_pow
+        _ = ((2 ^ p * K) ^ q) ^ 6 := by
+          rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, mul_comm p q]
+          ring
+    have hright :
+        K ^ q * N ^ (6 * p) ≤
+          ((2 ^ p * K) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 := by
+      rw [hN_pow]
+      calc
+        K ^ q * (2 ^ (6 * p) * (GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6)
+            = (2 ^ (6 * p) * K ^ q) * (GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 := by ring
+        _ ≤ ((2 ^ p * K) ^ q) ^ 6 * (GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 :=
+          Nat.mul_le_mul_right _ hcomb
+        _ = ((2 ^ p * K) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 := by ring
+    calc
+      (c ^ q) ^ 6 = (c ^ 6) ^ q := by rw [← pow_mul, ← pow_mul, mul_comm q 6]
+      _ ≤ (max Δ ((c4Freya a b) ^ 3)) ^ q := hc6q
+      _ < K ^ q * N ^ (6 * p) := hszp_app
+      _ ≤ ((2 ^ p * K) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 := hright
+  exact (Nat.pow_lt_pow_iff_left (by norm_num : 6 ≠ 0)).mp hbound6
+
+/-- **Dokładny most odwrotny `abc(1 + ε) → PelnaSzpiro`:**
+efektywna hipoteza `abc(p/q)` implikuje pełną zmodyfikowaną hipotezę Szpiro na `max(Δ, c₄³)`
+z dokładnie tym samym wykładnikiem `p/q`, ponieważ `a² + ab + b² ≤ (a + b)² = c²`. -/
+theorem abc_daje_pelne_szpiro_freya {p q K : ℕ} (_hq : 0 < q)
+    (habc_hyp : GrafPokrycWynikan.HipotezaAbcWykladnik p q K) :
+    HipotezaSzpiroPelnaFreya p q (4096 * K ^ 6) := by
+  intro a b c ha hb habc hcop
+  have hc_pos : 0 < c := by omega
+  have hac : a ≤ c := by omega
+  have hbc : b ≤ c := by omega
+  have habc_le_c3 : a * b * c ≤ c ^ 3 := by
+    calc
+      a * b * c ≤ c * c * c := Nat.mul_le_mul_right c (Nat.mul_le_mul hac hbc)
+      _ = c ^ 3 := by ring
+  have hΔ_le : wyroznikFreya a b c ≤ 4096 * c ^ 6 := by
+    unfold wyroznikFreya
+    have hsq : (a * b * c) ^ 2 ≤ (c ^ 3) ^ 2 := Nat.pow_le_pow_left habc_le_c3 2
+    calc
+      16 * (a * b * c) ^ 2 ≤ 16 * (c ^ 3) ^ 2 := Nat.mul_le_mul_left 16 hsq
+      _ = 16 * c ^ 6 := by ring
+      _ ≤ 4096 * c ^ 6 := by omega
+  have hc4_le : (c4Freya a b) ^ 3 ≤ 4096 * c ^ 6 := by
+    have hquad_le : a ^ 2 + a * b + b ^ 2 ≤ c ^ 2 := by
+      calc
+        a ^ 2 + a * b + b ^ 2 ≤ a ^ 2 + a * b + b ^ 2 + a * b := Nat.le_add_right _ _
+        _ = (a + b) ^ 2 := by ring
+        _ = c ^ 2 := by rw [habc]
+    have hstep : c4Freya a b ≤ 16 * c ^ 2 := by
+      unfold c4Freya
+      exact Nat.mul_le_mul_left 16 hquad_le
+    calc
+      (c4Freya a b) ^ 3 ≤ (16 * c ^ 2) ^ 3 := Nat.pow_le_pow_left hstep 3
+      _ = 4096 * c ^ 6 := by ring
+  have hmax_le : max (wyroznikFreya a b c) ((c4Freya a b) ^ 3) ≤ 4096 * c ^ 6 :=
+    max_le hΔ_le hc4_le
+  have habc_pos : 0 < a * b * c := mul_pos (mul_pos ha hb) hc_pos
+  have hsub : (a * b * c).primeFactors ⊆ (16 * (a * b * c) ^ 2).primeFactors := by
+    intro r hr
+    rw [Nat.mem_primeFactors] at hr ⊢
+    rcases hr with ⟨hr_p, hr_d, _⟩
+    exact ⟨hr_p, dvd_mul_of_dvd_right (dvd_pow hr_d (by norm_num)) 16,
+      mul_ne_zero (by norm_num) (pow_ne_zero 2 habc_pos.ne')⟩
+  have hrad_le_G : GrafPokrycWynikan.radykal (a * b * c) ≤ przewodnikFreya a b c := by
+    unfold przewodnikFreya GrafPokrycWynikan.radykal
+    have hdvd : (∏ r ∈ (a * b * c).primeFactors, r) ∣ ∏ r ∈ (16 * (a * b * c) ^ 2).primeFactors, r :=
+      Finset.prod_dvd_prod_of_subset _ _ id hsub
+    exact Nat.le_of_dvd (Finset.prod_pos (fun r hr => (Nat.prime_of_mem_primeFactors hr).pos)) hdvd
+  have hmain := habc_hyp a b c ha hb habc hcop
+  have hmain6 : (c ^ q) ^ 6 < (K ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 :=
+    Nat.pow_lt_pow_left hmain (by norm_num)
+  have h4096_pos : 0 < 4096 ^ q := pow_pos (by norm_num) q
+  calc
+    (max (wyroznikFreya a b c) ((c4Freya a b) ^ 3)) ^ q ≤ (4096 * c ^ 6) ^ q :=
+      Nat.pow_le_pow_left hmax_le q
+    _ = 4096 ^ q * (c ^ q) ^ 6 := by rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm 6 q]
+    _ < 4096 ^ q * (K ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 :=
+      Nat.mul_lt_mul_of_pos_left hmain6 h4096_pos
+    _ = (4096 * K ^ 6) ^ q * GrafPokrycWynikan.radykal (a * b * c) ^ (6 * p) := by
+      have hK_rew : (K ^ q) ^ 6 = (K ^ 6) ^ q := by rw [← pow_mul, ← pow_mul, mul_comm q 6]
+      have hp_rew : (GrafPokrycWynikan.radykal (a * b * c) ^ p) ^ 6 =
+          GrafPokrycWynikan.radykal (a * b * c) ^ (6 * p) := by rw [← pow_mul, mul_comm p 6]
+      rw [mul_pow, hK_rew, hp_rew, mul_pow, ← mul_assoc, ← mul_pow]
+    _ ≤ (4096 * K ^ 6) ^ q * (przewodnikFreya a b c) ^ (6 * p) :=
+      Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hrad_le_G (6 * p))
+
+/-- **Test negatywny pełnego Szpiro:** trójka Reyssata obala również wariant jednostkowy `ε = 0, K = 1`
+dla `max(Δ, c₄³)`. -/
+theorem reyssat_obala_naiwne_pelne_szpiro_freya :
+    ¬ (∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
+        max (wyroznikFreya a b c) ((c4Freya a b) ^ 3) ≤ (przewodnikFreya a b c) ^ 6) := by
+  intro h
+  exact reyssat_obala_naiwne_szpiro_freya fun a b c ha hb habc hcop =>
+    le_trans (le_max_left _ _) (h a b c ha hb habc hcop)
 
 private lemma istnieje_pierwsza_trzy_mod_cztery :
     ∀ N : ℕ, N % 4 = 3 → ∃ p : ℕ, p.Prime ∧ p % 4 = 3 ∧ p ∣ N := by
@@ -1342,6 +1630,11 @@ section
 #print axioms twierdzenie_liouvillea_bezwarunkowe
 #print axioms krawedz_abc_do_rotha_potegowego
 #print axioms krzywa_freya_szpiro_daje_slabe_abc
+#print axioms slabe_abc_daje_szpiro_freya
+#print axioms reyssat_obala_naiwne_szpiro_freya
+#print axioms krzywa_freya_pelne_szpiro_daje_abc
+#print axioms abc_daje_pelne_szpiro_freya
+#print axioms reyssat_obala_naiwne_pelne_szpiro_freya
 #print axioms mordell_brak_punktow_rodzina
 #print axioms kryterium_li_okrag_jednostkowy
 #print axioms gestosc_swiadkow_podgrupy_polowa

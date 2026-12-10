@@ -22,3 +22,8 @@ name = "LanglandsFirstMainLemma"
 
 [[lean_lib]]
 name = "TorusPhysics"
+
+[[lean_exe]]
+name = "safeverify"
+root = "narzedzia.SafeVerify"
+supportInterpreter = true

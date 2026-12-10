@@ -551,3 +551,113 @@ def test_penrose_twistor_incydencja_hopf() -> None:
         assert abs(wp0 - w0) < 1e-11
         assert abs(wp1 - w1) < 1e-11
 
+
+def test_stala_grawitacji_trzy_piate_q24() -> None:
+    """Kategoria B (hipoteza numeryczna Part 7): (3/5) * q^24 vs α_G = G m_e^2 / (ħ c) dla nomu q = exp(-π K(4/5)/K(1/5))."""
+    q = float(lancuch_ksztaltu_wymuszonego_alpha()["q"])
+    q24 = q ** 24
+    # CODATA 2022: alpha_G(e, e) = G * m_e^2 / (hbar * c)
+    G = 6.67430e-11
+    m_e = 9.1093837139e-31
+    hbar = 1.054571817e-34
+    c = 299792458.0
+    alpha_g_codata = G * (m_e ** 2) / (hbar * c)
+    pred = (3.0 / 5.0) * q24
+    rel_err = abs(pred - alpha_g_codata) / alpha_g_codata
+    assert rel_err < 0.0025  # ~0.205%, rozwiązuje residual 1.6632 vs 5/3 z Księgi VI
+    ratio_q24_to_alpha_g = q24 / alpha_g_codata
+    assert abs(ratio_q24_to_alpha_g - (5.0 / 3.0)) / (5.0 / 3.0) < 0.0025
+
+
+def test_proton_elektron_6pi5_i_koide_brannen() -> None:
+    """Kategoria B: 6 π^5 ≈ m_p/m_e oraz faza Brannena δ = 2/9 w zegarze Koidego (N = 3)."""
+    import numpy as np
+
+    mp_me_pred = 6.0 * (math.pi ** 5)
+    mp_me_codata = 1836.152673426
+    assert abs(mp_me_pred - mp_me_codata) / mp_me_codata < 2.5e-5
+    # Rozkład objętości sfer Hopfa: 3 * Vol(S^3) * Vol(S^5) = 3 * (2 pi^2) * (pi^3)
+    assert math.isclose(mp_me_pred, 3.0 * (2.0 * math.pi ** 2) * (math.pi ** 3), rel_tol=1e-14)
+
+    # Kwadratowa relacja Koidego Q = 2/3 oraz przejście fazy δ = 2/9
+    delta = 2.0 / 9.0
+    u = np.array([1.0 + math.sqrt(2.0) * math.cos(delta + 2.0 * math.pi * k / 3.0) for k in range(3)])
+    masses = u ** 2
+    q_koide = float(np.sum(masses) / (np.sum(u) ** 2))
+    assert math.isclose(q_koide, 2.0 / 3.0, rel_tol=1e-12)
+    m_sorted = sorted(masses.tolist())
+    ratio_mu_e = m_sorted[1] / m_sorted[0]
+    ratio_tau_e = m_sorted[2] / m_sorted[0]
+    assert abs(ratio_mu_e - 206.7682830) / 206.7682830 < 2e-5
+    assert abs(ratio_tau_e - 3477.2283) / 3477.2283 < 1e-4
+    # Dla każdego N >= 4 zegar równikowy musi przeciąć 0
+    for N in range(4, 15):
+        vals = [1.0 + math.sqrt(2.0) * math.cos(0.37 + 2.0 * math.pi * k / N) for k in range(N)]
+        assert min(vals) <= 0.0
+
+
+def test_elektroslabe_schwinger_weinberg_cabibbo() -> None:
+    """Kategoria A+B: N_c=3 -> sin^2 θ_W = 3/8 UV, 3/13 IR, Schwinger α/(2π) i Cabibbo 1/(2√5)."""
+    alpha_codata_inv = 137.035999177
+    alpha = 1.0 / alpha_codata_inv
+    a_e_schwinger = alpha / (2.0 * math.pi)
+    assert abs(a_e_schwinger - 0.001159652181) / 0.001159652181 < 0.002
+    assert math.isclose(3.0 / 13.0, 0.23076923, abs_tol=1e-6)
+    assert abs((3.0 / 13.0) - 0.23122) / 0.23122 < 0.0025
+    sin_c = 1.0 / math.sqrt(20.0)
+    assert abs(sin_c ** 2 - 0.05) < 1e-12
+    assert abs(sin_c - 0.2250) < 0.002
+    # Casimir fundamentalny SU(3): C_F = 4/3, beta_0 = 11 - 2/3 * n_f = 7 przy n_f = 6
+    assert math.isclose(11.0 - (2.0 / 3.0) * 6.0, 7.0)
+
+
+def test_cayley_dickson_16d_dzielniki_zera_i_bsd() -> None:
+    """Kategoria A (numeryczna): sedenionowy dzielnik zera w 16D i bijekcja BSD 3-4-5 ↔ (12,36)."""
+    def cd_conj(x: tuple[float, ...]) -> tuple[float, ...]:
+        return (x[0],) + tuple(-xi for xi in x[1:])
+
+    def cd_mul(x: tuple[float, ...], y: tuple[float, ...]) -> tuple[float, ...]:
+        m = len(x)
+        if m == 1:
+            return (x[0] * y[0],)
+        h = m // 2
+        a, b = x[:h], x[h:]
+        c, d = y[:h], y[h:]
+        ac = cd_mul(a, c)
+        conj_d_b = cd_mul(cd_conj(d), b)
+        da = cd_mul(d, a)
+        b_conj_c = cd_mul(b, cd_conj(c))
+        left = tuple(ac[i] - conj_d_b[i] for i in range(h))
+        right = tuple(da[i] + b_conj_c[i] for i in range(h))
+        return left + right
+
+    u = [0.0] * 16
+    v = [0.0] * 16
+    u[1], u[10] = 1.0, 1.0
+    v[4], v[15] = 1.0, -1.0
+    prod = cd_mul(tuple(u), tuple(v))
+    assert sum(p ** 2 for p in prod) == 0.0
+
+    # Bijekcja BSD dla n = 6, trójkąt (3, 4, 5)
+    n, a, b, c = 6.0, 3.0, 4.0, 5.0
+    x = n * (a + c) / b
+    y = 2.0 * (n ** 2) * (a + c) / (b ** 2)
+    assert (x, y) == (12.0, 36.0)
+    assert y ** 2 == x ** 3 - (n ** 2) * x
+
+
+def test_gardziel_ugiecie2_polaryzacje_i_crt_p_vs_np() -> None:
+    """Kategoria A (numeryczna): b_min / R_gardziel = 2, ugięcie 16/15 i faktoryzacja CRT N = 15."""
+    rs = 1.7
+    r_throat = 0.5 * rs
+    r_eff_min = r_throat * math.exp(rs / (2.0 * r_throat))
+    b_min = math.e * rs
+    assert math.isclose(b_min / r_eff_min, 2.0, rel_tol=1e-14)
+    assert math.isclose((4.0 * math.pi) / (15.0 * math.pi / 4.0), 16.0 / 15.0, rel_tol=1e-14)
+    # polaryzacje poprzeczne bezśladowe h_ij^TT: 2 tylko dla d = 3
+    dof_2 = [d for d in range(2, 20) if (d * (d + 1) // 2 - d - 1) == 2]
+    assert dof_2 == [3]
+    assert math.gcd(4 - 1, 15) == 3
+    assert [x for x in range(15) if (x * x) % 15 == 1] == [1, 4, 11, 14]
+
+

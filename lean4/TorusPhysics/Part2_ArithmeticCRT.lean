@@ -5,6 +5,7 @@ import LekcjaModulo.DodatekE_Atlas
 import LekcjaModulo.EpilogDodatki
 import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.Kandydaci
+import LekcjaModulo.MilenijneMosty
 import LekcjaModulo.RHObwarzanek
 import LekcjaModulo.RzutLustra
 import LekcjaModulo.SkolemDomino
@@ -37,5 +38,7 @@ namespace TorusPhysics
 #check @LekcjaModulo.SkolemDomino.czynnik_jednokrotny_nie_wieferich
 #check @LekcjaModulo.SkolemDomino.twierdzenie_liouvillea_bezwarunkowe
 #check @LekcjaModulo.SkolemDomino.gestosc_swiadkow_podgrupy_polowa
+#check @LekcjaModulo.MilenijneMosty.p_vs_np_crt_rozszczepienie_kwadratowe
+#check @LekcjaModulo.MilenijneMosty.p_vs_np_nietrywialny_pierwiastek_faktoryzuje
 
 end TorusPhysics
