@@ -1,5 +1,7 @@
 cff-version: 1.2.0
 title: "Torus Physics (Lekcja modulo) — Lean 4 Proof & Transition Graph (0 sorry)"
+version: "2.2.0"
+date-released: "2026-12-11"
 message: "If you use this Lean 4 formalization, interactive transition graph, or Torus Engine package, please cite this work using the metadata below."
 type: software
 authors:
