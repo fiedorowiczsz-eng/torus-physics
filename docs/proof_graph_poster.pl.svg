@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1842" width="1480" height="1842">
+<defs>
+  <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EEF3F8"/><stop offset="55%" stop-color="#F6F2EA"/><stop offset="100%" stop-color="#EAF2F8"/></linearGradient>
+  <linearGradient id="grad-ok" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="100%" stop-color="#E7F9F0" stop-opacity="0.96"/></linearGradient>
+  <linearGradient id="grad-phys" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="100%" stop-color="#E6FAF7" stop-opacity="0.96"/></linearGradient>
+  <linearGradient id="grad-dom" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="100%" stop-color="#EAF2FF" stop-opacity="0.96"/></linearGradient>
+  <linearGradient id="grad-open" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="100%" stop-color="#FEF6DF" stop-opacity="0.96"/></linearGradient>
+  <linearGradient id="grad-br" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.98"/><stop offset="100%" stop-color="#FDECC8" stop-opacity="0.96"/></linearGradient>
+  <filter id="node-shadow" x="-8%" y="-16%" width="116%" height="145%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+  <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F8A5F"/></marker>
+  <marker id="arr-dom" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/></marker>
+  <marker id="arr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C27803"/></marker>
+</defs>
+<rect width="1480" height="1842" fill="url(#bg-grad)"/>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics · Atlas dowodów w Lean</text>
+<rect x="16" y="54" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="70" r="4.5" fill="#0284C7"/>
+<text x="46" y="74" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">CZĘŚĆ I · Geometria obrotu, torus w ℝ³ i kardioida Mandelbrota 3D (1/5)</text>
+<rect x="16" y="180" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="196" r="4.5" fill="#0284C7"/>
+<text x="46" y="200" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">CZĘŚĆ II · Liczby pierwsze z nawinięć, wieża CRT bez przeniesień i wzajemność kwadratowa</text>
+<rect x="16" y="306" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="322" r="4.5" fill="#0284C7"/>
+<text x="46" y="326" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">CZĘŚĆ III · Atlas operatorów na T², funkcja dzeta Riemanna i hipoteza Riemanna–Weila nad 𝔽_p</text>
+<rect x="16" y="432" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="448" r="4.5" fill="#2563EB"/>
+<text x="46" y="452" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">FILTRY NAD ℤ · Twierdzenie Masona–Stothersa w K[t], rodzina Mordella i bezwarunkowy wynik Skolema dla SL(2,ℤ)</text>
+<rect x="16" y="558" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="574" r="4.5" fill="#2563EB"/>
+<text x="46" y="578" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">DOMINO WARUNKOWE (A) · Otwarta hipoteza abc (Prop) i jej konsekwencje dla problemów Fermata, Pillaia, Halla, liczb pierwszych nie-Wiefericha i przybliżeń potęgowych Rotha</text>
+<rect x="16" y="684" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="700" r="4.5" fill="#2563EB"/>
+<text x="46" y="704" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">DOMINO WARUNKOWE (B) · Otwarta GRH, kryterium Weila–Li na S¹, świadkowie złożoności (≥50%) i ograniczenie Skolema</text>
+<rect x="16" y="810" width="1448" height="116" rx="24" fill="#FEF7E2" fill-opacity="0.72" stroke="#E5B869" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="826" r="4.5" fill="#C27803"/>
+<text x="46" y="830" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#92400E">⚡ OD MATEMATYKI DO FIZYKI · 5 filarów przejścia w Lean 4</text>
+<rect x="16" y="936" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="952" r="4.5" fill="#0F8A5F"/>
+<text x="46" y="956" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">CZĘŚĆ IV · Mechanika kwantowa, odwzorowanie Hopfa S³→S², spin ½ i obrót 4π, zakaz Pauliego, granica Bella 2√2 i odpływ energii</text>
+<rect x="16" y="1062" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="1078" r="4.5" fill="#0F8A5F"/>
+<text x="46" y="1082" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">CZĘŚĆ V · Czasoprzestrzeń, stożek światła, sfera niebieska i kubit w SL(2,ℂ), granica B→C (GPE) i okres Unruha 2π/a</text>
+<rect x="16" y="1188" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="1204" r="4.5" fill="#0F8A5F"/>
+<text x="46" y="1208" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">CZĘŚĆ VI · Cechowanie U(1) na sieci, prawo Gaussa i węzły Skyrme’a w 3D, j(1/5), odwrotność α i stosunek Koidego 2/3</text>
+<rect x="16" y="1314" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="1330" r="4.5" fill="#0F8A5F"/>
+<text x="46" y="1334" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">CZĘŚĆ VII · Atomy, odwzorowanie Focka ℝ³→S³, n² orbitali, pojemność powłoki 2n² i układ okresowy (Z=1–118)</text>
+<rect x="16" y="1440" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="1456" r="4.5" fill="#0F8A5F"/>
+<text x="46" y="1460" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">CZĘŚĆ VIII · Grawitacja zegarowa e^(-Φ), przewidywany cień czarnej dziury (+4,63%), model rzeki PG i kosmologiczne przesunięcie ku czerwieni</text>
+<rect x="16" y="1566" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="1582" r="4.5" fill="#2563EB"/>
+<text x="46" y="1586" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">KORYTARZE MILENIJNE (7/7) I DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP i hipoteza Hodge’a</text>
+<rect x="16" y="1692" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
+<circle cx="34" cy="1708" r="4.5" fill="#0F8A5F"/>
+<text x="46" y="1712" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">CZĘŚĆ IX · Twierdzenia modelu fizycznego i zależności między stałymi (SU(3), kąt Weinberga 3/8, Koide N=3, Dirac, Higgs, wymiar 16 i gardziel)</text>
+<path d="M 288.0 102.0 C 303.5 78.0, 303.5 78.0, 319.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 102.0 C 449.0 78.0, 449.0 78.0, 610.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 870.0 102.0 C 885.5 78.0, 885.5 78.0, 901.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 579.0 102.0 C 740.0 78.0, 740.0 78.0, 901.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1161.0 102.0 C 1176.5 78.0, 1176.5 78.0, 1192.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 158.0 130.0 C 158.0 165.0, 132.0 165.0, 132.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 158.0 130.0 C 158.0 165.0, 375.0 165.0, 375.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 228.0 C 253.5 204.0, 253.5 204.0, 265.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 228.0 C 375.0 204.0, 375.0 204.0, 508.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 228.0 C 618.0 204.0, 618.0 204.0, 751.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 728.0 228.0 C 739.5 204.0, 739.5 204.0, 751.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 256.0 C 375.0 291.0, 132.0 291.0, 132.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 354.0 C 253.5 330.0, 253.5 330.0, 265.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 354.0 C 496.5 330.0, 496.5 330.0, 508.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 291.0, 618.0 291.0, 618.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 728.0 354.0 C 739.5 330.0, 739.5 330.0, 751.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 256.0 C 861.0 291.0, 1104.0 291.0, 1104.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 971.0 354.0 C 982.5 330.0, 982.5 330.0, 994.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 382.0 C 618.0 417.0, 132.0 417.0, 132.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 480.0 C 253.5 456.0, 253.5 456.0, 265.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 354.0, 618.0 354.0, 618.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 480.0 C 618.0 456.0, 618.0 456.0, 751.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 728.0 480.0 C 739.5 456.0, 739.5 456.0, 751.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 508.0 C 861.0 543.0, 132.0 543.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 606.0 C 253.5 582.0, 253.5 582.0, 265.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 242.0 606.0 C 375.0 582.0, 375.0 582.0, 508.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 242.0 606.0 C 496.5 582.0, 496.5 582.0, 751.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 861.0 634.0 C 861.0 669.0, 861.0 669.0, 861.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 382.0 C 618.0 543.0, 132.0 543.0, 132.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 732.0 C 375.0 708.0, 375.0 708.0, 508.0 732.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 861.0 382.0 C 861.0 543.0, 375.0 543.0, 375.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 732.0 C 496.5 708.0, 496.5 708.0, 508.0 732.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 158.0 130.0 C 158.0 480.0, 158.0 480.0, 158.0 830.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 132.0 382.0 C 132.0 606.0, 449.0 606.0, 449.0 830.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 375.0 382.0 C 375.0 606.0, 449.0 606.0, 449.0 830.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 740.0 130.0 C 740.0 480.0, 740.0 480.0, 740.0 830.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 618.0 382.0 C 618.0 606.0, 1031.0 606.0, 1031.0 830.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 1322.0 130.0 C 1322.0 480.0, 1031.0 480.0, 1031.0 830.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 158.0 886.0 C 158.0 921.0, 132.0 921.0, 132.0 956.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 449.0 886.0 C 449.0 921.0, 861.0 921.0, 861.0 956.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 740.0 886.0 C 740.0 921.0, 132.0 921.0, 132.0 956.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 984.0 C 253.5 960.0, 253.5 960.0, 265.0 984.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 886.0 C 1031.0 921.0, 618.0 921.0, 618.0 956.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 485.0 984.0 C 496.5 960.0, 496.5 960.0, 508.0 984.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 740.0 886.0 C 740.0 984.0, 158.0 984.0, 158.0 1082.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 1012.0 C 618.0 1047.0, 449.0 1047.0, 449.0 1082.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1110.0 C 303.5 1086.0, 303.5 1086.0, 319.0 1110.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1110.0 C 449.0 1086.0, 449.0 1086.0, 610.0 1110.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 579.0 1110.0 C 594.5 1086.0, 594.5 1086.0, 610.0 1110.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 1012.0 C 861.0 1047.0, 1031.0 1047.0, 1031.0 1082.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 870.0 1110.0 C 885.5 1086.0, 885.5 1086.0, 901.0 1110.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 1012.0 C 132.0 1110.0, 158.0 1110.0, 158.0 1208.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1236.0 C 303.5 1212.0, 303.5 1212.0, 319.0 1236.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 1138.0 C 1031.0 1173.0, 740.0 1173.0, 740.0 1208.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1322.0 130.0 C 1322.0 669.0, 1031.0 669.0, 1031.0 1208.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 886.0 C 1031.0 1047.0, 1031.0 1047.0, 1031.0 1208.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 1012.0 C 375.0 1173.0, 158.0 1173.0, 158.0 1334.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1362.0 C 303.5 1338.0, 303.5 1338.0, 319.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 579.0 1362.0 C 594.5 1338.0, 594.5 1338.0, 610.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 382.0 C 132.0 858.0, 1031.0 858.0, 1031.0 1334.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 130.0 C 1031.0 732.0, 1031.0 732.0, 1031.0 1334.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 1138.0 C 1031.0 1299.0, 158.0 1299.0, 158.0 1460.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1488.0 C 303.5 1464.0, 303.5 1464.0, 319.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 579.0 1488.0 C 594.5 1464.0, 594.5 1464.0, 610.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 870.0 1488.0 C 885.5 1464.0, 885.5 1464.0, 901.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 971.0 480.0 C 982.5 456.0, 982.5 456.0, 994.0 480.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 256.0 C 375.0 354.0, 1104.0 354.0, 1104.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 508.0 C 1104.0 606.0, 861.0 606.0, 861.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 256.0 C 861.0 354.0, 1347.0 354.0, 1347.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 508.0 C 1347.0 543.0, 132.0 543.0, 132.0 578.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-start="url(#arr-dom)" marker-end="url(#arr-dom)"/>
+<path d="M 242.0 606.0 C 618.0 582.0, 618.0 582.0, 994.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 618.0 256.0 C 618.0 417.0, 1104.0 417.0, 1104.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 256.0 C 132.0 417.0, 1347.0 417.0, 1347.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 606.0 C 739.5 582.0, 739.5 582.0, 1237.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 618.0 382.0 C 618.0 543.0, 1104.0 543.0, 1104.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 480.0, 1347.0 480.0, 1347.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 732.0 C 739.5 708.0, 739.5 708.0, 1237.0 732.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 728.0 984.0 C 861.0 960.0, 861.0 960.0, 994.0 984.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 1012.0 C 1104.0 1047.0, 449.0 1047.0, 449.0 1082.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 242.0 984.0 C 739.5 960.0, 739.5 960.0, 1237.0 984.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 740.0 886.0 C 740.0 984.0, 1322.0 984.0, 1322.0 1082.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 579.0 1110.0 C 885.5 1086.0, 885.5 1086.0, 1192.0 1110.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1236.0 C 740.0 1212.0, 740.0 1212.0, 1192.0 1236.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1362.0 C 740.0 1338.0, 740.0 1338.0, 1192.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1192.0 1362.0 C 885.5 1338.0, 885.5 1338.0, 579.0 1362.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 288.0 1488.0 C 740.0 1464.0, 740.0 1464.0, 1192.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1192.0 1488.0 C 885.5 1464.0, 885.5 1464.0, 579.0 1488.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 634.0 C 132.0 1110.0, 132.0 1110.0, 132.0 1586.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 132.0 1642.0 C 132.0 1173.0, 618.0 1173.0, 618.0 704.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 132.0 1642.0 C 132.0 1173.0, 861.0 1173.0, 861.0 704.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 1322.0 1264.0 C 1322.0 1425.0, 375.0 1425.0, 375.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 382.0 C 1104.0 984.0, 618.0 984.0, 618.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 382.0 C 132.0 984.0, 861.0 984.0, 861.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 886.0 C 1031.0 1236.0, 1104.0 1236.0, 1104.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 382.0 C 1104.0 984.0, 1104.0 984.0, 1104.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 256.0 C 375.0 921.0, 1347.0 921.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 1642.0 C 1347.0 921.0, 132.0 921.0, 132.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1031.0 1264.0 C 1031.0 1488.0, 132.0 1488.0, 132.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 449.0 886.0 C 449.0 1299.0, 375.0 1299.0, 375.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 1012.0 C 375.0 1362.0, 618.0 1362.0, 618.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 1012.0 C 1347.0 1362.0, 861.0 1362.0, 861.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1322.0 1264.0 C 1322.0 1488.0, 1104.0 1488.0, 1104.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1322.0 1516.0 C 1322.0 1614.0, 1347.0 1614.0, 1347.0 1712.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 508.0 C 132.0 354.0, 1104.0 354.0, 1104.0 200.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 256.0 C 1104.0 417.0, 132.0 417.0, 132.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 728.0 354.0 C 982.5 330.0, 982.5 330.0, 1237.0 354.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 382.0 C 1347.0 543.0, 1104.0 543.0, 1104.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 256.0 C 1347.0 417.0, 132.0 417.0, 132.0 578.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 242.0 606.0 C 253.5 582.0, 253.5 582.0, 265.0 606.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 1347.0 256.0 C 1347.0 354.0, 132.0 354.0, 132.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 256.0 C 1347.0 480.0, 132.0 480.0, 132.0 704.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-end="url(#arr-dom)"/>
+<path d="M 132.0 508.0 C 132.0 669.0, 1322.0 669.0, 1322.0 830.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1322.0 886.0 C 1322.0 732.0, 132.0 732.0, 132.0 578.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" opacity="0.72" stroke-dasharray="5,3" marker-start="url(#arr-dom)" marker-end="url(#arr-dom)"/>
+<path d="M 1322.0 886.0 C 1322.0 921.0, 1347.0 921.0, 1347.0 956.0" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-br)"/>
+<path d="M 132.0 256.0 C 132.0 921.0, 132.0 921.0, 132.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 417.0, 375.0 417.0, 375.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 375.0 634.0 C 375.0 1110.0, 618.0 1110.0, 618.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 256.0 C 132.0 417.0, 618.0 417.0, 618.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 417.0, 618.0 417.0, 618.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 354.0, 1104.0 354.0, 1104.0 452.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1104.0 508.0 C 1104.0 1047.0, 132.0 1047.0, 132.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 861.0 508.0 C 861.0 543.0, 1347.0 543.0, 1347.0 578.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 508.0 C 132.0 606.0, 1347.0 606.0, 1347.0 704.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 132.0 256.0 C 132.0 291.0, 618.0 291.0, 618.0 326.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 382.0 C 618.0 984.0, 132.0 984.0, 132.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 579.0 1236.0 C 594.5 1212.0, 594.5 1212.0, 610.0 1236.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1322.0 886.0 C 1322.0 1236.0, 1347.0 1236.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 618.0 256.0 C 618.0 921.0, 1347.0 921.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1347.0 760.0 C 1347.0 1173.0, 1347.0 1173.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1214.0 228.0 C 1225.5 204.0, 1225.5 204.0, 1237.0 228.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<path d="M 1322.0 886.0 C 1322.0 1236.0, 1347.0 1236.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
+<rect x="28.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="158.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Akt modulo x = nT + r</text>
+<text x="158.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Okrąg ℝ/ℤ i całkowita liczba nawinięć</text>
+<rect x="319.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="449.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Próg 3:1 i pamięć K≥13</text>
+<text x="449.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Punkty stałe na kracie obrotu</text>
+<rect x="610.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="740.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Torus w ℝ³ (±4π)</text>
+<text x="740.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Stały przekrój, brak samoprzecięć, ∫K dA = 0</text>
+<rect x="901.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1031.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Solenoid 3D i wieża 2¹⁷</text>
+<text x="1031.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Pełna bijekcja rurek, pole → 0</text>
+<rect x="1192.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1322.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Fraktal Mandelbrota 3D</text>
+<text x="1322.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Kardioida z↦z²+c(ϑ) ⇒ 1/5</text>
+<rect x="22.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="132.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Liczby pierwsze z nawinięć</text>
+<text x="132.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Nierozkładalność i sito Eratostenesa</text>
+<rect x="265.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Wieża CRT bez przeniesień</text>
+<text x="375.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">ZMod(mn) ≃+* ZMod m × ZMod n</text>
+<rect x="508.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Fermat, 5=(2+i)(2−i) i PRNG</text>
+<text x="618.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Naszyjniki, liczby całkowite Gaussa ℤ[i] i cykle</text>
+<rect x="751.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Nici Eisensteina i reszty kwadratowe</text>
+<text x="861.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Wzajemność kwadratowa i charakter χ₄</text>
+<rect x="994.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1104.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Wieża LTE, przeszkoda w K[X] i klin</text>
+<text x="1104.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">p^(k+1)∥(1+xp^k)^p−1 i podzielność W_ℤ(a,b)</text>
+<rect x="1237.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1347.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Klin SL₂(ℂ) i defekt Δ_add dla 3 par</text>
+<text x="1347.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">inf SL₂=|W|², Δ_add i iloczyny Eulera dla Re&gt;0</text>
+<rect x="22.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="132.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Atlas T²: splot ↔ FFT</text>
+<text x="132.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Mody φ_{m,n} i widmo Δ</text>
+<rect x="265.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Relacja Weyla i zanik O(1/N)</text>
+<text x="375.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">T_a M = χ(a) M T_a i sumy strzałek</text>
+<rect x="508.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Dzeta na ℂ, symetria i Z(t) Hardy’ego</text>
+<text x="618.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Mellin, Λ(1−s)=Λ(s), Euler, PNT i Dirichlet</text>
+<rect x="751.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Prostopadłość i blokada ×/+</text>
+<text x="861.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Zera poza prostą krytyczną (F), niezależność log p</text>
+<rect x="994.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Hipoteza Riemanna–Weila nad F_p</text>
+<text x="1104.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½</text>
+<rect x="1237.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1347.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Pas L(s,χ), ‖τ‖=√N i GRH⇔Li</text>
+<text x="1347.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">0&lt;Re&lt;1, niezależność log p i kryterium Li≥0</text>
+<rect x="22.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="132.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Mason–Stothers (abc w K[t])</text>
+<text x="132.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Bezwarunkowy dowód z użyciem wrońskianu</text>
+<rect x="265.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="375.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Pułapka pochodnej n' nad ℕ</text>
+<text x="375.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">(mn)'=m'n+mn', lecz (3+5)'=12≠2</text>
+<rect x="508.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="618.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Filtr trójki Reyssata</text>
+<text x="618.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">2+3¹⁰·109=23⁵ ⇒ 427·rad &lt; c &lt; rad²</text>
+<rect x="751.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Ograniczenie radykału iloczynu potęg</text>
+<text x="861.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">rad(x^m·y^n·z^k) ≤ x·y·z</text>
+<rect x="994.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Bezwarunkowy Skolem dla SL(2,ℤ)</text>
+<text x="1104.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Hiperbola, parabola i 4 promienie eliptyczne</text>
+<rect x="1237.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1347.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Frey–Szpiro i rodzina Mordella</text>
+<text x="1347.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Szpiro(c₄)⇔abc(1+ε), rodzina Mordella (∞)</text>
+<rect x="22.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-open)" stroke="#C27803" stroke-width="1.35" stroke-dasharray="5,3" filter="url(#node-shadow)"/>
+<text x="132.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#92400E">🧱 Otwarta hipoteza abc z jawną stałą</text>
+<text x="132.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Jawny predykat typu Prop</text>
+<rect x="265.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Granica Fermata (n ≥ 4)</text>
+<text x="375.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Bez założeń: 3∣n lub 4∣n, a⁴±b⁴≠c². abc⇒Fermat</text>
+<rect x="508.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Ograniczenie Pillaia–Catalana</text>
+<text x="618.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Bez założeń: {2,3} i x²+1≠yⁿ. abc⇒Pillai</text>
+<rect x="751.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Separacja Halla |x² − y³|</text>
+<text x="861.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Obie strony z abc(10/9)</text>
+<rect x="994.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Liczby pierwsze nie-Wiefericha</text>
+<text x="1104.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc(6/5) ⇒ ∞ liczb p z 2^(p−1)≢1 (mod p²)</text>
+<rect x="1237.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1347.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Hurwitz 1/√5, Liouville i Roth</text>
+<text x="1347.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Hurwitz: ostra √5 dla φ, Liouville i abc⇒Roth</text>
+<rect x="22.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-open)" stroke="#C27803" stroke-width="1.35" stroke-dasharray="5,3" filter="url(#node-shadow)"/>
+<text x="132.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#92400E">🧱 Cel otwarty: GRH Dirichleta</text>
+<text x="132.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Uogólniona hipoteza Riemanna dla L(s,χ) (Prop)</text>
+<rect x="265.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Spektrum Hilberta–Pólyi</text>
+<text x="375.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½</text>
+<rect x="508.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Klasyczna RH (Mathlib)</text>
+<text x="618.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">N=1, χ=1 ⇒ RiemannHypothesis</text>
+<rect x="751.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Pętla M^n i problem Skolema</text>
+<text x="861.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Dowolny rząd, dominacja |r₁|&gt;|rⱼ| i granica B</text>
+<rect x="994.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Kryterium Li na okręgu S¹</text>
+<text x="1104.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">‖1−1/ρ‖=1 ⇔ Re(ρ)=½</text>
+<rect x="1237.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1347.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 AKS, świadkowie ≥50% i GRH</text>
+<text x="1347.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">AKS dla (X+a)^n, granica przy GRH 2(log n)²</text>
+<rect x="28.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="158.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Okresowość S¹ ⟹ kwantowanie pędu</text>
+<text x="158.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">exp(ikL)=1 ⇔ k·L = 2πn</text>
+<rect x="319.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="449.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Dualność Weyla ⟹ nieoznaczoność</text>
+<text x="449.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Stan δ(x₀) o normie 1 ma płaskie widmo |FFT(χ)| = 1</text>
+<rect x="610.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="740.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Fazy ℂ² ⟹ stożek 3+1D i U(1)</text>
+<text x="740.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">t²−x²−y²−z²=0, niezmienniczość wzdłuż włókna</text>
+<rect x="901.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1031.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Symetria przy χ=1/8 i jej rola w fizyce</text>
+<text x="1031.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Wspólny punkt stały dla spinu, granicy Bella i relacji Koidego</text>
+<rect x="1192.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1322.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Klin kanoniczny Ω(u,v)</text>
+<text x="1322.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Sztywność 2×2, abc ⇔ postulat klina i symetria SU(2)</text>
+<rect x="22.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="132.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Odwzorowanie Hopfa S³→S² i SU(2)</text>
+<text x="132.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Włókno U(1) i niezmienniczość χ</text>
+<rect x="265.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Spin ½ (4π) i zakaz Pauliego</text>
+<text x="375.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Podwójny obrót S³ i antysymetria</text>
+<rect x="508.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="618.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Granica Bella 2√2 i koszt bitowy HB</text>
+<text x="618.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Punkt stały S=√(16-S²) i bity</text>
+<rect x="751.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="861.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Pasywny odpływ: I i II zasada</text>
+<text x="861.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Bilans energii mechanicznej i odpływu</text>
+<rect x="994.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Ograniczenie Cirelsona ‖S‖≤2√2</text>
+<text x="1104.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">S² Landaua i suma kwadratów 8I−2√2·S w ℂⁿ</text>
+<rect x="1237.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1347.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Równik SU(2) χ = 1/8</text>
+<text x="1347.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Symplektyczny klin spinorowy (zadanie 43)</text>
+<rect x="28.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="158.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Stożek światła i granica prędkości</text>
+<text x="158.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Składanie prędkości |u⊕v| &lt; 1</text>
+<rect x="319.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="449.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 SL(2,ℂ), sfera niebieska i kubit</text>
+<text x="449.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Zachowanie t²−x²−y²−z² = det X</text>
+<rect x="610.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="740.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Rozkład Schura (n,1) i granica B→C</text>
+<text x="740.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Sygnatura czasu i granica GPE</text>
+<rect x="901.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1031.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Verlet ±dt, obrót Wicka i efekt Unruha</text>
+<text x="1031.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Odwracalność czasu i okres 2π/a</text>
+<rect x="1192.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1322.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Twistor Penrose’a i promień Hopfa k</text>
+<text x="1322.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">ω=iXπ, skrętność 0 i k₀²=‖k‖²</text>
+<rect x="28.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="158.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Połączenie U_{x,μ} i cechowanie</text>
+<text x="158.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Niezmiennicza energia krawędzi</text>
+<rect x="319.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="449.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Prawo Gaussa w 3D u Koguta–Susskinda</text>
+<text x="449.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Dokładne div E − ρ = const</text>
+<rect x="610.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="740.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Ładunek Noether ±ωA² i model Skyrme’a w 3D</text>
+<text x="740.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Skalowanie Derricka w D (HasDerivAt), E₂+E₄+E₀</text>
+<rect x="901.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1031.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 j(1/5)→α⁻¹ i relacja Koidego 1/8↔2/3</text>
+<text x="1031.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Kształt wymuszony i relacja mas</text>
+<rect x="1192.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1322.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Pętla Wilsona SU(2)/SU(3)</text>
+<text x="1322.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Niezmienniczy ślad Tr(P) pętli nieabelowej</text>
+<rect x="28.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="158.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Rzut Focka ℝ³→S³ i n² stanów</text>
+<text x="158.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Pędy na sferze S³ i harmoniki</text>
+<rect x="319.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="449.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Pojemności powłok 2n²</text>
+<text x="449.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">2, 8, 18, 32, 50 z Pauliego + S³</text>
+<rect x="610.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="740.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Madelung ⟹ Mendelejew 118</text>
+<text x="740.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Długości okresów [2,8,8,18,18,32,32], od He do Og</text>
+<rect x="901.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1031.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Skurcz kontaktowy i reguła Hückla 4m+2</text>
+<text x="1031.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Pierścienie aromatyczne z k/-k</text>
+<rect x="1192.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1322.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Symetria Rungego–Lenza SO(4) i −1/(2n²)</text>
+<text x="1322.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">W polu Coulomba dA/dt=0, widmo Pauliego</text>
+<rect x="28.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="158.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Przekładnia zegarów e^(-Φ) i granica Newtona</text>
+<text x="158.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Metryka wykładnicza i β=γ=1</text>
+<rect x="319.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="449.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Cień czarnej dziury +4,63% (2e&gt;3√3)</text>
+<text x="449.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Falsyfikowalny test EHT Yilmaza</text>
+<rect x="610.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="740.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Rzeka Painlevégo–Gullstranda</text>
+<text x="740.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Przejście horyzontu r = r_s</text>
+<rect x="901.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1031.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Przesunięcie ku czerwieni e^(ΔΦ)</text>
+<text x="1031.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Multiplikatywne składanie czynników 1+z</text>
+<rect x="1192.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1322.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 PPN γ=β=1 i sfera fotonowa</text>
+<text x="1322.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">∃! PPN α=β=γ=1 + brak horyzontu + 4,62–4,64%</text>
+<rect x="22.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="132.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Tijdeman, Lagarias i Baker</text>
+<text x="132.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc⇒Catalan, Lagarias dla p^k i n=12, Baker</text>
+<rect x="265.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Korytarz Yanga–Millsa dla U(N)</text>
+<text x="375.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Próżnia S_W≥0 i prawo pola powierzchni ⇒ Δm≥σR</text>
+<rect x="508.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Korytarz BSD E_n: y²=x³−n²x</text>
+<text x="618.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Rząd 0 dla n=1,2 i bijekcja (3,4,5)</text>
+<rect x="751.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Korytarz Naviera–Stokesa 𝕋³</text>
+<text x="861.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Luka ‖k‖²≥1, rozciąganie wirów w 2D i 3D, BKM</text>
+<rect x="994.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Korytarze Poincarégo (S³) i Hodge’a</text>
+<text x="1104.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Rozkład S³=V₁∪V₂ (χ=⅛) i typ CM (1,1)</text>
+<rect x="1237.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1347.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Problem P i NP, korytarz CRT dla x²≡a</text>
+<text x="1347.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Pólya 2×2/3×3, hipersześcian 2^k i bisekcja progu B</text>
+<rect x="22.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="132.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Kula 3/5, kąt Weinberga 3/8 i N=3</text>
+<text x="132.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Energia 3/5, N_c=3⇔3/8, Koide N=3</text>
+<rect x="265.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="375.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Zakaz klonowania i granica ΔAΔB</text>
+<text x="375.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Wootters–Zurek, ΔAΔB i twierdzenie optyczne</text>
+<rect x="508.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="618.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Kramers T²=−I i Dirac g=2</text>
+<text x="618.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Degeneracja przy T²=−I, g=2 i H_D²=p²+m²</text>
+<rect x="751.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="861.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Higgs SU(2), Cooper i monopol Diraca</text>
+<text x="861.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Masa 2κv², h/(2e), 2qg/ħ∈ℤ i e²/h</text>
+<rect x="994.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
+<text x="1104.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Hurwitz w wymiarach 1/2/4/8 i SU(3) 4/3</text>
+<text x="1104.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Dzielniki zera w 16D, Gell-Mann C_F=4/3</text>
+<rect x="1237.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
+<text x="1347.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Gardziel b=2R, 16/15 i 2 mody TT</text>
+<text x="1347.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Ugięcie 4GM/(c²b), Shapiro, 16/15 i d=3⇔2 TT</text>
+</svg>

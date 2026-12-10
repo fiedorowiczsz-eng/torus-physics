@@ -249,6 +249,21 @@ def main() -> int:
         errors.append("Missing docs/PROOF_PROTOCOL.md mirror")
 
     graph = json.loads(GRAF_SSOT_JSON.read_text(encoding="utf-8"))
+    # Both reading paths must serve the same translated graph and proof references.
+    published = json.loads((ROOT / "docs" / "proof_graph_ssot.json").read_text(encoding="utf-8"))
+    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    payload = re.search(r"^const DATA = (.+);$", html, re.MULTILINE)
+    if published != graph or payload is None or json.loads(payload[1]) != graph:
+        errors.append("The explorer or reader uses a different graph from the published source")
+    for section, fields in (
+        ("pasy", ("pl", "en")),
+        ("wezly", ("tytul_pl", "tytul_en", "podtytul_pl", "podtytul_en")),
+        ("krawedzie", ("etykieta_pl", "etykieta_en", "opis_pl", "opis_en", "mech_pl", "mech_en")),
+    ):
+        for record in graph[section]:
+            for field in fields:
+                if not record.get(field, "").strip():
+                    errors.append(f"Missing translation {field} in {record['id']}")
     edges = graph.get("krawedzie", [])
     nodes = graph.get("wezly", [])
     for k in edges:

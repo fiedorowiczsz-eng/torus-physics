@@ -12,49 +12,49 @@
   <marker id="arr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#C27803"/></marker>
 </defs>
 <rect width="1480" height="1842" fill="url(#bg-grad)"/>
-<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics / Lekcja modulo — Formal Lean 4 Proof Monograph (78 nodes · 131/131 edges · 0 sorry)</text>
+<text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Torus Physics · Lean proof atlas</text>
 <rect x="16" y="54" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="70" r="4.5" fill="#0284C7"/>
-<text x="46" y="74" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART I · Modular Turn, 3D Torus in ℝ³ &amp; 3D Mandelbrot Cardioid (1/5)  ·  CZĘŚĆ I · Geometria Obrotu, Torus w ℝ³ i Fraktal Mandelbrota 3D</text>
+<text x="46" y="74" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART I · Modular rotation, the torus in ℝ³ and the 3D Mandelbrot cardioid (1/5)</text>
 <rect x="16" y="180" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="196" r="4.5" fill="#0284C7"/>
-<text x="46" y="200" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART II · Prime Windings, Carry-Free CRT Tower &amp; Quadratic Reciprocity  ·  CZĘŚĆ II · Liczby Pierwsze, Wieża CRT bez Przeniesień i Wzajemność Kwadratowa</text>
+<text x="46" y="200" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART II · Primes from windings, the carry-free CRT tower and quadratic reciprocity</text>
 <rect x="16" y="306" width="1448" height="116" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#D8E2EF" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="322" r="4.5" fill="#0284C7"/>
-<text x="46" y="326" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART III · Torus Operator Atlas, Complex Zeta &amp; Full Weil RH over 𝔽_p  ·  CZĘŚĆ III · Atlas Operatorów T², Dzeta Riemanna i Pełna HR Weila nad 𝔽_p</text>
+<text x="46" y="326" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#334155">PART III · Operators on T², the Riemann zeta function and the Weil Riemann hypothesis over 𝔽_p</text>
 <rect x="16" y="432" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="448" r="4.5" fill="#2563EB"/>
-<text x="46" y="452" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">INTEGER FILTERS · Mason–Stothers abc, Mordell Family &amp; Unconditional Skolem SL(2,ℤ)  ·  FILTRY NAD ℤ, WIELOMIANY &amp; BEZWARUNKOWY SKOLEM SL(2,ℤ)</text>
+<text x="46" y="452" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">INTEGER FILTERS · Mason–Stothers over K[t], the Mordell family and the unconditional Skolem result for SL(2,ℤ)</text>
 <rect x="16" y="558" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="574" r="4.5" fill="#2563EB"/>
-<text x="46" y="578" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">CONDITIONAL DOMINO (A) · Open `abc` (Prop) ⟹ Fermat, Pillai, Hall, Non-Wieferich &amp; Power Roth  ·  DOMINO WARUNKOWE (A) · Cel otwarty `abc` (Prop) ⟹ Fermat, Pillai, Hall, Wieferich, Roth</text>
+<text x="46" y="578" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">CONDITIONAL DOMINO (A) · The open abc hypothesis (Prop) and its consequences for Fermat, Pillai, Hall, non-Wieferich primes and Roth-type power bounds</text>
 <rect x="16" y="684" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="700" r="4.5" fill="#2563EB"/>
-<text x="46" y="704" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">CONDITIONAL DOMINO (B) · Open `GRH`, Weil–Li Unit Circle S¹, Witnesses ≥50% &amp; Bounded Skolem  ·  DOMINO WARUNKOWE (B) · Otwarte `GRH`, Kryterium Li (S¹), Świadek ≥50% &amp; Skolem</text>
+<text x="46" y="704" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">CONDITIONAL DOMINO (B) · The open GRH, the Weil–Li criterion on S¹, compositeness witnesses (≥50%) and the Skolem bound</text>
 <rect x="16" y="810" width="1448" height="116" rx="24" fill="#FEF7E2" fill-opacity="0.72" stroke="#E5B869" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="826" r="4.5" fill="#C27803"/>
-<text x="46" y="830" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#92400E">⚡ TRANSITION BRIDGE (5 PILLARS): PURE MATHEMATICS ⟹ EMERGENT PHYSICS (Lean 4)  ·  ⚡ MOST PRZEJŚCIA (5 FILARÓW): OD CZYSTEJ MATEMATYKI DO FIZYKI (Lean 4)</text>
+<text x="46" y="830" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#92400E">⚡ FROM MATHEMATICS TO PHYSICS · 5 pillars of the transition in Lean 4</text>
 <rect x="16" y="936" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="952" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="956" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART IV · Quantum Mechanics: Hopf S³→S², 4π Spinor, Pauli, Bell 2√2 &amp; Outflow  ·  CZĘŚĆ IV · Mechanika Kwantowa: Sfera Hopfa S³, Spin ½, Zakaz Pauliego, Bell i Odpływ</text>
+<text x="46" y="956" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART IV · Quantum mechanics, the Hopf map S³→S², spin ½ and 4π rotation, Pauli exclusion, the Bell bound 2√2 and energy outflow</text>
 <rect x="16" y="1062" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1078" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="1082" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART V · Spacetime: Light Cone, SL(2,ℂ) Sky=Qubit, B→C GPE Limit &amp; Unruh 2π/a  ·  CZĘŚĆ V · Czasoprzestrzeń: Stożek Światła, SL(2,ℂ) Niebo=Kubit, Redukcja B→C i Unruh</text>
+<text x="46" y="1082" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART V · Spacetime, the light cone, the celestial sphere and qubit under SL(2,ℂ), the B→C limit (GPE) and the Unruh period 2π/a</text>
 <rect x="16" y="1188" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1204" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="1208" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VI · U(1) Lattice Gauge, 3D Gauss Law, 3D Skyrme Knots, j(1/5)→α &amp; Koide 2/3  ·  CZĘŚĆ VI · Siły Cechowania U(1), Prawo Gaussa 3D, Skyrme 3D, 1/α i Kąt Koidego</text>
+<text x="46" y="1208" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VI · Lattice U(1) gauge theory, Gauss’s law and Skyrme knots in 3D, j(1/5), the inverse of α and the Koide ratio 2/3</text>
 <rect x="16" y="1314" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1330" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="1334" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VII · Atoms: Fock Map ℝ³→S³, n² Orbitals, 2n² &amp; Full Mendeleev Table (Z=1..118)  ·  CZĘŚĆ VII · Atomy: Rzut Focka ℝ³→S³, Orbitale n², 2n² i Pełna Tablica Mendelejewa (118)</text>
+<text x="46" y="1334" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VII · Atoms, the Fock map ℝ³→S³, n² orbitals, shell capacity 2n² and the periodic table (Z=1–118)</text>
 <rect x="16" y="1440" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1456" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="1460" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VIII · Clock Metric e^(-Φ), Falsifiable +4.63% BH Shadow, PG River &amp; Redshift  ·  CZĘŚĆ VIII · Grawitacja Zegarowa e^(-Φ), Cień +4,63%, Rzeka PG i Kosmologia</text>
+<text x="46" y="1460" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART VIII · Clock gravity e^(-Φ), the predicted black-hole shadow (+4.63%), the PG river model and cosmological redshift</text>
 <rect x="16" y="1566" width="1448" height="116" rx="24" fill="#F1F6FE" fill-opacity="0.72" stroke="#BFD7FA" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1582" r="4.5" fill="#2563EB"/>
-<text x="46" y="1586" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">MILLENNIUM CORRIDORS (7/7) &amp; DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge  ·  KORYTARZE MILENIJNE (7/7) &amp; DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge</text>
+<text x="46" y="1586" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">MILLENNIUM CORRIDORS (7/7) AND DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP and the Hodge conjecture</text>
 <rect x="16" y="1692" width="1448" height="116" rx="24" fill="#EFFBF6" fill-opacity="0.72" stroke="#B7EAD4" stroke-opacity="0.65" stroke-width="1"/>
 <circle cx="34" cy="1708" r="4.5" fill="#0F8A5F"/>
-<text x="46" y="1712" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART IX · Canonical Physics &amp; Emergent Structure Identities (SU(3), Weinberg 3/8, Koide N=3, Dirac, Higgs, 16D, Throat)  ·  CZĘŚĆ IX · Kanoniczne Twierdzenia Fizyki &amp; Struktury Stałych (SU(3), Weinberg 3/8, Koide N=3, Dirac, Higgs, 16D, Gardziel)</text>
+<text x="46" y="1712" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="11.8" font-weight="700" fill="#0F5132">PART IX · Physical-model theorems and relations between constants (SU(3), the Weinberg angle 3/8, Koide N=3, Dirac, Higgs, dimension 16 and the throat)</text>
 <path d="M 288.0 102.0 C 303.5 78.0, 303.5 78.0, 319.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 288.0 102.0 C 449.0 78.0, 449.0 78.0, 610.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <path d="M 870.0 102.0 C 885.5 78.0, 885.5 78.0, 901.0 102.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
@@ -188,61 +188,61 @@
 <path d="M 1322.0 886.0 C 1322.0 1236.0, 1347.0 1236.0, 1347.0 1586.0" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-linecap="round" opacity="0.72" marker-end="url(#arr-ok)"/>
 <rect x="28.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Modular Turn x = nT + r</text>
-<text x="158.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Compact circle ℝ/ℤ &amp; winding ℤ</text>
+<text x="158.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Circle ℝ/ℤ and integer winding number</text>
 <rect x="319.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="449.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ 3:1 Threshold K ≥ 13</text>
-<text x="449.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Fixed points on discrete ring</text>
+<text x="449.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ 3:1 Winding Threshold K ≥ 13</text>
+<text x="449.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Fixed points on the discrete ring</text>
 <rect x="610.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="740.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ 3D Torus in ℝ³ (±4π)</text>
-<text x="740.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Zero self-intersection, ∫K dA = 0</text>
+<text x="740.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Constant cross section, no self-intersections, ∫K dA = 0</text>
 <rect x="901.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1031.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ 3D Solenoid &amp; 2¹⁷ Tower</text>
-<text x="1031.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Full cylinder bijection, area → 0</text>
+<text x="1031.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Tube addresses form a bijection, area → 0</text>
 <rect x="1192.0" y="74.0" width="260.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1322.0" y="98.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ 3D Mandelbrot Cardioid</text>
-<text x="1322.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">z ↦ z² + c(ϑ) yields exact 1/5</text>
+<text x="1322.0" y="115.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Cardioid of z ↦ z² + c(ϑ), exact share 1/5</text>
 <rect x="22.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Primes from Windings</text>
-<text x="132.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Irreducible degrees &amp; sieve</text>
+<text x="132.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Irreducible degrees and the sieve of Eratosthenes</text>
 <rect x="265.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="375.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Carry-Free CRT Tower</text>
-<text x="375.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Ring iso ZMod(mn) ≃ ZMod m×n</text>
+<text x="375.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Ring isomorphism ZMod(mn) ≃+* ZMod m × ZMod n</text>
 <rect x="508.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="618.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Fermat, 5=(2+i)(2-i) &amp; PRNG</text>
-<text x="618.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Necklace, Gaussian Z[i] &amp; cycles</text>
+<text x="618.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Necklaces, Gaussian integers ℤ[i] and cycles</text>
 <rect x="751.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="861.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Eisenstein Reciprocity</text>
-<text x="861.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Diagonal lines &amp; quadratic char</text>
+<text x="861.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Quadratic reciprocity and the character χ₄</text>
 <rect x="994.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="1104.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ LTE Tower &amp; Wronskian Collider</text>
+<text x="1104.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ LTE Tower and Wronskians</text>
 <text x="1104.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">rad=p, W_ℤ divisibility &amp; Bézout</text>
 <rect x="1237.0" y="200.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="1347.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ SL₂(ℂ) Wedge &amp; 3-Way Δ_add</text>
-<text x="1347.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">inf SL₂=|W|², Δ_add &amp; Euler Re&gt;0</text>
+<text x="1347.0" y="224.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ SL₂(ℂ) Wedge and Δ_add for 3 Pairs</text>
+<text x="1347.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">inf SL₂=|W|², Δ_add and Euler products for Re&gt;0</text>
 <rect x="22.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="132.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Torus Atlas: Conv ↔ FFT</text>
-<text x="132.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Modes φ_{m,n} &amp; discrete Δ</text>
+<text x="132.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ T² Atlas: Convolution ↔ FFT</text>
+<text x="132.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Modes φ_{m,n} and the spectrum of Δ</text>
 <rect x="265.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="375.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Weyl Algebra &amp; O(1/N) Decay</text>
 <text x="375.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Noncommutativity on ZMod N</text>
 <rect x="508.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="618.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Zeta C: Mirror &amp; Hardy Z(t)</text>
-<text x="618.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Mellin, Λ(1-s)=Λ(s), Euler, PNT &amp; Dirichlet</text>
+<text x="618.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Zeta on ℂ, Symmetry and Hardy’s Z(t)</text>
+<text x="618.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Mellin, Λ(1−s)=Λ(s), Euler, PNT and Dirichlet</text>
 <rect x="751.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="861.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Orthogonality &amp; ×/+ Barrier</text>
-<text x="861.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Off-line zeros (F) &amp; log p indep.</text>
+<text x="861.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Off-line zeros (F) and independence of log p</text>
 <rect x="994.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1104.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Full Weil RH over F_p</text>
 <text x="1104.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">y²=x³−x ⇒ Z_E(u) ⇒ Re s = ½</text>
 <rect x="1237.0" y="326.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="1347.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Dirichlet √N, Strip &amp; GRH⇔Li</text>
-<text x="1347.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">0&lt;Re&lt;1, {log p} indep. &amp; GRH⇔Li</text>
+<text x="1347.0" y="350.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Dirichlet L(s,χ), ‖τ‖=√N and GRH⇔Li</text>
+<text x="1347.0" y="367.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">0&lt;Re&lt;1, independence of log p and the Li≥0 criterion</text>
 <rect x="22.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Mason–Stothers (abc in K[t])</text>
 <text x="132.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Unconditional Wronskian proof</text>
 <rect x="265.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="375.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Arithmetic Deriv Trap (ℕ)</text>
-<text x="375.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Leibniz holds, (3+5)&#x27;=12≠2</text>
+<text x="375.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Arithmetic Derivative on ℕ</text>
+<text x="375.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Product rule holds, (3+5)'=12≠2</text>
 <rect x="508.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="618.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">★ ✅ Reyssat Triple Filter</text>
 <text x="618.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">2+3¹⁰·109=23⁵ ⇒ 427·rad &lt; c &lt; rad²</text>
@@ -250,83 +250,83 @@
 <text x="861.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Radical Power Bound</text>
 <text x="861.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">rad(x^m·y^n·z^k) ≤ x·y·z</text>
 <rect x="994.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1104.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Uncond. SL(2,ℤ) Skolem</text>
-<text x="1104.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Hyperb./parab., elliptic 4 rays &amp; SL(2,ℤ)</text>
+<text x="1104.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Unconditional Skolem for SL(2,ℤ)</text>
+<text x="1104.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Hyperbolic and parabolic cases, 4 elliptic rays</text>
 <rect x="1237.0" y="452.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1347.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Szpiro→abc &amp; Mordell ∞</text>
-<text x="1347.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Modified Szpiro(c₄)⇔abc + ∞ Mordell</text>
+<text x="1347.0" y="476.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Frey–Szpiro and the Mordell Family</text>
+<text x="1347.0" y="493.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Modified Szpiro(c₄)⇔abc(1+ε), Mordell family (∞)</text>
 <rect x="22.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-open)" stroke="#C27803" stroke-width="1.35" stroke-dasharray="5,3" filter="url(#node-shadow)"/>
 <text x="132.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#92400E">🧱 Open Goal: Effective abc</text>
-<text x="132.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Explicit Prop target (no axiom)</text>
+<text x="132.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Explicit predicate of type Prop</text>
 <rect x="265.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="375.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Effective Fermat (n ≥ 4)</text>
-<text x="375.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Uncond. 3∣n∨4∣n, a⁴±b⁴≠c² + abc⇒Fermat</text>
+<text x="375.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Unconditional: 3∣n or 4∣n, a⁴±b⁴≠c². abc⇒Fermat</text>
 <rect x="508.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="618.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Pillai–Catalan Bound</text>
-<text x="618.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Uncond. {2,3} &amp; x²+1≠yⁿ + abc⇒Pillai</text>
+<text x="618.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Unconditional: {2,3} and x²+1≠yⁿ. abc⇒Pillai</text>
 <rect x="751.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="861.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Hall Separation |x² − y³|</text>
 <text x="861.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Two-sided bound from abc(10/9)</text>
 <rect x="994.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1104.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Non-Wieferich Primes ∞</text>
-<text x="1104.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc(6/5) ⇒ ∞ p: 2^(p-1)≢1 (mod p²)</text>
+<text x="1104.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Non-Wieferich Primes</text>
+<text x="1104.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc(6/5) ⇒ infinitely many p with 2^(p−1)≢1 (mod p²)</text>
 <rect x="1237.0" y="578.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1347.0" y="602.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Hurwitz 1/√5, Liouville &amp; Roth</text>
-<text x="1347.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Sharp Hurwitz √5 &amp; φ + Liouville + abc⇒Roth</text>
+<text x="1347.0" y="619.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Sharp √5 for φ, Liouville and abc⇒Roth</text>
 <rect x="22.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-open)" stroke="#C27803" stroke-width="1.35" stroke-dasharray="5,3" filter="url(#node-shadow)"/>
 <text x="132.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#92400E">🧱 Open Goal: Dirichlet GRH</text>
-<text x="132.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Explicit L(s, χ) Prop target</text>
+<text x="132.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Generalized Riemann hypothesis for L(s,χ) (Prop)</text>
 <rect x="265.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="375.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Hermitian Hilbert–Pólya</text>
 <text x="375.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">H*=H ⇒ E∈ℝ ⇒ Re(½+iE)=½</text>
 <rect x="508.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="618.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Mathlib RiemannHypothesis</text>
+<text x="618.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Classical RH (Mathlib)</text>
 <text x="618.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">N=1, χ=1 ⇒ RiemannHypothesis</text>
 <rect x="751.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="861.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Matrix Loop &amp; Bounded Skolem</text>
-<text x="861.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Arbitrary-order dominant root + bound B</text>
+<text x="861.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Dominant root |r₁|&gt;|rⱼ| and bound B for any order</text>
 <rect x="994.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1104.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Weil–Li Unit Circle S¹</text>
 <text x="1104.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">‖1−1/ρ‖=1 ⇔ Re(ρ)=1/2</text>
 <rect x="1237.0" y="704.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1347.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 AKS &amp; Witness ½ + GRH⇒2(log n)²</text>
-<text x="1347.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Uncond. AKS(X+a)^n + ≥50% + GRH derand.</text>
+<text x="1347.0" y="728.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 AKS, ≥50% Witnesses and GRH</text>
+<text x="1347.0" y="745.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">AKS for (X+a)^n, GRH bound 2(log n)²</text>
 <rect x="28.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="158.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Compact S¹ ⟹ Mom. Quanta</text>
+<text x="158.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Periodicity on S¹ ⟹ Quantized Momentum</text>
 <text x="158.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">exp(ikL)=1 ⇔ k·L = 2πn</text>
 <rect x="319.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="449.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Weyl Dual ⟹ Uncertainty</text>
-<text x="449.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Localized δ ⇒ flat |FFT| = 1</text>
+<text x="449.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Weyl Duality ⟹ Uncertainty</text>
+<text x="449.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">A localized unit state δ(x₀) has flat spectrum |FFT(χ)| = 1</text>
 <rect x="610.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="740.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ ℂ² Spinor ⟹ 3+1D Cone &amp; U(1)</text>
-<text x="740.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">t²−x²−y²−z²=0, fiber invariant</text>
+<text x="740.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">t²−x²−y²−z²=0, invariant along the fiber</text>
 <rect x="901.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1031.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Mirror χ=1/8 ⟹ Physics Pivot</text>
-<text x="1031.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Fixed point across domains</text>
+<text x="1031.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Shared fixed point for spin, Bell and Koide</text>
 <rect x="1192.0" y="830.0" width="260.0" height="56.0" rx="28" fill="url(#grad-br)" stroke="#B45309" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1322.0" y="854.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#78350F">★ ✅ Canonical Wedge Ω(u,v)</text>
-<text x="1322.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">2×2 Rigidity, abc ⇔ Wedge &amp; SU(2)</text>
+<text x="1322.0" y="871.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">2×2 rigidity, abc ⇔ wedge postulate and SU(2) symmetry</text>
 <rect x="22.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Hopf S³→S² &amp; SU(2) Norm</text>
 <text x="132.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Hidden phase &amp; χ invariance</text>
 <rect x="265.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="375.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Spin ½ (4π) &amp; Pauli Exclusion</text>
-<text x="375.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Double cover sign &amp; antisymm.</text>
+<text x="375.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Double cover, sign change and antisymmetry</text>
 <rect x="508.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="618.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Bell 2√2 &amp; Bit Cost (HB)</text>
-<text x="618.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Tsirelson bound &amp; bit deficit</text>
+<text x="618.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Fixed point S=√(16−S²) and bit cost</text>
 <rect x="751.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="861.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Passive Outflow: 1st/2nd Law</text>
-<text x="861.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exact damping energy balance</text>
+<text x="861.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Balance of mechanical energy and outflow</text>
 <rect x="994.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1104.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Operator Tsirelson ‖S‖≤2√2</text>
-<text x="1104.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Landau S² + Hermitian SOS in ℂⁿ</text>
+<text x="1104.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Tsirelson’s Operator Bound ‖S‖≤2√2</text>
+<text x="1104.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Landau’s S² and Hermitian sums of squares in ℂⁿ</text>
 <rect x="1237.0" y="956.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1347.0" y="980.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 SU(2) Equator χ = 1/8</text>
-<text x="1347.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Symplectic spinor wedge (Prob. 43)</text>
+<text x="1347.0" y="997.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Symplectic spinor wedge (problem 43)</text>
 <rect x="28.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Light Cone &amp; Speed Limit</text>
-<text x="158.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Rapidity chain |tanh Ση| &lt; 1</text>
+<text x="158.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Composition of boosts |tanh Ση| &lt; 1</text>
 <rect x="319.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="449.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 SL(2,ℂ): Sky Sphere = Qubit</text>
 <text x="449.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Minkowski interval det(AXA†)</text>
@@ -338,7 +338,7 @@
 <text x="1031.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exact +dt/-dt &amp; Wick period 2π/a</text>
 <rect x="1192.0" y="1082.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1322.0" y="1106.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Penrose Twistor &amp; Hopf Ray</text>
-<text x="1322.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">ω=iXπ: h=0 &amp; null invariant</text>
+<text x="1322.0" y="1123.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">ω=iXπ, zero helicity and k₀²=‖k‖²</text>
 <rect x="28.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Lattice U(1) Gauge Link</text>
 <text x="158.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exact covariant energy invariance</text>
@@ -347,13 +347,13 @@
 <text x="449.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exact lattice div E − ρ invariant</text>
 <rect x="610.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="740.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Noether ± Charge &amp; 3D Skyrme</text>
-<text x="740.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">D-dim Derrick HasDerivAt vs E₂+E₄+E₀</text>
+<text x="740.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Derrick scaling in D (HasDerivAt), E₂+E₄+E₀</text>
 <rect x="901.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1031.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 j(1/5)→α⁻¹ &amp; Koide 1/8↔2/3</text>
 <text x="1031.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Forced aspect ratio &amp; lepton mass</text>
 <rect x="1192.0" y="1208.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1322.0" y="1232.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 SU(N) Wilson Plaquette Loop</text>
-<text x="1322.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Non-abelian GxPGx† &amp; inv. Tr P</text>
+<text x="1322.0" y="1249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Non-Abelian conjugation GxPGx† preserves Tr P</text>
 <rect x="28.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="158.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Fock Map ℝ³→S³ &amp; n² States</text>
 <text x="158.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Coulomb momentum on Hopf S³</text>
@@ -362,40 +362,40 @@
 <text x="449.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">[2, 8, 18, 32, 50] from S³×2</text>
 <rect x="610.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="740.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Madelung ⟹ 118 Elements</text>
-<text x="740.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Periods &amp; noble gases Z=2..118</text>
+<text x="740.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Period lengths [2,8,8,18,18,32,32], noble gases Z=2–118</text>
 <rect x="901.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1031.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Contact Shrink &amp; Hückel 4m+2</text>
+<text x="1031.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Contact Contraction and Hückel’s 4m+2 Rule</text>
 <text x="1031.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Aromatic stability from ±k modes</text>
 <rect x="1192.0" y="1334.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1322.0" y="1358.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Runge–Lenz SO(4) &amp; −1/(2n²)</text>
-<text x="1322.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Coulomb conservation &amp; Pauli spectrum</text>
+<text x="1322.0" y="1375.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Coulomb conservation law dA/dt=0 and the Pauli spectrum</text>
 <rect x="28.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="158.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Clock Metric e^(-Φ) &amp; Newton</text>
 <text x="158.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Exponential metric &amp; PPN β=γ=1</text>
 <rect x="319.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
-<text x="449.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 BH Shadow +4.63% (2e&gt;3√3)</text>
+<text x="449.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Black-Hole Shadow +4.63% (2e&gt;3√3)</text>
 <text x="449.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Falsifiable EHT clock prediction</text>
 <rect x="610.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="740.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Painlevé–Gullstrand River</text>
 <text x="740.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Outward light cone across r_s</text>
 <rect x="901.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1031.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Redshift e^(ΔΦ) &amp; Epilogue</text>
+<text x="1031.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Redshift e^(ΔΦ)</text>
 <text x="1031.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Multiplicative 1+z composition</text>
 <rect x="1192.0" y="1460.0" width="260.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1322.0" y="1484.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 PPN γ=β=1 &amp; Photon Sphere</text>
 <text x="1322.0" y="1501.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">∃! PPN α=β=γ=1 &amp; EHT (0.0462,0.0464)</text>
 <rect x="22.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-dom)" stroke="#2563EB" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="132.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#1E3A8A">🔗 Tijdeman, Lagarias &amp; Baker</text>
-<text x="132.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc⇒Catalan, uncond. Lagarias p^k &amp; n=12, Baker</text>
+<text x="132.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">abc⇒Catalan, Lagarias for p^k and n=12, Baker</text>
 <rect x="265.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="375.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Yang–Mills U(N) Corridor</text>
 <text x="375.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Wilson S_W≥0 &amp; area law ⇒ Δm≥σR</text>
 <rect x="508.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="618.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ BSD Congruent Curve Corridor</text>
-<text x="618.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Rank-0 n=1,2 non-cong. + bijection (3,4,5)</text>
+<text x="618.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Rank 0 for n=1,2 and the (3,4,5) bijection</text>
 <rect x="751.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="861.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Navier–Stokes 𝕋³ Corridor</text>
-<text x="861.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Poincaré gap, 2D=0 vs 3D stretch &amp; BKM</text>
+<text x="861.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Gap ‖k‖²≥1, vortex stretching in 2D and 3D, BKM</text>
 <rect x="994.0" y="1586.0" width="220.0" height="56.0" rx="28" fill="url(#grad-ok)" stroke="#0F8A5F" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="1104.0" y="1610.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#065F46">✅ Poincaré S³ &amp; Hodge Corridors</text>
 <text x="1104.0" y="1627.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Heegaard Clifford S³ &amp; CM (1,1) split</text>
@@ -406,7 +406,7 @@
 <text x="132.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 3/5 Self-Energy, 3/8 &amp; N_gen=3</text>
 <text x="132.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Sphere 3/5, sin²θ_W=3/8⇔N_c=3, Koide 3</text>
 <rect x="265.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="375.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 No-Cloning, Robertson &amp; Optical</text>
+<text x="375.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 No-Cloning and Robertson’s Bound</text>
 <text x="375.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Unitary no-cloning, ΔAΔB &amp; 2Im T=T†T</text>
 <rect x="508.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
 <text x="618.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Kramers T²=−I &amp; Dirac g = 2</text>
@@ -415,9 +415,9 @@
 <text x="861.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 SU(2) Higgs, Cooper &amp; Monopole</text>
 <text x="861.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Unitary gauge (0,v), h/2e, 2qg/ħ∈ℤ, e²/h</text>
 <rect x="994.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="1.35" filter="url(#node-shadow)"/>
-<text x="1104.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Hurwitz 1..8D vs 16D &amp; SU(3) 4/3</text>
+<text x="1104.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">🔬 Hurwitz 1/2/4/8D and SU(3) 4/3</text>
 <text x="1104.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">16D zero divisors &amp; Gell-Mann C_F=4/3</text>
 <rect x="1237.0" y="1712.0" width="220.0" height="56.0" rx="28" fill="url(#grad-phys)" stroke="#0D9488" stroke-width="2.1" filter="url(#node-shadow)"/>
 <text x="1347.0" y="1736.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="10.3" font-weight="700" fill="#0F5E59">★ 🔬 Throat b=2R, 16/15 &amp; 2 TT Modes</text>
-<text x="1347.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">4GM/(c²b) bending, 16/15 &amp; d=3⇔2 TT</text>
+<text x="1347.0" y="1753.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="8.8" fill="#475569">Bending 4GM/(c²b), Shapiro, 16/15 and d=3⇔2 TT</text>
 </svg>
