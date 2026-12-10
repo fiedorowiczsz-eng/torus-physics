@@ -1,0 +1,8 @@
+'AudytWave2.NieboIKubit.minkowski_i_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.wspolna_macierz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.zgodnosc_dzialania' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.obraz_przyszlego_stozka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.rowne_dokladnie_do_fazy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.relacja_ilorazu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.kubitNiebo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.NieboIKubit.filtr_zmienia_przejscie' depends on axioms: [propext, Classical.choice, Quot.sound]

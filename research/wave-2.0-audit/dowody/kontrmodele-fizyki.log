@@ -1,0 +1,3 @@
+'AudytWave2.koide_cztery_dodatnie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.energia_zachowana' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.minimum_innej_energii' depends on axioms: [propext, Classical.choice, Quot.sound]

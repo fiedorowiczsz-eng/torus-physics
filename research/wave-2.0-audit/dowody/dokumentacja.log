@@ -1,0 +1,6 @@
+Plików Markdown: 14, lokalnych ścieżek w odsyłaczach: 329, brakujących plików: 0.
+Poprawna składnia w 1 skryptach JS wyodrębnionych z docs/index.html.
+Nie wykonywano testów interakcyjnych strony.
+https://torusphysics.com/ HTTP 200, SHA-256 0d3deb25bbb0f36835be5487eac99fcff950d9cc12ee24df31f2f0f7852c522b, bajtowo zgodne z docs/index.html: True.
+https://torusphysics.com/proof_graph_ssot.json HTTP 200, SHA-256 b7fb96ddb7f47d40aa7dcf70ebbe2330c1700cdf65c3c09c27999fb58783d11e, bajtowo zgodne z docs/proof_graph_ssot.json: True.
+https://torusphysics.com/llms-full.txt HTTP 200, SHA-256 90641932407d7889406a7d2bd936454bd0fc6dde77c154af0d4cf44b331a425b, bajtowo zgodne z docs/llms-full.txt: True.

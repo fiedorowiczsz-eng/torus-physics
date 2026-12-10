@@ -73,7 +73,7 @@ Kolejny krok **zakłada** spójną bramkę diagonalną sterowaną parą ramion d
 
 ## Kod i odtworzenie
 
-W lokalnej gałęzi rozwojowej `wave-2.1-post-audit` nowa część jest importowana z `TorusPhysics.Part6_GaugeSkyrmeAtomsGravity` i dostępna po `import TorusPhysics` albo po `import TorusPhysics.QuantumGravity`. Główne twierdzenie o dwóch masach to `TorusPhysics.QuantumGravity.supported_masses_entangle`. Typ podaje parametry fizyczne, dodatnie odległości czterech par ramion, ograniczenie słabego pola oraz marginesy dla fazy hamiltonianu Newtona. Wynik obejmuje normalizację stanu, przedział błędu i splątanie dla dowolnych dodanych faz lokalnych.
+W zbiorczej gałęzi `wave-2.1-unified-atlas` część badawcza jest importowana z `TorusPhysics.Part6_GaugeSkyrmeAtomsGravity` i dostępna po `import TorusPhysics` albo po `import TorusPhysics.QuantumGravity`. Główne twierdzenie o dwóch masach to `TorusPhysics.QuantumGravity.supported_masses_entangle`. Typ podaje parametry fizyczne, dodatnie odległości czterech par ramion, ograniczenie słabego pola oraz marginesy dla fazy hamiltonianu Newtona. Wynik obejmuje normalizację stanu, przedział błędu i splątanie dla dowolnych dodanych faz lokalnych.
 
 | Przedmiot | Dokładne miejsce w bibliotece |
 |---|---|

@@ -1,6 +1,6 @@
 # Torus Physics (Lekcja modulo) — Lean 4 Scientific Proof Monograph (0 sorry)
 
-> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (78 nodes, 131/131 proved links, 0 sorryAx, 0 custom axioms), and 47/47 NumPy physics engine tests.
+> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (78 nodes, 131/131 indexed links to Lean declarations, 0 sorryAx, 0 custom axioms), and 47/47 NumPy physics engine tests.
 > Note: This plain-text endpoint on torusphysics.com mirrors every theorem, transition, and module URL without GitHub's robots.txt restrictions.
 
 ## Primary Reading & Machine-Readable Endpoints
@@ -17,5 +17,5 @@
 
 ## Quick Verification
 ```bash
-git clone https://github.com/fiedorowiczsz-eng/torus-physics.git && cd torus-physics && ./verify.sh --fast
+git clone --branch wave-2.1-unified-atlas https://github.com/fiedorowiczsz-eng/torus-physics.git && cd torus-physics && ./verify.sh --fast
 ```

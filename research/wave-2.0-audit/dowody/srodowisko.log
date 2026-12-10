@@ -1,0 +1,19 @@
+macOS-13.7.8-x86_64-i386-64bit
+x86_64
+3.9.6 (default, May  7 2023, 23:32:45)  [Clang 14.0.3 (clang-1403.0.22.14.1)]
+numpy 1.26.4, pytest 8.4.2
+Lean (version 4.37.0-rc1, x86_64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+e3ad3d660cae33be22b6cb31fa6c70b7de8987f5
+## main...origin/main
+e3ad3d660cae33be22b6cb31fa6c70b7de8987f5	refs/heads/main
+mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8 zgodność z manifestem = True
+plausible 0d8633efc105d6b15b59a8103614ae0291ee8827 zgodność z manifestem = True
+LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670 zgodność z manifestem = True
+importGraph cf947504529b8e2ee114e852133d13e4ac923e9b zgodność z manifestem = True
+proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa zgodność z manifestem = True
+aesop 637fdbb8689a3387a82568b07355231f892144d7 zgodność z manifestem = True
+Qq ad0c9f87cfe7b41b93446472004724a1646a22f4 zgodność z manifestem = True
+batteries 87486d547af639cb39c01f0d2f8025aa47d7dde1 zgodność z manifestem = True
+Cli c830de39b67d5d447d854a4e390fff9bb0a9c897 zgodność z manifestem = True
+leanexport sha256 363b7c64a112a05f2d981b06b7867e86b074165c712e803e9cbe56e16ae58d20
+nanoda_bin sha256 f60011887f72ee40c5647b39c2869e524e08e50773c03f8d0b8d90f25a98e847

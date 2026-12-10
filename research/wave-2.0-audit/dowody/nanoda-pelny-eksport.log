@@ -1,0 +1,12 @@
+Wave 2.0: 129 świadków krawędzi, 28 twierdzeń Main, 9 kalibracji. Różnych korzeni: 166
+Dołączono wszystkie 2556 nazwanych deklaracji z eksportu wydania. Różnych korzeni: 2556
+Rozmiar eksportu w bajtach: 979799092
+SHA-256 NDJSON: ea90a751df81477b7e687a158f87a9eeb763fc8a8ef424a031dad96c00471941
+Traceback (most recent call last):
+  File "dowody/sprawdz_wszystkich_swiadkow.py", line 36, in <module>
+    for chunk in iter(lambda: output.read(1024*1024), b""):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['lake', 'env', 'nanoda_bin', 'dowody/nanoda.json']' returned non-zero exit status 143.
+
+[Adnotacja audytora] Rustowy checker przerwany przez audytora sygnałem TERM z powodu wykorzystania pamięci i swap. Eksport 2556 nazw zakończył się poprawnie. Weryfikacja całego tego eksportu bez końcowego werdyktu.

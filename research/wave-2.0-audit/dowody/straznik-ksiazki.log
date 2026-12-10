@@ -1,0 +1,8 @@
+[Lean SSOT] Moduły: 72, stałe w grafie: 2556, błędy aksjomatów/sorry: 0
+[Książka SSOT] Pliki .md: 12, cytowania Lean: 1836 (unikalne: 405), brakujące/błędne: 0
+[Graf Pokryć SSOT] Węzły: 78, krawędzie udowodnione Lean: 129/129, błędy: 0
+[Silnik SSOT] pytest exit=0
+   .............................................                            [100%]
+   45 passed in 2.24s
+
+[STRAŻNIK SSOT] OK — 0 sorry, 0 obcych aksjomatów, 100% cytowań Lean i 100% testów.

@@ -1,0 +1,7 @@
+=== 1. Lean 4 Axiom, 0-sorry, Graph & Link Audit ===
+[SSOT Audit] Modules: 72 (+4 ext), Constants: 2556, Nodes: 78, Edges: 129/129, Errors: 0
+=== 2. Executable NumPy Engine Tests (torus_engine) ===
+.............................................                            [100%]
+45 passed in 1.24s
+=== 3. Full Lean 4 Compilation + SafeVerify Kernel Replay ===
+/tmp/torus-wave2.8ju34g/verify.sh: line 17: 96071 Terminated: 15          lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify

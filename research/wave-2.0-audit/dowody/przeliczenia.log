@@ -1,0 +1,21 @@
+Reyssat 2 6436341 6436343 True 1 15042 427.8914373088685 Delta -20114315 W_ac -3637933 expected -3637933
+CRT 15 root count 4 min root 4 divisor 3
+CRT 105 root count 8 min root 29 divisor 7
+CRT 1155 root count 16 min root 34 divisor 33
+E/Fp 3 4 0 1.0
+E/Fp 5 8 -2 1.0
+E/Fp 7 8 0 1.0
+E/Fp 11 12 0 1.0
+E/Fp 13 8 6 1.0
+E/Fp 17 16 2 1.0
+E/Fp 19 20 0 1.0
+E/Fp 23 24 0 1.0
+Legendre j 148176/25 5927.04 display 57.6
+shadow 0.0462671635960652
+nome 0.013942857275318276 inverse alpha 137.05015227324577 relative residual 0.00010328013318217089
+gravity 1.7482116622234038e-45 1.7518093998641384e-45 relative residual -0.002053726644584475
+mass ratio 1836.1181087116884 -1.8824531757055674e-05
+Madelung {'Z': 24, 'symbol': 'Cr', 'okres': 4, 'konfiguracja': '1s^2 2s^2 2p^6 3s^2 3p^6 4s^2 3d^4'}
+Madelung {'Z': 29, 'symbol': 'Cu', 'okres': 4, 'konfiguracja': '1s^2 2s^2 2p^6 3s^2 3p^6 4s^2 3d^9'}
+GPE 64 25.0 1.2 expected omega_C [0.00019261093311212456, 0.000768588783870782] release omega_C [1.1998078261294861e-33, 4.7992313045179445e-33] physical approximation error 5.644258335883534e-09 correct stencil+Verlet error 0.00019327725913195477 release reports 0.0005889774287291438
+GPE 16 5.0 4.0 expected omega_C [0.015224093497742647, 0.058578643762690494] release omega_C [5.9990391306474304e-33, 2.3996156522589722e-32] physical approximation error 0.0005411536683125583 correct stencil+Verlet error 0.0005296882986416939 release reports 0.10574061160778543

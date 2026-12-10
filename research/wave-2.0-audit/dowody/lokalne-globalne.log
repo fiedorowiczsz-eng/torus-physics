@@ -1,0 +1,3 @@
+'AudytWave2.obraz_jadra_przez_minory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.klin_osiem_lokalnie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AudytWave2.globalny_klin_podzielny_szesnascie' depends on axioms: [propext, Classical.choice, Quot.sound]

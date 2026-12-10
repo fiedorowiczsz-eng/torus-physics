@@ -1,0 +1,29 @@
+node/edge ids 78 129 different witnesses 129
+node status {'proved': 34, 'conditional': 10, 'open': 2, 'physics': 32}
+types {'bezwarunkowe': 107, 'domino': 15, 'bridge': 7}
+match_type 129
+match_axioms 129
+match_module 129
+match_line 129
+snippet_differences 0
+source_same 22
+source_used 7
+same or source reachable 26
+source samples [('E24', ['LekcjaModulo.GrafPokrycWynikan.radykal_poteg_iloczynu_le']), ('E55', ['LekcjaModulo.TorusFraktalHolonomia.kardioida_holonomii_jedna_piata']), ('E58', ['LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat']), ('E59', ['LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw'])]
+public core types {'twierdzenie': 1830, 'definicja': 567}
+external types {'definicja': 76, 'twierdzenie': 80, 'typ': 1, 'konstruktor': 1, 'rekursor': 1}
+declared counts {'liczba_modulow_lean': 72, 'liczba_modulow_zewnetrznych': 4, 'liczba_stalych_lean': 2397, 'liczba_twierdzen_lean': 1830, 'liczba_wezlow': 78, 'liczba_krawedzi': 129, 'krawedzie_udowodnione_lean': 129, 'liczba_autorskich_wezlow': 23, 'liczba_autorskich_krawedzi': 33, 'sorry_ax': 0, 'obce_aksjomaty': 0, 'testy_silnik_modulo': 45}
+graph source and docs mirror identical True
+file hashes 38 / 38
+tree digest 9a2f6d2d9bdd694ddf6022cda55d6ccc75e64c9d5acbcb6f552cc882560401cd matches True
+book hash a423270f10e7ce29fd8faa6e5818e82ae7add1e2d019d3be0b428bc5c61d6da3 matches True
+private-public id 129 / 129
+private-public z 129 / 129
+private-public do 129 / 129
+private-public typ 129 / 129
+private-public twierdzenie 129 / 129
+private-public wypowiedz 129 / 129
+private-public etykieta_pl 129 / 129
+SCC sizes [11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+graph roots ['akt_modulo', 'mumford_noether_klin_sln']
+reachable from akt_modulo 77

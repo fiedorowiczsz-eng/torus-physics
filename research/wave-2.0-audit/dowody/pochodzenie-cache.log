@@ -1,0 +1,10 @@
+Porównanie plików źródłowych Lean pod lean4/ w rewizji e3ad3d6 z lokalną kopią źródeł, której cache wykorzystano w audycie.
+Porównano 87. Zgodne bajtowo: 79. Różne lub bez odpowiednika: 8.
+lean4/TorusPhysics.lean
+lean4/TorusPhysics/Part1_Geometry3DMandelbrot.lean
+lean4/TorusPhysics/Part2_ArithmeticCRT.lean
+lean4/TorusPhysics/Part3_OperatorAtlasWeilRH.lean
+lean4/TorusPhysics/Part4_DominoAndMathPhysicsBridge.lean
+lean4/TorusPhysics/Part5_QuantumHopfSpacetime.lean
+lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean
+lean4/TorusPhysics/Part7_MillenniumAndEmergentConstants.lean

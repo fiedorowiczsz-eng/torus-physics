@@ -1,10 +1,12 @@
 # Torus Physics (*Lekcja modulo*) — Lean 4 Proof & Transition Graph (`0 sorry`)
 
 > **Interactive Proof Monograph & Graph (EN / PL):** [**https://torusphysics.com**](https://torusphysics.com/) · **AI Digest:** [`llms-full.txt`](https://torusphysics.com/llms-full.txt)  
-> **Official Release:** [`v1.0.0-wave1`](https://github.com/fiedorowiczsz-eng/torus-physics/releases/tag/v1.0.0-wave1) (Bidirectional Wedge Compaction `Ω(u,v)`, `SL₂(ℂ)` Variational Collider, Unified Primordial Turn Narrative & 131/131 Proved Links; post-audit **Wave 2.1** on branch `wave-2.1-post-audit`)  
-> **Release Scope:** Technical Formal Monograph (Lean 4 formalization + Math $\Longrightarrow$ Physics transition graph + NumPy engine + standalone peer-reviewed papers in [`papers/`](papers/)). Full 8-volume literary prose remains private for Wave 2 (cryptographic SHA-256 priority hash committed below).
+> **Source branch:** [Wave 2.1 research atlas](https://github.com/fiedorowiczsz-eng/torus-physics/tree/wave-2.1-unified-atlas). The public Wave 2.0 audit refers to commit `e3ad3d6`.
+> **Release Scope:** Technical Formal Monograph (Lean 4 formalization + Math $\Longrightarrow$ Physics transition graph + NumPy engine + research manuscripts in [`papers/`](papers/)). Full 8-volume literary prose remains private for Wave 2 (cryptographic SHA-256 priority hash committed below).
 
-> **Prologue — One Primordial Turn, Three Branches:** *What exists before arithmetic—and before physics?* A single self-closing oscillation: one phase turn splitting into discrete winding count and continuous residual angle ($x = nT + r$) alongside its canonical bilinear wedge $\Omega(u,v) = u_1 v_2 - u_2 v_1$. Tracing that single invariant inside Lean 4's C++ kernel (`0 sorryAx`, `0` custom axioms; verified independently by C++ `SafeVerify` & Rust `nanoda`) reveals three coherent branches: (I) carry-free primes, CRT clocks, and Weil RH over $\mathbb{F}_p$, (II) the $+/\times$ carry collision at `abc`/`GRH`/Skolem, and (III) the self-dual mirror $\chi = 1/8$ generating $3+1$D light cones, $4\pi$ Hopf spinors, Tsirelson's $2\sqrt{2}$ ceiling, $N = 3$ generations, $118$ chemical elements, and $+4.63\%$ clock gravity.
+> **One turn. What follows from it?** A periodic coordinate has a phase within each turn and an integer winding index. On a free module of rank two, a normalized alternating bilinear form is uniquely the determinant Ω. The mathematics track follows precise implications and equivalences. The physics track adds evolution laws and measurement assumptions. Deriving these laws from a common object is the research question.
+
+[Mathematical formulation](lean4/TorusPhysics/CompactionCore.lean#L37) · [Research programme](research/primordial-object/EN.md) · [Two arithmetic manuscripts](papers/) · [Wave 2.0 audit, in Polish](research/wave-2.0-audit/AUDYT-TORUS-PHYSICS.md) · [Quantum gravity report, in Polish](research/quantum-gravity/README.md)
 
 [![Torus Physics — Lean 4 Math-to-Physics Proof Graph](docs/x_card.png)](https://torusphysics.com/)
 
@@ -47,7 +49,7 @@ For strict peer-review clarity, **Classical Literature Foundations** newly forma
 ## 3. Single-Command Verification
 
 ```bash
-git clone https://github.com/fiedorowiczsz-eng/torus-physics.git
+git clone --branch wave-2.1-unified-atlas https://github.com/fiedorowiczsz-eng/torus-physics.git
 cd torus-physics
 ./verify.sh --fast   # Verifies Lean kernel JSON (0 sorryAx, 0 custom axioms), Spec SHA-256, Safeguards B/C/D, 131/131 links & 47/47 pytest (~2s)
 ./verify.sh          # Also runs full `lake build` (LekcjaModulo + TorusPhysics Part1..7 + CompactionCore + Main + safeverify) & C++ kernel replay

@@ -1,0 +1,10 @@
+Kontrola negatywna w jednorazowej kopii Wave 2.0
+E55 oryginalnie: 1/5 → j(1/5)=288/5
+E55 po kontrolowanej zmianie: j(1/5) = 0
+=== 1. Lean 4 Axiom, 0-sorry, Graph & Link Audit ===
+[SSOT Audit] Modules: 72 (+4 ext), Constants: 2556, Nodes: 78, Edges: 129/129, Errors: 0
+=== 2. Executable NumPy Engine Tests (torus_engine) ===
+.............................................                            [100%]
+45 passed in 2.03s
+=== 3. Skipped 'lake build' + 'safeverify' (--fast mode) ===
+=== ALL CHECKS PASSED (0 sorry, 0 custom axioms, 100% PASS) ===
