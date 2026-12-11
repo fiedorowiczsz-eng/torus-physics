@@ -28,7 +28,12 @@ We determine the exact principal ideals of canonical antisymmetric $2 \times 2$ 
 
 ## Open Research Direction
 
-Theorem `globalny_klin_leibniza_ideal_iff` classifies attainable determinants under unconstrained integer prime weights $t_p \in \mathbb{Z}$. Connecting this structural lattice gap directly to effective $abc$ inequalities (Pasten, Canad. Math. Bull. 2022, `arXiv:2106.16165`) reduces to bounding the minimal weight norm $\max_{p \mid abc} |t_p|$ required to realize a nonzero element of $G(a,b,c)\mathbb{Z}$ across infinite families of high-power $abc$ triples.
+Theorem `globalny_klin_leibniza_ideal_iff` classifies attainable determinants under unconstrained integer prime weights $t_p \in \mathbb{Z}$. Connecting this structural lattice gap directly to effective $abc$ inequalities ([Pasten 2022](https://doi.org/10.4153/S0008439521000990)) reduces to bounding the minimal weight norm $\max_{p \mid abc} |t_p|$ required to realize a nonzero element of $G(a,b,c)\mathbb{Z}$ across infinite families of high-power $abc$ triples.
+
+## References
+
+1. H. Pasten, *Arithmetic derivatives through geometry of numbers*, Canad. Math. Bull. **65** (2022), 906–923 — [doi:10.4153/S0008439521000990](https://doi.org/10.4153/S0008439521000990) ([arXiv:2106.16165](https://arxiv.org/abs/2106.16165)).
+2. S. Fiedorowicz, *Torus Physics (Lekcja modulo) — Lean 4 Formalization*, [`PastenLocalGlobalWedge.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean), [https://torusphysics.com](https://torusphysics.com).
 
 ## Reproduction
 

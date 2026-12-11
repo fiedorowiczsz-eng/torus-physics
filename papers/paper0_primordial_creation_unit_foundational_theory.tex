@@ -106,12 +106,14 @@ axiomatic guesswork: starting from observed incompatibilities across
 relativistic and quantum models and working backward toward the
 minimal dynamical primitive capable of producing both. An initial
 stimulus came from the superluminal Lorentz duality explored by Dragan
-and Ekert~(2020--2023)~\cite{DraganEkert2020}, in which switching
-inertial regime exchanges $(1,3)$ and $(3,1)$ time-space signatures.
-Crucially, however, Lake~(2024--2025)~\cite{Lake2024} demonstrated
-that in plain $4\mathrm{D}$ kinematics, exchanging time and space
-labels without an underlying dynamical interaction reduces to coordinate
-relabeling. That critique forced the decisive pivot: if
+and Ekert~(2020)~\cite{DraganEkert2020} and extended to
+$1+3\mathrm{D}$ superluminal observers by Dragan et
+al.~(2023)~\cite{DraganEtAl2023}, where switching inertial regime
+exchanges $(1,3)$ and $(3,1)$ time-space signatures. Crucially, however,
+Lake~(2025)~\cite{Lake2025} proved that in plain $4\mathrm{D}$
+kinematics, exchanging time and space labels without an underlying
+dynamical interaction reduces to coordinate relabeling. That critique
+forced the decisive pivot: if
 $(1,3) \leftrightarrow (3,1)$ complementarity reflects physical structure
 rather than algebra alone, both sectors must arise from a
 \emph{coupled dynamical law on two phase oscillations} whose Schur
@@ -318,8 +320,8 @@ naive linear bounds via Reyssat's triple $2 + 3^{10}\cdot 109 = 23^5$).
 We prove \texttt{ArithmeticWedgePostulate} $\iff$ \texttt{EffectiveAbc}
 (\texttt{E113}), evaluate the $\mathrm{SL}_2(\mathbb{C})$ Hadamard
 wedge infimum (\texttt{Goal\_26}), and in \textbf{Companion Paper~2}
-(\texttt{PastenLocalGlobalWedge.lean}, \texttt{E130}) classify every
-attainable determinant ideal of local radical lifts
+(\texttt{PastenLocalGlobalWedge.lean}, \texttt{E130})~\cite{Pasten2022}
+classify every attainable determinant ideal of local radical lifts
 $(abc/\operatorname{rad})\mathbb{Z}$ versus global integer Leibniz
 derivations $G(a,b,c)\mathbb{Z}$, strictly separating them on
 $3 + 13 = 16$ as $8\mathbb{Z} \supsetneq 16\mathbb{Z}$. On the
@@ -334,12 +336,13 @@ threshold (\texttt{PvsNPWedgeCRTBridge.lean}, \texttt{Goal\_28},
 \item \textbf{Class $P$ (Antisymmetric Wedge Cancellation):}
 Determinants carry $\operatorname{sgn}(\sigma) = \pm 1$ phase
 interference allowing $O(n^3)$ Gaussian cancellation, while
-Manders--Adleman unit-phase CRT threshold queries bisect $N = pq$ in
-$\lceil \log_2 N \rceil$ winding steps (\texttt{E129}).
+Manders--Adleman unit-phase CRT threshold queries~\cite{MandersAdleman1978}
+bisect $N = pq$ in $\lceil \log_2 N \rceil$ winding steps (\texttt{E129}).
 \item \textbf{Class $NP$ (Carry-Coupled Permanent Barrier):}
 Removing the sign breaks local phase cancellation at P\'olya's
 $3\times 3$ threshold ($0/512$ real/complex sign matrices~\cite{Polya1913},
-\texttt{E127}, versus Grenet's $7\times 7$ lift \texttt{E131}),
+\texttt{E127}, versus Grenet's $7\times 7$ lift
+\texttt{E131}~\cite{Grenet2011}),
 couples $2^k$ CRT square-root branches across additive carries
 (\texttt{E128}), and collapses universally only in characteristic~$2$,
 where $\operatorname{perm}(A) = \det(A)$ holds identically in every
@@ -355,9 +358,10 @@ $\mathbb{C}^2 \simeq \mathbb{R}^4$ without ad hoc postulates?
 
 \paragraph{1. Why $3+1 = 4$: Tetrahedral Cost, Tripod $K_{1,3}$, and
 Schur $(3,1)$ (\texttt{E137}).}
-Following asymptotic tensor diversity geometry (Strassen~1988;
-Bryant--Tupper~2012~\cite{BryantTupper2012}; Nov~2026 Euclidean tensor
-spectrum), any three receivers lie in a plane with bit-sharing cost
+Following asymptotic tensor diversity geometry (Strassen~1988~\cite{Strassen1988};
+Bryant--Tupper~2012~\cite{BryantTupper2012}; OpenAI Euclidean tensor
+spectrum~2026~\cite{Nov2026Tensor}), any three receivers lie in a plane
+with bit-sharing cost
 $\frac{3}{2}a$, leaving a coplanar $4$th point interior to their
 triangle at zero marginal directional width. Lifting that $4$th receiver
 perpendicularly to a regular tetrahedron ($h^2 = \frac{2}{3}a^2$)
@@ -399,15 +403,16 @@ Derrick's theorem forbids static scalar solitons unless stabilized by
 quartic Skyrme torsion at $R_* = \sqrt{E_4/E_2}$ (\texttt{Goal\_27}).
 Anomaly consistency yields $\sin^2\theta_W = 3/8 \iff N_c = 3$, Koide
 symmetry at $\chi = 1/8$ strictly locks $N = 3$ charged lepton
-generations against all $N \neq 3$ roots (\texttt{E98}), and Fock's
-stereographic momentum lift $\mathbb{R}^3 \to S^3$ yields $n^2$
-orbitals, $2n^2$ Pauli shells, Madelung $n+l$ periods
-$[2,8,8,18,18,32,32]$ up to $Z = 118$, and H\"uckel's $4m+2$ rule (\texttt{AtomyMendelejew.lean}).
+generations against all $N \neq 3$ roots (\texttt{E98}~\cite{Koide1982}),
+and Fock's stereographic momentum lift
+$\mathbb{R}^3 \to S^3$~\cite{Fock1935} yields $n^2$ orbitals,
+$2n^2$ Pauli shells, Madelung $n+l$ periods $[2,8,8,18,18,32,32]$ up to
+$Z = 118$, and H\"uckel's $4m+2$ rule (\texttt{AtomyMendelejew.lean}).
 Moreover, \texttt{ChemistryMappingsAndFineStructure.lean}
 (\texttt{E142}--\texttt{E146}) proves two-sided Fock
-$\mathbb{R}^3 \leftrightarrow S^3$ and Hopf--KS Coulomb duality
-(\texttt{E142}), $O(4)$ Hadamard $sp^3$ binding sharing
-$\arccos(-1/3)$ with \texttt{E137} (\texttt{E143}), $S^3$
+$\mathbb{R}^3 \leftrightarrow S^3$ and Hopf--KS Coulomb
+duality~\cite{KS1965} (\texttt{E142}), $O(4)$ Hadamard $sp^3$ binding
+sharing $\arccos(-1/3)$ with \texttt{E137} (\texttt{E143}), $S^3$
 core-defect Madelung shells up to $Z=168$ (\texttt{E144}),
 $\mathbb{Z}/N\mathbb{Z}$ H\"uckel spectra (\texttt{E145}), and
 Gauss AGM brackets certifying
@@ -419,11 +424,11 @@ $Q=2/3$ from $\mathbb{Z}_3$ equipartition on $\chi=1/8$
 (\texttt{E147}), certifies $\theta_0=2/9$ lepton bounds and
 $6\pi^5$ (\texttt{E148}), and proves Boyle--Turok Weyl zero-Higgs
 ($n_0=0$, spectrum $(0,12,36,48)$) via composite $SU(2)$ wedge
-$\Omega(u,v)$ (\texttt{E149}~\cite{BoyleTurok2022}).
+$\Omega(u,v)$ (\texttt{E149}~\cite{BoyleTurok2021}).
 
 \section{Clock Gravity, Unified $\kappa \leftrightarrow G$ Quantum Gravity, and Tests}
 
-Multiplicative clock slowing
+Multiplicative clock slowing~\cite{Yilmaz1958}
 $d\tau^2 = e^{-2\Phi}dt^2 - e^{2\Phi}d\mathbf{x}^2$ satisfies
 exact cosmological redshift composition
 $1+z = e^{\Phi(t_{\mathrm{obs}}) - \Phi(t_{\mathrm{em}})}$
@@ -447,11 +452,11 @@ $G = c^4/(64\pi\mathcal{K})$, while integrating the TT polarization
 norm $\sum_{i,j}(e^+_{ij})^2 = 2$ with the \emph{same}
 $\mathcal{K}$ fixes modal mass $\mu_{\mathrm{TT}} = c^2 V/(16\pi G)$
 and ground-state variance $s^2 = 8\pi G\hbar/(c^2 V\omega)$. Hence
-non-separable BMV two-mass clock entanglement (\texttt{E133}) and
-quarter-period two-pulse TT vacuum weights
+non-separable BMV two-mass clock entanglement (\texttt{E133}~\cite{BMV2017})
+and quarter-period two-pulse TT vacuum weights
 $(0,\, 8\pi G\hbar\omega^3/(c^2 V))$ versus classical
 $(4\pi G\hbar\omega^3/(c^2 V),\, 4\pi G\hbar\omega^3/(c^2 V))$
-(\texttt{E132}) share zero free relative couplings.
+(\texttt{E132}~\cite{ParikhWilczek}) share zero free relative couplings.
 \item \textbf{Skyrme Core Regularization of $r \to 0^+$
 (\texttt{CoreRegularization.lean}, \texttt{E135}):} Replacing $r$ with
 $s_\ell(r) = \sqrt{r^2 + \ell^2}$ ($\ell = \sqrt{E_4/E_2} > 0$) cures
@@ -548,47 +553,82 @@ via \texttt{torus\_mcp\_server.py}.
 \begin{thebibliography}{99}
 \bibitem{DraganEkert2020} A.~Dragan and A.~Ekert,
 \emph{Quantum principle of relativity},
-New J.\ Phys.\ \textbf{22} (2020) 033038;
-Class.\ Quantum Grav.\ \textbf{40} (2023) 025013.
-\bibitem{Lake2024} M.~J.~Lake,
-\emph{Coordinate transformations and superluminal observers},
-analysis of $(1,3)\leftrightarrow(3,1)$ labeling (2024--2025).
+New J.\ Phys.\ \textbf{22} (2020) 033038,
+\href{https://doi.org/10.1088/1367-2630/ab76f7}{doi:10.1088/1367-2630/ab76f7}.
+\bibitem{DraganEtAl2023} A.~Dragan, K.~D\k{e}bski, S.~Charzy\'nski,
+K.~Turzy\'nski, and A.~Ekert,
+\emph{Relativity of superluminal observers in $1+3$ spacetime},
+Class.\ Quantum Grav.\ \textbf{40} (2023) 025013,
+\href{https://doi.org/10.1088/1361-6382/acad60}{doi:10.1088/1361-6382/acad60}.
+\bibitem{Lake2025} M.~J.~Lake,
+\emph{The $(1+3)$-dimensional ``quantum principle of relativity'' is
+Einstein's principle of relativity},
+Eur.\ Phys.\ J.\ C \textbf{85} (2025) 92,
+\href{https://doi.org/10.1140/epjc/s10052-024-13667-9}{doi:10.1140/epjc/s10052-024-13667-9}.
 \bibitem{Strassen1988} V.~Strassen,
 \emph{The asymptotic spectrum of tensors},
-J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152,
+\href{https://eudml.org/doc/153001}{eudml:153001}.
 \bibitem{BryantTupper2012} D.~Bryant and P.~F.~Tupper,
 \emph{Hyperconvexity and tight-span theory for diversities},
-Adv.\ Math.\ \textbf{231} (2012), 3172--3198.
+Adv.\ Math.\ \textbf{231} (2012), 3172--3198,
+\href{https://doi.org/10.1016/j.aim.2012.08.008}{doi:10.1016/j.aim.2012.08.008}.
+\bibitem{Nov2026Tensor} OpenAI Math,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+preprint (November 24, 2026),
+\href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{github.com/openai/math}.
 \bibitem{Pasten2022} H.~Pasten,
 \emph{Arithmetic derivatives through geometry of numbers},
-Canad.\ Math.\ Bull.\ (2022), \texttt{arXiv:2106.16165}.
+Canad.\ Math.\ Bull.\ \textbf{65} (2022),
+\href{https://doi.org/10.4153/S0008439521000990}{doi:10.4153/S0008439521000990}
+(\href{https://arxiv.org/abs/2106.16165}{arXiv:2106.16165}).
 \bibitem{Polya1913} G.~P\'olya,
 \emph{Aufgabe 424 (Permanent vs.\ Determinant Sign Problem)},
 Arch.\ Math.\ Phys.\ \textbf{20} (1913), 271.
+\bibitem{Grenet2011} B.~Grenet,
+\emph{An upper bound for the permanent versus determinant problem},
+preprint (2011),
+\href{http://www.lirmm.fr/~grenet/publis/Gre11.pdf}{lirmm.fr/~grenet/Gre11.pdf}.
 \bibitem{MandersAdleman1978} K.~L.~Manders and L.~Adleman,
-\emph{$\mathcal{NP}$-complete problems for binary quadratics},
-J.\ Comput.\ Syst.\ Sci.\ \textbf{16} (1978), 168--184.
+\emph{$\mathcal{NP}$-complete decision problems for binary quadratics},
+J.\ Comput.\ Syst.\ Sci.\ \textbf{16} (1978), 168--184,
+\href{https://doi.org/10.1016/0022-0000(78)90044-2}{doi:10.1016/0022-0000(78)90044-2}.
 \bibitem{Yilmaz1958} H.~Yilmaz,
 \emph{New approach to general relativity},
-Phys.\ Rev.\ \textbf{111} (1958), 1417--1426.
+Phys.\ Rev.\ \textbf{111} (1958), 1417--1426,
+\href{https://doi.org/10.1103/PhysRev.111.1417}{doi:10.1103/PhysRev.111.1417}.
 \bibitem{Fock1935} V.~A.~Fock,
 \emph{Zur Theorie des Wasserstoffatoms},
-Z.\ Phys.\ \textbf{98} (1935), 145--154.
-\bibitem{Koide1981} Y.~Koide,
-\emph{Quark-lepton mass matrix},
-Lett.\ Nuovo Cim.\ \textbf{34} (1982), 201--205.
-\bibitem{BoyleTurok2022} L.~Boyle and N.~Turok,
+Z.\ Phys.\ \textbf{98} (1935), 145--154,
+\href{https://doi.org/10.1007/BF01336904}{doi:10.1007/BF01336904}.
+\bibitem{KS1965} P.~Kustaanheimo and E.~Stiefel,
+\emph{Perturbation theory of Kepler motion based on spinor regularization},
+J.\ Reine Angew.\ Math.\ \textbf{218} (1965), 204--219,
+\href{https://doi.org/10.1515/crll.1965.218.204}{doi:10.1515/crll.1965.218.204}.
+\bibitem{Koide1982} Y.~Koide,
+\emph{Fermion-boson two-body model of quarks and leptons},
+Lett.\ Nuovo Cim.\ \textbf{34} (1982), 201--205,
+\href{https://doi.org/10.1007/BF02817096}{doi:10.1007/BF02817096};
+Phys.\ Rev.\ D \textbf{28} (1983), 252,
+\href{https://doi.org/10.1103/PhysRevD.28.252}{doi:10.1103/PhysRevD.28.252}.
+\bibitem{BoyleTurok2021} L.~Boyle and N.~Turok,
 \emph{Cancelling the vacuum energy and Weyl anomaly in the standard
-model with dimension-zero fields},
-Phys.\ Rev.\ D \textbf{105} (2022), \texttt{arXiv:2110.06258}.
+model with dimension-zero scalar fields},
+preprint (2021),
+\href{https://arxiv.org/abs/2110.06258}{arXiv:2110.06258}.
 \bibitem{ParikhWilczek} M.~Parikh, F.~Wilczek, and G.~Zahariade,
-\emph{Signatures of quantization of gravity at GW detectors},
-Phys.\ Rev.\ D \textbf{104} (2021), 046021.
-\bibitem{BMV2017} S.~Bose et al., PRL \textbf{119} (2017) 240401;
-C.~Marletto and V.~Vedral, PRL \textbf{119} (2017) 240402.
+\emph{Signatures of quantization of gravity at gravitational wave detectors},
+Phys.\ Rev.\ D \textbf{104} (2021), 046021,
+\href{https://doi.org/10.1103/PhysRevD.104.046021}{doi:10.1103/PhysRevD.104.046021}.
+\bibitem{BMV2017} S.~Bose et al.,
+PRL \textbf{119} (2017) 240401,
+\href{https://doi.org/10.1103/PhysRevLett.119.240401}{doi:10.1103/PhysRevLett.119.240401};
+C.~Marletto and V.~Vedral,
+PRL \textbf{119} (2017) 240402,
+\href{https://doi.org/10.1103/PhysRevLett.119.240402}{doi:10.1103/PhysRevLett.119.240402}.
 \bibitem{TorusBookWave2} S.~Fiedorowicz,
 \emph{Torus Physics (Lekcja modulo) Corpus \& Wave-2 Manuscript},
-\texttt{https://torusphysics.com}, 2026.
+\href{https://torusphysics.com}{https://torusphysics.com}, 2026.
 \end{thebibliography}
 
 \end{document}

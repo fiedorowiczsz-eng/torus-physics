@@ -51,7 +51,8 @@ const POSTULATE_SUMMARY = {
     "are explicitly typed as unassumed `Conjecture_* : Prop` definitions in " +
     "Spec.lean, never axioms or sorry. Classical literature pillars " +
     "(Fermat 3,4, Weil RH over F_p, Polya 1913, Grenet 2011, Strassen " +
-    "1988, Koide 1981, Fock 1935, Yilmaz 1958, Makukov-Mychelkin 2018) " +
+    "1988, Koide 1982/1983, Boyle-Turok 2021, Fock 1935, Yilmaz 1958, " +
+    "Makukov-Mychelkin 2018) " +
     "are cleanly separated from Author's Original Contributions " +
     "(Classes I-V).",
   mathematics_and_complexity_highlights: [
@@ -340,6 +341,8 @@ function nodeBrief(w) {
     title_en: w.tytul_en,
     title_pl: w.tytul_pl,
     subtitle_en: w.podtytul_en,
+    causal_intuition_en: w.intuicja_en || "",
+    causal_intuition_pl: w.intuicja_pl || "",
     theorems: w.twierdzenia || [],
   };
 }
@@ -514,6 +517,8 @@ function toolGetLeanProof(state, args) {
     ...edgeBrief(k, state.nodesById),
     description_en: k.opis_en || "",
     description_pl: k.opis_pl || "",
+    causal_intuition_en: k.intuicja_en || "",
+    causal_intuition_pl: k.intuicja_pl || "",
     mechanism_en: k.mech_en || "",
     axioms: k.axioms || [],
     lean_signature: k.wypowiedz || "",

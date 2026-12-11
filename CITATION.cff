@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Torus Physics (Lekcja modulo) — Lean 4 Proof & Transition Graph (0 sorry)"
-version: "2.2.0"
+version: "2.4.0"
 date-released: "2026-12-11"
 message: "If you use this Lean 4 formalization, interactive transition graph, or Torus Engine package, please cite this work using the metadata below."
 type: software
@@ -20,12 +20,15 @@ keywords:
   - finite-field-zeta
   - mason-stothers
   - fock-stereographic-projection
+  - koide-formula
   - yilmaz-exponential-metric
+  - quantum-gravity
 abstract: >
-  Machine-verified Lean 4 (v4.37.0-rc1 + Mathlib, zero sorryAx and zero custom axioms)
-  transition graph and three-layer NumPy engine connecting modular torus turns,
-  3D Mandelbrot cardioid holonomy (1/5), carry-free CRT, Weil zeta RH over F_p,
-  polynomial Mason-Stothers abc and conditional domino reductions (abc, GRH, Skolem)
-  with quantum Hopf spinors, Lorentz SL(2,C), 3D Skyrme stabilization, Fock S^3
-  periodic table (1..118), and exponential clock gravity (+4.63% shadow excess).
+  Machine-verified Lean 4 (v4.37.0-rc1 + Mathlib, 4,950 theorems across 97 modules,
+  zero sorryAx and zero custom axioms; dual-checked by C++ SafeVerify and Rust nanoda)
+  monograph, 79-node / 149-edge causal transition graph, 4 official PDFs (Paper 0-3),
+  and 52-test NumPy engine linking modular torus turns (x = nT + r) and bidirectional
+  SU(2) code reconstruction to F_p Weil RH, O(B) unimodular Skolem, Pasten 8Z/16Z abc
+  ideals, P vs NP Polya/Grenet/CRT barriers, O(4) sp^3 chemistry (Z=1..168), Z_3 Koide
+  Q=2/3, Boyle-Turok zero-Higgs, +4.63% clock gravity, and unified kappa <-> G quantum gravity.
   Wave 2 full 8-volume manuscript priority SHA-256: a423270f10e7ce29fd8faa6e5818e82ae7add1e2d019d3be0b428bc5c61d6da3.

@@ -26,7 +26,17 @@ We formalize in Lean 4 (`v4.37.0-rc1` + `Mathlib`) an explicit constructive zero
 ## Cutoff Sharpness & Bit-Cost Comparison
 
 - Our cutoff $B$ is quadratic in $|u_0|, |u_1|$ rather than logarithmic in input bit-length $L$. For the constant sequence $a = 0, b = 1, u_0 = u_1 = t > 0$, $B = 6 + 4 t^2$ despite immediate non-vanishing.
-- Thus our contribution lies in a self-contained elementary cutoff, full formal equivalence with the existential quantifier over $\mathbb{N}$, and $O(B)$ single-pass state scanning; incorporating logarithmic bounds from Min Sha (2019) and Kenison et al. (MFCS 2022) plus $p$-adic valuation lifting for general $|b| \ge 2$ non-cyclotomic recurrences are clear next steps.
+- Thus our contribution lies in a self-contained elementary cutoff, full formal equivalence with the existential quantifier over $\mathbb{N}$, and $O(B)$ single-pass state scanning; incorporating logarithmic bounds from Min Sha (2019), Kannan–Lipton (1986), and Chonev–Ouaknine–Worrell (2016) plus Galois-conjugate / $p$-adic methods for reversible or $|b| \ge 2$ recurrences (following Kenison, MFCS 2022) are clear next steps.
+
+## References
+
+1. M. Mignotte, T. N. Shorey, and R. Tijdeman, *The distance between terms of an algebraic recurrence sequence*, J. Reine Angew. Math. **349** (1984), 63–76 — [EuDML 152622](https://eudml.org/doc/152622).
+2. N. K. Vereshchagin, *Occurrence of zero in a linear recursive sequence*, Math. Notes **38** (1985), 609–615 — [doi:10.1007/BF01156238](https://doi.org/10.1007/BF01156238).
+3. R. Kannan and R. J. Lipton, *Polynomial-time algorithm for the orbit problem*, J. ACM **33** (1986), 808–821 — [doi:10.1145/6490.6496](https://doi.org/10.1145/6490.6496).
+4. V. Chonev, J. Ouaknine, and J. Worrell, *On the complexity of the Orbit Problem*, J. ACM **63** (2016), Art. 23 — [doi:10.1145/2857050](https://doi.org/10.1145/2857050).
+5. Min Sha, *Effective results on the Skolem problem for linear recurrence sequences*, J. Number Theory **197** (2019), 228–249 — [doi:10.1016/j.jnt.2018.08.012](https://doi.org/10.1016/j.jnt.2018.08.012).
+6. G. Kenison, *On the Skolem Problem for Reversible Sequences*, MFCS 2022, LIPIcs **241** (2022), 61:1–61:15 — [doi:10.4230/LIPIcs.MFCS.2022.61](https://doi.org/10.4230/LIPIcs.MFCS.2022.61).
+7. S. Fiedorowicz, *Torus Physics (Lekcja modulo) — Lean 4 Formalization*, [`SkolemSL2Z.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch1_CarryFree/SkolemSL2Z.lean), [https://torusphysics.com](https://torusphysics.com).
 
 ## Reproduction
 

@@ -58,7 +58,8 @@ POSTULATE_SUMMARY = {
         "are explicitly typed as unassumed `Conjecture_* : Prop` definitions in "
         "Spec.lean, never axioms or sorry. Classical literature pillars "
         "(Fermat 3,4, Weil RH over F_p, Polya 1913, Grenet 2011, Strassen 1988, "
-        "Koide 1981, Fock 1935, Yilmaz 1958, Makukov-Mychelkin 2018) are cleanly "
+        "Koide 1982/1983, Boyle-Turok 2021, Fock 1935, Yilmaz 1958, "
+        "Makukov-Mychelkin 2018) are cleanly "
         "separated from Author's Original Contributions (Classes I-V)."
     ),
     "mathematics_and_complexity_highlights": [
@@ -193,6 +194,8 @@ def _node_brief(w: dict[str, Any]) -> dict[str, Any]:
         "title_en": w.get("tytul_en"),
         "title_pl": w.get("tytul_pl"),
         "subtitle_en": w.get("podtytul_en"),
+        "causal_intuition_en": w.get("intuicja_en", ""),
+        "causal_intuition_pl": w.get("intuicja_pl", ""),
         "theorems": w.get("twierdzenia", []),
     }
 
@@ -368,6 +371,8 @@ def tool_get_lean_proof(
     info.update({
         "description_en": k.get("opis_en", ""),
         "description_pl": k.get("opis_pl", ""),
+        "causal_intuition_en": k.get("intuicja_en", ""),
+        "causal_intuition_pl": k.get("intuicja_pl", ""),
         "mechanism_en": k.get("mech_en", ""),
         "axioms": k.get("axioms", []),
         "lean_signature": k.get("wypowiedz", ""),
