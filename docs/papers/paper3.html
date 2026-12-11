@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPER 3 · QUANTUM GRAVITY CLOSURE · A Unified Quadratic Torus Action Linking Two-Pulse Gravitational-Wave Vacuum Detection, BMV Entanglement, and Core-Regularized Null Tidal Curvature in Lean 4 — Torus Physics</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --paper: #ffffff;
+  --ink: #1b2230;
+  --muted: #4b5563;
+  --accent: #0b5d56;
+  --accent2: #8a5200;
+  --border: #d8d3c8;
+  --soft: #f2efe7;
+  --code-bg: #f4f6f8;
+  --thm-bg: #f3f8f6;
+  --def-bg: #f8f5ef;
+}
+html[data-theme="dark"] {
+  --bg: #0b101b;
+  --paper: #111827;
+  --ink: #eef2ff;
+  --muted: #9ca3af;
+  --accent: #34d399;
+  --accent2: #fbbf24;
+  --border: rgba(255,255,255,.14);
+  --soft: #1a2335;
+  --code-bg: #0f172a;
+  --thm-bg: rgba(52,211,153,.07);
+  --def-bg: rgba(251,191,36,.07);
+}
+* { box-sizing: border-box; }
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm 18mm;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Charter", "Georgia", "Times New Roman", serif;
+  line-height: 1.62;
+  font-size: 10.6pt;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+}
+.topbar .grp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tbtn.primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .tbtn.primary { color: #06221b; }
+.tbtn:hover { opacity: .9; }
+.paper-sheet {
+  max-width: 820px;
+  margin: 24px auto 48px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 46px 56px 58px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.07);
+}
+.journal-kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+h1.paper-title {
+  margin: 0 0 8px;
+  font-size: 21pt;
+  line-height: 1.24;
+  font-weight: 700;
+  color: var(--ink);
+}
+.paper-subtitle {
+  margin: 0 0 12px;
+  font-size: 11.5pt;
+  color: var(--muted);
+  font-style: italic;
+}
+.paper-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 10px 0 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  line-height: 1.55;
+}
+.paper-meta strong { color: var(--ink); }
+.paper-links-strip {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+}
+.paper-links-strip a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.abstract-box {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 13px 18px;
+  margin: 16px 0 22px;
+  font-size: 10pt;
+}
+.abstract-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+h2.sec-head {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 24px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h3.sub-head {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 16px 0 6px;
+  color: var(--ink);
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 10px;
+  text-align: justify;
+  hyphens: auto;
+}
+.thm-box {
+  background: var(--thm-bg);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 4px;
+  padding: 11px 15px;
+  margin: 13px 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.thm-box.def-kind {
+  background: var(--def-bg);
+  border-left-color: var(--accent2);
+}
+.thm-head {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 10pt;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.thm-box.proof-kind {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--border);
+  padding: 4px 12px;
+}
+.eq-block {
+  margin: 12px 0;
+  padding: 9px 14px;
+  background: var(--soft);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 10.6pt;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.mat-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 2px;
+  margin: 0 2px;
+}
+.mat-rows {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 4px;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-radius: 5px;
+}
+.mat-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.mat-cell {
+  min-width: 14px;
+  text-align: center;
+}
+  font-size: 10.6pt;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  font-size: 0.9em;
+  line-height: 1.1;
+}
+.frac .num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 3px 1px;
+}
+.frac .den { padding: 1px 3px 0; }
+.math-rm { font-style: normal; }
+.math-cal { font-family: "Times New Roman", serif; font-style: italic; }
+.math-bb { font-weight: 700; }
+code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+pre.lean-code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 8.6pt;
+  line-height: 1.44;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 11px 14px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+table.journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 13px 0;
+  font-size: 9.2pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+table.journal-table th,
+table.journal-table td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+table.journal-table th {
+  background: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 700;
+}
+ul.journal-list, ol.journal-list {
+  margin: 8px 0 12px 20px;
+  padding: 0;
+}
+ul.journal-list li, ol.journal-list li { margin-bottom: 5px; }
+ol.ref-list {
+  font-size: 9.2pt;
+  line-height: 1.48;
+  padding-left: 20px;
+}
+ol.ref-list li { margin-bottom: 6px; }
+.paper-foot {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; }
+  .no-print { display: none !important; }
+  .paper-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: #ffffff !important;
+  }
+  a { color: #0b5d56 !important; text-decoration: none; }
+}
+@media (max-width: 720px) {
+  .paper-sheet { padding: 24px 18px 34px; margin: 12px; }
+}
+</style>
+<script>
+try {
+  var t = localStorage.getItem("torusTheme");
+  if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+} catch (e) {}
+function togglePaperTheme() {
+  var cur = document.documentElement.getAttribute("data-theme") || "light";
+  var nxt = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", nxt);
+  try { localStorage.setItem("torusTheme", nxt); } catch (e) {}
+}
+</script>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="grp">
+    <a class="tbtn" href="../index.html">← Interactive Proof Atlas</a>
+    <a class="tbtn" href="./paper0_primordial_creation_unit.pdf">📕 Foundational Paper 0 (PDF)</a>
+  </div>
+  <div class="grp">
+    <a class="tbtn primary" href="./paper3_quantum_gravity_unified_action_lean4.pdf">📕 Official PDF</a>
+    <button class="tbtn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <a class="tbtn" href="./paper3_quantum_gravity_unified_action_lean4.tex">⬇️ LaTeX (.tex)</a>
+    <button class="tbtn" type="button" onclick="togglePaperTheme()">🌓 Theme</button>
+  </div>
+</header>
+<main class="paper-sheet">
+  <div class="journal-kicker">Torus Physics · Research Monograph Series · PAPER 3 · QUANTUM GRAVITY CLOSURE</div>
+  <h1 class="paper-title"><strong>A Unified Quadratic Torus Action Linking Two-Pulse Gravitational-Wave Vacuum Detection, BMV Entanglement, and Core-Regularized Null Tidal Curvature in Lean 4</strong></h1>
+  <p class="paper-subtitle">Unified Torus Stiffness K Linking Quantum TT Detectors, BMV Entanglement, Newton's G, and Global r → 0+ Skyrme Core Regularity</p>
+  <div class="paper-meta">
+    <div><strong>Author:</strong> Szymon Fiedorowicz  ·   Torus Physics Project (<code>torusphysics.com</code> / <code>fiedorowiczsz-eng/torus-physics</code>) &nbsp;·&nbsp; <strong>Date:</strong> December 2026</div>
+    <div>
+      <strong>Verification:</strong> Lean 4 (0 sorry, 0 custom axioms) + Dual-Kernel nanoda &middot;
+      90 + 4 Lean 4 modules &middot; Spec SHA <code>80e6231573f7f4ce...</code>
+    </div>
+    <div class="paper-links-strip">
+      <a href="../index.html">Interactive Atlas: torusphysics.com</a>
+      <a href="./paper0_primordial_creation_unit.pdf">Paper 0 (Foundational Architecture PDF)</a>
+      <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/main">GitHub Formal Verification Repo</a>
+    </div>
+  </div>
+  <div class="abstract-box"><div class="abstract-title">Abstract</div><p>We formalize in Lean 4 (<code>v4.37.0-rc1</code> + <code>Mathlib</code>, <code>0 sorryAx</code>, independently verified across <span class="math">45,455</span> declarations by Rust <code>nanoda</code> and C++ <code>SafeVerify</code>) a unified weak-field gravitational sector coupled to core-regularized interior geometry. First, starting from a single quadratic Torus phase-strain stiffness <span class="math"><span class="math-cal">K</span> > 0</span>, we prove in <code>UnifiedActionBridge.lean</code> that the static isotropic clock sector (<span class="math">h<sub>00</sub>=h<sub>ij</sub>=2Φ<sub><span class="math-rm">depth</span></sub></span>) uniquely fixes Newton&#x27;s constant <span class="math">G(<span class="math-cal">K</span>, c) = c<sup>4</sup>/(64π<span class="math-cal">K</span>)</span>, while the transverse-traceless (TT) spatial Frobenius norm <span class="math">∑<sub>i,j</sub> (e<sup>+</sup><sub>ij</sub>)<sup>2</sup> = 2</span> uniquely selects modal mass <span class="math">μ<sub><span class="math-rm">TT</span></sub> = 4<span class="math-cal">K</span>V/c<sup>2</sup> = c<sup>2</sup> V/(16π G)</span> and ground-state strain amplitude <span class="math">s<sup>2</sup> = 8π Gℏ/(c<sup>2</sup> V ω)</span>. Consequently, resonant quarter-period (<span class="math">τ = π/(2ω)</span>) two-pulse detector weights—vacuum <span class="math">(0,  8π Gℏω<sup>3</sup>/(c<sup>2</sup> V))</span> versus symmetric classical noise <span class="math">(4π Gℏω<sup>3</sup>/(c<sup>2</sup> V),  4π Gℏω<sup>3</sup>/(c<sup>2</sup> V))</span>—and non-separable two-mass BMV clock-gate entanglement (<code>supported_masses_entangle</code>) share one parameter-free coupling <span class="math">G</span>. Second, in <code>CoreRegularization.lean</code>, we cure the affine-finite radial null tidal blow-up <span class="math">R(e,k,e,k) = -M<sup>2</sup> E<sup>2</sup>/r<sup>4</sup> → -∞</span> proved in <code>TidalCurvature.lean</code> by introducing a positive core scale <span class="math">ℓ > 0</span> (linked to 3D Skyrme equilibrium <span class="math">√(E<sub>4</sub>/E<sub>2</sub>)</span>), proving global null completeness on <span class="math">(-∞,+∞)</span>, exact finite center curvature <span class="math">E<sup>2</sup>(M-ℓ)/ℓ<sup>3</sup></span>, exterior convergence as <span class="math">ℓ → 0<sup>+</sup></span>, and exact preservation of the <span class="math">2eM</span> critical shadow radius for <span class="math">0 < ℓ ≤ 2M</span>.</p></div><h2 class="sec-head">1. Resonant TT Detector vs. Classical Ensembles and BMV Phase Gates</h2>
+<p>In <code>TensorMode.lean</code> and <code>TidalDetector.lean</code>, a single linearized plus-polarized gravitational mode <span class="math">ĥ<sub>+</sub>(t) = s(e<sup>-iω t</sup>a + e<sup>iω t</sup>a<sup>†</sup>)</span> acts on the invariant Fock span <code>ℕ →₀ ℂ</code> of finite number states without occupation truncation, with local observable <span class="math"><span class="math-cal">E</span>̂(t) = -∂<sub>t</sub><sup>2</sup> ĥ<sub>+</sub>(t)/2 = (ω<sup>2</sup>/2)ĥ<sub>+</sub>(t)</span> and tidal scale <span class="math">κ = sω<sup>2</sup>/2</span>. Measuring the born transition weight over two pulses separated by <span class="math">τ = π/(2ω)</span> separates non-commuting vacuum fluctuations from every symmetric classical stochastic ensemble:</p>
+<div class="thm-box"><div class="thm-head">Theorem 1 (Two-Pulse Quantum Separation, <code>two_pulse_transition_weights</code>).</div><p>For every <span class="math">s ∈ ℝ</span> and <span class="math">ω > 0</span>, at <span class="math">τ = π/(2ω)</span> and <span class="math">κ = sω<sup>2</sup>/2</span>:</p>
+<div class="eq-block">W<sub><span class="math-rm">vac</span></sub>(+i) = 0,    W<sub><span class="math-rm">vac</span></sub>(-i) = 4κ<sup>2</sup>,   
+W<sub><span class="math-rm">cl</span></sub>(+i) = W<sub><span class="math-rm">cl</span></sub>(-i) = 2κ<sup>2</sup>,</div>
+<p>and <code>symmetric_equal_weights</code> shows <span class="math">W(+i) = W(-i)</span> holds identically for every trajectory-wise commuting classical correlator <span class="math">W(0,τ) = W(τ,0)</span>.</p></div>
+<p>Parallel to radiation detection, <code>SupportedMasses.lean</code> models two probe masses in a four-branch diagonal superposition with conditional exponential clock shift <span class="math">δ(s, Φ) = s(1 - e<sup>-Φ</sup>)</span> (<span class="math">s = m<sub>1</sub> c<sup>2</sup> T/ℏ</span>, <span class="math">|Φ<sub>ij</sub>| ≤ 1</span>). Theorem <code>supported_masses_entangle</code> certifies that whenever the Newtonian contrast <span class="math">Δ<sub><span class="math-rm">N</span></sub> = <span class="math-rm">relativePhase</span>(T· E<sub><span class="math-rm">N</span></sub>/ℏ)</span> clears the exact quadratic error budget <span class="math">|s|∑ Φ<sub>ij</sub><sup>2</sup></span> strictly within <span class="math">(0, 2π)</span>, the exact clock-law four-branch state stays normalized and non-separable under all local arm phases.</p>
+<h2 class="sec-head">2. Single Quadratic Stiffness Unifying <span class="math">κ</span> and <span class="math">G</span></h2>
+<p>Previously, <span class="math">s</span> (hence <span class="math">κ</span>) in <code>TensorMode.lean</code> and <span class="math">G</span> in <code>SupportedMasses.lean</code> entered as uncoupled model parameters. Theorem package <code>UnifiedActionBridge.lean</code> unifies both from a single stiffness <span class="math"><span class="math-cal">K</span> > 0</span>:</p>
+<ol class="journal-list"><li><strong>Static Sector Calibration:</strong> For isotropic weak-field clock depth <span class="math">Φ<sub><span class="math-rm">depth</span></sub> = GM/(c<sup>2</sup> r) > 0</span> with <span class="math">h<sub>00</sub> = h<sub>ij</sub> = 2Φ<sub><span class="math-rm">depth</span></sub></span>, the Fierz–Pauli gradient combination evaluates to <span class="math"><span class="math-cal">L</span><sub><span class="math-rm">stat</span></sub> = -8<span class="math-cal">K</span>|∇Φ<sub><span class="math-rm">depth</span></sub>|<sup>2</sup> + c<sup>2</sup> ρ Φ<sub><span class="math-rm">depth</span></sub></span> (<code>staticGradientWeight_eq</code>). Matching its Euler–Lagrange equation <span class="math">-16<span class="math-cal">K</span>∇<sup>2</sup>Φ<sub><span class="math-rm">depth</span></sub> = c<sup>2</sup>ρ</span> to Poisson&#x27;s clock law <span class="math">∇<sup>2</sup>Φ<sub><span class="math-rm">depth</span></sub> = -(4π G/c<sup>2</sup>)ρ</span> enforces unique gravitational coupling (<code>newtonG_unique_from_torusStiffness</code>):
+
+
+<div class="eq-block">∃!  G ∈ ℝ,   64π<span class="math-cal">K</span>G = c<sup>4</sup>    ⟺    G(<span class="math-cal">K</span>, c) = <span class="frac"><span class="num">c<sup>4</sup></span><span class="den">64π<span class="math-cal">K</span></span></span>.</div></li><li><strong>TT Radiative Mass &amp; Ground-State Selection:</strong> Using the machine-checked Frobenius identity <span class="math">∑<sub>i,j</sub> (<span class="math-rm">plusTensor </span> q)<sub>ij</sub><sup>2</sup> = 2q<sup>2</sup></span> (<code>wave2_plus_polarization</code>), integrating the quadratic TT density with the <em>same</em> <span class="math"><span class="math-cal">K</span></span> over box volume <span class="math">V > 0</span> gives modal mass <span class="math">μ<sub><span class="math-rm">TT</span></sub> = 4<span class="math-cal">K</span>V/c<sup>2</sup> = c<sup>2</sup> V/(16π G)</span> (<code>ttQuadraticLagrangian_eq_oscillator</code>). Minimizing the vacuum energy of <span class="math">P<sup>2</sup>/(2μ<sub><span class="math-rm">TT</span></sub>) + <span class="frac"><span class="num">1</span><span class="den">2</span></span>μ<sub><span class="math-rm">TT</span></sub>ω<sup>2</sup> Q<sup>2</sup></span> uniquely selects zero-point strain <span class="math">s = √(ℏ/(2μ<sub><span class="math-rm">TT</span></sub>ω)) = √(8π Gℏ/(c<sup>2</sup> Vω))</span> (<code>zeroPointStrain_minimizes_vacuumEnergy</code>).</li></ol>
+<div class="thm-box"><div class="thm-head">Theorem 2 (Master Action Bridge, <code>torus_action_unifies_detector_and_bmv</code>).</div><p>For any stiffness <span class="math"><span class="math-cal">K</span> > 0</span> (<span class="math">c, ℏ, V, ω, m<sub>1</sub>, m<sub>2</sub> > 0</span>, <span class="math">T ≥ 0</span>, arm distances <span class="math">r</span>), setting <span class="math">G := c<sup>4</sup>/(64π<span class="math-cal">K</span>)</span> and <span class="math">s := √(ℏ/(2μ<sub><span class="math-rm">TT</span></sub>ω))</span> simultaneously yields:</p>
+<ol class="journal-list"><li><span class="math">⟨ H<sub><span class="math-rm">TT</span></sub> ⟩<sub>0</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>ℏω</span> and <span class="math">[ĥ<sub>+</sub>(0), p̂<sub>+</sub>] = iℏ</span>,</li><li>parameter-free detector weights <span class="math">W<sub><span class="math-rm">vac</span></sub>(+i) = 0</span>, <span class="math">W<sub><span class="math-rm">vac</span></sub>(-i) = <span class="frac"><span class="num">8π Gℏω<sup>3</sup></span><span class="den">c<sup>2</sup> V</span></span></span>, <span class="math">W<sub><span class="math-rm">cl</span></sub>(± i) = <span class="frac"><span class="num">4π Gℏω<sup>3</sup></span><span class="den">c<sup>2</sup> V</span></span></span>,</li><li>exact agreement with the two-mass Newtonian phase contrast and certified non-separable BMV entanglement controlled by the same <span class="math">G</span>.</li></ol>
+<p>Moreover, any decoupled matter coupling <span class="math">G<sub><span class="math-rm">alt</span></sub> > 0</span> preserves the joint ratio <span class="math">W<sub><span class="math-rm">vac</span></sub>(-i)/G<sub><span class="math-rm">alt</span></sub> = 8πℏω<sup>3</sup>/(c<sup>2</sup> V)</span> if and only if <span class="math">G<sub><span class="math-rm">alt</span></sub> = G(<span class="math-cal">K</span>, c)</span> (<code>decoupled_matter_coupling_breaks_detector_newton_ratio</code>).</p></div>
+<h2 class="sec-head">3. Core Regularization of the <span class="math">r → 0<sup>+</sup></span> Tidal Singularity</h2>
+<p>In <code>TidalCurvature.lean</code>, the unregularized exponential exterior metric <span class="math">A(r) = e<sup>-2M/r</sup></span>, <span class="math">R(r) = r e<sup>M/r</sup></span> has vanishing scalar invariants at <span class="math">r → 0<sup>+</sup></span> yet exhibits divergent parallel-frame transverse tidal curvature <code>tidal(A,R,E,r,θ) = -M^2 E^2/r^4 → -∞</code> in finite affine parameter <span class="math">s<sub>*</sub> = r<sub>0</sub>/E</span> (<code>tidal_tendsto_atBot</code>). Setting <span class="math">s<sub>ℓ</sub>(r) = √(r<sup>2</sup> + ℓ<sup>2</sup>)</span> with positive core scale <span class="math">ℓ > 0</span> (connected to 3D Skyrme equilibrium <span class="math">ℓ = √(E<sub>4</sub>/E<sub>2</sub>)</span> in <code>skyrmeCoreScale_equilibrium</code>), we define <span class="math">A<sub>ℓ</sub>(M,r) = e<sup>-2M/s<sub>ℓ</sub>(r)</sup></span> and <span class="math">R<sub>ℓ</sub>(M,r) = s<sub>ℓ</sub>(r) e<sup>M/s<sub>ℓ</sub>(r)</sup></span>.</p>
+<div class="thm-box"><div class="thm-head">Theorem 3 (Global Regularity, Exact Riemann Tidal Law &amp; Physical Regression).</div><p>For all <span class="math">ℓ > 0</span>, <span class="math">M, E, θ, r ∈ ℝ</span>:</p>
+<ol class="journal-list"><li><strong>Geodesic Completeness (<code>core_null_geodesic_complete</code>):</strong> Radial null rays <span class="math">r(s) = r<sub>0</sub> - E s</span> extend smoothly across <span class="math">r = 0</span> for every <span class="math">s ∈ (-∞, +∞)</span> with <span class="math">A<sub>ℓ</sub> > 0</span> and <span class="math">A<sub>ℓ</sub> t' = E</span>.</li><li><strong>Exact Closed-Form Riemann Tidal Curvature (<code>core_exponential_tidal</code>, <code>core_tidal_at_zero</code>):</strong> Evaluating <code>TidalCurvature.tidal</code> from Christoffel symbols proves everywhere on <span class="math">ℝ</span>:
+
+
+<div class="eq-block"><span class="math-rm">tidal</span>(A<sub>ℓ</sub>, R<sub>ℓ</sub>, E, r, θ) = -E<sup>2</sup> <span class="frac"><span class="num">M<sup>2</sup> r<sup>2</sup> + ℓ<sup>2</sup>(r<sup>2</sup> + ℓ<sup>2</sup>) - M ℓ<sup>2</sup> √(r<sup>2</sup>+ℓ<sup>2</sup>)</span><span class="den">(r<sup>2</sup>+ℓ<sup>2</sup>)<sup>3</sup></span></span>,
+   <span class="math-rm">tidal</span>(A<sub>ℓ</sub>, R<sub>ℓ</sub>, E, 0, θ) = <span class="frac"><span class="num">E<sup>2</sup>(M - ℓ)</span><span class="den">ℓ<sup>3</sup></span></span>,</div>
+
+
+with global uniform bound <span class="math">|<span class="math-rm">tidal</span>(A<sub>ℓ</sub>, R<sub>ℓ</sub>, E, r, θ)| ≤ E<sup>2</sup>(M<sup>2</sup> + |M|ℓ + ℓ<sup>2</sup>)/ℓ<sup>4</sup></span>.</li><li><strong>Regression Limits (<code>core_tidal_tendsto_singular</code>, <code>core_critical_impact_eq_2eM</code>):</strong> For every fixed <span class="math">r > 0</span>, as <span class="math">ℓ → 0<sup>+</sup></span>, <span class="math"><span class="math-rm">tidal</span>(A<sub>ℓ</sub>, R<sub>ℓ</sub>, E, r, θ) → -M<sup>2</sup> E<sup>2</sup>/r<sup>4</sup></span>. Furthermore, for <span class="math">0 < ℓ ≤ 2M</span>, the photon sphere shifts smoothly to <span class="math">r<sub><span class="math-rm">ph</span></sub> = √(4M<sup>2</sup> - ℓ<sup>2</sup>)</span> while preserving the exact critical impact parameter <span class="math">b<sub><span class="math-rm">crit</span></sub> = 2eM</span>.</li></ol></div>
+<h2 class="sec-head">4. Limitations and Open Questions</h2>
+<p>This formalization establishes exact algebraic, analytic, and differential consequences within linearized weak-field spin-2 theory and prescribed core geometry. Full non-perturbative derivation of quadratic Torus stiffness <span class="math"><span class="math-cal">K</span></span> directly from microscopic <span class="math">SU(2)/S<sup>3</sup></span> lattice dynamics, backreaction of quantum matter states on geometry, and experimental bounds on detector sensitivity lie outside this Lean core. Together with <code>paper1_unimodular_skolem_lean4.tex</code> and <code>paper2_local_lifts_vs_pasten_derivatives_lean4.tex</code>, it demonstrates that a single zero-sorry formal kernel seamlessly supports algorithmics, number theory, and falsifiable semiclassical gravity.</p>
+  <footer class="paper-foot">
+    <span>Torus Physics · Szymon Fiedorowicz · torusphysics@gmail.com</span>
+    <span>https://torusphysics.com</span>
+  </footer>
+</main>
+</body>
+</html>

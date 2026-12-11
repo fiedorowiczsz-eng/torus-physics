@@ -40,11 +40,11 @@ Audited across **`90` authored + `4` ext modules** (`4,854` SafeVerify theorems 
 
 ---
 
-## 3. Flagship Foundational Paper & Specialist Preprints ([`papers/`](papers/))
+## 3. Flagship Foundational Paper & Specialist Papers ([`papers/`](papers/))
 
-- **Flagship Paper 0 (Theory, Abstract & Justification):** [**Journal Web Edition (`paper.html`)**](https://torusphysics.com/paper.html) · [`PAPER0_PRIMORDIAL_CREATION_UNIT.md`](papers/PAPER0_PRIMORDIAL_CREATION_UNIT.md) / [`.tex`](papers/paper0_primordial_creation_unit_foundational_theory.tex) — *The Primordial Creation Unit: Emergence of Mathematical Structure, $3+1\mathrm{D}$ Spacetime, and Physical Law from a Single Quadrature-Coupled Phase Process.*
+- **Flagship Paper 0 (Theory, Abstract & Justification):** [**Official A4 PDF**](https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf) ([local PDF](papers/paper0_primordial_creation_unit.pdf)) · [**Journal Web Edition (`paper.html`)**](https://torusphysics.com/paper.html) · [`.tex`](papers/paper0_primordial_creation_unit_foundational_theory.tex) — *The Primordial Creation Unit: Emergence of Mathematical Structure, $3+1\mathrm{D}$ Spacetime, and Physical Law from a Single Quadrature-Coupled Phase Process.*
 
-### Specialist Companion Trilogy
-1. **Paper 1 (Decision Procedures):** [`PAPER1_UNIMODULAR_SKOLEM.md`](papers/PAPER1_UNIMODULAR_SKOLEM.md) / [`.tex`](papers/paper1_unimodular_skolem_lean4.tex) — *Single-Pass Unimodular Skolem Decidability in Lean 4.*
-2. **Paper 2 (Number Theory / `abc`):** [`PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md`](papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md) / [`.tex`](papers/paper2_local_lifts_vs_pasten_derivatives_lean4.tex) — *Local Radical Lifts (`Dℤ`) vs Global Pasten–Leibniz Derivatives (`Gℤ`, `8ℤ ⊋ 16ℤ`).*
-3. **Paper 3 (Quantum Gravity):** [`PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md`](papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md) / [`.tex`](papers/paper3_quantum_gravity_unified_action_lean4.tex) — *Unified Torus Action (`κ ↔ G`), Two-Pulse TT Detection, BMV Entanglement & `r → 0⁺` Core Regularization.*
+### Specialist Companion Trilogy (Official PDFs, Web & LaTeX)
+1. **Paper 1 (Decision Procedures):** [**Official PDF**](papers/paper1_unimodular_skolem_lean4.pdf) · [Web](https://torusphysics.com/papers/paper1.html) · [`.tex`](papers/paper1_unimodular_skolem_lean4.tex) — *Single-Pass Unimodular Skolem Decidability in Lean 4.*
+2. **Paper 2 (Number Theory / `abc`):** [**Official PDF**](papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf) · [Web](https://torusphysics.com/papers/paper2.html) · [`.tex`](papers/paper2_local_lifts_vs_pasten_derivatives_lean4.tex) — *Local Radical Lifts (`Dℤ`) vs Global Pasten–Leibniz Derivatives (`Gℤ`, `8ℤ ⊋ 16ℤ`).*
+3. **Paper 3 (Quantum Gravity):** [**Official PDF**](papers/paper3_quantum_gravity_unified_action_lean4.pdf) · [Web](https://torusphysics.com/papers/paper3.html) · [`.tex`](papers/paper3_quantum_gravity_unified_action_lean4.tex) — *Unified Torus Action (`κ ↔ G`), Two-Pulse TT Detection, BMV Entanglement & `r → 0⁺` Core Regularization.*

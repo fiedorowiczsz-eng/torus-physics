@@ -1,6 +1,8 @@
 # Attainable Determinants of Local Lifts on `abc` Triples and Integer Leibniz Derivatives in Lean 4
 
 - **Author:** Szymon Fiedorowicz ([torusphysics.com](https://torusphysics.com))
+- **Official PDF (A4):** [`paper2_local_lifts_vs_pasten_derivatives_lean4.pdf`](paper2_local_lifts_vs_pasten_derivatives_lean4.pdf)
+- **Web Journal Edition:** [Paper 2 HTML](https://torusphysics.com/papers/paper2.html) · [Foundational Paper 0 (PDF)](paper0_primordial_creation_unit.pdf)
 - **LaTeX Source:** [`paper2_local_lifts_vs_pasten_derivatives_lean4.tex`](paper2_local_lifts_vs_pasten_derivatives_lean4.tex)
 - **Verified Lean 4 Artifacts:** [`lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean) & [`lean4/TorusPhysics/CompactionCore.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/CompactionCore.lean) (`Goal_22` & `E130`)
 - **Axioms:** `{propext, Classical.choice, Quot.sound}` only (`0 sorryAx`, zero custom structures)

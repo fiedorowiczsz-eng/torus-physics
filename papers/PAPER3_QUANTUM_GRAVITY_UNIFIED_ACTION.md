@@ -1,6 +1,8 @@
 # A Unified Quadratic Torus Action Linking Two-Pulse Gravitational-Wave Vacuum Detection, BMV Entanglement, and Core-Regularized Null Tidal Curvature in Lean 4
 
 - **Author:** Szymon Fiedorowicz ([torusphysics.com](https://torusphysics.com))
+- **Official PDF (A4):** [`paper3_quantum_gravity_unified_action_lean4.pdf`](paper3_quantum_gravity_unified_action_lean4.pdf)
+- **Web Journal Edition:** [Paper 3 HTML](https://torusphysics.com/papers/paper3.html) · [Foundational Paper 0 (PDF)](paper0_primordial_creation_unit.pdf)
 - **LaTeX Source:** [`paper3_quantum_gravity_unified_action_lean4.tex`](paper3_quantum_gravity_unified_action_lean4.tex)
 - **Verified Lean 4 Artifact:** [`lean4/TorusPhysics/QuantumGravity.lean`](../lean4/TorusPhysics/QuantumGravity.lean) (`14` modules, including [`UnifiedActionBridge.lean`](../lean4/TorusPhysics/QuantumGravity/UnifiedActionBridge.lean), [`CoreRegularization.lean`](../lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean), [`TidalDetector.lean`](../lean4/TorusPhysics/QuantumGravity/TidalDetector.lean), [`SupportedMasses.lean`](../lean4/TorusPhysics/QuantumGravity/SupportedMasses.lean), and [`TidalCurvature.lean`](../lean4/TorusPhysics/QuantumGravity/TidalCurvature.lean))
 - **Dual-Kernel Audit:** `{propext, Classical.choice, Quot.sound}` only (`0 sorryAx`, `131` public QG theorems / `100` definitions across `45,455` declarations checked by Rust `nanoda`, plus `1,698` constants replayed by C++ `SafeVerify`)

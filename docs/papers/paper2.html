@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPER 2 · NUMBER THEORY / ABC WEDGE · Attainable Determinants of Local Lifts on abc Triples and Integer Leibniz Derivatives in Lean 4 — Torus Physics</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --paper: #ffffff;
+  --ink: #1b2230;
+  --muted: #4b5563;
+  --accent: #0b5d56;
+  --accent2: #8a5200;
+  --border: #d8d3c8;
+  --soft: #f2efe7;
+  --code-bg: #f4f6f8;
+  --thm-bg: #f3f8f6;
+  --def-bg: #f8f5ef;
+}
+html[data-theme="dark"] {
+  --bg: #0b101b;
+  --paper: #111827;
+  --ink: #eef2ff;
+  --muted: #9ca3af;
+  --accent: #34d399;
+  --accent2: #fbbf24;
+  --border: rgba(255,255,255,.14);
+  --soft: #1a2335;
+  --code-bg: #0f172a;
+  --thm-bg: rgba(52,211,153,.07);
+  --def-bg: rgba(251,191,36,.07);
+}
+* { box-sizing: border-box; }
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm 18mm;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Charter", "Georgia", "Times New Roman", serif;
+  line-height: 1.62;
+  font-size: 10.6pt;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+}
+.topbar .grp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tbtn.primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .tbtn.primary { color: #06221b; }
+.tbtn:hover { opacity: .9; }
+.paper-sheet {
+  max-width: 820px;
+  margin: 24px auto 48px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 46px 56px 58px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.07);
+}
+.journal-kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+h1.paper-title {
+  margin: 0 0 8px;
+  font-size: 21pt;
+  line-height: 1.24;
+  font-weight: 700;
+  color: var(--ink);
+}
+.paper-subtitle {
+  margin: 0 0 12px;
+  font-size: 11.5pt;
+  color: var(--muted);
+  font-style: italic;
+}
+.paper-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 10px 0 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+  line-height: 1.55;
+}
+.paper-meta strong { color: var(--ink); }
+.paper-links-strip {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+}
+.paper-links-strip a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.abstract-box {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 13px 18px;
+  margin: 16px 0 22px;
+  font-size: 10pt;
+}
+.abstract-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+h2.sec-head {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 24px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h3.sub-head {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 16px 0 6px;
+  color: var(--ink);
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 10px;
+  text-align: justify;
+  hyphens: auto;
+}
+.thm-box {
+  background: var(--thm-bg);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 4px;
+  padding: 11px 15px;
+  margin: 13px 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.thm-box.def-kind {
+  background: var(--def-bg);
+  border-left-color: var(--accent2);
+}
+.thm-head {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 10pt;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.thm-box.proof-kind {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--border);
+  padding: 4px 12px;
+}
+.eq-block {
+  margin: 12px 0;
+  padding: 9px 14px;
+  background: var(--soft);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 10.6pt;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.mat-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 2px;
+  margin: 0 2px;
+}
+.mat-rows {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 4px;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-radius: 5px;
+}
+.mat-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.mat-cell {
+  min-width: 14px;
+  text-align: center;
+}
+  font-size: 10.6pt;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  font-size: 0.9em;
+  line-height: 1.1;
+}
+.frac .num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 3px 1px;
+}
+.frac .den { padding: 1px 3px 0; }
+.math-rm { font-style: normal; }
+.math-cal { font-family: "Times New Roman", serif; font-style: italic; }
+.math-bb { font-weight: 700; }
+code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+pre.lean-code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 8.6pt;
+  line-height: 1.44;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 11px 14px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+table.journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 13px 0;
+  font-size: 9.2pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+table.journal-table th,
+table.journal-table td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+table.journal-table th {
+  background: var(--soft);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 700;
+}
+ul.journal-list, ol.journal-list {
+  margin: 8px 0 12px 20px;
+  padding: 0;
+}
+ul.journal-list li, ol.journal-list li { margin-bottom: 5px; }
+ol.ref-list {
+  font-size: 9.2pt;
+  line-height: 1.48;
+  padding-left: 20px;
+}
+ol.ref-list li { margin-bottom: 6px; }
+.paper-foot {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; }
+  .no-print { display: none !important; }
+  .paper-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: #ffffff !important;
+  }
+  a { color: #0b5d56 !important; text-decoration: none; }
+}
+@media (max-width: 720px) {
+  .paper-sheet { padding: 24px 18px 34px; margin: 12px; }
+}
+</style>
+<script>
+try {
+  var t = localStorage.getItem("torusTheme");
+  if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+} catch (e) {}
+function togglePaperTheme() {
+  var cur = document.documentElement.getAttribute("data-theme") || "light";
+  var nxt = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", nxt);
+  try { localStorage.setItem("torusTheme", nxt); } catch (e) {}
+}
+</script>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="grp">
+    <a class="tbtn" href="../index.html">← Interactive Proof Atlas</a>
+    <a class="tbtn" href="./paper0_primordial_creation_unit.pdf">📕 Foundational Paper 0 (PDF)</a>
+  </div>
+  <div class="grp">
+    <a class="tbtn primary" href="./paper2_local_lifts_vs_pasten_derivatives_lean4.pdf">📕 Official PDF</a>
+    <button class="tbtn" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <a class="tbtn" href="./paper2_local_lifts_vs_pasten_derivatives_lean4.tex">⬇️ LaTeX (.tex)</a>
+    <button class="tbtn" type="button" onclick="togglePaperTheme()">🌓 Theme</button>
+  </div>
+</header>
+<main class="paper-sheet">
+  <div class="journal-kicker">Torus Physics · Research Monograph Series · PAPER 2 · NUMBER THEORY / ABC WEDGE</div>
+  <h1 class="paper-title"><strong>Attainable Determinants of Local Lifts on <span class="math">abc</span> Triples and Integer Leibniz Derivatives in Lean 4</strong></h1>
+  <p class="paper-subtitle">Exact Arithmetic Separation Between Local Torus Lifts (8Z) and Global Pasten-Leibniz Derivatives (16Z) on a+b=c</p>
+  <div class="paper-meta">
+    <div><strong>Author:</strong> Szymon Fiedorowicz  ·   Torus Physics Project (<code>torusphysics.com</code> / <code>fiedorowiczsz-eng/torus-physics</code>) &nbsp;·&nbsp; <strong>Date:</strong> December 2026</div>
+    <div>
+      <strong>Verification:</strong> Lean 4 (0 sorry, 0 custom axioms) + Dual-Kernel nanoda &middot;
+      90 + 4 Lean 4 modules &middot; Spec SHA <code>80e6231573f7f4ce...</code>
+    </div>
+    <div class="paper-links-strip">
+      <a href="../index.html">Interactive Atlas: torusphysics.com</a>
+      <a href="./paper0_primordial_creation_unit.pdf">Paper 0 (Foundational Architecture PDF)</a>
+      <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/main">GitHub Formal Verification Repo</a>
+    </div>
+  </div>
+  <div class="abstract-box"><div class="abstract-title">Abstract</div><p>We completely classify the principal ideals of antisymmetric <span class="math">2 × 2</span> determinants <span class="math">Ω((a, d<sub>a</sub>), (b, d<sub>b</sub>)) = a d<sub>b</sub> - b d<sub>a</sub></span> attainable over a coprime integer <span class="math">abc</span> triple <span class="math">a + b = c</span> under two regimes, and formalize the entire theory constructively in Lean 4 (<code>0 sorryAx</code>). First, in the <em>local lift model</em> where <span class="math">d<sub>a</sub>, d<sub>b</sub>, d<sub>c</sub> ∈ ℤ</span> are subject only to radical-quotient divisibilities <span class="math">g<sub>x</sub>  ∣  d<sub>x</sub></span> (<span class="math">x = g<sub>x</sub> <span class="math-rm">rad</span>(x)</span>) and triple additivity <span class="math">d<sub>a</sub> + d<sub>b</sub> = d<sub>c</sub></span>, we prove that the attainable determinants form precisely the principal ideal <span class="math">Dℤ</span> with <span class="math">D = abc / <span class="math-rm">rad</span>(abc)</span> (<code>lokalny_klin_osiagalny_ideal_iff</code>). Consequently, optimizing local lift determinants reproduces the <code>EffectiveAbc</code> inequality identically and can yield no sharper bound. Second, for <em>global</em> integer Leibniz derivations <span class="math">d : ℕ → ℤ</span> satisfying <span class="math">d(xy) = x d(y) + y d(x)</span> for all <span class="math">x,y ∈ ℕ</span> alongside triple additivity <span class="math">d(a) + d(b) = d(c)</span>, we formalize the universal characterization <span class="math">d(n) = ∑<sub>p  ∣  n</sub> <span class="frac"><span class="num">n</span><span class="den">p</span></span> v<sub>p</sub>(n) t<sub>p</sub></span> (<em>Pasten&#x27;s weighted arithmetic derivative</em>), compute its image <span class="math">H(n)ℤ</span> via <span class="math">H(n) = <span class="math-rm">gcd</span><sub>p  ∣  n</sub> ((n/p)v<sub>p</sub>(n))</span>, prove a three-minor kernel duality theorem, and establish that global Leibniz determinants generate precisely the principal ideal <span class="math">G(a,b,c)ℤ</span> where <span class="math">G(a,b,c) = <span class="math-rm">gcd</span>(cAB, bAC, aBC)/<span class="math-rm">gcd</span>(A,B,C)</span> for <span class="math">A=H(a), B=H(b), C=H(c)</span> (<code>globalny_klin_leibniza_ideal_iff</code>). Finally, we certify a strict separation on <span class="math">3 + 13 = 16</span>: local lifts attain <span class="math">W = 8</span>, whereas every global Leibniz derivation forces <span class="math">16  ∣  W</span> and weight choice <span class="math">(t<sub>2</sub>, t<sub>3</sub>, t<sub>13</sub>) = (0, -1, 1)</span> attains <span class="math">W = 16</span> (<code>lokalny_vs_globalny_klin_separacja_3_13_16</code>). This isolates the residual open problem on weight norms <span class="math"><span class="math-rm">max</span><sub>p</sub> |t<sub>p</sub>|</span> in the spirit of Pasten (2022).</p></div><h2 class="sec-head">1. Introduction and Relationship to Pasten&#x27;s Arithmetic Derivatives</h2>
+<p>In polynomial rings <span class="math">K[t]</span>, the Mason–Stothers theorem follows immediately from the linearity of <span class="math">d/dt</span> applied to the <span class="math">2× 2</span> Wronskian <span class="math">Ω((A, A'), (B, B')) = A B' - A' B</span>. Over <span class="math">ℤ</span>, no nonzero additive Leibniz map exists globally (<code>flat_integer_shadow_collapse</code>: additivity alone forces <span class="math">Ω ≡ 0</span>). Pasten (2022) circumvented this by considering <em>weighted integer arithmetic derivatives</em></p>
+<div class="eq-block">d<sub>t</sub>(n) = ∑<sub>p  ∣  n</sub> <span class="frac"><span class="num">n  v<sub>p</sub>(n)</span><span class="den">p</span></span>  t<sub>p</sub>    (t<sub>p</sub> ∈ ℤ)</div>
+<p>that obey the Leibniz product rule globally on <span class="math">ℕ</span> while requiring <span class="math">d<sub>t</sub>(a) + d<sub>t</sub>(b) = d<sub>t</sub>(c)</span> and a non-degeneracy / small-weight condition <em>only on a specified coprime triple</em> <span class="math">a + b = c</span>.</p>
+<p>Inside Torus Physics, <code>TorusPhysics/CompactionCore.lean</code> (<code>Goal_22</code>) established that an existential <em>local</em> divisibility postulate (<code>ArithmeticWedgePostulate p q K</code>) is logically equivalent to <code>EffectiveAbc p q K</code>. An adversarial audit asked: <em>when can a local lift <span class="math">(d<sub>a</sub>, d<sub>b</sub>, d<sub>c</sub>)</span> be extended to a single global Leibniz derivation, and does the global Leibniz constraint force strictly larger determinants than the local radical model?</em> We answer both questions with complete, machine-verified characterizations in Lean 4.</p>
+<h2 class="sec-head">2. Exact Principal Ideal of Local Radical Lifts</h2>
+<p>Let <span class="math">a + b = c</span> with <span class="math">a, b > 0</span> and <span class="math"><span class="math-rm">gcd</span>(a, b) = 1</span>, and write <span class="math">a = g<sub>a</sub> <span class="math-rm">rad</span>(a)</span>, <span class="math">b = g<sub>b</sub> <span class="math-rm">rad</span>(b)</span>, <span class="math">c = g<sub>c</sub> <span class="math-rm">rad</span>(c)</span>, so <span class="math">D := g<sub>a</sub> g<sub>b</sub> g<sub>c</sub> = abc/<span class="math-rm">rad</span>(abc)</span>.</p>
+<div class="thm-box"><div class="thm-head">Theorem 1 (Local Ideal Characterization, <code>lokalny_klin_osiagalny_ideal_iff</code>).</div><p>For every <span class="math">w ∈ ℤ</span>,</p>
+<div class="eq-block">(∃  d<sub>a</sub>, d<sub>b</sub>, d<sub>c</sub> ∈ ℤ,  d<sub>a</sub> + d<sub>b</sub> = d<sub>c</sub>  ∧  g<sub>a</sub>  ∣  d<sub>a</sub>  ∧  g<sub>b</sub>  ∣  d<sub>b</sub>  ∧  g<sub>c</sub>  ∣  d<sub>c</sub>  ∧  a d<sub>b</sub> - b d<sub>a</sub> = w)
+ ⟺  D  ∣  w.</div></div>
+<p>The forward direction uses coprimality of <span class="math">g<sub>a</sub>, g<sub>b</sub>, g<sub>c</sub></span> and the triad Wronskian identity <span class="math">a d<sub>b</sub> - b d<sub>a</sub> = a d<sub>c</sub> - c d<sub>a</sub></span>. The converse uses B\&#x27;ezout&#x27;s identity for <span class="math"><span class="math-rm">gcd</span>(<span class="math-rm">rad</span>(a), <span class="math-rm">rad</span>(b)) = 1</span> to lift <span class="math">(u, v)</span> cleanly to <span class="math">(d<sub>a</sub>, d<sub>b</sub>) = (g<sub>a</sub> g<sub>c</sub> u,  g<sub>b</sub> g<sub>c</sub> v)</span> with determinant precisely <span class="math">g<sub>a</sub> g<sub>b</sub> g<sub>c</sub> = D</span>. Since the smallest positive attainable local determinant is always <span class="math">D</span>, local lifts exhaust their power completely at the reduction step <span class="math">c<sup>q</sup> < K<sup>q</sup> <span class="math-rm">rad</span>(abc)<sup>p</sup></span>.</p>
+<h2 class="sec-head">3. Universal Leibniz Maps and Three-Minor Global Wedge Ideal</h2>
+<p>Define the Pasten prime-weight coefficient <span class="math">w<sub>n</sub>(p) := ⌊ n/p ⌋  v<sub>p</sub>(n)</span>, the weighted derivative <span class="math"><code>pochodnaPastena</code>(t, n) := ∑<sub>p  ∣  n</sub> w<sub>n</sub>(p)  t<sub>p</sub></span>, and the local image modulus</p>
+<div class="eq-block">H(n) := <span class="math-rm">gcd</span><sub>p  ∣  n</sub> w<sub>n</sub>(p)   (<span class="math-rm">with </span> H(1) = 0).</div>
+<div class="thm-box"><div class="thm-head">Theorem 2 (Leibniz Completeness, <code>pochodnaPastena_leibniz</code> &amp; <code>kazda_pochodna_leibniza_eq_pasten</code>).</div><ol class="journal-list"><li>For any weight map <span class="math">t : ℕ → ℤ</span>, <span class="math"><code>pochodnaPastena</code>(t)</span> satisfies <span class="math">d(xy) = x  d(y) + y  d(x)</span> for all <span class="math">x, y ∈ ℕ</span>.</li><li>Conversely, every map <span class="math">d : ℕ → ℤ</span> satisfying <span class="math">d(xy) = x  d(y) + y  d(x)</span> for all <span class="math">x,y ∈ ℕ</span> obeys <span class="math">d(n) = <code>pochodnaPastena</code>(p ↦ d(p),  n)</span> for all <span class="math">n ≠ 0</span>.</li></ol></div>
+<p>Thus characterizing <em>all</em> integer Leibniz maps is identical to characterizing Pasten derivatives for unconstrained integer weights <span class="math">t<sub>p</sub> ∈ ℤ</span>. Note next that <span class="math">H(n)  ∣  <code>pochodnaPastena</code>(t, n)</span> for every <span class="math">t</span>, and conversely iterated B\&#x27;ezout constructs finite-support weights achieving <span class="math">H(n)</span> on any finite set of primes (<code>fold_gcd_bezout_exists</code>). Because <span class="math"><span class="math-rm">gcd</span>(a,b) = 1</span> makes the prime supports of <span class="math">a, b, c</span> pairwise disjoint, prescribed triples <span class="math">(d<sub>a</sub>, d<sub>b</sub>, d<sub>c</sub>) = (Ax, By, Cz)</span> (<span class="math">A=H(a), B=H(b), C=H(c)</span>) arise from a single global Leibniz map iff <span class="math">x, y, z ∈ ℤ</span> exist.</p>
+<p>Enforcing <span class="math">d<sub>a</sub> + d<sub>b</sub> = d<sub>c</sub></span> places <span class="math">u = (x, y, z)</span> in the kernel of the primitive row <span class="math">r = (A, B, -C)/g</span> where <span class="math">g = <span class="math-rm">gcd</span>(A,B,C) > 0</span> (since <span class="math">c ≥ 2 ⇒ C > 0</span>). Meanwhile <span class="math">W = a d<sub>b</sub> - b d<sub>a</sub> = s · u</span> for <span class="math">s = (-b A, a B, 0)</span>.</p>
+<div class="thm-box"><div class="thm-head">Lemma 1 (Three-Minor Kernel Duality, <code>obraz_jadra_przez_minory</code>).</div><p>Given <span class="math">r, t ∈ ℤ<sup>3</sup></span> with <span class="math">r · t = 1</span> and <span class="math">s ∈ ℤ<sup>3</sup></span>, an integer <span class="math">w ∈ ℤ</span> equals <span class="math">s · u</span> for some <span class="math">u ∈ <span class="math-rm">ker</span>(r) ∩ ℤ<sup>3</sup></span> iff <span class="math">w</span> lies in the ideal generated by the three <span class="math">2 × 2</span> minors <span class="math">r<sub>i</sub> s<sub>j</sub> - r<sub>j</sub> s<sub>i</sub></span>:</p>
+<div class="eq-block">∀ w ∈ ℤ,  (∃ u ∈ ℤ<sup>3</sup>,  r · u = 0 ∧ s · u = w)  ⟺  (r<sub>1</sub> s<sub>2</sub> - r<sub>2</sub> s<sub>1</sub>,  r<sub>1</sub> s<sub>3</sub> - r<sub>3</sub> s<sub>1</sub>,  r<sub>2</sub> s<sub>3</sub> - r<sub>3</sub> s<sub>2</sub>)ℤ ∋ w.</div></div>
+<p>Evaluating the three minors gives <span class="math">(cAB, -bAC, aBC)/g</span>, yielding our main global classification:</p>
+<div class="thm-box"><div class="thm-head">Theorem 3 (Global Pasten–Leibniz Ideal, <code>globalny_klin_leibniza_ideal_iff</code>).</div><p>For every coprime triple <span class="math">a + b = c</span> with <span class="math">a, b > 0</span>, let <span class="math">A = H(a)</span>, <span class="math">B = H(b)</span>, <span class="math">C = H(c)</span>, and</p>
+<div class="eq-block">G(a, b, c)  :=  <span class="frac"><span class="num"><span class="math-rm">gcd</span>(cAB,  bAC,  aBC)</span><span class="den"><span class="math-rm">gcd</span>(A, B, C)</span></span>.</div>
+<p>Then an integer <span class="math">w</span> equals <span class="math">a d(b) - b d(a)</span> for some global Leibniz map <span class="math">d : ℕ → ℤ</span> satisfying <span class="math">d(a) + d(b) = d(c)</span> if and only if <span class="math">G(a, b, c)  ∣  w</span>.</p></div>
+<h2 class="sec-head">4. Strict Local-vs-Global Separation on <span class="math">3 + 13 = 16</span> and Open Weight-Norm Problem</h2>
+<div class="thm-box"><div class="thm-head">Theorem 4 (Audit Witness Separation, <code>lokalny_vs_globalny_klin_separacja_3_13_16</code>).</div><p>For the coprime triple <span class="math">3 + 13 = 16</span>:</p>
+<ol class="journal-list"><li>Locally, <span class="math">D = <span class="frac"><span class="num">3 · 13 · 16</span><span class="den"><span class="math-rm">rad</span>(624)</span></span> = 8</span>, realized by <span class="math">(d<sub>3</sub>, d<sub>13</sub>, d<sub>16</sub>) = (1, 7, 8)</span> with <span class="math">W = 3 · 7 - 13 · 1 = 8</span>.</li><li>Globally, <span class="math">A = H(3) = 1</span>, <span class="math">B = H(13) = 1</span>, <span class="math">C = H(16) = 4 · 8 = 32</span>, so <span class="math">G(3, 13, 16) = <span class="math-rm">gcd</span>(16, 416, 96)/1 = 16</span>: <em>every</em> integer Leibniz derivation <span class="math">d</span> satisfying <span class="math">d(3) + d(13) = d(16)</span> forces <span class="math">16  ∣  (3 d(13) - 13 d(3))</span>.</li><li>The explicit Pasten weight assignment <span class="math">t<sub>2</sub> = 0, t<sub>3</sub> = -1, t<sub>13</sub> = 1</span> yields <span class="math">(d(3), d(13), d(16)) = (-1, 1, 0)</span> and attains <span class="math">W = 16</span>.</li></ol></div>
+<p><strong>Remaining open mathematical question.</strong> Because <span class="math">G(a,b,c)</span> determines the attainable determinant lattice over <em>unbounded</em> integer weights <span class="math">t<sub>p</sub> ∈ ℤ</span>, bridging directly to effective <span class="math">abc</span> estimates (Pasten 2022) separates into a second, quantitative problem: bounding <span class="math"><span class="math-rm">min</span> <span class="math-rm">max</span><sub>p  ∣  abc</sub> |t<sub>p</sub>|</span> across non-degenerate witnesses achieving small nonzero multiples of <span class="math">G(a,b,c)</span> across infinite coprime families. Formalizing quantitative upper and lower bounds on minimal weight norms relative to Pasten&#x27;s bound in Lean 4 is an open continuation of this module.</p><h2 class="sec-head">References</h2><ol class="ref-list"><li id="ref-pasten2022">H. Pasten, <em>Arithmetic derivatives through geometry of numbers</em>, Canad. Math. Bull. <strong>65</strong> (2022), 906–923, <a href="https://doi.org/10.4153/S0008439521000990" target="_blank" rel="noopener">doi:10.4153/S0008439521000990</a> (<a href="https://arxiv.org/abs/2106.16165" target="_blank" rel="noopener">arXiv:2106.16165</a>).</li><li id="ref-torusphysics">S. Fiedorowicz, <em>Torus Physics (Lekcja modulo) — Lean 4 Formalization</em>, <code>lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean</code>, <a href="https://torusphysics.com" target="_blank" rel="noopener">https://torusphysics.com</a>.</li></ol>
+  <footer class="paper-foot">
+    <span>Torus Physics · Szymon Fiedorowicz · torusphysics@gmail.com</span>
+    <span>https://torusphysics.com</span>
+  </footer>
+</main>
+</body>
+</html>

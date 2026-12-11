@@ -1,6 +1,8 @@
 # A Verified Cutoff and Single-Pass Zero Test for Second-Order Unimodular Integer Recurrences in Lean 4
 
 - **Author:** Szymon Fiedorowicz ([torusphysics.com](https://torusphysics.com))
+- **Official PDF (A4):** [`paper1_unimodular_skolem_lean4.pdf`](paper1_unimodular_skolem_lean4.pdf)
+- **Web Journal Edition:** [Paper 1 HTML](https://torusphysics.com/papers/paper1.html) · [Foundational Paper 0 (PDF)](paper0_primordial_creation_unit.pdf)
 - **LaTeX Source:** [`paper1_unimodular_skolem_lean4.tex`](paper1_unimodular_skolem_lean4.tex)
 - **Verified Lean 4 Artifact:** [`lean4/TorusPhysics/Branch1_CarryFree/SkolemSL2Z.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch1_CarryFree/SkolemSL2Z.lean) (`Goal_01` in [`lean4/TorusPhysics/Spec.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Spec.lean))
 - **Axioms:** `{propext, Classical.choice, Quot.sound}` only (`0 sorryAx`, verified by C++ `SafeVerify` & Rust `nanoda`)

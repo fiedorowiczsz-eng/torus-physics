@@ -318,7 +318,7 @@ def main() -> int:
             continue
         if any(part in {".git", ".lake", "__pycache__", ".pytest_cache"} for part in p.parts):
             continue
-        if p.suffix.lower() in {".png", ".jpg", ".ico"} or p.name == "audit_ssot.py":
+        if p.suffix.lower() in {".png", ".jpg", ".ico", ".pdf"} or p.name == "audit_ssot.py":
             continue
         try:
             content = p.read_text(encoding="utf-8")
@@ -327,9 +327,36 @@ def main() -> int:
         if "/Users/" in content:
             errors.append(f"Local path leak '/Users/' found in {p.relative_to(ROOT)}")
 
+    # Verify official A4 PDF publications (Papers 0-3) in both papers/ and docs/papers/
+    pdf_names = (
+        "paper0_primordial_creation_unit.pdf",
+        "paper1_unimodular_skolem_lean4.pdf",
+        "paper2_local_lifts_vs_pasten_derivatives_lean4.pdf",
+        "paper3_quantum_gravity_unified_action_lean4.pdf",
+    )
+    for base_dir in ("papers", "docs/papers"):
+        for pname in pdf_names:
+            pfile = ROOT / base_dir / pname
+            if not pfile.exists():
+                errors.append(f"Missing official PDF: {base_dir}/{pname}")
+                continue
+            raw_pdf = pfile.read_bytes()
+            if not raw_pdf.startswith(b"%PDF-"):
+                errors.append(f"Invalid %PDF- header in {base_dir}/{pname}")
+            if len(raw_pdf) <= 20000:
+                errors.append(f"Suspiciously small PDF ({len(raw_pdf)} B): {base_dir}/{pname}")
+            if b"/Users/" in raw_pdf:
+                errors.append(f"Local /Users/ URI leak in binary PDF {base_dir}/{pname}")
+
     # Verify executable inline JS syntax & embedded JSON payloads on HTML docs
     node_bin = shutil.which("node")
-    for h_rel in ("docs/index.html", "docs/paper.html"):
+    for h_rel in (
+        "docs/index.html",
+        "docs/paper.html",
+        "docs/papers/paper1.html",
+        "docs/papers/paper2.html",
+        "docs/papers/paper3.html",
+    ):
         hp = ROOT / h_rel
         if not hp.exists():
             errors.append(f"Missing HTML doc: {h_rel}")

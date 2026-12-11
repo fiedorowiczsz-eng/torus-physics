@@ -48,14 +48,14 @@
     margin: 0; padding: 0; background: var(--bg); color: var(--fg);
     font-family: var(--serif); font-size: 16.5px; line-height: 1.68;
   }
+  @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
   .topbar {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255, 255, 255, 0.90);
-    backdrop-filter: blur(12px);
+    background: var(--paper);
     border-bottom: 1px solid var(--border); padding: 10px 18px;
     font-family: var(--sans);
   }
-  body.theme-dark .topbar { background: rgba(15, 23, 42, 0.90); }
+  body.theme-dark .topbar { background: var(--paper); }
   .topbar-in {
     max-width: 960px; margin: 0 auto; display: flex;
     justify-content: space-between; align-items: center;
@@ -197,11 +197,16 @@
 <nav class="topbar no-print" aria-label="Paper Actions">
   <div class="topbar-in">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-      <a class="btn primary" href="./index.html">
-        &larr; Interactive Proof Atlas (torusphysics.com)
+      <a class="btn" href="./index.html">
+        &larr; Interactive Proof Atlas
+      </a>
+      <a class="btn primary"
+        href="./papers/paper0_primordial_creation_unit.pdf"
+        download="paper0_primordial_creation_unit.pdf">
+        &#128213; Official PDF
       </a>
       <button type="button" class="btn" id="btnPrintPdf">
-        &#128424;&#65039; Print / Save as PDF
+        &#128424;&#65039; Print / Save PDF
       </button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -209,11 +214,6 @@
         href="./papers/paper0_primordial_creation_unit_foundational_theory.tex"
         download="paper0_primordial_creation_unit_foundational_theory.tex">
         &#11015;&#65039; LaTeX (.tex)
-      </a>
-      <a class="btn"
-        href="./papers/PAPER0_PRIMORDIAL_CREATION_UNIT.md"
-        target="_blank" rel="noopener">
-        &#128221; Markdown (.md)
       </a>
       <a class="btn" href="./Spec.lean" target="_blank" rel="noopener">
         Spec.lean
@@ -282,10 +282,10 @@
       <strong>mathematics</strong> (carry-free <code>&times;</code>, CRT
       rings, <code>&#120125;<sub>p</sub></code> Weil RH, determinant
       class <code>P</code>, unconditional <code>GL(2,&#8484;)</code>
-      Skolem in <a href="./papers/PAPER1_UNIMODULAR_SKOLEM.md">Paper 1</a>
+      Skolem in <a href="./papers/paper1_unimodular_skolem_lean4.pdf">Paper 1</a>
       vs. <code>+/&times;</code> carry collisions in <code>abc</code>,
       Pasten's <code>8&#8484; &supneq; 16&#8484;</code> separation in
-      <a href="./papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md">Paper 2</a>,
+      <a href="./papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf">Paper 2</a>,
       <code>GRH</code>, and <code>perm</code> vs. <code>det</code> /
       <code>CharP 2</code> in <code>P vs NP</code>) and
       <strong>physics</strong> (<code>3+1=4</code> tetrahedron &amp; Schur
@@ -297,7 +297,7 @@
       <code>2eM</code>, and single stiffness <code>K</code> locking
       <code>G</code> and GW detector noise <code>&kappa; &harr; G</code>
       with a regular <code>r &rarr; 0<sup>+</sup></code> core in
-      <a href="./papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md">Paper 3</a>).
+      <a href="./papers/paper3_quantum_gravity_unified_action_lean4.pdf">Paper 3</a>).
       The full machine-verified proof atlas lives interactively at
       <a href="./index.html">torusphysics.com</a>.
     </p>
@@ -534,7 +534,7 @@
       <code>n = 3, 4</code>, Rank-0 BSD (<code>n = 1, 2</code>), Catalan
       <code>(2, 3)</code>, polynomial AKS, sharp <code>&radic;5</code>
       Hurwitz, PNT <code>&psi;(x)/x &rarr; 1</code> (<code>Goal_27</code>),
-      and <strong><a href="./papers/PAPER1_UNIMODULAR_SKOLEM.md">Paper 1</a></strong>
+      and <strong><a href="./papers/paper1_unimodular_skolem_lean4.pdf">Paper 1</a></strong>
       (<code>E67</code>, <code>SkolemSL2Z.lean</code>): an explicit cutoff
       <code>B</code> and <code>O(B)</code> single-pass scanner equivalent
       to <code>&exist;n, u<sub>n</sub> = 0</code> for all
@@ -549,7 +549,7 @@
       &hArr; Conjecture_EffectiveAbc</code> (<code>E113</code>) plus the
       <code>SL<sub>2</sub>(&#8450;)</code> Hadamard wedge infimum
       (<code>Goal_26</code>).
-      <strong><a href="./papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md">Paper 2</a></strong>
+      <strong><a href="./papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf">Paper 2</a></strong>
       (<code>E130</code>, <code>PastenLocalGlobalWedge.lean</code>)
       characterizes local radical lifts <code>(abc/rad)&#8484;</code> vs.
       global Leibniz determinant ideals <code>G(a,b,c)&#8484;</code> and
@@ -637,7 +637,7 @@
     <code>3&radic;3 M</code> by <code>+4.63%</code> (<code>E87</code>).
   </p>
   <p>
-    In <strong><a href="./papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md">Paper 3</a></strong>
+    In <strong><a href="./papers/paper3_quantum_gravity_unified_action_lean4.pdf">Paper 3</a></strong>
     (<code>TorusPhysics.QuantumGravity</code>, 14 modules checked across
     45,455 declarations by Rust <code>nanoda</code>), a single quadratic
     Torus stiffness <code>K &gt; 0</code> uniquely locks Newton&rsquo;s
@@ -759,7 +759,8 @@
         <td>&sect;4 Branch I (<code>&times;</code>, Skolem, Weil)</td>
         <td>Bands P1&ndash;P4, <code>Goal_01</code>, <code>Goal_27</code></td>
         <td>
-          <a href="./papers/PAPER1_UNIMODULAR_SKOLEM.md"><strong>Paper 1</strong></a>,
+          <a href="./papers/paper1_unimodular_skolem_lean4.pdf"><strong>Paper 1 (PDF)</strong></a>
+          (<a href="./papers/paper1.html">Web</a>),
           <code>SkolemSL2Z.lean</code>, <code>FrobeniusAnalityka.lean</code>
         </td>
       </tr>
@@ -767,7 +768,8 @@
         <td>&sect;4 Branch II (<code>+/&times;</code>, <code>P/NP</code>)</td>
         <td>Bands P4&ndash;P6, P13, <code>Goal_25..28</code></td>
         <td>
-          <a href="./papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md"><strong>Paper 2</strong></a>,
+          <a href="./papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf"><strong>Paper 2 (PDF)</strong></a>
+          (<a href="./papers/paper2.html">Web</a>),
           <code>PastenLocalGlobalWedge.lean</code>,
           <code>PvsNPWedgeCRTBridge.lean</code>
         </td>
@@ -788,7 +790,8 @@
           <a href="./QUANTUM_GRAVITY.md" target="_blank" rel="noopener">QUANTUM_GRAVITY.md</a>
         </td>
         <td>
-          <a href="./papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md"><strong>Paper 3</strong></a>,
+          <a href="./papers/paper3_quantum_gravity_unified_action_lean4.pdf"><strong>Paper 3 (PDF)</strong></a>
+          (<a href="./papers/paper3.html">Web</a>),
           <code>UnifiedActionBridge.lean</code>, <code>CoreRegularization.lean</code>
         </td>
       </tr>

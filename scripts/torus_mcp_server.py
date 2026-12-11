@@ -59,20 +59,36 @@ POSTULATE_SUMMARY = {
         "Koide 1981, Fock 1935, Yilmaz 1958, Makukov-Mychelkin 2018) are cleanly "
         "separated from Author's Original Contributions (Classes I-V)."
     ),
-    "flagship_discoveries": [
-        "E140: Bidirectional SU(2) code reconstruction iff from 4D norm + 3+1D tau^2",
-        "E141: K-level nested self-simulation across ms.prod >= 2^K ticks & 3!=2 1-qubit bound",
-        "E137: 3+1=4 regular tetrahedron (3a/pi)arccos(-1/3), K_{1,3} 9/4 & Schur (3,1)",
-        "E138: Internal reference clock resolves S^3 vs S^2 via odplywDarkPortProb",
-        "E139: Universal CharP R 2 collapse permanent = det in every dimension",
-        "E112-E114: Bilinear wedge rigidity, flat Z collapse & WedgePostulate <=> EffectiveAbc",
-        "E127-E131: Polya 2x2 vs 3x3 no-go (0/512), Grenet 7x7 lift & 2^k CRT bisection",
-        "E130 (Paper 2): Pasten-Leibniz 8Z != 16Z local vs global ideal gap on 3+13=16",
-        "E67 (Paper 1): O(B) single-pass unimodular GL(2,Z) Skolem zero scanner",
-        "E01/E05/E80: Forced 1/5 cardioid holonomy, 2^17 solenoid & chi = 1/8 Problem 43",
-        "E86-E87/E103: Unique ! PPN (1,1,1), throat b/R = 2 & +4.63% EHT shadow",
-        "E132-E136 (Paper 3): Unified K linking BMV G to TT detector & r->0+ core",
+    "mathematics_and_complexity_highlights": [
+        "E140-E141 (Seed): SU(2) code reconstruction iff (S^3 norm + 3+1D tau^2) & K-level nested self-simulation",
+        "E112-E114/E139: Bilinear wedge rigidity, flat Z collapse & CharP 2 perm=det collapse in every dim",
+        "E67 (Paper 1 PDF): Constructive cutoff B & O(B) single-pass GL(2,Z) Skolem zero scanner",
+        "E130 (Paper 2 PDF): Pasten-Leibniz 8Z != 16Z local radical vs global ideal gap on 3+13=16",
+        "E127-E131 (Goal_28): Polya 2x2 vs 3x3 no-go (0/512), Grenet 7x7 lift & 2^k CRT bisection",
+        "Goal_27 / E01-E05: Unconditional F_p Weil RH, Catalan, AKS, sharp sqrt(5) Hurwitz, cardioid 1/5",
     ],
+    "physics_and_spacetime_highlights": [
+        "E137: 3+1=4 regular tetrahedron (3a/pi)arccos(-1/3), K_{1,3} ratio 9/4 & Schur signature (3,1)",
+        "E138: Internal reference clock odplywDarkPortProb resolves S^3 metric 2|sin(delta/2)| over Bloch S^2",
+        "E80 / E98: SU(2) equator chi=1/8 (Open Problem 43), N=3 Koide generation lock & 118 Fock elements",
+        "E86-E87/E103: Unique ! PPN=(1,1,1), throat b/R=2 & falsifiable +4.63% EHT shadow (b_crit=2eM)",
+    ],
+    "quantum_gravity_spotlight": {
+        "paper": "Paper 3 (14 Lean 4 modules, 131 public QG theorems, 45,455 nanoda-checked declarations, 0 sorryAx)",
+        "summary": (
+            "A single quadratic Torus phase-strain stiffness K > 0 locks both Newton's G = c^4/(64*pi*K) "
+            "and GW modal mass mu_TT = c^2*V/(16*pi*G) with zero free relative couplings, while Skyrme core "
+            "regularization s_ell(r) = sqrt(r^2 + ell^2) gives global radial null completeness on (-inf, +inf) "
+            "and preserves the testable +4.63% EHT black-hole shadow b_crit = 2eM."
+        ),
+        "highlights": [
+            "E132 (TidalDetector): Two-pulse TT Fock vacuum weights (0, 4*kappa^2) vs classical (2*kappa^2, 2*kappa^2)",
+            "E133 (SupportedMasses): Non-separable BMV two-mass clock entanglement inside (0, 2*pi)",
+            "E136 (UnifiedActionBridge): Same stiffness K locks kappa^2 = 2*pi*G*hbar*omega^3/(c^2*V) to BMV G",
+            "E134-E135 (CoreRegularization): Cures -M^2*E^2/r^4 via throat E^2*(M-ell)/ell^3 & keeps 2eM",
+        ],
+        "scope_note": "Linearized weak-field TT quantization + prescribed Skyrme core ansatz; nonlinear backreaction open.",
+    },
     "next_steps_trajectory": (
         "Extending Lean 4 formalization of emergent gauge/matter dynamics, "
         "interactive 3D/4D S^3 and nested simulation visuals, high-precision "
@@ -81,6 +97,11 @@ POSTULATE_SUMMARY = {
     ),
     "links": {
         "website": "https://torusphysics.com/",
+        "paper0_pdf": "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
+        "paper0_web": "https://torusphysics.com/paper.html",
+        "paper1_pdf": "https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf",
+        "paper2_pdf": "https://torusphysics.com/papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf",
+        "paper3_pdf": "https://torusphysics.com/papers/paper3_quantum_gravity_unified_action_lean4.pdf",
         "ai_briefing": "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md",
         "github": "https://github.com/fiedorowiczsz-eng/torus-physics",
         "email": "torusphysics@gmail.com",
@@ -621,10 +642,22 @@ def run_self_test() -> int:
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05"}},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
         {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "torus_postulate_and_overview", "arguments": {}}},
-        {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "torus_list_original_discoveries", "arguments": {"class_filter": "all"}}},
-        {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "torus_trace_causal_path", "arguments": {"node_id": "ppn_sfera_fotonowa"}}},
-        {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "torus_get_lean_proof", "arguments": {"edge_or_theorem": "E140"}}},
-        {"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "torus_search_graph", "arguments": {"query": "tetrahedron"}}},
+        {
+            "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+            "params": {"name": "torus_list_original_discoveries", "arguments": {"class_filter": "all"}},
+        },
+        {
+            "jsonrpc": "2.0", "id": 5, "method": "tools/call",
+            "params": {"name": "torus_trace_causal_path", "arguments": {"node_id": "ppn_sfera_fotonowa"}},
+        },
+        {
+            "jsonrpc": "2.0", "id": 6, "method": "tools/call",
+            "params": {"name": "torus_get_lean_proof", "arguments": {"edge_or_theorem": "E140"}},
+        },
+        {
+            "jsonrpc": "2.0", "id": 7, "method": "tools/call",
+            "params": {"name": "torus_search_graph", "arguments": {"query": "tetrahedron"}},
+        },
         {"jsonrpc": "2.0", "id": 8, "method": "resources/read", "params": {"uri": "torus://bands"}},
     ]
     for req in calls:
