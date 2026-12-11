@@ -84,7 +84,7 @@ const POSTULATE_SUMMARY = {
     "E147-E149: First-principles Z_3 equipartition Q=2/3 (no Brannen), " +
       "theta_0=2/9 & 6*pi^5 brackets, and Boyle-Turok (arXiv:2110.06258) " +
       "Weyl zero-Higgs (0,12,36,48) via composite SU(2) wedge Omega(u,v)",
-    "E150-E158 (OpenWave 31/31): Neutrino neutrality Y_L=-1/2 & chiral " +
+    "E150-E158 (external 31-criteria mapping, M12 applicant): Neutrino neutrality Y_L=-1/2 & chiral " +
       "parity (E150), uTBM PMNS + tetrahedral -1/3 + holonomy " +
       "sin^2(theta_13) in (0.024,0.025) (E151), G_F/sqrt(2)=1/(2v^2) " +
       "Michel 1/2 (E152), Sargent Delta^5/30 beta decay (E153), neutron " +
@@ -126,7 +126,7 @@ const POSTULATE_SUMMARY = {
     "(EHT +4.63% shadow, BMV clock entanglement, two-pulse TT detectors).",
   links: {
     website: "https://torusphysics.com/",
-    openwave_benchmark: "https://torusphysics.com/#openwave",
+    openwave_criteria_mapping: "https://torusphysics.com/#openwave",
     remote_mcp: "https://torusphysics.com/mcp",
     openapi_spec: "https://torusphysics.com/openapi.json",
     paper0_pdf:

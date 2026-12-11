@@ -78,7 +78,7 @@ POSTULATE_SUMMARY = {
         "E80 / E98: SU(2) equator chi=1/8 (Open Problem 43), N=3 Koide generation lock & 118 Fock elements",
         "E142-E146: Two-sided Fock R^3 <-> S^3 & Hopf-KS Coulomb, O(4) sp^3 -1/3, S^3 Madelung Z=2..168, Z/N Z Huckel 4m+2 & AGM invAlphaGeom(1/5) in (137.049, 137.051) with alpha = Z_0/(2 R_K)",
         "E147-E149: First-principles Z_3 equipartition Q=2/3 (no Brannen assumed), theta_0=2/9 & 6*pi^5 brackets, and Boyle-Turok (arXiv:2110.06258) Weyl zero-Higgs (0,12,36,48) via composite SU(2) wedge Omega(u,v)",
-        "E150-E158 (OpenWave 31/31): Neutrino neutrality Y_L=-1/2 & chiral parity (E150), uTBM PMNS + tetrahedral -1/3 + holonomy sin^2(theta_13) in (0.024,0.025) (E151), G_F/sqrt(2)=1/(2v^2) Michel 1/2 (E152), Sargent Delta^5/30 beta decay (E153), neutron negative <r^2>_n (E154), deuteron Q_d>0 (E155), Mayer-Jensen magic [2,8,20,28,50,82,126] (E156), Goldstone pion S^3 & GMO 4m_K^2=3m_eta8^2+m_pi^2 (E157), and dark hopfion H!=0 + a_0=cH_0/(2*pi) (E158)",
+        "E150-E158 (external 31-criteria mapping, M12 applicant): Neutrino neutrality Y_L=-1/2 & chiral parity (E150), uTBM PMNS + tetrahedral -1/3 + holonomy sin^2(theta_13) in (0.024,0.025) (E151), G_F/sqrt(2)=1/(2v^2) Michel 1/2 (E152), Sargent Delta^5/30 beta decay (E153), neutron negative <r^2>_n (E154), deuteron Q_d>0 (E155), Mayer-Jensen magic [2,8,20,28,50,82,126] (E156), Goldstone pion S^3 & GMO 4m_K^2=3m_eta8^2+m_pi^2 (E157), and dark hopfion H!=0 + a_0=cH_0/(2*pi) (E158)",
         "E86-E87/E103: Unique ! PPN=(1,1,1), throat b/R=2 & falsifiable +4.63% EHT shadow (b_crit=2eM)",
     ],
     "quantum_gravity_spotlight": {
@@ -105,7 +105,7 @@ POSTULATE_SUMMARY = {
     ),
     "links": {
         "website": "https://torusphysics.com/",
-        "openwave_benchmark": "https://torusphysics.com/#openwave",
+        "openwave_criteria_mapping": "https://torusphysics.com/#openwave",
         "remote_mcp": "https://torusphysics.com/mcp",
         "openapi_spec": "https://torusphysics.com/openapi.json",
         "paper0_pdf": "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",

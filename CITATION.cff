@@ -26,7 +26,7 @@ keywords:
 abstract: >
   Machine-verified Lean 4 (v4.37.0-rc1 + Mathlib, 5,012 theorems across 99 modules,
   zero sorryAx and zero custom axioms; dual-checked by C++ SafeVerify and Rust nanoda)
-  monograph, 79-node / 158-edge causal transition graph (OpenWave 31/31 E150-E158),
+  monograph, 79-node / 158-edge causal transition graph (31-criteria external mapping E150-E158),
   4 official PDFs (Paper 0-3), and 54-test NumPy engine linking modular torus turns
   (x = nT + r) and bidirectional SU(2) code reconstruction to F_p Weil RH, O(B) unimodular
   Skolem, Pasten 8Z/16Z abc ideals, P vs NP Polya/Grenet/CRT barriers, O(4) sp^3 chemistry
