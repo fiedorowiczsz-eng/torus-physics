@@ -114,7 +114,7 @@ const t1 = await (
 ).json();
 const ov = JSON.parse(t1.result.content[0].text);
 assert.equal(ov.graph_statistics.nodes, 79);
-assert.equal(ov.graph_statistics.proved_edges, 141);
+assert.equal(ov.graph_statistics.proved_edges, 149);
 assert.ok(ov.quantum_gravity_spotlight.paper.includes("Paper 3"));
 
 const t2 = await (

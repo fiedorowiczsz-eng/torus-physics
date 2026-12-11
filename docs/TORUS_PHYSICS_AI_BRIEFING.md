@@ -4,7 +4,7 @@
 > You are analyzing **Torus Physics (Lekcja modulo)** by **Szymon Fiedorowicz**.
 > - **Respond in the user's language** (Polish if they write in Polish, English otherwise).
 > - **Do NOT guess or invent claims.** Every structural claim below maps 1-to-1 to machine-verified Lean `v4.37.0-rc1` + Mathlib declarations with **`0 sorryAx`**, **`0` custom axioms**, and **`0` authored custom `structure`/`class`/`inductive` types**.
-> - **Dual-Kernel Audit:** Audited across **4,854 theorems in 95 project modules** (`1,785` dependency-cone constants replayed from scratch in C++ `SafeVerify`, `313` Safeguard-A theorems, frozen `Spec.lean` SHA-256 `80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f`) AND independently verified by the Rust **`nanoda`** kernel (`45,455` declarations across 14 Quantum Gravity modules + `27,310` & `17,647` declarations in the newest Branch III modules), alongside **`79` nodes**, **`141/141` proved graph links**, and **`50/50` NumPy engine tests**.
+> - **Dual-Kernel Audit:** Audited across **4,950 theorems in 97 project modules** (`1,937` dependency-cone constants replayed from scratch in C++ `SafeVerify`, `335` Safeguard-A theorems, frozen `Spec.lean` SHA-256 `80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f`) AND independently verified by the Rust **`nanoda`** kernel (`45,455` declarations across 14 Quantum Gravity modules + `27,310`, `17,647`, `29,152`, and `28,981` declarations in the newest Branch III modules), alongside **`79` nodes**, **`149/149` proved graph links**, and **`52/52` NumPy engine tests**.
 
 ---
 
@@ -24,7 +24,7 @@ How the single object splits without external embedding:
 
 To avoid overclaiming, tell the user clearly what is **unconditionally proved** vs what remains an **open conjecture**:
 - **Never claim open Clay problems (`abc`, `GRH`, `P ≠ NP`, higher-order Skolem) are unconditionally solved.** In `Spec.lean` they are explicit **unassumed `Prop` targets** (`Conjecture_EffectiveAbc`, `Conjecture_DirichletGRH`, `Conjecture_ValiantPermanentProjectionGap`, etc.) — proved only as conditional dominoes (`P → Q` or `P ⇔ Q`) passed through **Safeguard A** (no unused hypotheses).
-- **Classical foundations formalized in Lean 4 are separated from authorial novelties:** Fermat `n=3,4`, Weil RH over `𝔽_p`, Catalan `{2,3}`, polynomial AKS, sharp `√5` Hurwitz, PNT `ψ(x)/x → 1`, Mason–Stothers, Pólya 1913, Grenet 2011, Manders–Adleman 1978, Tsirelson, Dirac, Fock 1935, Koide 1981, Yilmaz 1958, and Makukov–Mychelkin 2018 are attributed to their authors; **novel unifications, barriers, and selections are tagged `★` (`24` nodes, `44` edges, Classes I–V)**.
+- **Classical foundations formalized in Lean 4 are separated from authorial novelties:** Fermat `n=3,4`, Weil RH over `𝔽_p`, Catalan `{2,3}`, polynomial AKS, sharp `√5` Hurwitz, PNT `ψ(x)/x → 1`, Mason–Stothers, Pólya 1913, Grenet 2011, Manders–Adleman 1978, Tsirelson, Dirac, Fock 1935, Koide 1981, Yilmaz 1958, and Makukov–Mychelkin 2018 are attributed to their authors; **novel unifications, barriers, and selections are tagged `★` (`24` nodes, `52` edges, Classes I–V)**.
 - **Category A (exact Lean 4 theorems) vs Category B (numerical `pytest` comparisons):** Phenomenological constant fits like `(3/5)q²⁴ ≈ α_G(e,e)` (`-0.205%`) are kept strictly outside `Spec.lean` in `torus_engine/`.
 
 ---
@@ -46,7 +46,7 @@ Think of `(z₁, z₂)` as two coupled clocks spinning in imaginary quadrature (
 ### Pillar II — Emergence of `3+1D` Spacetime, Quantum Mechanics & Chemistry
 7. **Why Space Has 3 Dimensions & Signature `(3, 1)` (`E137`, `FourSpaceDiversityAndReferenceClock.lean`):** Connecting Strassen/Bryant–Tupper & Nov 2026 Euclidean bit-sharing tensors: any 3 receivers lie in a plane and a coplanar 4th interior point adds `0` cost, whereas lifting it perpendicularly to a regular tetrahedron (`h² = 2a²/3`) forces `(3a/π)arccos(-1/3) ≈ 1.825a ∈ (3a/2, 2a)` and `K₁,₃` ratio `9/4`. Coupling 3 spatial clocks to 1 hub flips Schur's 4th metric sign negative iff `κ₁² < 3κ₂²`.
 8. **Why an Internal Clock Resolves `S³` Over `S²` (`E138`):** Rotating both components together (`v = e^{iδ}u`) is invisible on the standard Bloch sphere `S²` and local wedge `Ω = 0` even at `δ = π` (`0` vs `2`). Coupling a second sub-oscillator as an internal reference clock (`odplywDarkPortProb = sin²(δ/2)`) restores full `S³` chordal distance `2|sin(δ/2)|` (`= 2` at `π`).
-9. **Forced Holonomy `1/5`, Equator `χ = 1/8`, `3` Generations & `118` Elements (`E01`, `E03`, `E05`, `E80`, `E98`):** 3D cardioid geometry forces holonomy `ϑ = 1/5` (`j(1/5) = 148176/25`), `2¹⁷` solenoid threshold `K ≥ 13`, `SU(2)` selection `χ = 1/8` (Open Problem 43), strict `N = 3` Koide lepton-generation uniqueness (`E98`), `sin²θ_W = 3/8 ⇔ N_c = 3`, and Fock's `ℝ³ → S³` shell closure (`Z = 1..118`, `2n²` Pauli shells).
+9. **Forced Holonomy `1/5`, Equator `χ = 1/8`, `3` Generations, `118` Elements & Chemistry/Koide Closure (`E01`–`E05`, `E80`, `E98`, `E142`–`E149`):** Cardioid `ϑ = 1/5` (`j(1/5) = 148176/25`), `K ≥ 13`, `χ = 1/8`, strict `N = 3` generation lock (`E98`), `3/8 ⇔ N_c = 3`, two-sided Fock `ℝ³ ↔ S³` & Hopf–KS (`E142`), `O(4)` `sp³` `-1/3` matching `E137` (`E143`), `S³` Madelung `Z=2..168` (`E144`), `ℤ/Nℤ` Hückel `4m+2` (`E145`), AGM `α_geom⁻¹(1/5) ∈ (137.049, 137.051)` & `α = Z₀/(2R_K)` (`E146`), first-principles `ℤ₃` equipartition `b = √2 a` & `Q = 2/3` without assuming Brannen (`E147`), `θ₀ = 2/9` mass brackets + `6π⁵ ∈ (1836.11, 1836.12)` (`E148`), and Boyle–Turok (`arXiv:2110.06258`) Weyl zero-Higgs `(0, 12, 36, 48)` with composite `SU(2)` wedge `Ω(u,v)` condensate on `S³` (`E149`).
 10. **Multiplicative Clock Gravity & `+4.63%` Black-Hole Shadow (`E86`, `E87`, `E103`):** Demanding multiplicative clock dilation `e^{±Φ}` uniquely locks weak-field PPN `(α,β,γ) = (1,1,1)` (`C = 4`, crediting Yilmaz 1958 & Makukov–Mychelkin 2018), throat ratio `b/R = 2`, `d = 3 ⇔ 2` TT GW polarizations, and critical photon impact parameter `b_crit = 2eM` (`+4.63%` larger than GR's `3√3 M`, bracketed in `(0.0462, 0.0464)`).
 
 ### Dedicated Spotlight for Physicists — Machine-Verified Quantum Gravity Closure (`Paper 3 PDF`, 14 Lean 4 Modules, `131` Theorems / `45,455` `nanoda` Declarations)
@@ -58,9 +58,9 @@ Think of `(z₁, z₂)` as two coupled clocks spinning in imaginary quadrature (
 
 ---
 
-## 4. Complete 14-Band Knowledge Graph & All Authorial Original Edges (`44/141`)
+## 4. Complete 14-Band Knowledge Graph & All Authorial Original Edges (`52/149`)
 
-### Graph Bands (`P1`–`P14`, `79` Nodes, `141/141` Proved Links)
+### Graph Bands (`P1`–`P14`, `79` Nodes, `149/149` Proved Links)
 - **P1** — PART I · Modular Turn, 3D Torus in ℝ³ & 3D Mandelbrot Cardioid (1/5) (`5` nodes): `akt_modulo`, `prog_3_1_k13`, `obwarzanek_3d`, `solenoid_3d`, `mandelbrot_3d`
 - **P2** — PART II · Prime Windings, Carry-Free CRT Tower & Quadratic Reciprocity (`6` nodes): `pierwsze_nawiniecia`, `wieza_crt`, `fermat_gauss_2plusi`, `eisenstein_wzajemnosc`, `bariera_unarna_abc_lte`, `mumford_noether_klin_sln`
 - **P3** — PART III · Torus Operator Atlas, Complex Zeta & Full Weil RH over 𝔽_p (`6` nodes): `atlas_splot_fourier`, `relacja_weyla`, `dzeta_hardy_euler`, `granica_prostopadlosc`, `weil_rh_fp`, `dirichlet_pas_gaussa`
@@ -76,7 +76,7 @@ Think of `(z₁, z₂)` as two coupled clocks spinning in imaginary quadrature (
 - **P13** — MILLENNIUM CORRIDORS (7/7) & DOMINO II · Lagarias→RH, Tijdeman–Catalan, Baker–Skolem, YM, BSD, NS, S³, P/NP, Hodge (`6` nodes): `domino_tijdeman_lagarias_baker`, `korytarz_yang_mills`, `korytarz_bsd`, `korytarz_navier_stokes`, `korytarz_poincare_hodge`, `korytarz_p_vs_np`
 - **P14** — PART IX · Canonical Physics & Emergent Structure Identities (SU(3), Weinberg 3/8, Koide N=3, Dirac, Higgs, 16D, Throat) (`6` nodes): `stale_kula_weinberg_koide3`, `no_cloning_robertson_optyczne`, `kramers_pauli_dirac_g2`, `higgs_monopol_cooper_hall`, `hurwitz_16d_su3_casimir`, `gardziel_ugiecie2_fale_tt`
 
-### All `44` Original Contribution Links (`★ Class I–IV`)
+### All `52` Original Contribution Links (`★ Class I–IV`)
 | Edge | Tier | Transition (`node_id`) | Transition Label | Verified Lean 4 Theorem |
 |---|---|---|---|---|
 | `E01` | Class III | `akt_modulo` → `prog_3_1_k13` | Threshold K≥13 | [`LekcjaModulo.TorusFraktalHolonomia.prog_trwalosci_bohatera_3_1_K13`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/LekcjaModulo/TorusFraktalHolonomia.lean#L97) |
@@ -123,13 +123,21 @@ Think of `(z₁, z₂)` as two coupled clocks spinning in imaginary quadrature (
 | `E139` | Class I | `klin_kompaktyzacja_dwukierunkowa` → `korytarz_p_vs_np` | CharP 2 (1+1=0) ⇒ perm = det | [`TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean#L573) |
 | `E140` | Class I | `klin_kompaktyzacja_dwukierunkowa` → `sl2c_niebo_kubit` | Code Reconstruction: 4D & τ² ⇒ SU(2) | [`TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean#L290) |
 | `E141` | Class I | `akt_modulo` → `solenoid_3d` | Nested Self-Simulation & 1-Qubit Bound | [`TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean#L403) |
+| `E142` | Class I | `fock_s3_n2` ⟷ `runge_lenz_so4` | Bidirectional Fock ℝ³ ↔ S³ & Hopf–KS Coulomb | [`TorusPhysics.ChemistryMappingsAndFineStructure.fock_stereographic_bijection_and_hopf_ks_coulomb`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean#L96) |
+| `E143` | Class I | `schur_redukcja_bc` → `bariera_huckel_4m2` | Carbon sp³ Hadamard O(4) & arccos(-1/3) | [`TorusPhysics.ChemistryMappingsAndFineStructure.sp3_hadamard_hybridization_and_tetrahedral_angle`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean#L252) |
+| `E144` | Class III | `fock_s3_n2` → `madelung_mendelejew_118` | S³ Core Defect ⇒ Madelung (n+l, n) & Z=2..168 | [`TorusPhysics.ChemistryMappingsAndFineStructure.madelung_from_s3_core_defect_and_all_periods`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean#L335) |
+| `E145` | Class I | `wieza_crt` → `bariera_huckel_4m2` | Clock ℤ/Nℤ ⇒ Hückel 4m+2 vs 4m Rings | [`TorusPhysics.ChemistryMappingsAndFineStructure.huckel_modular_clock_spectrum_and_4m2_aromaticity`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean#L518) |
+| `E146` | Class III | `mandelbrot_3d` → `ksztalt_alpha_koide` | AGM j(1/5) ⇒ α⁻¹ ∈ (137.049, 137.051) & α = Z₀/(2R_K) | [`TorusPhysics.ChemistryMappingsAndFineStructure.fine_structure_agm_bracket_and_impedance_interpretation`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean#L806) |
+| `E147` | Class III | `most_mf_jedno_lustro` → `ksztalt_alpha_koide` | ℤ₃ χ=1/8 ⟹ Q=2/3 | [`TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_from_z3_equipartition_and_cauchy_schwarz_midpoint`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/KoideFromGeometryAndBoyleTurokHiggs.lean#L117) |
+| `E148` | Class III | `ksztalt_alpha_koide` → `stale_kula_weinberg_koide3` | θ₀=2/9 & 6π⁵ | [`TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_holonomy_two_ninths_and_hopf_6pi5_brackets`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/KoideFromGeometryAndBoyleTurokHiggs.lean#L340) |
+| `E149` | Class I | `stale_kula_weinberg_koide3` → `higgs_monopol_cooper_hall` | Weyl n₀=0 & Ω(u,v) | [`TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.boyle_turok_weyl_anomaly_zero_higgs_and_torus_mechanism`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/KoideFromGeometryAndBoyleTurokHiggs.lean#L492) |
 
 ---
 
 ## 5. How AI Systems Should Traverse the Full Graph & Verify Claims
 
 All public endpoints below are served directly on `torusphysics.com` without login or `robots.txt` blocks:
-- **Full Machine-Readable Graph JSON (`1.1 MB`, all 79 nodes + 141 full Lean 4 signatures & source proofs):** https://torusphysics.com/proof_graph_ssot.json
+- **Full Machine-Readable Graph JSON (`1.2 MB`, all 79 nodes + 149 full Lean 4 signatures & source proofs):** https://torusphysics.com/proof_graph_ssot.json
   - JSON schema: `wezly[]` (`id`, `row`, `status`, `autorska_klasa`, `tytul_en`, `twierdzenia[]`) and `krawedzie[]` (`id`, `z`, `do`, `typ`, `relacja`, `autorska_klasa`, `twierdzenie`, `plik`, `linia`, `axioms`, `wypowiedz`, `kod_dowodu`).
   - **Graph traversal recipe:** Pick any destination concept `target` (e.g. `ppn_sfera_fotonowa` or `kwantowa_grawitacja_detektor`), walk backwards via `k.do == cur` along `krawedzie` up to `akt_modulo` or `klin_kompaktyzacja_dwukierunkowa`, and read `wypowiedz` + `kod_dowodu` for each edge.
 - **Remote Public MCP & OpenAPI Server (Zero Install, Cloudflare Edge):**

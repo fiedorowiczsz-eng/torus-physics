@@ -1,6 +1,6 @@
 # Torus Physics (Lekcja modulo) — Lean 4 Scientific Proof Monograph (0 sorry)
 
-> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (79 nodes, 141/141 proved links, 0 sorryAx, 0 custom axioms), and 50/50 NumPy physics engine tests.
+> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (79 nodes, 149/149 proved links, 0 sorryAx, 0 custom axioms), and 52/52 NumPy physics engine tests.
 > Note: This plain-text endpoint on torusphysics.com mirrors every theorem, transition, and module URL without GitHub's robots.txt restrictions.
 
 ## Primary Reading & Machine-Readable Endpoints
@@ -12,18 +12,18 @@
 - [Paste-Ready AI Onboarding & Graph Navigation Pack (TORUS_PHYSICS_AI_BRIEFING.md)](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md): Self-contained plain-language briefing explaining how ONE Primordial Creation Unit generates both **Mathematics** and **Physics**, with a dedicated **Quantum Gravity spotlight (`Paper 3`, `14` modules / `131` theorems)**, open-conjecture boundaries, and graph traversal rules for ChatGPT / Claude / Gemini.
 - **Live Remote MCP & OpenAPI Server (Cloudflare Edge, Zero Install):** [`https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp`](https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp) · Custom GPT OpenAPI schema: [`/openapi.json`](https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json).
 - [Zero-Dependency Graph MCP Server (torus_mcp_server.py)](https://torusphysics.com/torus_mcp_server.py): Standalone Python 3 stdio MCP server exposing 5 tools over `proof_graph_ssot.json` (`torus_postulate_and_overview`, `torus_list_original_discoveries`, `torus_trace_causal_path`, `torus_get_lean_proof`, `torus_search_graph`).
-- [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Seed & 3 Branches Architecture + 7-Term Primordial Glossary + Narrative §1-§9 + 79 nodes + 141/141 interactive proofs across 14 bands (with static no-JS HTML appendix).
+- [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Seed & 3 Branches Architecture + 7-Term Primordial Glossary + Narrative §1-§9 + 79 nodes + 149/149 interactive proofs across 14 bands (with static no-JS HTML appendix).
 - [Zero-Trust Lean 4 Verification Protocol (PROOF_PROTOCOL.md)](https://torusphysics.com/PROOF_PROTOCOL.md): Pure-Mathlib `Spec.lean`, Six Safeguards A–F, Reyssat anti-tautologies, and dynamic `Lean.Kernel.Environment.replay` (`SafeVerify`) + Rust `nanoda`.
 - [Flagship Discovery Thesis & 10 Main Theorems (DISCOVERY_THESIS.md)](https://torusphysics.com/DISCOVERY_THESIS.md): The Primordial Oscillator (`x = nT + r`, wedge `Ω`) as pre-spacetime generator of both mathematics and physics, plus all 10 verified main theorems and 3 standalone preprints (`Papers 1–3`).
 - [Quantum Gravity Audit Extension (QUANTUM_GRAVITY.md)](https://torusphysics.com/QUANTUM_GRAVITY.md): 14-module Lean 4 extension (`131` public theorems / `100` defs, verified across `45,455` declarations by Rust `nanoda`) covering unified `κ ↔ G` Torus action (`UnifiedActionBridge.lean`), TT detector vacuum vs classical noise, BMV entanglement, and `r → 0⁺` core regularization (`CoreRegularization.lean`).
 - [Frozen Pure-Mathlib Specification (Spec.lean)](https://torusphysics.com/Spec.lean): Complete standalone target definitions (`Goals 01–28`, `Conjecture_*` open hypotheses) and 9 calibration/anti-tautology tests.
-- [Complete Single-File Technical Digest (llms-full.txt)](https://torusphysics.com/llms-full.txt): Full combined README, Discovery Thesis, 14-band architecture, Category A vs B constants table, 141 transitions, and module map in plain Markdown.
+- [Complete Single-File Technical Digest (llms-full.txt)](https://torusphysics.com/llms-full.txt): Full combined README, Discovery Thesis, 14-band architecture, Category A vs B constants table, 149 transitions, and module map in plain Markdown.
 - [README.md](https://torusphysics.com/README.md): Overview, epistemic hygiene table, verification commands.
 - [TRANSITIONS.md](https://torusphysics.com/TRANSITIONS.md): Band-by-band mathematical and physical transitions + Category A vs B table.
-- [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 141 Lean 4 theorem edges with GitHub line links.
-- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 90 core + 4 external + 7 thematic entry Lean modules.
+- [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 149 Lean 4 theorem edges with GitHub line links.
+- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 92 core + 4 external + 7 thematic entry Lean modules.
 - [proof_graph_ssot.json](https://torusphysics.com/proof_graph_ssot.json): Full machine-readable JSON graph with Lean signatures and source code.
-- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 50/50 NumPy tests.
+- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 52/52 NumPy tests.
 
 ## Quick Verification & Contact
 - **Email & Newsletter:** [torusphysics@gmail.com](mailto:torusphysics@gmail.com)

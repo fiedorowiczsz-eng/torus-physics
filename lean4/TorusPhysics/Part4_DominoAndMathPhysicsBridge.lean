@@ -19,6 +19,7 @@ import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
 import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
+import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
 import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.CompactionCore
@@ -191,5 +192,7 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz
 -- Edge [E139] Canonical Wedge Ω(u,v) -> P vs NP CRT Roots Corridor: CharP 2 (1+1=0) ⇒ perm = det
 #check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse
+-- Edge [E147] Mirror χ=1/8 ⟹ Physics Pivot -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: ℤ₃ χ=1/8 ⟹ Q=2/3
+#check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_from_z3_equipartition_and_cauchy_schwarz_midpoint
 
 end TorusPhysics

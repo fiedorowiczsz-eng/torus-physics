@@ -20,6 +20,7 @@ import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
 import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
 import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
+import TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure
 
 /-
 Torus Physics (`TorusPhysics.Part2_ArithmeticCRT`)
@@ -123,5 +124,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.MilenijneMosty.pnt_dirichlet_i_dyskretnosc_zer_dzety_bezwarunkowe
 -- Edge [E128] Fermat, 5=(2+i)(2-i) & PRNG -> P vs NP CRT Roots Corridor: 2^k CRT Hypercube & 2^k−2 Factor Saddles
 #check @_root_.LekcjaModulo.KorytarzPvsNP.crt_hiperszescian_2_do_k_i_siodla_faktoryzacji
+-- Edge [E145] Carry-Free CRT Tower -> Contact Shrink & Hückel 4m+2: Clock ℤ/Nℤ ⇒ Hückel 4m+2 vs 4m Rings
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.huckel_modular_clock_spectrum_and_4m2_aromaticity
 
 end TorusPhysics

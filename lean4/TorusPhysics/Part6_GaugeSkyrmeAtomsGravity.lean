@@ -5,9 +5,11 @@ import LekcjaModulo.GrafPokrycWynikan
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.TorusFraktalHolonomia
 import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
+import TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure
 import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
+import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.QuantumGravity
 import TorusPhysics.QuantumGravity.ArealClockComparison
@@ -46,6 +48,12 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288
 -- Edge [E56] Mirror χ=1/8 ⟹ Physics Pivot -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: Koide 1/8 ↔ 2/3
 #check @_root_.LekcjaModulo.SilnikFizyczny.koide_kat_osmej_obrotu_iff_dwie_trzecie
+-- Edge [E146] 3D Mandelbrot Cardioid -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: AGM j(1/5) ⇒ α⁻¹ ∈ (137.049, 137.051) & α = Z₀/(2R_K)
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.fine_structure_agm_bracket_and_impedance_interpretation
+-- Edge [E147] Mirror χ=1/8 ⟹ Physics Pivot -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: ℤ₃ χ=1/8 ⟹ Q=2/3
+#check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_from_z3_equipartition_and_cauchy_schwarz_midpoint
+-- Edge [E148] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: θ₀=2/9 & 6π⁵
+#check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_holonomy_two_ninths_and_hopf_6pi5_brackets
 -- Node [wilson_plaquette_sun] SU(N) Wilson Plaquette Loop
 #check @_root_.LekcjaModulo.FizykaNoweMosty.kowRoznicaNieprzemienna_cechowanie
 -- Edge [E83] Lattice U(1) Gauge Link -> SU(N) Wilson Plaquette Loop: Trace Tr P invariant
@@ -54,6 +62,10 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.AtomyMendelejew.rzutFocka_lezy_na_S3
 -- Node [fock_s3_n2] Fock Map ℝ³→S³ & n² States
 #check @_root_.LekcjaModulo.AtomyMendelejew.liczba_orbitali_S3_eq_kwadrat
+-- Edge [E142] Fock Map ℝ³→S³ & n² States <-> Runge–Lenz SO(4) & −1/(2n²): Bidirectional Fock ℝ³ ↔ S³ & Hopf–KS Coulomb
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.fock_stereographic_bijection_and_hopf_ks_coulomb
+-- Edge [E144] Fock Map ℝ³→S³ & n² States -> Madelung ⟹ 118 Elements: S³ Core Defect ⇒ Madelung (n+l, n) & Z=2..168
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.madelung_from_s3_core_defect_and_all_periods
 -- Edge [E58] Fock Map ℝ³→S³ & n² States -> Closed Shell Capacities 2n²: S³ shells ⇒ 2n²
 #check @_root_.LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw
 -- Node [powloki_2n2] Closed Shell Capacities 2n²
@@ -66,6 +78,10 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.EpilogDodatki.E_9
 -- Edge [E61] 3D Solenoid & 2¹⁷ Tower -> Contact Shrink & Hückel 4m+2: Contact barrier
 #check @_root_.LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny
+-- Edge [E143] Schur (n,1) & B→C GPE Limit -> Contact Shrink & Hückel 4m+2: Carbon sp³ Hadamard O(4) & arccos(-1/3)
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.sp3_hadamard_hybridization_and_tetrahedral_angle
+-- Edge [E145] Carry-Free CRT Tower -> Contact Shrink & Hückel 4m+2: Clock ℤ/Nℤ ⇒ Hückel 4m+2 vs 4m Rings
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.huckel_modular_clock_spectrum_and_4m2_aromaticity
 -- Node [runge_lenz_so4] Runge–Lenz SO(4) & −1/(2n²)
 #check @_root_.LekcjaModulo.FizykaNoweMosty.rungeLenz_prostopadly_i_kwadrat
 -- Edge [E84] Fock Map ℝ³→S³ & n² States -> Runge–Lenz SO(4) & −1/(2n²): Coulomb dA/dt = 0

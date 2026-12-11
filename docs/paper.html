@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper 0 — The Primordial Creation Unit | Torus Physics</title>
 <meta name="description"
-  content="Official Foundational Paper of Torus Physics by Szymon Fiedorowicz: 141/141 Lean 4 theorems.">
+  content="Official Foundational Paper of Torus Physics by Szymon Fiedorowicz: 149/149 Lean 4 theorems.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://torusphysics.com/paper.html">
 <meta property="og:title"
@@ -244,9 +244,9 @@
     <a href="https://x.com/TorusPhysics" target="_blank" rel="noopener">@TorusPhysics</a>
     <br>
     Dual-Kernel Corpus: Lean <code>v4.37.0-rc1</code> + Mathlib
-    (<code>0 sorryAx</code>, 90 authored + 4 ext modules,
-    4,854 SafeVerify theorems, Rust <code>nanoda</code>, 79 nodes,
-    141/141 proved links, 50/50 NumPy checks)<br>
+    (<code>0 sorryAx</code>, 92 authored + 4 ext modules,
+    4,950 SafeVerify theorems, Rust <code>nanoda</code>, 79 nodes,
+    149/149 proved links, 52/52 NumPy checks)<br>
     Frozen <code>Spec.lean</code> SHA-256:
     <code>80e6231573f7f4ceab64896d&hellip;</code> &middot;
     Wave-2 Book SHA-256: <code>a423270f10e7ce29fd8faa6e&hellip;</code>
@@ -616,7 +616,24 @@
       S<sup>3</sup></code> map yielding <code>n<sup>2</sup></code> orbitals,
       <code>2n<sup>2</sup></code> shells, all 7 Mendeleev periods
       (<code>Z = 1..118</code>), and H&uuml;ckel <code>4m+2</code> rings
-      (<code>AtomyMendelejew.lean</code>).
+      (<code>AtomyMendelejew.lean</code>). Moreover,
+      <code>ChemistryMappingsAndFineStructure.lean</code>
+      (<code>E142</code>&ndash;<code>E146</code>) proves two-sided Fock
+      <code>&#8477;<sup>3</sup> &harr; S<sup>3</sup></code> &amp;
+      Hopf&ndash;KS duality, <code>O(4)</code> <code>sp<sup>3</sup></code>
+      bonds sharing <code>arccos(&minus;1/3)</code> with <code>E137</code>,
+      <code>S<sup>3</sup></code> Madelung shells (<code>Z=2..168</code>),
+      <code>&#8484;/N&#8484;</code> H&uuml;ckel spectra, and Gauss AGM
+      bounds for <code>&alpha;<sub>geom</sub><sup>&minus;1</sup>(1/5) &isin;
+      (137.049, 137.051)</code> with <code>&alpha; = Z<sub>0</sub>/(2R<sub>K</sub>)</code>,
+      while <code>KoideFromGeometryAndBoyleTurokHiggs.lean</code>
+      (<code>E147</code>&ndash;<code>E149</code>) derives <code>Q=2/3</code>
+      from <code>&#8484;<sub>3</sub></code> equipartition on
+      <code>&chi;=1/8</code>, certifies <code>&theta;<sub>0</sub>=2/9</code>
+      &amp; <code>6&pi;<sup>5</sup></code> brackets, and proves Boyle&ndash;Turok
+      Weyl zero-Higgs (<code>n<sub>0</sub>=0</code>, <code>(0,12,36,48)</code>,
+      <code>arXiv:2110.06258</code>) via composite <code>SU(2)</code> wedge
+      <code>&Omega;(u,v)</code>.
     </li>
   </ul>
 
@@ -780,6 +797,10 @@
         <td>
           <code>FourSpaceDiversityAndReferenceClock.lean</code>
           (<code>E137</code>&ndash;<code>139</code>),
+          <code>ChemistryMappingsAndFineStructure.lean</code>
+          (<code>E142</code>&ndash;<code>146</code>),
+          <code>KoideFromGeometryAndBoyleTurokHiggs.lean</code>
+          (<code>E147</code>&ndash;<code>149</code>),
           <code>AtomyMendelejew.lean</code>
         </td>
       </tr>
@@ -854,6 +875,11 @@
     <li>
       S. Fiedorowicz, <em>Torus Physics (Lekcja modulo) Formal Corpus</em>,
       <a href="./index.html">torusphysics.com</a>, 2026.
+    </li>
+    <li>
+      L. Boyle &amp; N. Turok, <em>Cancelling the vacuum energy and Weyl
+      anomaly in the standard model with dimension-zero fields</em>,
+      Phys. Rev. D <strong>105</strong> (2022), <code>arXiv:2110.06258</code>.
     </li>
   </ol>
 </main>

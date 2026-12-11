@@ -6,6 +6,7 @@ import LekcjaModulo.Odzysk
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.Stozek
 import LekcjaModulo.TorusFraktalHolonomia
+import TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
@@ -95,5 +96,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_higgs_monopol_cooper_hall
 -- Edge [E114] Canonical Wedge Ω(u,v) -> SU(2) Equator χ = 1/8: Unified Wedge Ω: SU(2) Invariance
 #check @_root_.TorusPhysics.CompactionCore.canonicalWedge_su2_invariant
+-- Edge [E143] Schur (n,1) & B→C GPE Limit -> Contact Shrink & Hückel 4m+2: Carbon sp³ Hadamard O(4) & arccos(-1/3)
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.sp3_hadamard_hybridization_and_tetrahedral_angle
 
 end TorusPhysics

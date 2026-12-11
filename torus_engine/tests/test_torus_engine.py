@@ -1039,6 +1039,160 @@ def test_jednostka_kreacji_rekonstrukcja_i_zagniezdzona_samosymulacja() -> None:
         assert lv["odplyw_err"] < 1e-11
 
 
+def test_filar2_chemia_odwzorowania_i_interpretacja_alpha() -> None:
+    """Filar II (E142-E146): dwustronny Fock+KS, Hadamard sp3, Madelung S3, Huckel Z/NZ i alpha = Z0/(2 R_K)."""
+    import math
+    import numpy as np
+
+    # 1. Dwustronny rzut Focka R3 <-> S3 \ {S}, blokada Casimira p0 i odwzorowanie Hopfa/KS
+    rng = np.random.default_rng(137)
+    p0 = 2.35
+    for _ in range(8):
+        p = rng.normal(size=3)
+        d = p0 ** 2 + float(np.dot(p, p))
+        u = np.array([2 * p0 * p[0] / d, 2 * p0 * p[1] / d, 2 * p0 * p[2] / d, (p0 ** 2 - float(np.dot(p, p))) / d])
+        assert math.isclose(float(np.dot(u, u)), 1.0, rel_tol=1e-12)
+        p_rec = (p0 / (1.0 + u[3])) * u[:3]
+        assert np.allclose(p_rec, p, atol=1e-12)
+
+    m_e, k_c, hbar = 9.1093837139e-31, 2.30707755e-28, 1.054571817e-34
+    for n in range(1, 5):
+        E_n = -(m_e * k_c ** 2) / (2.0 * (hbar ** 2) * (n ** 2))
+        assert math.isclose(math.sqrt(-2.0 * m_e * E_n), (m_e * k_c) / (hbar * n), rel_tol=1e-12)
+
+    # Kustaanheimo-Stiefel / Hopf na C^2 z ksFiberGauge = 0
+    z1 = 0.8 - 0.3j
+    z2 = 0.4 + 0.6j
+    # Wybieramy w1, w2 w przekroju cechowania Im(w1*z1_conj + w2*z2_conj) = 0
+    w1_raw = 0.5 + 0.7j
+    w2_base = -0.2 + 0.1j
+    im_rem = (w1_raw * np.conj(z1)).imag
+    # Dobieramy w2 prostopadle do z2 tak, by (w2 * conj(z2)).imag == -im_rem
+    w2 = (w2_base.real + 1j * ((-im_rem - w2_base.real * (-z2.imag)) / z2.real)) if abs(z2.real) > 1e-6 else w2_base
+    if abs(z2.real) <= 1e-6:
+        raise AssertionError("z2.real too small")
+    w2 = complex(w2.real, (-im_rem + w2.real * z2.imag) / z2.real)
+    gauge = 2.0 * ((w1_raw * np.conj(z1)).imag + (w2 * np.conj(z2)).imag)
+    assert abs(gauge) < 1e-12
+    r_hopf = abs(z1) ** 2 + abs(z2) ** 2
+    v3 = np.array([
+        2.0 * (w1_raw * np.conj(z2) + z1 * np.conj(w2)).real,
+        2.0 * (w1_raw * np.conj(z2) + z1 * np.conj(w2)).imag,
+        2.0 * ((w1_raw * np.conj(z1)).real - (w2 * np.conj(z2)).real),
+    ]) / r_hopf
+    m_ks, k_ks = 1.7, 2.9
+    E_coul = 0.5 * m_ks * float(np.dot(v3, v3)) - k_ks / r_hopf
+    osc_lhs = 2.0 * m_ks * (abs(w1_raw) ** 2 + abs(w2) ** 2) - E_coul * (abs(z1) ** 2 + abs(z2) ** 2)
+    assert math.isclose(osc_lhs, k_ks, rel_tol=1e-12)
+
+    # 2. Wegiel sp3 z macierzy Hadamarda O(4) i zgodnosc z E137 arccos(-1/3)
+    H4 = 0.5 * np.array([
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, -1.0, -1.0],
+        [1.0, -1.0, 1.0, -1.0],
+        [1.0, -1.0, -1.0, 1.0],
+    ])
+    assert np.allclose(H4.T @ H4, np.eye(4), atol=1e-12)
+    dirs = (2.0 / math.sqrt(3.0)) * H4[:, 1:]
+    assert np.allclose(dirs.sum(axis=0), np.zeros(3), atol=1e-12)
+    for i in range(4):
+        assert math.isclose(float(H4[i, 0] ** 2), 0.25, rel_tol=1e-12)
+        assert math.isclose(float(np.dot(H4[i, 1:], H4[i, 1:])), 0.75, rel_tol=1e-12)
+        for j in range(4):
+            want = 1.0 if i == j else (-1.0 / 3.0)
+            assert math.isclose(float(np.dot(dirs[i], dirs[j])), want, rel_tol=1e-12)
+
+    # 3. Regula Madelunga (n+l, n) z rozszczepienia rdzeniowego S3 az po 8. okres (Z = 168)
+    B = 9
+    eps = 0.5 / (B ** 5)
+    subshells = [(n, l) for n in range(1, B + 1) for l in range(n) if n + l <= B]
+    by_core = sorted(subshells, key=lambda nl: -1.0 / ((nl[0] + nl[1]) ** 2) + eps * nl[0] / ((nl[0] + nl[1]) ** 4))
+    by_mad = sorted(subshells, key=lambda nl: (nl[0] + nl[1], nl[0]))
+    assert by_core == by_mad
+    noble = []
+    acc = 0
+    for k in range(1, 9):
+        acc += 2 * ((k + 2) // 2) ** 2
+        noble.append(acc)
+    assert noble == [2, 10, 18, 36, 54, 86, 118, 168]
+
+    # 4. Dyskretne widmo Huckela na Z/NZ: N=6 benzen (6a+8b, luka -2b) vs N=4 cyklobutadien (4a+4b, luka 0)
+    alpha_h, beta_h = -1.5, -2.4
+    for N in (4, 5, 6, 10):
+        H_mat = np.zeros((N, N))
+        for j in range(N):
+            H_mat[j, j] = alpha_h
+            H_mat[j, (j + 1) % N] += beta_h
+            H_mat[j, (j - 1) % N] += beta_h
+        for k in range(N):
+            psi = np.array([np.exp(2j * math.pi * k * j / N) for j in range(N)])
+            lam = alpha_h + 2.0 * beta_h * math.cos(2.0 * math.pi * k / N)
+            assert np.allclose(H_mat @ psi, lam * psi, atol=1e-12)
+    e6 = [alpha_h + 2.0 * beta_h * math.cos(2.0 * math.pi * k / 6) for k in (0, 1, -1)]
+    e4 = [alpha_h + 2.0 * beta_h * math.cos(2.0 * math.pi * k / 4) for k in (0, 1, -1)]
+    assert math.isclose(2 * sum(e6), 6 * alpha_h + 8 * beta_h, rel_tol=1e-12)
+    assert math.isclose(2 * e4[0] + e4[1] + e4[2], 4 * alpha_h + 4 * beta_h, rel_tol=1e-12)
+
+    # 5. Dokladne AGM y* = K(4/5)/K(1/5) in (1.3600, 1.3601), 1/alpha in (137.049, 137.051) oraz alpha = Z0/(2 R_K)
+    res_a = lancuch_ksztaltu_wymuszonego_alpha()
+    assert 1.3600 < float(res_a["y_star"]) < 1.3601
+    assert 137.049 < float(res_a["inv_alpha"]) < 137.051
+    eps0 = 8.8541878188e-12
+    c0 = 299792458.0
+    mu0 = 1.0 / (eps0 * c0 * c0)
+    e_ch = 1.602176634e-19
+    h_pl = 2.0 * math.pi * hbar
+    Z0 = mu0 * c0
+    R_K = h_pl / (e_ch ** 2)
+    alpha_em = (e_ch ** 2) / (4.0 * math.pi * eps0 * hbar * c0)
+    assert math.isclose(alpha_em, Z0 / (2.0 * R_K), rel_tol=1e-13)
+    a0 = (4.0 * math.pi * eps0 * hbar ** 2) / (m_e * e_ch ** 2)
+    assert math.isclose(a0, hbar / (alpha_em * m_e * c0), rel_tol=1e-13)
+    ry = (m_e * e_ch ** 4) / (2.0 * (4.0 * math.pi * eps0) ** 2 * hbar ** 2)
+    assert math.isclose(ry, 0.5 * (alpha_em ** 2) * m_e * c0 ** 2, rel_tol=1e-13)
+
+
+def test_koide_z_rownika_z3_2_9_oraz_boyle_turok_zero_higgs() -> None:
+    """E147-E149: wyprowadzenie Koide Z3 z chi=1/8, theta_0=2/9, 6*pi^5 i Boyle-Turok n_0=0."""
+    import numpy as np
+
+    # 1. Rozklad ortogonalny Z_3 i wyprowadzenie b = sqrt(2)*a z ekwipartycji chi = 1/8
+    a_val, b_val, th = 1.7, math.sqrt(2.0) * 1.7, 0.43
+    w = np.array([a_val + b_val * math.cos(th + 2.0 * math.pi * k / 3.0) for k in range(3)])
+    w_comm = np.full(3, float(np.mean(w)))
+    w_wind = w - w_comm
+    assert abs(float(np.dot(w_comm, w_wind))) < 1e-12
+    assert math.isclose(float(np.dot(w_comm, w_comm)), 3.0 * a_val**2, rel_tol=1e-12)
+    assert math.isclose(float(np.dot(w_wind, w_wind)), 1.5 * b_val**2, rel_tol=1e-12)
+    assert math.isclose(float(np.dot(w_comm, w_comm)), float(np.dot(w_wind, w_wind)), rel_tol=1e-12)
+    q_w = float(np.sum(w**2) / (np.sum(w) ** 2))
+    assert math.isclose(q_w, 2.0 / 3.0, rel_tol=1e-12)
+
+    # 2. Holonomia theta_0 = 2/3^2 = 2/9 oraz 6*pi^5 = 3 * Vol(S^3) * Vol(S^5)
+    u = np.array([1.0 + math.sqrt(2.0) * math.cos(2.0 / 9.0 + 2.0 * math.pi * k / 3.0) for k in range(3)])
+    m_sorted = sorted((u**2).tolist())
+    assert 206.76 < m_sorted[1] / m_sorted[0] < 206.78
+    assert 3477.4 < m_sorted[2] / m_sorted[0] < 3477.6
+    hopf_vol = 3.0 * (2.0 * math.pi**2) * (math.pi**3)
+    assert math.isclose(hopf_vol, 6.0 * (math.pi**5), rel_tol=1e-14)
+    assert 1836.11 < hopf_vol < 1836.12
+
+    # 3. Boyle-Turok (arXiv:2110.06258): kasowanie E_vac=0 i anomalii Weyla c=0, a=0
+    M_bt = np.array([
+        [1.0, -2.0, 2.0],
+        [1.0, 3.0, -8.0],
+        [1.0, 5.5, -28.0],
+    ])
+    rhs_base = np.array([-2.0, -12.0, -62.0])
+    for n1 in (1, 12, 24):
+        sol = np.linalg.solve(M_bt, rhs_base * n1)
+        assert abs(sol[0]) < 1e-12
+        assert math.isclose(float(sol[1]), 4.0 * n1, rel_tol=1e-12)
+        assert math.isclose(float(sol[2]), 3.0 * n1, rel_tol=1e-12)
+
+
+
+
 
 
 

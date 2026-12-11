@@ -1,6 +1,6 @@
 # Torus Physics — Remote Cloudflare MCP Server & Full-Site Analytics Setup
 
-This folder deploys a zero-dependency **Cloudflare Worker** exposing the complete 79-node, 141-edge Lean 4 Proof & Transition Graph (`0 sorryAx`) over:
+This folder deploys a zero-dependency **Cloudflare Worker** exposing the complete 79-node, 149-edge Lean 4 Proof & Transition Graph (`0 sorryAx`) over:
 - **Remote MCP Streamable HTTP:** `POST/GET/DELETE /mcp` (for **Claude.ai Web**, **ChatGPT Connectors**, **Cursor**, **Codex**, and **Claude Code**)
 - **OpenAPI 3.1.0 REST API:** `/openapi.json` & `/api/{overview,discoveries,trace,proof,search}` (for **ChatGPT Custom GPT Actions** & direct browser queries)
 

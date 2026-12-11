@@ -17,7 +17,7 @@ All GitHub directories and Python modules in this repository use clean English n
 | [`TorusPhysics.Part6_GaugeSkyrmeAtomsGravity`](lean4/TorusPhysics/Part6_GaugeSkyrmeAtomsGravity.lean) | SU(N) Wilson Loops, 3D Skyrme, Runge-Lenz SO(4) H-Spectrum, Fock S3 Shells (118), PPN Clock Gravity (+4.63%) & QuantumGravity (Bands P10-P12) |
 | [`TorusPhysics.Part7_MillenniumAndEmergentConstants`](lean4/TorusPhysics/Part7_MillenniumAndEmergentConstants.lean) | All 7 Clay Millennium Corridors, Domino II (Lagarias/Tijdeman/Baker/sigma(p^k)) & Canonical Physics / Matrix TT Waves (Bands P13-P14) |
 
-## 1b. Wave 2.3 Modular Proof Hierarchy (`TorusPhysics/Branch1..3/`, 22 Files, All `< 820` LOC)
+## 1b. Wave 2.3 Modular Proof Hierarchy (`TorusPhysics/Branch1..3/`, 24 Files)
 
 | Modular Proof Unit (`TorusPhysics v2`) | Focus & Closed Spec Anchors | File |
 |---|---|---|
@@ -43,6 +43,8 @@ All GitHub directories and Python modules in this repository use clean English n
 | `TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme` | Hurwitz `{1,2,4,8}` vs `16D`, `SU(3)` `4/3`, throat `2`/`16/15`, `2` TT GW modes, `D`-dim Derrick (`Goal_27`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/HurwitzSU3GWAndDerrickSkyrme.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/HurwitzSU3GWAndDerrickSkyrme.lean) |
 | `TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock` | `3+1=4` tetrahedron `(3a/π)arccos(-1/3)`, `K₁,₃` `9/4`, Schur `(3,1)`, `S³ vs S²` internal clock & `CharP 2` `perm = det` (`E137`–`E139`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean) |
 | `TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation` | 4-line Cayley quadrature code, interior `3+1D` `τ² = 4‖Ω‖²`, bidirectional `SU(2)` reconstruction & `K`-level nested self-simulation (`E140`–`E141`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean) |
+| `TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure` | Bidirectional Fock `ℝ³ ↔ S³`, Hopf–KS Coulomb, `O(4)` `sp³` `-1/3`, `S³` Madelung `Z=2..168`, `ℤ/Nℤ` Hückel `4m+2`, AGM `α_geom⁻¹(1/5)` & `α = Z₀/(2R_K)` (`E142`–`E146`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/ChemistryMappingsAndFineStructure.lean) |
+| `TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs` | First-principles `ℤ₃` equipartition `Q = 2/3`, `θ₀ = 2/9` lepton mass brackets & `6π⁵`, and Boyle–Turok (`arXiv:2110.06258`) Weyl zero-Higgs `(0,12,36,48)` with composite `Ω(u,v)` (`E147`–`E149`) | [`lean4/TorusPhysics/Branch3_EmergentPhysics/KoideFromGeometryAndBoyleTurokHiggs.lean`](lean4/TorusPhysics/Branch3_EmergentPhysics/KoideFromGeometryAndBoyleTurokHiggs.lean) |
 | `TorusPhysics.QuantumGravity (14 modules)` | Quantum Gravity extension: unified `κ ↔ G` action, TT detector `0/4κ² vs 2κ²`, BMV entanglement & `ℓ > 0` core regularization (`E132–E136`) | [`lean4/TorusPhysics/QuantumGravity.lean`](lean4/TorusPhysics/QuantumGravity.lean) |
 
 ## 2. Core Formalization & Backwards-Compatibility Modules (`lean4/LekcjaModulo/` & `LanglandsFirstMainLemma/`)

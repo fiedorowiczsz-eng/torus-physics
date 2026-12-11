@@ -4,6 +4,7 @@ import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
 import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
+import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.QuantumGravity.TidalDetector
@@ -81,6 +82,10 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.koide_zegar_wybiera_dokladnie_trzy_generacje
 -- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.koide_okno_dodatnosci_i_kontrmodel_czterech_mas
+-- Edge [E148] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: θ₀=2/9 & 6π⁵
+#check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_holonomy_two_ninths_and_hopf_6pi5_brackets
+-- Edge [E149] 3/5 Self-Energy, 3/8 & N_gen=3 -> SU(2) Higgs, Cooper & Monopole: Weyl n₀=0 & Ω(u,v)
+#check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.boyle_turok_weyl_anomaly_zero_higgs_and_torus_mechanism
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_kwantowego
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical

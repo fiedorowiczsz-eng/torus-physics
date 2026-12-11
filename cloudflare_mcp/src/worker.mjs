@@ -1,11 +1,11 @@
 /**
  * Zero-dependency Cloudflare Worker exposing the Torus Physics Lean 4
- * Proof & Transition Graph (79 nodes, 141 proved edges) over:
+ * Proof & Transition Graph (79 nodes, 149 proved edges) over:
  *   1. Remote MCP Streamable HTTP (/mcp, plus / on *.workers.dev & mcp.*)
  *   2. OpenAPI 3.1.0 REST endpoints (/openapi.json, /api/*) for Custom GPTs
  */
 
-const SERVER_INFO = { name: "torus-physics-mcp", version: "2.3.0" };
+const SERVER_INFO = { name: "torus-physics-mcp", version: "2.4.0" };
 const DEFAULT_GRAPH_URL = "https://torusphysics.com/proof_graph_ssot.json";
 const DEFAULT_BRIEFING_URL =
   "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md";
@@ -28,21 +28,23 @@ const POSTULATE_SUMMARY = {
     "to prove this theorem by theorem.",
   verification: {
     lean_version: "v4.37.0-rc1 + Mathlib",
-    safeverify_theorems: 4854,
-    safeverify_modules: 95,
-    safeverify_replayed_constants: 1785,
-    safeguard_a_theorems: 313,
+    safeverify_theorems: 4950,
+    safeverify_modules: 97,
+    safeverify_replayed_constants: 1937,
+    safeguard_a_theorems: 335,
     nanoda_checked_declarations: {
       quantum_gravity_14_modules: 45455,
       four_space_diversity_and_clock: 27310,
       primordial_oscillator_self_sim: 17647,
+      chemistry_mappings_and_fine_structure: 29152,
+      koide_and_boyle_turok_zero_higgs: 28981,
     },
     sorry_ax: 0,
     custom_axioms: 0,
     authored_custom_structures: 0,
     frozen_spec_sha256:
       "80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f",
-    numpy_tests: "50/50 PASS",
+    numpy_tests: "52/52 PASS",
   },
   epistemic_boundaries:
     "Open Clay problems (EffectiveAbc, DirichletGRH, ValiantPermanentGap) " +
@@ -73,6 +75,12 @@ const POSTULATE_SUMMARY = {
       "metric 2|sin(delta/2)| over Bloch S^2",
     "E80 / E98: SU(2) equator chi=1/8 (Open Problem 43), N=3 Koide " +
       "generation lock & 118 Fock elements",
+    "E142-E146: Two-sided Fock R^3 <-> S^3 & Hopf-KS Coulomb, O(4) sp^3 " +
+      "-1/3, S^3 Madelung Z=2..168, Z/N Z Huckel 4m+2 & AGM " +
+      "invAlphaGeom(1/5) in (137.049, 137.051) with alpha = Z_0/(2 R_K)",
+    "E147-E149: First-principles Z_3 equipartition Q=2/3 (no Brannen), " +
+      "theta_0=2/9 & 6*pi^5 brackets, and Boyle-Turok (arXiv:2110.06258) " +
+      "Weyl zero-Higgs (0,12,36,48) via composite SU(2) wedge Omega(u,v)",
     "E86-E87/E103: Unique ! PPN=(1,1,1), throat b/R=2 & falsifiable " +
       "+4.63% EHT shadow (b_crit=2eM)",
   ],
@@ -180,7 +188,7 @@ const TOOL_SPECS = [
     name: "torus_get_lean_proof",
     description:
       "Fetch the verified Lean 4 type signature, source proof code, " +
-      "kernel axioms, and GitHub line link for any edge E01..E141 or " +
+      "kernel axioms, and GitHub line link for any edge E01..E149 or " +
       "theorem.",
     inputSchema: {
       type: "object",
@@ -197,7 +205,7 @@ const TOOL_SPECS = [
   {
     name: "torus_search_graph",
     description:
-      "Search the 79-node, 141-edge proof graph across titles, Lean 4 " +
+      "Search the 79-node, 149-edge proof graph across titles, Lean 4 " +
       "theorem names, mathematical statements, and descriptions.",
     inputSchema: {
       type: "object",
@@ -498,7 +506,7 @@ function toolGetLeanProof(state, args) {
   if (matches.length === 0) {
     return {
       error: `No edge or theorem matching '${key}'`,
-      hint: "Pass an edge ID E01..E141 or theorem name substring.",
+      hint: "Pass an edge ID E01..E149 or theorem name substring.",
     };
   }
   const k = matches[0];
@@ -685,7 +693,7 @@ function buildOpenApiSpec(origin) {
       title: "Torus Physics Formal Proof Graph API",
       version: SERVER_INFO.version,
       description:
-        "Query the 79-node, 141-edge machine-verified Lean 4 (0 sorryAx) " +
+        "Query the 79-node, 149-edge machine-verified Lean 4 (0 sorryAx) " +
         "causal graph connecting the Primordial Creation Unit (z1, z2) to " +
         "pure mathematics, complexity, 3+1D spacetime, and Paper 3 Quantum " +
         "Gravity (kappa <-> G and r -> 0+ Skyrme core regularity).",
@@ -752,7 +760,7 @@ function buildOpenApiSpec(origin) {
               in: "query",
               required: true,
               schema: { type: "string" },
-              description: "Edge ID (E01..E141) or theorem substring.",
+              description: "Edge ID (E01..E149) or theorem substring.",
             },
           ],
           responses: { 200: { description: "Lean 4 proof details" } },

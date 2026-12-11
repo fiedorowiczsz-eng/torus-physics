@@ -6,6 +6,7 @@ import LekcjaModulo.Kandydaci
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.TorusFraktalHolonomia
 import LekcjaModulo.ZanurzenieFraktal3D
+import TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure
 import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 
 /-
@@ -58,5 +59,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288
 -- Edge [E61] 3D Solenoid & 2¹⁷ Tower -> Contact Shrink & Hückel 4m+2: Contact barrier
 #check @_root_.LekcjaModulo.TorusFraktalHolonomia.bariera_kontaktowa_i_skurcz_fraktalny
+-- Edge [E146] 3D Mandelbrot Cardioid -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: AGM j(1/5) ⇒ α⁻¹ ∈ (137.049, 137.051) & α = Z₀/(2R_K)
+#check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.fine_structure_agm_bracket_and_impedance_interpretation
 
 end TorusPhysics
