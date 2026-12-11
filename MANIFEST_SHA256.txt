@@ -1,7 +1,7 @@
 # SHA-256 Release Manifest — Torus Physics (Wave 1 Public Release)
 # Repository: https://github.com/fiedorowiczsz-eng/torus-physics
 # Domain: https://torusphysics.com/
-# Generated (UTC): 2026-12-11T01:59:43Z
+# Generated (UTC): 2026-12-11T02:15:02Z
 
 562a9f755811d68ba62e7e177020182945bdd5a76e8cde09f65315049e446872  README.md
 39d02dc3ce05e2a8e4493178589b1e50a0a674b9f0504039df3993d03f5bf5ab  DISCOVERY_THESIS.md
@@ -35,7 +35,7 @@ d16c735522af56f5cc675cf97e5bb9fbcb0cb50c00947303c065bd964a20b4e2  torus_engine/l
 6c294a3d82881dc157b84210aaa3037f37f6b61aa2fa648a680a51871d1cf0df  lean4/narzedzia/graf-aktualny-lean.json
 d1bf1b04579b4431322f5966dfecae3a3bcb42b60669589e651b64867c842c65  proof_graph/proof_graph_ssot.json
 b9f154e79db16306702c3ec4a6519fa9a9aec3022a8164d21abc33df512ff733  proof_graph/PROOF_GRAPH.md
-8a5264a81bd656650eee9f13399aeec51a804f87737741882ea73e66c56e357b  docs/index.html
+5d0b19792032d3e2e61153639d1bf852af2424c84bcb2eebe1e0a46b0713465b  docs/index.html
 e1b007ae3ef818905c188d530996ab2411e645b4a3b7e8b56b466a492c82ca95  docs/paper.html
 45c239a419b7acec9956d0fc061cb49658b42d2df86966e8af674b8a54c6b7ae  docs/TORUS_PHYSICS_AI_BRIEFING.md
 f48bbb07b7526b4d26fba6cf2c8788dc144bca9da705c6828c61a8b343e2a406  docs/torus_mcp_server.py
@@ -59,7 +59,7 @@ ec57fb0082bd060bbe3bfecb52997a8be68ef3777fa1294f08a1ca8aadb4d149  docs/torus_her
 6ffb9344db01e9ca7d3d15d6c89bde03bb81110f809f882296b555024092ca2e  papers/paper2_local_lifts_vs_pasten_derivatives_lean4.tex
 e28d6a953d7fc50127e6367a95e172e7a409c1b1c063b3557d4e083b9ee9ce42  papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md
 90a9398633033c1772f289523d1433c77221ea218f5b4de620f0033d8b9ace5a  papers/paper3_quantum_gravity_unified_action_lean4.tex
-33c81e695d24d81ecf108395e86fba0225047f7fef8666a155025566bb75dda5  scripts/audit_ssot.py
+9e8d74a03c7141cb861eb4ca0a5112dbf0b94f9935a2a149228c62bf4cbc1097  scripts/audit_ssot.py
 f48bbb07b7526b4d26fba6cf2c8788dc144bca9da705c6828c61a8b343e2a406  scripts/torus_mcp_server.py
 706741038d9c2f8b588ce2c6f79883185b303a3adfa92f64fee823219b14be65  verify.sh
 

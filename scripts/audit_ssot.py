@@ -5,7 +5,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from fractions import Fraction
 from pathlib import Path
 
@@ -323,6 +326,49 @@ def main() -> int:
             continue
         if "/Users/" in content:
             errors.append(f"Local path leak '/Users/' found in {p.relative_to(ROOT)}")
+
+    # Verify executable inline JS syntax & embedded JSON payloads on HTML docs
+    node_bin = shutil.which("node")
+    for h_rel in ("docs/index.html", "docs/paper.html"):
+        hp = ROOT / h_rel
+        if not hp.exists():
+            errors.append(f"Missing HTML doc: {h_rel}")
+            continue
+        htxt = hp.read_text(encoding="utf-8")
+        if h_rel == "docs/index.html":
+            jm = re.search(
+                r'<script[^>]*id="torusDataJson"[^>]*>(.*?)</script>',
+                htxt,
+                flags=re.S,
+            )
+            if not jm:
+                errors.append("Missing torusDataJson script in docs/index.html")
+            else:
+                try:
+                    dj = json.loads(jm.group(1))
+                    if len(dj.get("wezly", [])) != len(nodes) or len(dj.get("krawedzie", [])) != len(edges):
+                        errors.append("torusDataJson node/edge count mismatch")
+                except Exception as exc:
+                    errors.append(f"Invalid torusDataJson in docs/index.html: {exc}")
+        if node_bin:
+            for si, (attrs, body) in enumerate(
+                re.findall(r"<script([^>]*)>(.*?)</script>", htxt, flags=re.S)
+            ):
+                if "application/json" in attrs:
+                    continue
+                with tempfile.NamedTemporaryFile(
+                    "w", suffix=".js", encoding="utf-8", delete=True
+                ) as tf:
+                    tf.write(body)
+                    tf.flush()
+                    chk = subprocess.run(
+                        [node_bin, "--check", tf.name],
+                        capture_output=True,
+                        text=True,
+                    )
+                    if chk.returncode != 0:
+                        msg = (chk.stderr or "").strip().splitlines()[:3]
+                        errors.append(f"JS syntax error in {h_rel} script#{si}: {msg}")
 
     print(
         f"[SSOT Audit] Modules: {len(lean_dump.get('moduly', []))} (+{len(lean_dump.get('moduly_zewnetrzne', []))} ext), "
