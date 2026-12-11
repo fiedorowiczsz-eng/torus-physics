@@ -296,6 +296,7 @@ def main() -> int:
         ROOT / "research" / "quantum-gravity" / "KRYTERIA.md",
         ROOT / "research" / "quantum-gravity" / "OSOBLIWOSCI.md",
         ROOT / "research" / "quantum-gravity" / "POMIARY.md",
+        ROOT / "cloudflare_mcp" / "README.md",
         ROOT / "docs" / "QUANTUM_GRAVITY.md",
     ]
     for mf in md_files:
@@ -316,7 +317,13 @@ def main() -> int:
     for p in ROOT.rglob("*"):
         if not p.is_file():
             continue
-        if any(part in {".git", ".lake", "__pycache__", ".pytest_cache"} for part in p.parts):
+        if any(
+            part in {
+                ".git", ".lake", "__pycache__", ".pytest_cache",
+                "node_modules", ".wrangler",
+            }
+            for part in p.parts
+        ):
             continue
         if p.suffix.lower() in {".png", ".jpg", ".ico", ".pdf"} or p.name == "audit_ssot.py":
             continue
@@ -396,6 +403,16 @@ def main() -> int:
                     if chk.returncode != 0:
                         msg = (chk.stderr or "").strip().splitlines()[:3]
                         errors.append(f"JS syntax error in {h_rel} script#{si}: {msg}")
+        worker_test = ROOT / "cloudflare_mcp" / "test_worker.mjs"
+        if worker_test.exists():
+            wt = subprocess.run(
+                [node_bin, str(worker_test)],
+                capture_output=True,
+                text=True,
+            )
+            if wt.returncode != 0:
+                msg = (wt.stderr or wt.stdout or "").strip().splitlines()[:3]
+                errors.append(f"Cloudflare MCP Worker self-test failed: {msg}")
 
     print(
         f"[SSOT Audit] Modules: {len(lean_dump.get('moduly', []))} (+{len(lean_dump.get('moduly_zewnetrzne', []))} ext), "

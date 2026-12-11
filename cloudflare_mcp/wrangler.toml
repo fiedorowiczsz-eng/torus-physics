@@ -1,0 +1,21 @@
+name = "torus-physics-mcp"
+main = "src/worker.mjs"
+compatibility_date = "2026-03-01"
+workers_dev = true
+
+# Optional environment overrides (defaults point to live torusphysics.com SSOT):
+# [vars]
+# GRAPH_URL = "https://torusphysics.com/proof_graph_ssot.json"
+# BRIEFING_URL = "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md"
+
+# After adding torusphysics.com as a Cloudflare zone (nameservers pointed to Cloudflare),
+# uncomment these routes to mount the MCP & OpenAPI server directly on the root domain
+# while GitHub Pages continues serving the rest of https://torusphysics.com/:
+#
+# routes = [
+#   { pattern = "torusphysics.com/mcp", zone_name = "torusphysics.com" },
+#   { pattern = "torusphysics.com/mcp/*", zone_name = "torusphysics.com" },
+#   { pattern = "torusphysics.com/openapi.json", zone_name = "torusphysics.com" },
+#   { pattern = "torusphysics.com/api/*", zone_name = "torusphysics.com" },
+#   { pattern = "mcp.torusphysics.com/*", custom_domain = true }
+# ]

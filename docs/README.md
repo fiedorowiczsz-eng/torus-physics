@@ -82,6 +82,7 @@ If external AI assistants cannot browse `github.com` HTML/raw paths directly due
 | [`CLAUDE.md`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/CLAUDE.md) | Machine-enforced contributor & AI agent hygiene rules protecting [`Spec.lean`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Spec.lean) and Safeguards A–F. |
 | [`TRANSITIONS.md`](https://torusphysics.com/TRANSITIONS.md) | Mathematical & physical equations, Category A vs B breakdown, and theorem map across all 14 bands (`P1`–`P14`). |
 | [`scripts/audit_ssot.py`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/scripts/audit_ssot.py) | Standalone SSOT integrity verifier (`0 sorry`, `0` custom axioms, Safeguards B/C/D/F, strict edge-type & equation validation, `100%` links). |
+| [`cloudflare_mcp/`](cloudflare_mcp/README.md) | Zero-dependency Cloudflare Worker exposing the 79-node proof graph over Remote MCP (`/mcp`), OpenAPI (`/openapi.json`), and REST (`/api/*`). |
 | [`DISCOVERY_THESIS.md`](https://torusphysics.com/DISCOVERY_THESIS.md) | Bold Ontological Discovery & 10 Main Verified Theorems: the Primordial Oscillator as pre-spacetime generator of both mathematics and physics. |
 | [`MANIFEST_SHA256.txt`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/MANIFEST_SHA256.txt) | SHA-256 release digests, including the Wave-2 full 8-volume manuscript priority commitment (`a423270f10e7ce29fd8faa6e5818e82ae7add1e2d019d3be0b428bc5c61d6da3`). |
 
