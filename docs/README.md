@@ -59,6 +59,7 @@ cd torus-physics
 ### AI & Automated Crawler Endpoints (Zero Login / No `robots.txt` Blocks)
 If external AI assistants cannot browse `github.com` HTML/raw paths directly due to search-index lag or `github.com/robots.txt`, paste our dedicated onboarding briefing or point them to the open mirrors hosted on Cloudflare/GitHub Pages:
 - **Paste-Ready AI Onboarding Briefing (`~24 KB`, Ideal for ChatGPT / Claude / Gemini):** [**`TORUS_PHYSICS_AI_BRIEFING.md`**](TORUS_PHYSICS_AI_BRIEFING.md) · [`https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md`](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md)
+- **Remote Public MCP & OpenAPI Server (Zero Install):** [**`https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp`**](https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp) · OpenAPI: [`/openapi.json`](https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json)
 - **Zero-Dependency Graph MCP Server (`stdio`, 5 Tools):** [`scripts/torus_mcp_server.py`](https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/scripts/torus_mcp_server.py) (`python3 scripts/torus_mcp_server.py`, or [`https://torusphysics.com/torus_mcp_server.py`](https://torusphysics.com/torus_mcp_server.py))
 - **Complete Single-File Markdown Digest:** [`https://torusphysics.com/llms-full.txt`](https://torusphysics.com/llms-full.txt)
 - **LLM Directory Index (`llms.txt`):** [`https://torusphysics.com/llms.txt`](https://torusphysics.com/llms.txt)

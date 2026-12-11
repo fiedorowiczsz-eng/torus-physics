@@ -33,6 +33,11 @@ node cloudflare_mcp/test_worker.mjs
 Deploy to Cloudflare (`workers.dev` immediately, then custom routes on `torusphysics.com`):
 
 ```bash
+# Option A (Zero-dependency Python API v4 deployer, works with any Node/Python):
+python3 cloudflare_mcp/deploy_cloudflare.py --self-test
+python3 cloudflare_mcp/deploy_cloudflare.py --email-file /path/to/email --key-file /path/to/api_key
+
+# Option B (Wrangler CLI, requires Node >= 22.19):
 cd cloudflare_mcp
 npx wrangler login
 npx wrangler deploy

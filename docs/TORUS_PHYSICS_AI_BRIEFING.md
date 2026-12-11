@@ -132,6 +132,9 @@ All public endpoints below are served directly on `torusphysics.com` without log
 - **Full Machine-Readable Graph JSON (`1.1 MB`, all 79 nodes + 141 full Lean 4 signatures & source proofs):** https://torusphysics.com/proof_graph_ssot.json
   - JSON schema: `wezly[]` (`id`, `row`, `status`, `autorska_klasa`, `tytul_en`, `twierdzenia[]`) and `krawedzie[]` (`id`, `z`, `do`, `typ`, `relacja`, `autorska_klasa`, `twierdzenie`, `plik`, `linia`, `axioms`, `wypowiedz`, `kod_dowodu`).
   - **Graph traversal recipe:** Pick any destination concept `target` (e.g. `ppn_sfera_fotonowa` or `kwantowa_grawitacja_detektor`), walk backwards via `k.do == cur` along `krawedzie` up to `akt_modulo` or `klin_kompaktyzacja_dwukierunkowa`, and read `wypowiedz` + `kod_dowodu` for each edge.
+- **Remote Public MCP & OpenAPI Server (Zero Install, Cloudflare Edge):**
+  - **MCP Streamable HTTP URL (`Claude.ai` / `ChatGPT Connectors` / `Cursor` / `Codex`):** https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp
+  - **OpenAPI 3.1.0 Spec (`Custom GPT Actions`):** https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json
 - **Zero-Dependency Local MCP Server (`stdio`, 5 tools):** https://torusphysics.com/torus_mcp_server.py (or `scripts/torus_mcp_server.py` inside the git repo) exposes `torus_postulate_and_overview`, `torus_list_original_discoveries`, `torus_trace_causal_path`, `torus_get_lean_proof`, and `torus_search_graph`.
 - **Official Papers (PDF & Web Journal Editions):**
   - **Paper 0 (Foundational Theory, Abstract & Unification):** https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf (Web: https://torusphysics.com/paper.html)

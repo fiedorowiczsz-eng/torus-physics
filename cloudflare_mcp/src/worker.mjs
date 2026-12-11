@@ -108,6 +108,10 @@ const POSTULATE_SUMMARY = {
     "(EHT +4.63% shadow, BMV clock entanglement, two-pulse TT detectors).",
   links: {
     website: "https://torusphysics.com/",
+    remote_mcp:
+      "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp",
+    openapi_spec:
+      "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json",
     paper0_pdf:
       "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
     paper0_web: "https://torusphysics.com/paper.html",

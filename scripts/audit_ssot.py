@@ -413,6 +413,16 @@ def main() -> int:
             if wt.returncode != 0:
                 msg = (wt.stderr or wt.stdout or "").strip().splitlines()[:3]
                 errors.append(f"Cloudflare MCP Worker self-test failed: {msg}")
+    deploy_test = ROOT / "cloudflare_mcp" / "deploy_cloudflare.py"
+    if deploy_test.exists():
+        dt = subprocess.run(
+            [sys.executable, str(deploy_test), "--self-test"],
+            capture_output=True,
+            text=True,
+        )
+        if dt.returncode != 0:
+            msg = (dt.stderr or dt.stdout or "").strip().splitlines()[:3]
+            errors.append(f"Cloudflare deployer self-test failed: {msg}")
 
     print(
         f"[SSOT Audit] Modules: {len(lean_dump.get('moduly', []))} (+{len(lean_dump.get('moduly_zewnetrzne', []))} ext), "

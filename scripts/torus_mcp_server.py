@@ -97,6 +97,8 @@ POSTULATE_SUMMARY = {
     ),
     "links": {
         "website": "https://torusphysics.com/",
+        "remote_mcp": "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp",
+        "openapi_spec": "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json",
         "paper0_pdf": "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
         "paper0_web": "https://torusphysics.com/paper.html",
         "paper1_pdf": "https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf",
