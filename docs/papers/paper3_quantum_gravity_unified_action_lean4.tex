@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[margin=2.4cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{A Unified Quadratic Torus Action Linking Two-Pulse Gravitational-Wave Vacuum Detection, BMV Entanglement, and Core-Regularized Null Tidal Curvature in Lean 4}}
+\author{Szymon Fiedorowicz \\ \small Torus Physics Project (\texttt{torusphysics.com} / \texttt{fiedorowiczsz-eng/torus-physics})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize in Lean~4 (\texttt{v4.37.0-rc1} + \texttt{Mathlib}, \texttt{0 sorryAx}, independently verified across $45{,}455$ declarations by Rust \texttt{nanoda} and C++ \texttt{SafeVerify}) a unified weak-field gravitational sector coupled to core-regularized interior geometry. First, starting from a single quadratic Torus phase-strain stiffness $\mathcal{K} > 0$, we prove in \texttt{UnifiedActionBridge.lean} that the static isotropic clock sector ($h_{00}=h_{ij}=2\Phi_{\mathrm{depth}}$) uniquely fixes Newton's constant $G(\mathcal{K}, c) = c^4/(64\pi\mathcal{K})$, while the transverse-traceless (TT) spatial Frobenius norm $\sum_{i,j} (e^+_{ij})^2 = 2$ uniquely selects modal mass $\mu_{\mathrm{TT}} = 4\mathcal{K}V/c^2 = c^2 V/(16\pi G)$ and ground-state strain amplitude $s^2 = 8\pi G\hbar/(c^2 V \omega)$. Consequently, resonant quarter-period ($\tau = \pi/(2\omega)$) two-pulse detector weights—vacuum $(0,\, 8\pi G\hbar\omega^3/(c^2 V))$ versus symmetric classical noise $(4\pi G\hbar\omega^3/(c^2 V),\, 4\pi G\hbar\omega^3/(c^2 V))$—and non-separable two-mass BMV clock-gate entanglement (\texttt{supported\_masses\_entangle}) share one parameter-free coupling $G$. Second, in \texttt{CoreRegularization.lean}, we cure the affine-finite radial null tidal blow-up $R(e,k,e,k) = -M^2 E^2/r^4 \to -\infty$ proved in \texttt{TidalCurvature.lean} by introducing a positive core scale $\ell > 0$ (linked to 3D Skyrme equilibrium $\sqrt{E_4/E_2}$), proving global null completeness on $(-\infty,+\infty)$, exact finite center curvature $E^2(M-\ell)/\ell^3$, exterior convergence as $\ell \to 0^+$, and exact preservation of the $2eM$ critical shadow radius for $0 < \ell \le 2M$.
+\end{abstract}
+
+\section{Resonant TT Detector vs.\ Classical Ensembles and BMV Phase Gates}
+
+In \texttt{TensorMode.lean} and \texttt{TidalDetector.lean}, a single linearized plus-polarized gravitational mode $\hat{h}_+(t) = s(e^{-i\omega t}a + e^{i\omega t}a^\dagger)$ acts on the invariant Fock span \texttt{ℕ →₀ ℂ} of finite number states without occupation truncation, with local observable $\hat{\mathcal{E}}(t) = -\partial_t^2 \hat{h}_+(t)/2 = (\omega^2/2)\hat{h}_+(t)$ and tidal scale $\kappa = s\omega^2/2$. Measuring the born transition weight over two pulses separated by $\tau = \pi/(2\omega)$ separates non-commuting vacuum fluctuations from every symmetric classical stochastic ensemble:
+
+\begin{theorem}[Two-Pulse Quantum Separation, \texttt{two\_pulse\_transition\_weights}]
+For every $s \in \mathbb{R}$ and $\omega > 0$, at $\tau = \pi/(2\omega)$ and $\kappa = s\omega^2/2$:
+\[
+W_{\mathrm{vac}}(+i) = 0, \qquad W_{\mathrm{vac}}(-i) = 4\kappa^2, \qquad
+W_{\mathrm{cl}}(+i) = W_{\mathrm{cl}}(-i) = 2\kappa^2,
+\]
+and \texttt{symmetric\_equal\_weights} shows $W(+i) = W(-i)$ holds identically for every trajectory-wise commuting classical correlator $W(0,\tau) = W(\tau,0)$.
+\end{theorem}
+
+Parallel to radiation detection, \texttt{SupportedMasses.lean} models two probe masses in a four-branch diagonal superposition with conditional exponential clock shift $\delta(s, \Phi) = s(1 - e^{-\Phi})$ ($s = m_1 c^2 T/\hbar$, $|\Phi_{ij}| \le 1$). Theorem \texttt{supported\_masses\_entangle} certifies that whenever the Newtonian contrast $\Delta_{\mathrm{N}} = \text{relativePhase}(T\cdot E_{\mathrm{N}}/\hbar)$ clears the exact quadratic error budget $|s|\sum \Phi_{ij}^2$ strictly within $(0, 2\pi)$, the exact clock-law four-branch state stays normalized and non-separable under all local arm phases.
+
+\section{Single Quadratic Stiffness Unifying $\kappa$ and $G$}
+
+Previously, $s$ (hence $\kappa$) in \texttt{TensorMode.lean} and $G$ in \texttt{SupportedMasses.lean} entered as uncoupled model parameters. Theorem package \texttt{UnifiedActionBridge.lean} unifies both from a single stiffness $\mathcal{K} > 0$:
+\begin{enumerate}
+\item \textbf{Static Sector Calibration:} For isotropic weak-field clock depth $\Phi_{\mathrm{depth}} = GM/(c^2 r) > 0$ with $h_{00} = h_{ij} = 2\Phi_{\mathrm{depth}}$, the Fierz--Pauli gradient combination evaluates to $\mathcal{L}_{\mathrm{stat}} = -8\mathcal{K}|\nabla\Phi_{\mathrm{depth}}|^2 + c^2 \rho \Phi_{\mathrm{depth}}$ (\texttt{staticGradientWeight\_eq}). Matching its Euler--Lagrange equation $-16\mathcal{K}\nabla^2\Phi_{\mathrm{depth}} = c^2\rho$ to Poisson's clock law $\nabla^2\Phi_{\mathrm{depth}} = -(4\pi G/c^2)\rho$ enforces unique gravitational coupling (\texttt{newtonG\_unique\_from\_torusStiffness}):
+\[
+\exists!\, G \in \mathbb{R}, \quad 64\pi\mathcal{K}G = c^4 \qquad \Longleftrightarrow \qquad G(\mathcal{K}, c) = \frac{c^4}{64\pi\mathcal{K}}.
+\]
+\item \textbf{TT Radiative Mass \& Ground-State Selection:} Using the machine-checked Frobenius identity $\sum_{i,j} (\text{plusTensor } q)_{ij}^2 = 2q^2$ (\texttt{wave2\_plus\_polarization}), integrating the quadratic TT density with the \emph{same} $\mathcal{K}$ over box volume $V > 0$ gives modal mass $\mu_{\mathrm{TT}} = 4\mathcal{K}V/c^2 = c^2 V/(16\pi G)$ (\texttt{ttQuadraticLagrangian\_eq\_oscillator}). Minimizing the vacuum energy of $P^2/(2\mu_{\mathrm{TT}}) + \frac{1}{2}\mu_{\mathrm{TT}}\omega^2 Q^2$ uniquely selects zero-point strain $s = \sqrt{\hbar/(2\mu_{\mathrm{TT}}\omega)} = \sqrt{8\pi G\hbar/(c^2 V\omega)}$ (\texttt{zeroPointStrain\_minimizes\_vacuumEnergy}).
+\end{enumerate}
+
+\begin{theorem}[Master Action Bridge, \texttt{torus\_action\_unifies\_detector\_and\_bmv}]
+For any stiffness $\mathcal{K} > 0$ ($c, \hbar, V, \omega, m_1, m_2 > 0$, $T \ge 0$, arm distances $r$), setting $G := c^4/(64\pi\mathcal{K})$ and $s := \sqrt{\hbar/(2\mu_{\mathrm{TT}}\omega)}$ simultaneously yields:
+\begin{enumerate}
+\item $\langle H_{\mathrm{TT}} \rangle_0 = \frac{1}{2}\hbar\omega$ and $[\hat{h}_+(0), \hat{p}_+] = i\hbar$,
+\item parameter-free detector weights $W_{\mathrm{vac}}(+i) = 0$, $W_{\mathrm{vac}}(-i) = \frac{8\pi G\hbar\omega^3}{c^2 V}$, $W_{\mathrm{cl}}(\pm i) = \frac{4\pi G\hbar\omega^3}{c^2 V}$,
+\item exact agreement with the two-mass Newtonian phase contrast and certified non-separable BMV entanglement controlled by the same $G$.
+\end{enumerate}
+Moreover, any decoupled matter coupling $G_{\mathrm{alt}} > 0$ preserves the joint ratio $W_{\mathrm{vac}}(-i)/G_{\mathrm{alt}} = 8\pi\hbar\omega^3/(c^2 V)$ if and only if $G_{\mathrm{alt}} = G(\mathcal{K}, c)$ (\texttt{decoupled\_matter\_coupling\_breaks\_detector\_newton\_ratio}).
+\end{theorem}
+
+\section{Core Regularization of the $r \to 0^+$ Tidal Singularity}
+
+In \texttt{TidalCurvature.lean}, the unregularized exponential exterior metric $A(r) = e^{-2M/r}$, $R(r) = r e^{M/r}$ has vanishing scalar invariants at $r \to 0^+$ yet exhibits divergent parallel-frame transverse tidal curvature \texttt{tidal(A,R,E,r,\theta) = -M^2 E^2/r^4 \to -\infty} in finite affine parameter $s_* = r_0/E$ (\texttt{tidal\_tendsto\_atBot}). Setting $s_\ell(r) = \sqrt{r^2 + \ell^2}$ with positive core scale $\ell > 0$ (connected to 3D Skyrme equilibrium $\ell = \sqrt{E_4/E_2}$ in \texttt{skyrmeCoreScale\_equilibrium}), we define $A_\ell(M,r) = e^{-2M/s_\ell(r)}$ and $R_\ell(M,r) = s_\ell(r) e^{M/s_\ell(r)}$.
+
+\begin{theorem}[Global Regularity, Exact Riemann Tidal Law \& Physical Regression]
+For all $\ell > 0$, $M, E, \theta, r \in \mathbb{R}$:
+\begin{enumerate}
+\item \textbf{Geodesic Completeness (\texttt{core\_null\_geodesic\_complete}):} Radial null rays $r(s) = r_0 - E s$ extend smoothly across $r = 0$ for every $s \in (-\infty, +\infty)$ with $A_\ell > 0$ and $A_\ell t' = E$.
+\item \textbf{Exact Closed-Form Riemann Tidal Curvature (\texttt{core\_exponential\_tidal}, \texttt{core\_tidal\_at\_zero}):} Evaluating \texttt{TidalCurvature.tidal} from Christoffel symbols proves everywhere on $\mathbb{R}$:
+\[
+\mathrm{tidal}(A_\ell, R_\ell, E, r, \theta) = -E^2 \frac{M^2 r^2 + \ell^2(r^2 + \ell^2) - M \ell^2 \sqrt{r^2+\ell^2}}{(r^2+\ell^2)^3},
+\qquad \mathrm{tidal}(A_\ell, R_\ell, E, 0, \theta) = \frac{E^2(M - \ell)}{\ell^3},
+\]
+with global uniform bound $|\mathrm{tidal}(A_\ell, R_\ell, E, r, \theta)| \le E^2(M^2 + |M|\ell + \ell^2)/\ell^4$.
+\item \textbf{Regression Limits (\texttt{core\_tidal\_tendsto\_singular}, \texttt{core\_critical\_impact\_eq\_2eM}):} For every fixed $r > 0$, as $\ell \to 0^+$, $\mathrm{tidal}(A_\ell, R_\ell, E, r, \theta) \to -M^2 E^2/r^4$. Furthermore, for $0 < \ell \le 2M$, the photon sphere shifts smoothly to $r_{\mathrm{ph}} = \sqrt{4M^2 - \ell^2}$ while preserving the exact critical impact parameter $b_{\mathrm{crit}} = 2eM$.
+\end{enumerate}
+\end{theorem}
+
+\section{Limitations and Open Questions}
+
+This formalization establishes exact algebraic, analytic, and differential consequences within linearized weak-field spin-2 theory and prescribed core geometry. Full non-perturbative derivation of quadratic Torus stiffness $\mathcal{K}$ directly from microscopic $SU(2)/S^3$ lattice dynamics, backreaction of quantum matter states on geometry, and experimental bounds on detector sensitivity lie outside this Lean core. Together with \texttt{paper1\_unimodular\_skolem\_lean4.tex} and \texttt{paper2\_local\_lifts\_vs\_pasten\_derivatives\_lean4.tex}, it demonstrates that a single zero-sorry formal kernel seamlessly supports algorithmics, number theory, and falsifiable semiclassical gravity.
+
+\end{document}

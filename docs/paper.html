@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 0 — The Primordial Creation Unit | Torus Physics</title>
+<meta name="description"
+  content="Official Foundational Paper of Torus Physics by Szymon Fiedorowicz: 141/141 Lean 4 theorems.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://torusphysics.com/paper.html">
+<meta property="og:title"
+  content="The Primordial Creation Unit — Official Foundational Paper | Torus Physics">
+<meta property="og:description"
+  content="Foundational theory paper linked to the 79-node Lean 4 corpus at torusphysics.com.">
+<meta property="og:image" content="https://torusphysics.com/x_card.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #f5f4ef;
+    --paper: #ffffff;
+    --fg: #111827;
+    --muted: #4b5563;
+    --border: #e5e7eb;
+    --accent: #1d4ed8;
+    --emerald: #0f766e;
+    --gold-bg: #fffbeb;
+    --gold-bd: #d97706;
+    --eq-bg: #f8fafc;
+    --code-bg: #f1f5f9;
+    --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  }
+  body.theme-dark {
+    --bg: #070c17;
+    --paper: #0f172a;
+    --fg: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #1e293b;
+    --accent: #60a5fa;
+    --emerald: #34d399;
+    --gold-bg: rgba(120, 53, 15, 0.25);
+    --gold-bd: #f59e0b;
+    --eq-bg: #111c33;
+    --code-bg: #1e293b;
+  }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--serif); font-size: 16.5px; line-height: 1.68;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); padding: 10px 18px;
+    font-family: var(--sans);
+  }
+  body.theme-dark .topbar { background: rgba(15, 23, 42, 0.90); }
+  .topbar-in {
+    max-width: 960px; margin: 0 auto; display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px; border-radius: 999px; font-size: 12.2px;
+    font-weight: 600; text-decoration: none;
+    border: 1px solid var(--border); background: var(--paper);
+    color: var(--fg); cursor: pointer; font-family: var(--sans);
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary {
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    color: #ffffff; border-color: transparent;
+  }
+  .sheet {
+    max-width: 860px; margin: 28px auto 56px auto;
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 46px -18px rgba(15, 23, 42, 0.14);
+    padding: 46px 56px 56px 56px;
+  }
+  @media (max-width: 720px) {
+    .sheet { margin: 10px; padding: 24px 20px; }
+  }
+  .journal-tag {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--emerald); margin-bottom: 8px;
+  }
+  h1.title {
+    font-size: 27px; line-height: 1.24; margin: 0 0 14px 0;
+    font-weight: 700;
+  }
+  .authors {
+    font-family: var(--sans); font-size: 14px;
+    color: var(--fg); margin-bottom: 6px;
+  }
+  .meta-line {
+    font-family: var(--sans); font-size: 12px; color: var(--muted);
+    padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .abstract-box {
+    background: var(--eq-bg); border-left: 4px solid var(--accent);
+    padding: 16px 20px; border-radius: 0 10px 10px 0;
+    margin-bottom: 24px;
+  }
+  .abstract-box h2 {
+    font-family: var(--sans); font-size: 12.5px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 0 0 8px 0; color: var(--accent);
+  }
+  .toc-box {
+    font-family: var(--sans); font-size: 13px; background: var(--eq-bg);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 26px;
+  }
+  .toc-box strong { display: block; margin-bottom: 6px; }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 4px 18px;
+  }
+  .toc-grid a { color: var(--accent); text-decoration: none; }
+  .toc-grid a:hover { text-decoration: underline; }
+  h2.sec {
+    font-size: 20px; margin: 30px 0 10px 0; padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3.sub {
+    font-family: var(--sans); font-size: 15px;
+    margin: 20px 0 6px 0; color: var(--fg);
+  }
+  .postulate-box, .thm-box {
+    border-radius: 10px; padding: 15px 19px; margin: 16px 0;
+    break-inside: avoid;
+  }
+  .postulate-box {
+    background: var(--gold-bg); border: 1.5px solid var(--gold-bd);
+  }
+  .thm-box {
+    background: var(--eq-bg); border: 1px solid var(--border);
+    border-left: 4px solid var(--emerald);
+  }
+  .box-label {
+    font-family: var(--sans); font-size: 12px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 6px; color: var(--emerald);
+  }
+  .postulate-box .box-label { color: #b45309; }
+  body.theme-dark .postulate-box .box-label { color: #fcd34d; }
+  .eq {
+    font-family: var(--sans); background: var(--eq-bg);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 16px; margin: 14px 0; text-align: center;
+    font-size: 15px; overflow-x: auto; break-inside: avoid;
+  }
+  code {
+    font-family: var(--mono); font-size: 13px;
+    background: var(--code-bg); padding: 1px 5px; border-radius: 5px;
+  }
+  a { color: var(--accent); }
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0;
+    font-family: var(--sans); font-size: 12.8px; break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid var(--border); padding: 8px 10px;
+    text-align: left; vertical-align: top;
+  }
+  th { background: var(--eq-bg); font-weight: 700; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .refs li { font-size: 13.8px; color: var(--muted); }
+  @media print {
+    body {
+      background: #ffffff !important; color: #000000 !important;
+      font-size: 10.5pt; line-height: 1.5;
+    }
+    .no-print { display: none !important; }
+    .sheet {
+      margin: 0 !important; padding: 0 !important;
+      border: none !important; box-shadow: none !important;
+      max-width: 100% !important; background: #ffffff !important;
+    }
+    .abstract-box, .thm-box, .postulate-box, .eq, th {
+      background: #f8fafc !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: #1d4ed8 !important; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="topbar no-print" aria-label="Paper Actions">
+  <div class="topbar-in">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn primary" href="./index.html">
+        &larr; Interactive Proof Atlas (torusphysics.com)
+      </a>
+      <button type="button" class="btn" id="btnPrintPdf">
+        &#128424;&#65039; Print / Save as PDF
+      </button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn"
+        href="./papers/paper0_primordial_creation_unit_foundational_theory.tex"
+        download="paper0_primordial_creation_unit_foundational_theory.tex">
+        &#11015;&#65039; LaTeX (.tex)
+      </a>
+      <a class="btn"
+        href="./papers/PAPER0_PRIMORDIAL_CREATION_UNIT.md"
+        target="_blank" rel="noopener">
+        &#128221; Markdown (.md)
+      </a>
+      <a class="btn" href="./Spec.lean" target="_blank" rel="noopener">
+        Spec.lean
+      </a>
+      <button type="button" class="btn" id="btnThemeToggle">
+        &#9728;&#65039; / &#127769; Theme
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="sheet">
+  <div class="journal-tag">
+    Torus Physics (Lekcja modulo) &middot; Flagship Foundational Preprint (Paper 0)
+  </div>
+  <h1 class="title">
+    The Primordial Creation Unit: Emergence of Mathematical Structure,
+    3+1D Spacetime, and Physical Law from a Single Quadrature-Coupled
+    Phase Process
+  </h1>
+  <div class="authors">
+    <strong>Szymon Fiedorowicz</strong> &middot; Torus Physics Project
+  </div>
+  <div class="meta-line">
+    December 2026 &middot;
+    <a href="https://torusphysics.com/">torusphysics.com</a> &middot;
+    <a href="mailto:torusphysics@gmail.com">torusphysics@gmail.com</a> &middot;
+    <a href="https://x.com/TorusPhysics" target="_blank" rel="noopener">@TorusPhysics</a>
+    <br>
+    Dual-Kernel Corpus: Lean <code>v4.37.0-rc1</code> + Mathlib
+    (<code>0 sorryAx</code>, 90 authored + 4 ext modules,
+    4,854 SafeVerify theorems, Rust <code>nanoda</code>, 79 nodes,
+    141/141 proved links, 50/50 NumPy checks)<br>
+    Frozen <code>Spec.lean</code> SHA-256:
+    <code>80e6231573f7f4ceab64896d&hellip;</code> &middot;
+    Wave-2 Book SHA-256: <code>a423270f10e7ce29fd8faa6e&hellip;</code>
+  </div>
+
+  <section class="abstract-box">
+    <h2>Abstract</h2>
+    <p style="margin:0;">
+      Whenever a candidate fundamental theory claims that spacetime and
+      quantum observables are emergent, it faces a background-regress
+      question: <em>what oscillates, in what time, and inside what
+      ambient space?</em> We formulate the
+      <strong>Primordial Creation Unit Hypothesis</strong>, postulating
+      that at the ontological base lies a single self-contained process:
+      two mutually quadrature-coupled complex phase oscillations
+      <code>(z<sub>1</sub>, z<sub>2</sub>) &isin; &#8450;<sup>2</sup>
+      &#8771; &#8477;<sup>4</sup></code> governed by one reversible
+      rational Cayley step, the return decomposition <code>x = nT + r</code>
+      (<code>r/T &isin; &#8477;/&#8484;</code>, <code>n &isin; &#8484;</code>),
+      and the canonical symplectic wedge
+      <code>&Omega;(u, v) = u<sub>1</sub>v<sub>2</sub> &minus;
+      u<sub>2</sub>v<sub>1</sub></code>.
+      First, we prove from first principles why this law is not arbitrary:
+      a linear rule on <code>&#8450;<sup>2</sup></code> preserves both
+      <code>4D</code> norm <code>S<sup>3</sup></code> and emergent
+      <code>3+1D</code> proper-time interval
+      <code>&tau;<sup>2</sup> = 4&Vert;&Omega;(u, v)&Vert;<sup>2</sup>
+      &gt; 0</code> <em>if and only if</em> it has the exact coupled
+      <code>SU(2)</code> form (<code>E140</code>), while any nesting
+      tower reproduces the identical creation code above
+      <code>&prod; m<sub>j</sub> &ge; 2<sup>K</sup></code> (<code>E141</code>).
+      Second, we trace how the same process splits into
+      <strong>mathematics</strong> (carry-free <code>&times;</code>, CRT
+      rings, <code>&#120125;<sub>p</sub></code> Weil RH, determinant
+      class <code>P</code>, unconditional <code>GL(2,&#8484;)</code>
+      Skolem in <a href="./papers/PAPER1_UNIMODULAR_SKOLEM.md">Paper 1</a>
+      vs. <code>+/&times;</code> carry collisions in <code>abc</code>,
+      Pasten's <code>8&#8484; &supneq; 16&#8484;</code> separation in
+      <a href="./papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md">Paper 2</a>,
+      <code>GRH</code>, and <code>perm</code> vs. <code>det</code> /
+      <code>CharP 2</code> in <code>P vs NP</code>) and
+      <strong>physics</strong> (<code>3+1=4</code> tetrahedron &amp; Schur
+      <code>(3,1)</code> <code>E137</code>, internal reference clocks
+      resolving <code>S<sup>3</sup></code> over <code>S<sup>2</sup></code>
+      <code>E138</code>, equator <code>&chi; = 1/8</code>,
+      <code>N = 3</code> generations, <code>118</code> Fock atoms, unique
+      PPN <code>(1,1,1)</code> with <code>+4.63%</code> EHT shadow
+      <code>2eM</code>, and single stiffness <code>K</code> locking
+      <code>G</code> and GW detector noise <code>&kappa; &harr; G</code>
+      with a regular <code>r &rarr; 0<sup>+</sup></code> core in
+      <a href="./papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md">Paper 3</a>).
+      The full machine-verified proof atlas lives interactively at
+      <a href="./index.html">torusphysics.com</a>.
+    </p>
+  </section>
+
+  <nav class="toc-box no-print" aria-label="Contents">
+    <strong>Paper Contents</strong>
+    <div class="toc-grid">
+      <a href="#s1">&sect;1. Background Regress, Reverse Engineering &amp; Two Orders</a>
+      <a href="#s2">&sect;2. Fundamental Postulate, x = nT + r &amp; One Mirror</a>
+      <a href="#s3">&sect;3. Bidirectional SU(2) Reconstruction &amp; Self-Simulation</a>
+      <a href="#s4">&sect;4. Emergence of Math: Carry-Free &times; vs. +/&times; Barriers</a>
+      <a href="#s5">&sect;5. 3+1=4 Geometry, S&sup3; Clocks, Matter &amp; Atoms</a>
+      <a href="#s6">&sect;6. Clock Gravity, &kappa; &harr; G Quantum Gravity &amp; Tests</a>
+      <a href="#s7">&sect;7. Epistemic Protocol &amp; Honest Open Frontiers</a>
+      <a href="#s8">&sect;8. Guide to the Living Proof Corpus &amp; References</a>
+    </div>
+  </nav>
+
+  <h2 class="sec" id="s1">
+    1. Introduction: Background Regress, Reverse Engineering, and the Two Orders
+  </h2>
+  <p>
+    Modern fundamental physics rests on two extraordinarily successful yet
+    structurally disconnected frameworks. Quantum mechanics evolves
+    normalized spinor states on <code>S<sup>3</sup> &sub;
+    &#8450;<sup>2</sup></code> against an external classical clock and
+    assumes an unmodeled measurement boundary to register discrete clicks.
+    General relativity makes clocks and rulers dynamical fields
+    <code>g<sub>&mu;&nu;</sub></code>, yet breaks down in affine-finite
+    interior tidal singularities (<code>r &rarr; 0<sup>+</sup></code>) and
+    provides no internal explanation for spin-<code>1/2</code>, gauge
+    symmetries, <code>N = 3</code> fermion families, or the periodic
+    table. In parallel, pure mathematics treats integer carry arithmetic,
+    analytic continuation of <code>L</code>-functions, and symplectic
+    matrix algebras as separate axiomatic domains.
+  </p>
+  <h3 class="sub">Genesis via Systems Reverse Engineering</h3>
+  <p>
+    The research program presented here began from systems reverse
+    engineering rather than postulational invention: asking what
+    minimal, background-free mechanism can sit underneath both
+    relativity and quantum mechanics. An early catalyst was the
+    superluminal Lorentz duality investigated by Dragan and Ekert
+    (2020&ndash;2023), where inertial regimes exchange <code>(1,3)</code>
+    and <code>(3,1)</code> signatures. However, Lake (2024&ndash;2025)
+    proved that in standard <code>4D</code> algebra, swapping time and
+    space axis labels without new dynamics leaves kinematics unchanged.
+    That critique forced our central insight: if
+    <code>(1,3) &harr; (3,1)</code> duality reflects physical structure
+    rather than notation, both sectors must emerge from a
+    <strong>coupled dynamical rule on two complex phase oscillations</strong>
+    whose symplectic wedge and Schur complement generate Lorentz signature
+    and proper time directly.
+  </p>
+  <h3 class="sub">Two Orders: Inquiry, Dead Ends, and Bottom-Up Proof</h3>
+  <p>
+    Over three years and roughly one thousand analytical experiments and
+    GPU simulations (<code>Radeon Pro 560</code> fused multiply-add Cayley
+    steps with <code>6.55 &times; 10<sup>&minus;8</sup></code> norm drift,
+    passive-drain <code>odplyw</code> energy conservation to
+    <code>2.3 &times; 10<sup>&minus;15</sup></code>, <code>40&times;</code>
+    speedups on <code>96<sup>3</sup></code>/<code>128<sup>3</sup></code>
+    lattices, and <code>24,291&times;</code> invariant compression), we
+    tested which ingredients survive and which fail. Three clear dead ends
+    are recorded openly: (1) pure Gross&ndash;Pitaevskii buoyancy forces
+    and <code>1/r<sup>2</sup></code> vortex drag fail weak-field
+    equivalence tests; (2) purely scalar clock metrics
+    <code>e<sup>&minus;&Phi;</sup></code> satisfy PPN <code>(1,1,1)</code>
+    yet produce spurious monopole-dipole radiation incompatible with binary
+    pulsars until unified with tensor stiffness; and (3) unregularized
+    exponential metrics diverge tidally as
+    <code>&minus;M<sup>2</sup>E<sup>2</sup>/r<sup>4</sup></code> as
+    <code>r &rarr; 0<sup>+</sup></code>.
+  </p>
+  <p>
+    Yet the order of human discovery is inverse to the order of mathematical
+    proof. Following the modern <em>Blueprint + Machine-Verified Proof
+    Atlas</em> standard (cf. Scholze&rsquo;s <em>Liquid Tensor
+    Experiment</em> and Tao&rsquo;s <em>PFR</em>), we reorganize the entire
+    hierarchy from the ground up inside Lean 4: pure-Mathlib target specs,
+    zero <code>sorry</code>, zero custom structures, and dual-kernel
+    verification.
+  </p>
+
+  <h2 class="sec" id="s2">
+    2. Fundamental Postulate, Return Decomposition, and the One Mirror
+  </h2>
+  <div class="postulate-box">
+    <div class="box-label">
+      Fundamental Postulate &mdash; Primordial Creation Unit (Szymon Fiedorowicz)
+    </div>
+    <p style="margin:0;">
+      I postulate that at the very foundation exists a single primordial
+      object &mdash; a pair of mutually quadrature-coupled complex phase
+      oscillations <code>(z<sub>1</sub>, z<sub>2</sub>) &isin;
+      &#8450;<sup>2</sup> &#8771; &#8477;<sup>4</sup></code>, one in
+      imaginary quadrature (<code>i</code>) relative to the other, governed
+      by one reversible 4-line transformation rule (return decomposition
+      <code>x = nT + r</code>, canonical wedge
+      <code>&Omega;(u, v) = u<sub>1</sub>v<sub>2</sub> &minus;
+      u<sub>2</sub>v<sub>1</sub></code>). <strong>Every field of
+      mathematics emerges from this object</strong> as the internal
+      functional grammar of its returns, symmetries, and carries, just as
+      <strong>every law of physics emerges from this object</strong> when
+      one component acts as a temporal phase and the other as a spatial
+      reference. <strong>Consequently, the entirety of our reality
+      originates from this single object &mdash; and the explicit goal of
+      this work is to prove it rigorously, theorem by theorem.</strong>
+    </p>
+  </div>
+
+  <p>
+    To prevent notation collisions across quantum mechanics, modular
+    arithmetic, and gravity, our entire formal corpus adheres to
+    <strong>Principle 0</strong>:
+  </p>
+  <div class="eq">
+    &Psi; = R &middot; ( cos(2&pi;&chi;) e<sup>2&pi;i&theta;<sub>1</sub></sup>,
+    sin(2&pi;&chi;) e<sup>2&pi;i&theta;<sub>2</sub></sup> )<sup>T</sup>
+    &isin; &#8450;<sup>2</sup>,
+    &nbsp;&nbsp;|&thinsp;z<sub>1</sub>&thinsp;|<sup>2</sup> +
+    |&thinsp;z<sub>2</sub>&thinsp;|<sup>2</sup> = R<sup>2</sup>,
+    &nbsp;&nbsp;&theta;<sub>t</sub> &minus; 3&theta;<sub>s</sub> &equiv; 0 (mod 1).
+  </div>
+  <p>
+    Here <code>&chi; &isin; [0, 1/4]</code> (in exact turns) denotes
+    strictly the <code>S<sup>3</sup></code> mixing angle
+    (<code>tan(2&pi;&chi;) = R<sub>2</sub>/R<sub>1</sub></code>), base
+    torus holonomies are <code>(&vartheta;<sub>s</sub>,
+    &vartheta;<sub>t</sub>) = (1/6, 1/2)</code>, and
+    <code>&Phi;(<strong>x</strong>, t)</code> denotes solely
+    gravitational clock depth.
+  </p>
+
+  <h3 class="sub">The Three Letters of One Return (<code>x = nT + r</code>)</h3>
+  <p>
+    Without digits or rulers, identifying a shortest uniform return
+    interval <code>T &gt; 0</code> forces the unique decomposition
+    <code>x = n &middot; T + r</code> (<code>LekcjaModulo.Czesc1.P_R1</code>,
+    <code>Wnioski.M0_najkrotszy_powrot</code>): (i) local dial residue
+    <code>r/T &isin; [0, 1) &sub; &#8477;/&#8484;</code> (proto-space,
+    where scale <code>T</code> cancels in ratios, <code>P_R5</code>, e.g.
+    the <code>12 &minus; 1 = 11</code> clock encounters
+    <code>I_01_1..2</code>); (ii) global integer winding counter
+    <code>n = &lfloor;x/T&rfloor; &isin; &#8484; =
+    &pi;<sub>1</sub>(S<sup>1</sup>)</code> (proto-time and arithmetic carry
+    coupling); and (iii) single dimensional return scale <code>T</code>.
+    Pairing two modes yields the unique <code>SL<sub>2</sub>/SU(2)</code>-invariant
+    alternating bilinear wedge <code>&Omega;(u, v) =
+    u<sub>1</sub>v<sub>2</sub> &minus; u<sub>2</sub>v<sub>1</sub></code>
+    (<code>CompactionCore.canonicalWedge_rigidity</code>, <code>E112</code>,
+    <code>E114</code>) and the involutive <strong>One Mirror</strong>
+    (<code>&chi; &harr; 1/4 &minus; &chi;</code>, <code>y &harr; 1/y</code>,
+    <code>v &harr; 1/v</code>, <code>s &harr; 1 &minus; s</code>) fixed
+    uniquely on the Clifford equator <code>&chi; = 1/8</code>
+    (<code>s = 1/2</code>).
+  </p>
+
+  <h2 class="sec" id="s3">
+    3. First-Principles Necessity: SU(2) Reconstruction &amp; Self-Simulation
+  </h2>
+  <p>
+    In <code>PrimordialOscillatorSelfSimulation.lean</code> and
+    <code>torus_engine/primordial_creation_unit.py</code>, unitary
+    evolution reduces to a 4-line purely rational Cayley step
+    (<code>a &isin; &#8477;</code>, zero square roots or transcendentals):
+  </p>
+  <div class="eq">
+    z'<sub>1</sub> = ((1 &minus; a<sup>2</sup>) z<sub>1</sub> + 2ai z<sub>2</sub>) / (1 + a<sup>2</sup>),
+    &qquad
+    z'<sub>2</sub> = (2ai z<sub>1</sub> + (1 &minus; a<sup>2</sup>) z<sub>2</sub>) / (1 + a<sup>2</sup>).
+  </div>
+  <p>
+    Every single spinor <code>u &isin; &#8450;<sup>2</sup></code> defines a
+    null 4-vector on the light cone <code>t<sub>u</sub><sup>2</sup> &minus;
+    &Vert;<strong>x</strong><sub>u</sub>&Vert;<sup>2</sup> = 0</code>,
+    whereas coupling two states <code>(u, v)</code> opens strict interior
+    proper time: <code>&tau;<sup>2</sup> = (t<sub>u</sub> + t<sub>v</sub>)<sup>2</sup>
+    &minus; &Vert;<strong>x</strong><sub>u</sub> +
+    <strong>x</strong><sub>v</sub>&Vert;<sup>2</sup> =
+    4&Vert;&Omega;(u, v)&Vert;<sup>2</sup> &gt; 0 &hArr; &Omega;(u, v) &ne; 0</code>.
+  </p>
+  <div class="thm-box">
+    <div class="box-label">
+      Theorem E140 &middot; Bidirectional SU(2) Code Reconstruction
+      (primordial_su2_code_reconstruction_iff)
+    </div>
+    A linear evolution rule <code>(z<sub>1</sub>, z<sub>2</sub>) &mapsto;
+    (az<sub>1</sub> + cz<sub>2</sub>, bz<sub>1</sub> + dz<sub>2</sub>)</code>
+    on <code>&#8450;<sup>2</sup></code> preserves both total
+    <code>4D</code> norm and interior proper time
+    <code>4&Vert;&Omega;(u, v)&Vert;<sup>2</sup></code> <em>if and only
+    if</em> <code>c = &minus;conj(b)</code>, <code>d = conj(a)</code>, and
+    <code>|a|<sup>2</sup> + |b|<sup>2</sup> = 1</code> (exact
+    <code>SU(2)</code> quadrature coupling).
+  </div>
+  <div class="thm-box">
+    <div class="box-label">
+      Theorem E141 &middot; Qubit Bound (3 &ne; 2) &amp; Self-Simulation
+      (nested_self_simulation_and_qubit_resource_bound)
+    </div>
+    One uncoupled qubit cannot clone or double non-orthogonal phases
+    (<code>3 &ne; 2</code>), whereas across any solenoid nesting tower
+    <code>m<sub>1</sub>, &dots;, m<sub>K</sub> &ge; 2</code>, after
+    <code>&prod; m<sub>j</sub> &ge; 2<sup>K</sup></code> host ticks an
+    internal subsystem runs the exact same creation code with invariant
+    <code>S<sup>3</sup></code> norm
+    (<code>~5.5&times;10<sup>&minus;14</sup></code> across
+    <code>L<sub>0</sub>..L<sub>3</sub></code>), <code>&tau;<sup>2</sup></code>,
+    and reference-clock readout.
+  </div>
+
+  <h2 class="sec" id="s4">
+    4. Emergence of Mathematics: Carry-Free Cancellation (&times;) vs. +/&times; Barriers
+  </h2>
+  <ul>
+    <li>
+      <strong>Branch I &mdash; Carry-Free Multiplication (&times;, Bands
+      P1&ndash;P4, Companion Paper 1):</strong>
+      Phase holonomy defect <code>D(n, d) = 4 sin<sup>2</sup>(&pi;n/d) =
+      3 &minus; tr U<sub>d</sub>(n)</code> tracks divisibility
+      <code>d &mid; n &hArr; D = 0</code>, gap coalescence
+      <code>(a,b) &rarr; a+b</code>, CRT product rings,
+      <code>&#8484;[i]</code> splitting, <code>3D</code> Bishop tori,
+      <code>2<sup>17</sup></code> solenoids (<code>K &ge; 13</code>), and
+      the <code>3D</code> Mandelbrot excess
+      <code>&frac12; sin<sup>2</sup>(&pi;&vartheta;)</code> selecting
+      <code>&vartheta; = 1/5</code> (<code>j(1/5) = 148176/25</code>,
+      <code>E01</code>&ndash;<code>E05</code>). Weyl <code>O(1/N)</code>
+      operator decay bridges to an unconditional formal proof of the
+      <strong>Weil RH over <code>&#120125;<sub>p</sub></code></strong> for
+      <code>y<sup>2</sup> = x<sup>3</sup> &minus; x</code>, Fermat
+      <code>n = 3, 4</code>, Rank-0 BSD (<code>n = 1, 2</code>), Catalan
+      <code>(2, 3)</code>, polynomial AKS, sharp <code>&radic;5</code>
+      Hurwitz, PNT <code>&psi;(x)/x &rarr; 1</code> (<code>Goal_27</code>),
+      and <strong><a href="./papers/PAPER1_UNIMODULAR_SKOLEM.md">Paper 1</a></strong>
+      (<code>E67</code>, <code>SkolemSL2Z.lean</code>): an explicit cutoff
+      <code>B</code> and <code>O(B)</code> single-pass scanner equivalent
+      to <code>&exist;n, u<sub>n</sub> = 0</code> for all
+      <code>GL(2,&#8484;)</code> second-order recurrences.
+    </li>
+    <li>
+      <strong>Branch II &mdash; The +/&times; Carry Collision (Bands
+      P4&ndash;P6 &amp; P13, Companion Paper 2):</strong>
+      Integer addition couples prime fibers across <code>a + b = c</code>,
+      collapsing flat integer derivatives relative to <code>K[X]</code>
+      Mason&ndash;Stothers and yielding <code>ArithmeticWedgePostulate
+      &hArr; Conjecture_EffectiveAbc</code> (<code>E113</code>) plus the
+      <code>SL<sub>2</sub>(&#8450;)</code> Hadamard wedge infimum
+      (<code>Goal_26</code>).
+      <strong><a href="./papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md">Paper 2</a></strong>
+      (<code>E130</code>, <code>PastenLocalGlobalWedge.lean</code>)
+      characterizes local radical lifts <code>(abc/rad)&#8484;</code> vs.
+      global Leibniz determinant ideals <code>G(a,b,c)&#8484;</code> and
+      separates them on <code>3 + 13 = 16</code> as <code>8&#8484;
+      &supneq; 16&#8484;</code>. On <code>L</code>-functions, primitive
+      non-vanishing gives <code>Conjecture_DirichletGRH &hArr; Weil&ndash;Li
+      &ge; 0</code> (<code>Goal_25</code>). In complexity,
+      <code>PvsNPWedgeCRTBridge.lean</code> (<code>Goal_28</code>,
+      <code>E127</code>&ndash;<code>E131</code>, <code>E139</code>)
+      contrasts sign-canceling <code>det</code> (class <code>P</code>) and
+      <code>&lceil;log<sub>2</sub> N&rceil;</code> threshold factoring
+      against the signless permanent: P&oacute;lya&rsquo;s
+      <code>3&times;3</code> <code>0/512</code> barrier,
+      <code>2<sup>k</sup></code> CRT square-root saddles, Grenet&rsquo;s
+      <code>7&times;7</code> lift, and universal <code>CharP 2</code>
+      collapse <code>perm = det</code> (<code>E139</code>).
+    </li>
+  </ul>
+
+  <h2 class="sec" id="s5">
+    5. Emergence of 3+1D Spacetime, Reference Clocks, Matter &amp; Chemistry
+  </h2>
+  <ul>
+    <li>
+      <strong>3+1=4 Geometry, Tetrahedron Cost &amp; Schur (3,1)
+      (<code>E137</code>):</strong> Connecting asymptotic tensor diversity
+      (Strassen 1988; Bryant&ndash;Tupper 2012; Nov 2026 Euclidean tensor
+      geometry) to <code>Odzysk.sygnatura_przekatna_iff</code>, a coplanar
+      4th interior point adds <code>0</code> directional width, whereas
+      lifting it vertically to a regular tetrahedron
+      (<code>h<sup>2</sup> = (2/3)a<sup>2</sup></code>) enforces
+      <code>(3a/&pi;) arccos(&minus;1/3) &approx; 1.825a &isin; (3a/2,
+      2a)</code>, tripod <code>K<sub>1,3</sub></code> gives <code>9/4</code>,
+      and coupling 3 spatial clocks to 1 hub flips the 4th sign negative iff
+      <code>&kappa;<sub>1</sub><sup>2</sup> &lt;
+      3&kappa;<sub>2</sub><sup>2</sup></code>.
+    </li>
+    <li>
+      <strong>Internal Reference Clock S<sup>3</sup> vs. S<sup>2</sup>
+      (<code>E138</code>):</strong> Common phase shifts
+      <code>v = e<sup>i&delta;</sup>u</code> leave local
+      <code>&Omega;(u, v) = 0</code> and the Bloch sphere
+      <code>S<sup>2</sup></code> blind even at antipodal
+      <code>&delta; = &pi;</code>, whereas an internal reference clock
+      monitoring passive drain <code>odplywDarkPortProb =
+      sin<sup>2</sup>(&delta;/2)</code> recovers full <code>S<sup>3</sup></code>
+      chordal distance <code>2|sin(&delta;/2)|</code> (<code>= 2</code> at
+      <code>&pi;</code>). Meanwhile <code>SL(2,&#8450;)</code> unifies sky
+      and qubit (<code>lorentz_SL2C</code>), and Wick rotation closes
+      accelerated cones into <code>2&pi;/a</code> Unruh rings.
+    </li>
+    <li>
+      <strong>Equator &chi; = 1/8, Gauge Fields, Generations &amp; Mendeleev
+      Table:</strong> The 5-pillar bridge (<code>GrafPokrycWynikan.lean</code>)
+      yields operator Tsirelson <code>2&radic;2</code>
+      (<code>Goal_08</code>), Open Problem 43 selection <code>&chi; = 1/8</code>
+      (<code>E80</code>), <code>4&pi;</code> Hopf spinors and Pauli
+      exclusion, <code>3D</code> lattice gauge links with Gauss
+      conservation, <code>3D</code> Derrick&ndash;Skyrme soliton radius
+      <code>R<sub>*</sub> = &radic;(E<sub>4</sub>/E<sub>2</sub>)</code>,
+      <code>sin<sup>2</sup>&theta;<sub>W</sub> = 3/8 &hArr; N<sub>c</sub> =
+      3</code>, strict <code>N = 3</code> Koide exclusivity
+      (<code>E98</code>), and Fock&rsquo;s <code>&#8477;<sup>3</sup> &rarr;
+      S<sup>3</sup></code> map yielding <code>n<sup>2</sup></code> orbitals,
+      <code>2n<sup>2</sup></code> shells, all 7 Mendeleev periods
+      (<code>Z = 1..118</code>), and H&uuml;ckel <code>4m+2</code> rings
+      (<code>AtomyMendelejew.lean</code>).
+    </li>
+  </ul>
+
+  <h2 class="sec" id="s6">
+    6. Clock Gravity, Unified &kappa; &harr; G Quantum Gravity &amp; Tests
+  </h2>
+  <p>
+    Multiplicative clock scaling <code>d&tau;<sup>2</sup> =
+    e<sup>&minus;2&Phi;</sup>dt<sup>2</sup> &minus;
+    e<sup>2&Phi;</sup>d<strong>x</strong><sup>2</sup></code> satisfies
+    exact cosmological redshift composition <code>1+z =
+    e<sup>&Delta;&Phi;</sup></code> at fixed shape <code>&vartheta; =
+    1/5</code>, uniquely selects weak-field PPN <code>(&alpha;, &beta;,
+    &gamma;) = (1, 1, 1)</code> (<code>E86</code>), enforces
+    <code>d = 3 &hArr; 2</code> TT GW polarizations, and predicts a
+    strong-field critical photon shadow radius
+    <code>b<sub>crit</sub> = 2eM</code>, exceeding Schwarzschild&rsquo;s
+    <code>3&radic;3 M</code> by <code>+4.63%</code> (<code>E87</code>).
+  </p>
+  <p>
+    In <strong><a href="./papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md">Paper 3</a></strong>
+    (<code>TorusPhysics.QuantumGravity</code>, 14 modules checked across
+    45,455 declarations by Rust <code>nanoda</code>), a single quadratic
+    Torus stiffness <code>K &gt; 0</code> uniquely locks Newton&rsquo;s
+    <code>G = c<sup>4</sup>/(64&pi;K)</code> (BMV two-mass entanglement,
+    <code>E133</code>) together with modal mass <code>&mu;<sub>TT</sub> =
+    c<sup>2</sup>V/(16&pi;G)</code> and asymmetric two-pulse TT vacuum
+    weights <code>(0, 8&pi;G&#295;&omega;<sup>3</sup>/(c<sup>2</sup>V))</code>
+    vs. classical <code>(4&pi;&hellip;, 4&pi;&hellip;)</code>
+    (<code>E132</code>, <code>E136</code>) with zero free relative
+    parameters. Simultaneously, core regularization <code>s<sub>&ell;</sub>(r)
+    = &radic;(r<sup>2</sup> + &ell;<sup>2</sup>)</code> (<code>&ell; =
+    &radic;(E<sub>4</sub>/E<sub>2</sub>)</code>) cures the
+    <code>&minus;M<sup>2</sup>E<sup>2</sup>/r<sup>4</sup></code> tidal
+    divergence (<code>E134</code>), proves global null completeness on
+    <code>(&minus;&infin;, +&infin;)</code> with finite center curvature
+    <code>E<sup>2</sup>(M&minus;&ell;)/&ell;<sup>3</sup></code>, recovers the
+    singular limit as <code>&ell; &rarr; 0<sup>+</sup></code>, and
+    preserves <code>b<sub>crit</sub> = 2eM</code> for
+    <code>0 &lt; &ell; &le; 2M</code> (<code>E135</code>).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Empirical Test / Protocol</th>
+        <th>Standard Prediction</th>
+        <th>Torus Physics Prediction</th>
+        <th>Lean 4 Anchor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Compact horizon shadow (Space-VLBI)</td>
+        <td><code>b<sub>crit</sub> = 3&radic;3 M</code></td>
+        <td>
+          <code>b<sub>crit</sub> = 2eM</code> (<code>+4.63%</code>,
+          preserved for <code>0 &lt; &ell; &le; 2M</code>)
+        </td>
+        <td><code>E87</code>, <code>E135</code></td>
+      </tr>
+      <tr>
+        <td>Quarter-period TT noise vs. BMV <code>G</code></td>
+        <td>Independent <code>&kappa;</code>, symmetric <code>W</code></td>
+        <td>
+          <code>(0, 8&pi;G&#295;&omega;<sup>3</sup>/c<sup>2</sup>V)</code>
+          locked to BMV <code>G</code> (0 free ratios)
+        </td>
+        <td><code>E132</code>, <code>E136</code></td>
+      </tr>
+      <tr>
+        <td>Cosmological redshift &amp; fine-structure lock</td>
+        <td>Free running parameterizations</td>
+        <td>
+          Exact <code>1+z = e<sup>&Delta;&Phi;</sup></code> with discrete
+          <code>&vartheta; = 1/5</code> stability
+        </td>
+        <td><code>SilnikFizyczny</code>, <code>E05</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec" id="s7">7. Epistemic Protocol and Explicit Open Frontiers</h2>
+  <ul>
+    <li>
+      <strong>Six Architectural Safeguards
+      (<a href="./PROOF_PROTOCOL.md" target="_blank" rel="noopener">PROOF_PROTOCOL.md</a>):</strong>
+      Frozen pure-Mathlib <a href="./Spec.lean" target="_blank" rel="noopener"><code>Spec.lean</code></a>
+      (<code>9</code> Reyssat/imprimitive anti-tautology tests +
+      <code>28</code> <code>Goal_*</code> targets), Safeguard A (no unused
+      binders), Safeguard B (<code>0</code> custom structures/inductives),
+      Safeguard C (one-way imports; numerical Category B hypotheses outside
+      <code>Spec.lean</code>), C++ <code>SafeVerify</code> isolated replay +
+      Rust <code>nanoda</code>, and Safeguard F semantic grounding.
+    </li>
+    <li>
+      <strong>Honest Open Boundaries:</strong> Clay Millennium targets
+      remain explicit <code>Conjecture_* : Prop</code> statements, never
+      axioms. In physics, microscopic lattice derivation of <code>K</code>,
+      nonlinear spin-2 backreaction, full dynamic
+      <code>SU(3)&times;SU(2)</code> confinement, and cosmological anchors
+      (<code>T<sub>CMB</sub>, H<sub>0</sub></code>) remain open problems.
+    </li>
+  </ul>
+
+  <h2 class="sec" id="s8">8. Guide to the Living Formal Proof Corpus &amp; References</h2>
+  <p>
+    Every formal proof step and dependency path is inspectable interactively
+    in the <a href="./index.html">live monograph &amp; graph on torusphysics.com</a>,
+    queryable via
+    <a href="./proof_graph_ssot.json" target="_blank" rel="noopener"><code>proof_graph_ssot.json</code></a> /
+    <a href="./torus_mcp_server.py" download="torus_mcp_server.py"><code>torus_mcp_server.py</code></a>,
+    or verified locally via <code>./verify.sh</code>.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Paper Section</th>
+        <th>Interactive Bands / Targets</th>
+        <th>Primary Lean 4 Modules &amp; Companion Preprints</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>&sect;2 Seed, <code>x = nT + r</code></td>
+        <td>Bands P1&ndash;P3, Seed Explorer</td>
+        <td>
+          <code>Czesc1.lean</code>, <code>Wnioski.lean</code>,
+          <code>CompactionCore.lean</code>, <code>JednoLustro.lean</code>
+        </td>
+      </tr>
+      <tr>
+        <td>&sect;3 <code>SU(2)</code> Code &amp; Self-Sim</td>
+        <td>Bands P8&ndash;P9, <code>torus_engine</code></td>
+        <td>
+          <code>PrimordialOscillatorSelfSimulation.lean</code>
+          (<code>E140</code>&ndash;<code>E141</code>)
+        </td>
+      </tr>
+      <tr>
+        <td>&sect;4 Branch I (<code>&times;</code>, Skolem, Weil)</td>
+        <td>Bands P1&ndash;P4, <code>Goal_01</code>, <code>Goal_27</code></td>
+        <td>
+          <a href="./papers/PAPER1_UNIMODULAR_SKOLEM.md"><strong>Paper 1</strong></a>,
+          <code>SkolemSL2Z.lean</code>, <code>FrobeniusAnalityka.lean</code>
+        </td>
+      </tr>
+      <tr>
+        <td>&sect;4 Branch II (<code>+/&times;</code>, <code>P/NP</code>)</td>
+        <td>Bands P4&ndash;P6, P13, <code>Goal_25..28</code></td>
+        <td>
+          <a href="./papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md"><strong>Paper 2</strong></a>,
+          <code>PastenLocalGlobalWedge.lean</code>,
+          <code>PvsNPWedgeCRTBridge.lean</code>
+        </td>
+      </tr>
+      <tr>
+        <td>&sect;5 <code>3+1=4</code>, <code>S<sup>3</sup></code>, Atoms</td>
+        <td>Bands P7&ndash;P11, P14, <code>Goal_08..10</code></td>
+        <td>
+          <code>FourSpaceDiversityAndReferenceClock.lean</code>
+          (<code>E137</code>&ndash;<code>139</code>),
+          <code>AtomyMendelejew.lean</code>
+        </td>
+      </tr>
+      <tr>
+        <td>&sect;6 Clock &amp; Quantum Gravity</td>
+        <td>
+          Bands P12, P14,
+          <a href="./QUANTUM_GRAVITY.md" target="_blank" rel="noopener">QUANTUM_GRAVITY.md</a>
+        </td>
+        <td>
+          <a href="./papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md"><strong>Paper 3</strong></a>,
+          <code>UnifiedActionBridge.lean</code>, <code>CoreRegularization.lean</code>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">References</h3>
+  <ol class="refs">
+    <li>
+      A. Dragan &amp; A. Ekert, <em>Quantum principle of relativity</em>,
+      New J. Phys. <strong>22</strong> (2020) 033038;
+      Class. Quantum Grav. <strong>40</strong> (2023) 025013.
+    </li>
+    <li>
+      M. J. Lake, <em>Coordinate transformations and superluminal observers</em>,
+      analysis of <code>(1,3) &harr; (3,1)</code> labeling (2024&ndash;2025).
+    </li>
+    <li>
+      V. Strassen, <em>The asymptotic spectrum of tensors</em>,
+      J. Reine Angew. Math. <strong>384</strong> (1988), 102&ndash;152.
+    </li>
+    <li>
+      D. Bryant &amp; P. F. Tupper, <em>Hyperconvexity and tight-span theory</em>,
+      Adv. Math. <strong>231</strong> (2012), 3172&ndash;3198.
+    </li>
+    <li>
+      H. Pasten, <em>Arithmetic derivatives through geometry of numbers</em>,
+      Canad. Math. Bull. (2022), <code>arXiv:2106.16165</code>.
+    </li>
+    <li>
+      G. P&oacute;lya, <em>Aufgabe 424 (Permanent vs. Determinant Sign Problem)</em>,
+      Arch. Math. Phys. <strong>20</strong> (1913), 271.
+    </li>
+    <li>
+      K. L. Manders &amp; L. Adleman,
+      <em>NP-complete decision problems for binary quadratics</em>,
+      J. Comput. Syst. Sci. <strong>16</strong> (1978), 168&ndash;184.
+    </li>
+    <li>
+      H. Yilmaz, <em>New approach to general relativity</em>,
+      Phys. Rev. <strong>111</strong> (1958), 1417&ndash;1426.
+    </li>
+    <li>
+      V. A. Fock, <em>Zur Theorie des Wasserstoffatoms</em>,
+      Z. Phys. <strong>98</strong> (1935), 145&ndash;154.
+    </li>
+    <li>
+      Y. Koide, <em>Quark-lepton mass matrix</em>,
+      Lett. Nuovo Cim. <strong>34</strong> (1982), 201&ndash;205.
+    </li>
+    <li>
+      M. Parikh, F. Wilczek &amp; G. Zahariade,
+      <em>Signatures of quantization of gravity at GW detectors</em>,
+      Phys. Rev. D <strong>104</strong> (2021), 046021.
+    </li>
+    <li>
+      S. Bose et al., PRL <strong>119</strong> (2017) 240401;
+      C. Marletto &amp; V. Vedral, PRL <strong>119</strong> (2017) 240402.
+    </li>
+    <li>
+      S. Fiedorowicz, <em>Torus Physics (Lekcja modulo) Formal Corpus</em>,
+      <a href="./index.html">torusphysics.com</a>, 2026.
+    </li>
+  </ol>
+</main>
+
+<script>
+(function() {
+  function applyTheme(t) {
+    document.body.classList.toggle('theme-dark', t === 'dark');
+    try { localStorage.setItem('torusTheme', t); } catch (e) {}
+  }
+  var saved = 'light';
+  try { saved = localStorage.getItem('torusTheme') || 'light'; } catch (e) {}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  var tog = document.getElementById('btnThemeToggle');
+  if (tog) tog.addEventListener('click', function() {
+    var dark = document.body.classList.contains('theme-dark');
+    applyTheme(dark ? 'light' : 'dark');
+  });
+  var pr = document.getElementById('btnPrintPdf');
+  if (pr) pr.addEventListener('click', function() { window.print(); });
+  try {
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', function() {
+        setTimeout(function() { window.print(); }, 250);
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

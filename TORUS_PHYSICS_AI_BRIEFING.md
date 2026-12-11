@@ -121,7 +121,8 @@ All public endpoints below are served directly on `torusphysics.com` without log
   - JSON schema: `wezly[]` (`id`, `row`, `status`, `autorska_klasa`, `tytul_en`, `twierdzenia[]`) and `krawedzie[]` (`id`, `z`, `do`, `typ`, `relacja`, `autorska_klasa`, `twierdzenie`, `plik`, `linia`, `axioms`, `wypowiedz`, `kod_dowodu`).
   - **Graph traversal recipe:** Pick any destination concept `target` (e.g. `ppn_sfera_fotonowa` or `kwantowa_grawitacja_detektor`), walk backwards via `k.do == cur` along `krawedzie` up to `akt_modulo` or `klin_kompaktyzacja_dwukierunkowa`, and read `wypowiedz` + `kod_dowodu` for each edge.
 - **Zero-Dependency Local MCP Server (`stdio`, 5 tools):** https://torusphysics.com/torus_mcp_server.py (or `scripts/torus_mcp_server.py` inside the git repo) exposes `torus_postulate_and_overview`, `torus_list_original_discoveries`, `torus_trace_causal_path`, `torus_get_lean_proof`, and `torus_search_graph`.
-- **Companion Markdown & Verification Endpoints:**
+- **Companion Papers, Markdown & Verification Endpoints:**
+  - Foundational Paper (Paper 0 — Theory & Abstract): https://torusphysics.com/paper.html (also `papers/PAPER0_PRIMORDIAL_CREATION_UNIT.md`)
   - Discovery Thesis: https://torusphysics.com/DISCOVERY_THESIS.md
   - Zero-Trust Protocol (Safeguards A–F): https://torusphysics.com/PROOF_PROTOCOL.md
   - Quantum Gravity Audit (14 Lean modules): https://torusphysics.com/QUANTUM_GRAVITY.md
