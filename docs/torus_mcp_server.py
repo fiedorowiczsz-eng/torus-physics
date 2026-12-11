@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency Graph MCP Server for Torus Physics (Lekcja modulo).
 
-Exposes the 79-node, 149-edge Lean 4 Proof & Transition Graph over stdio MCP
+Exposes the 79-node, 158-edge Lean 4 Proof & Transition Graph over stdio MCP
 (JSON-RPC 2.0, auto-detecting newline-delimited and Content-Length framing).
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ import sys
 import urllib.request
 from typing import Any
 
-SERVER_INFO = {"name": "torus-physics-mcp", "version": "2.4.0"}
+SERVER_INFO = {"name": "torus-physics-mcp", "version": "2.5.0"}
 REMOTE_GRAPH_URL = "https://torusphysics.com/proof_graph_ssot.json"
 REMOTE_BRIEFING_URL = "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md"
 GITHUB_BLOB_BASE = "https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/"
@@ -34,16 +34,18 @@ POSTULATE_SUMMARY = {
     ),
     "verification": {
         "lean_version": "v4.37.0-rc1 + Mathlib",
-        "safeverify_theorems": 4950,
-        "safeverify_modules": 97,
-        "safeverify_replayed_constants": 1937,
-        "safeguard_a_theorems": 335,
+        "safeverify_theorems": 5012,
+        "safeverify_modules": 99,
+        "safeverify_replayed_constants": 2033,
+        "safeguard_a_theorems": 344,
         "nanoda_checked_declarations": {
             "quantum_gravity_14_modules": 45455,
             "four_space_diversity_and_clock": 27310,
             "primordial_oscillator_self_sim": 17647,
             "chemistry_mappings_and_fine_structure": 29152,
             "koide_and_boyle_turok_zero_higgs": 28981,
+            "weak_pmns_and_neutrinos": 20578,
+            "nuclear_baryons_deuteron_and_dark_sector": 21676,
         },
         "sorry_ax": 0,
         "custom_axioms": 0,
@@ -51,7 +53,7 @@ POSTULATE_SUMMARY = {
         "frozen_spec_sha256": (
             "80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f"
         ),
-        "numpy_tests": "52/52 PASS",
+        "numpy_tests": "54/54 PASS",
     },
     "epistemic_boundaries": (
         "Open Clay problems (EffectiveAbc, DirichletGRH, ValiantPermanentGap) "
@@ -76,6 +78,7 @@ POSTULATE_SUMMARY = {
         "E80 / E98: SU(2) equator chi=1/8 (Open Problem 43), N=3 Koide generation lock & 118 Fock elements",
         "E142-E146: Two-sided Fock R^3 <-> S^3 & Hopf-KS Coulomb, O(4) sp^3 -1/3, S^3 Madelung Z=2..168, Z/N Z Huckel 4m+2 & AGM invAlphaGeom(1/5) in (137.049, 137.051) with alpha = Z_0/(2 R_K)",
         "E147-E149: First-principles Z_3 equipartition Q=2/3 (no Brannen assumed), theta_0=2/9 & 6*pi^5 brackets, and Boyle-Turok (arXiv:2110.06258) Weyl zero-Higgs (0,12,36,48) via composite SU(2) wedge Omega(u,v)",
+        "E150-E158 (OpenWave 31/31): Neutrino neutrality Y_L=-1/2 & chiral parity (E150), uTBM PMNS + tetrahedral -1/3 + holonomy sin^2(theta_13) in (0.024,0.025) (E151), G_F/sqrt(2)=1/(2v^2) Michel 1/2 (E152), Sargent Delta^5/30 beta decay (E153), neutron negative <r^2>_n (E154), deuteron Q_d>0 (E155), Mayer-Jensen magic [2,8,20,28,50,82,126] (E156), Goldstone pion S^3 & GMO 4m_K^2=3m_eta8^2+m_pi^2 (E157), and dark hopfion H!=0 + a_0=cH_0/(2*pi) (E158)",
         "E86-E87/E103: Unique ! PPN=(1,1,1), throat b/R=2 & falsifiable +4.63% EHT shadow (b_crit=2eM)",
     ],
     "quantum_gravity_spotlight": {
@@ -102,8 +105,9 @@ POSTULATE_SUMMARY = {
     ),
     "links": {
         "website": "https://torusphysics.com/",
-        "remote_mcp": "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp",
-        "openapi_spec": "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json",
+        "openwave_benchmark": "https://torusphysics.com/#openwave",
+        "remote_mcp": "https://torusphysics.com/mcp",
+        "openapi_spec": "https://torusphysics.com/openapi.json",
         "paper0_pdf": "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
         "paper0_web": "https://torusphysics.com/paper.html",
         "paper1_pdf": "https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf",
@@ -364,7 +368,7 @@ def tool_get_lean_proof(
     if not matches:
         return {
             "error": f"No edge or theorem matching {key!r}",
-            "hint": "Pass an edge ID E01..E149 or theorem name substring.",
+            "hint": "Pass an edge ID E01..E158 or theorem name substring.",
         }
     k = matches[0]
     info = _edge_brief(k, nodes_by_id)
@@ -483,7 +487,7 @@ TOOL_SPECS = [
         "name": "torus_get_lean_proof",
         "description": (
             "Fetch the verified Lean 4 type signature, source proof code, "
-            "kernel axioms, and GitHub line link for any edge E01..E149 or theorem."
+            "kernel axioms, and GitHub line link for any edge E01..E158 or theorem."
         ),
         "inputSchema": {
             "type": "object",
@@ -499,7 +503,7 @@ TOOL_SPECS = [
     {
         "name": "torus_search_graph",
         "description": (
-            "Search the 79-node, 149-edge proof graph across titles, Lean 4 "
+            "Search the 79-node, 158-edge proof graph across titles, Lean 4 "
             "theorem names, mathematical statements, and descriptions."
         ),
         "inputSchema": {

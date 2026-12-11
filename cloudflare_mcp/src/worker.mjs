@@ -1,11 +1,11 @@
 /**
  * Zero-dependency Cloudflare Worker exposing the Torus Physics Lean 4
- * Proof & Transition Graph (79 nodes, 149 proved edges) over:
+ * Proof & Transition Graph (79 nodes, 158 proved edges) over:
  *   1. Remote MCP Streamable HTTP (/mcp, plus / on *.workers.dev & mcp.*)
  *   2. OpenAPI 3.1.0 REST endpoints (/openapi.json, /api/*) for Custom GPTs
  */
 
-const SERVER_INFO = { name: "torus-physics-mcp", version: "2.4.0" };
+const SERVER_INFO = { name: "torus-physics-mcp", version: "2.5.0" };
 const DEFAULT_GRAPH_URL = "https://torusphysics.com/proof_graph_ssot.json";
 const DEFAULT_BRIEFING_URL =
   "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md";
@@ -28,23 +28,25 @@ const POSTULATE_SUMMARY = {
     "to prove this theorem by theorem.",
   verification: {
     lean_version: "v4.37.0-rc1 + Mathlib",
-    safeverify_theorems: 4950,
-    safeverify_modules: 97,
-    safeverify_replayed_constants: 1937,
-    safeguard_a_theorems: 335,
+    safeverify_theorems: 5012,
+    safeverify_modules: 99,
+    safeverify_replayed_constants: 2033,
+    safeguard_a_theorems: 344,
     nanoda_checked_declarations: {
       quantum_gravity_14_modules: 45455,
       four_space_diversity_and_clock: 27310,
       primordial_oscillator_self_sim: 17647,
       chemistry_mappings_and_fine_structure: 29152,
       koide_and_boyle_turok_zero_higgs: 28981,
+      weak_pmns_and_neutrinos: 20578,
+      nuclear_baryons_deuteron_and_dark_sector: 21676,
     },
     sorry_ax: 0,
     custom_axioms: 0,
     authored_custom_structures: 0,
     frozen_spec_sha256:
       "80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f",
-    numpy_tests: "52/52 PASS",
+    numpy_tests: "54/54 PASS",
   },
   epistemic_boundaries:
     "Open Clay problems (EffectiveAbc, DirichletGRH, ValiantPermanentGap) " +
@@ -82,6 +84,13 @@ const POSTULATE_SUMMARY = {
     "E147-E149: First-principles Z_3 equipartition Q=2/3 (no Brannen), " +
       "theta_0=2/9 & 6*pi^5 brackets, and Boyle-Turok (arXiv:2110.06258) " +
       "Weyl zero-Higgs (0,12,36,48) via composite SU(2) wedge Omega(u,v)",
+    "E150-E158 (OpenWave 31/31): Neutrino neutrality Y_L=-1/2 & chiral " +
+      "parity (E150), uTBM PMNS + tetrahedral -1/3 + holonomy " +
+      "sin^2(theta_13) in (0.024,0.025) (E151), G_F/sqrt(2)=1/(2v^2) " +
+      "Michel 1/2 (E152), Sargent Delta^5/30 beta decay (E153), neutron " +
+      "negative <r^2>_n (E154), deuteron Q_d>0 (E155), Mayer-Jensen " +
+      "magic [2,8,20,28,50,82,126] (E156), Goldstone pion S^3 & GMO " +
+      "(E157), and dark hopfion H!=0 + a_0=cH_0/(2*pi) (E158)",
     "E86-E87/E103: Unique ! PPN=(1,1,1), throat b/R=2 & falsifiable " +
       "+4.63% EHT shadow (b_crit=2eM)",
   ],
@@ -117,10 +126,9 @@ const POSTULATE_SUMMARY = {
     "(EHT +4.63% shadow, BMV clock entanglement, two-pulse TT detectors).",
   links: {
     website: "https://torusphysics.com/",
-    remote_mcp:
-      "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/mcp",
-    openapi_spec:
-      "https://torus-physics-mcp.fiedorowicz-sz.workers.dev/openapi.json",
+    openwave_benchmark: "https://torusphysics.com/#openwave",
+    remote_mcp: "https://torusphysics.com/mcp",
+    openapi_spec: "https://torusphysics.com/openapi.json",
     paper0_pdf:
       "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
     paper0_web: "https://torusphysics.com/paper.html",
@@ -189,7 +197,7 @@ const TOOL_SPECS = [
     name: "torus_get_lean_proof",
     description:
       "Fetch the verified Lean 4 type signature, source proof code, " +
-      "kernel axioms, and GitHub line link for any edge E01..E149 or " +
+      "kernel axioms, and GitHub line link for any edge E01..E158 or " +
       "theorem.",
     inputSchema: {
       type: "object",
@@ -206,7 +214,7 @@ const TOOL_SPECS = [
   {
     name: "torus_search_graph",
     description:
-      "Search the 79-node, 149-edge proof graph across titles, Lean 4 " +
+      "Search the 79-node, 158-edge proof graph across titles, Lean 4 " +
       "theorem names, mathematical statements, and descriptions.",
     inputSchema: {
       type: "object",
@@ -509,7 +517,7 @@ function toolGetLeanProof(state, args) {
   if (matches.length === 0) {
     return {
       error: `No edge or theorem matching '${key}'`,
-      hint: "Pass an edge ID E01..E149 or theorem name substring.",
+      hint: "Pass an edge ID E01..E158 or theorem name substring.",
     };
   }
   const k = matches[0];
@@ -698,7 +706,7 @@ function buildOpenApiSpec(origin) {
       title: "Torus Physics Formal Proof Graph API",
       version: SERVER_INFO.version,
       description:
-        "Query the 79-node, 149-edge machine-verified Lean 4 (0 sorryAx) " +
+        "Query the 79-node, 158-edge machine-verified Lean 4 (0 sorryAx) " +
         "causal graph connecting the Primordial Creation Unit (z1, z2) to " +
         "pure mathematics, complexity, 3+1D spacetime, and Paper 3 Quantum " +
         "Gravity (kappa <-> G and r -> 0+ Skyrme core regularity).",
@@ -765,7 +773,7 @@ function buildOpenApiSpec(origin) {
               in: "query",
               required: true,
               schema: { type: "string" },
-              description: "Edge ID (E01..E149) or theorem substring.",
+              description: "Edge ID (E01..E158) or theorem substring.",
             },
           ],
           responses: { 200: { description: "Lean 4 proof details" } },

@@ -6,6 +6,8 @@ import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
+import TorusPhysics.Branch3_EmergentPhysics.NuclearBaryonsDeuteronAndDarkSector
+import TorusPhysics.Branch3_EmergentPhysics.WeakPMNSAndNeutrinos
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.QuantumGravity.TidalDetector
 import TorusPhysics.QuantumGravity.UnifiedActionBridge
@@ -86,6 +88,8 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_holonomy_two_ninths_and_hopf_6pi5_brackets
 -- Edge [E149] 3/5 Self-Energy, 3/8 & N_gen=3 -> SU(2) Higgs, Cooper & Monopole: Weyl n₀=0 & Ω(u,v)
 #check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.boyle_turok_weyl_anomaly_zero_higgs_and_torus_mechanism
+-- Edge [E151] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: PMNS U_TBM, -1/3 & θ₁₃ (2/9)/√2
+#check @_root_.TorusPhysics.WeakPMNSAndNeutrinos.pmns_tribimaximal_tetrahedral_equator_and_holonomy_reactor
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.zakaz_klonowania_kwantowego
 -- Node [no_cloning_robertson_optyczne] No-Cloning, Robertson & Optical
@@ -102,6 +106,10 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.pauli_dirac_czynnik_zyromagnetyczny_dwa
 -- Node [kramers_pauli_dirac_g2] Kramers T²=−I & Dirac g = 2
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.rownanie_diraca_kwadrat_widmo_i_chiralnosc
+-- Edge [E150] 3/5 Self-Energy, 3/8 & N_gen=3 -> Kramers T²=−I & Dirac g = 2: Neutrino Q=0, Y_L=-1/2 & P_L/P_R
+#check @_root_.TorusPhysics.WeakPMNSAndNeutrinos.neutrino_neutrality_anomaly_lock_and_chiral_parity
+-- Edge [E152] SU(2) Higgs, Cooper & Monopole -> Kramers T²=−I & Dirac g = 2: G_F/√2 = 1/(2v²) & Michel 1/2
+#check @_root_.TorusPhysics.WeakPMNSAndNeutrinos.electroweak_fermi_condensate_and_michel_muon_decay
 -- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.mechanizm_andersona_higgsa_u1
 -- Node [higgs_monopol_cooper_hall] SU(2) Higgs, Cooper & Monopole
@@ -132,5 +140,11 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.QuantumGravity.TidalDetector.two_pulse_transition_weights
 -- Edge [E136] 3/5 Self-Energy, 3/8 & N_gen=3 -> Quantum Gravity & TT Detector: Unified Action: TT Weights & G
 #check @_root_.TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv
+-- Edge [E153] Kramers T²=−I & Dirac g = 2 -> Noether ± Charge & 3D Skyrme: Sargent Δ⁵/30 & helicity 1−v_e
+#check @_root_.TorusPhysics.WeakPMNSAndNeutrinos.beta_decay_sargent_fifth_power_and_parity_asymmetry
+-- Edge [E154] 3/5 Self-Energy, 3/8 & N_gen=3 -> Noether ± Charge & 3D Skyrme: Neutron Q=0, ⟨r²⟩_n < 0 & m_n > m_p
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.neutron_charge_profile_negative_ms_radius_and_mass_window
+-- Edge [E157] Hurwitz 1..8D vs 16D & SU(3) 4/3 -> Noether ± Charge & 3D Skyrme: S³ Pions & Octet GMO 4m_K²=3m_η²+m_π²
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.pseudoscalar_meson_octet_goldstone_pions_and_gell_mann_okubo
 
 end TorusPhysics

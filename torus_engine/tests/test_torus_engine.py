@@ -1191,6 +1191,152 @@ def test_koide_z_rownika_z3_2_9_oraz_boyle_turok_zero_higgs() -> None:
         assert math.isclose(float(sol[2]), 3.0 * n1, rel_tol=1e-12)
 
 
+def test_openwave_weak_pmns_neutrinos_michel_sargent() -> None:
+    """E150-E153: neutralita neutrina P_L/P_R, PMNS U_TBM + theta_13, skala Fermiego i rozpady slabe."""
+    import numpy as np
+
+    # 1. E150: Neutralita neutrina i rzutniki chiralne P_L, P_R (4x4)
+    Nc, YQ = 3.0, 1.0 / 6.0
+    YL = -Nc * YQ
+    assert math.isclose(YL, -0.5, rel_tol=1e-12)
+    assert math.isclose(0.5 + YL, 0.0, abs_tol=1e-12)
+    assert math.isclose(-0.5 + YL, -1.0, rel_tol=1e-12)
+
+    gamma0 = np.block([[np.zeros((2, 2)), np.eye(2)], [np.eye(2), np.zeros((2, 2))]])
+    gamma5 = np.diag([-1.0, -1.0, 1.0, 1.0])
+    P_L = 0.5 * (np.eye(4) - gamma5)
+    P_R = 0.5 * (np.eye(4) + gamma5)
+    assert np.allclose(P_L @ P_L, P_L)
+    assert np.allclose(P_R @ P_R, P_R)
+    assert np.allclose(P_L + P_R, np.eye(4))
+    assert np.allclose(P_L @ P_R, np.zeros((4, 4)))
+    assert np.allclose(gamma0 @ P_L @ gamma0, P_R)
+
+    # 2. E151: Macierz PMNS U_TBM, staly kat czworoscienny -1/3, rownik 1/2 oraz theta_13 = (2/9)/sqrt(2)
+    U_TBM = np.array([
+        [2.0 / math.sqrt(6.0), 1.0 / math.sqrt(3.0), 0.0],
+        [-1.0 / math.sqrt(6.0), 1.0 / math.sqrt(3.0), -1.0 / math.sqrt(2.0)],
+        [-1.0 / math.sqrt(6.0), 1.0 / math.sqrt(3.0), 1.0 / math.sqrt(2.0)],
+    ])
+    assert np.allclose(U_TBM.T @ U_TBM, np.eye(3), atol=1e-12)
+    assert np.allclose(U_TBM @ U_TBM.T, np.eye(3), atol=1e-12)
+    assert math.isclose(float(U_TBM[1, 2] ** 2 / (U_TBM[1, 2] ** 2 + U_TBM[2, 2] ** 2)), 0.5, rel_tol=1e-12)
+    assert math.isclose(float(U_TBM[0, 1] ** 2), 1.0 / 3.0, rel_tol=1e-12)
+    assert math.isclose(float(2.0 * U_TBM[0, 1] ** 2 - 1.0), -1.0 / 3.0, rel_tol=1e-12)
+
+    theta13 = (2.0 / 9.0) / math.sqrt(2.0)
+    assert 0.024 < math.sin(theta13) ** 2 < 0.025
+
+    phases = np.array([0.37, 1.41, 2.83])
+    for alpha in range(3):
+        probs = []
+        for beta in range(3):
+            amp = sum(U_TBM[alpha, i] * U_TBM[beta, i] * np.exp(-1j * phases[i]) for i in range(3))
+            probs.append(float(abs(amp) ** 2))
+        assert math.isclose(sum(probs), 1.0, rel_tol=1e-12)
+
+    # 3. E152: Skala Fermiego na kondensacie (0, v) oraz widmo Michela int_0^1 x^2(3-2x) dx = 1/2
+    g_w, v_ew, m_mu = 0.652, 246.22, 0.105658
+    M_W = 0.5 * g_w * v_ew
+    assert math.isclose((g_w ** 2) / (8.0 * M_W ** 2), 1.0 / (2.0 * v_ew ** 2), rel_tol=1e-12)
+    trapz = getattr(np, "trapezoid", None) or np.trapz
+    xs = np.linspace(0.0, 1.0, 20001)
+    michel_int = float(trapz((xs ** 2) * (3.0 - 2.0 * xs), xs))
+    assert math.isclose(michel_int, 0.5, rel_tol=1e-7)
+    G_F = 1.0 / (math.sqrt(2.0) * v_ew ** 2)
+    assert math.isclose((G_F ** 2 * m_mu ** 5) / (192.0 * math.pi ** 3),
+                        (m_mu ** 5) / (384.0 * math.pi ** 3 * v_ew ** 4), rel_tol=1e-12)
+
+    # 4. E153: Prawo Sargenta Delta^5/30 oraz asymetria skretnosci
+    Delta = 1.293
+    es = np.linspace(0.0, Delta, 20001)
+    sargent_int = float(trapz((es ** 2) * ((Delta - es) ** 2), es))
+    assert math.isclose(sargent_int, (Delta ** 5) / 30.0, rel_tol=1e-7)
+
+
+def test_openwave_nuclear_baryons_deuteron_magic_mesons_dark() -> None:
+    """E154-E158: profil ladunku neutronu <r^2>_n<0, deuter Q_d>0, liczby magiczne, mezony GMO i hopfion/Unruh."""
+    import numpy as np
+
+    # 1. E154: Profil ladunkowy neutronu: calkowity Q_p = 1, Q_n = 0, rdzen > 0, otoczka < 0, <r^2>_n < 0
+    a_core, b_cloud = 0.38, 0.86
+    rs = np.linspace(0.0, 25.0, 50001)
+    def exp_rad(s: float, r: np.ndarray) -> np.ndarray:
+        return np.exp(-r / s) / (8.0 * math.pi * (s ** 3))
+    rho_p = 0.5 * (exp_rad(a_core, rs) + exp_rad(b_cloud, rs))
+    rho_n = 0.5 * (exp_rad(a_core, rs) - exp_rad(b_cloud, rs))
+    assert rho_n[0] > 0.0
+    assert rho_n[10000] < 0.0
+    trapz = getattr(np, "trapezoid", None) or np.trapz
+    Q_p = float(trapz(4.0 * math.pi * (rs ** 2) * rho_p, rs))
+    Q_n = float(trapz(4.0 * math.pi * (rs ** 2) * rho_n, rs))
+    r2_p = float(trapz(4.0 * math.pi * (rs ** 4) * rho_p, rs))
+    r2_n = float(trapz(4.0 * math.pi * (rs ** 4) * rho_n, rs))
+    assert math.isclose(Q_p, 1.0, abs_tol=1e-5)
+    assert abs(Q_n) < 1e-5
+    assert math.isclose(r2_p, 6.0 * (a_core ** 2 + b_cloud ** 2), rel_tol=1e-4)
+    assert math.isclose(r2_n, 6.0 * (a_core ** 2 - b_cloud ** 2), rel_tol=1e-4)
+    assert r2_n < 0.0
+
+    # 2. E155: Operator tensorowy deuteru S_12 oraz Q_d > 0 z mieszania 3S1-3D1
+    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex)
+    sy = np.array([[0.0, -1j], [1j, 0.0]], dtype=complex)
+    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
+    I2 = np.eye(2, dtype=complex)
+    s1x, s1y, s1z = np.kron(sx, I2), np.kron(sy, I2), np.kron(sz, I2)
+    s2x, s2y, s2z = np.kron(I2, sx), np.kron(I2, sy), np.kron(I2, sz)
+    sdot = s1x @ s2x + s1y @ s2y + s1z @ s2z
+    S12x = 3.0 * (s1x @ s2x) - sdot
+    S12y = 3.0 * (s1y @ s2y) - sdot
+    S12z = 3.0 * (s1z @ s2z) - sdot
+    assert np.allclose(S12x + S12y + S12z, np.zeros((4, 4)))
+    singlet = np.array([0.0, 1.0, -1.0, 0.0], dtype=complex)
+    assert np.allclose(S12z @ singlet, np.zeros(4))
+    P_trip = 0.25 * (sdot + 3.0 * np.eye(4))
+    assert np.allclose((S12z @ S12z + 2.0 * S12z - 8.0 * np.eye(4)) @ P_trip, np.zeros((4, 4)))
+    eigs_z = sorted(float(x.real) for x in np.linalg.eigvals(S12z))
+    assert np.allclose(eigs_z, [-4.0, 0.0, 2.0, 2.0], atol=1e-12)
+
+    E_S, E_D, V_T = -1.1, 18.0, 7.5
+    eta = 0.25  # ~14 deg mieszanie tensorowe 3S1-3D1
+    E_eta = E_S * math.cos(eta) ** 2 + E_D * math.sin(eta) ** 2 - 2.0 * V_T * math.sin(eta) * math.cos(eta)
+    assert E_eta < E_S
+    I_SD, I_DD = 11.0, 8.0
+    Q_d = (math.sqrt(2.0) / 10.0) * math.cos(eta) * math.sin(eta) * I_SD - 0.05 * (math.sin(eta) ** 2) * I_DD
+    assert Q_d > 0.0
+
+    # 3. E156: Liczby magiczne Mayera-Jensena [2, 8, 20, 28, 50, 82, 126] i rozbieznosc halo
+    ho_cum = []
+    acc = 0
+    for N in range(6):
+        acc += (N + 1) * (N + 2)
+        ho_cum.append(acc)
+    assert ho_cum == [2, 8, 20, 40, 70, 112]
+    mj = [ho_cum[0], ho_cum[1], ho_cum[2]] + [ho_cum[N - 1] + (2 * N + 2) for N in range(3, 7)]
+    assert mj == [2, 8, 20, 28, 50, 82, 126]
+
+    # 4. E157: Piony na S^3 i relacja Gell-Manna-Okubo 4 m_K^2 = 3 m_eta8^2 + m_pi^2
+    pi_vec = np.array([0.4, -0.7, 0.25])
+    n2 = float(np.dot(pi_vec, pi_vec))
+    u_s3 = np.array([(1.0 - n2) / (1.0 + n2), *(2.0 * pi_vec / (1.0 + n2))])
+    assert math.isclose(float(np.dot(u_s3, u_s3)), 1.0, rel_tol=1e-12)
+    B0, m_hat, m_s = 2500.0, 3.5, 93.0
+    m_pi_sq = B0 * (2.0 * m_hat)
+    m_K_sq = B0 * (m_hat + m_s)
+    m_eta8_sq = B0 * ((2.0 * m_hat + 4.0 * m_s) / 3.0)
+    assert math.isclose(4.0 * m_K_sq, 3.0 * m_eta8_sq + m_pi_sq, rel_tol=1e-12)
+
+    # 5. E158: Przyspieszenie horyzontu Unruha a_0 = c H_0 / (2 pi) i plaskie krzywe rotacji v^4 = G M a_0
+    c_light = 299792458.0
+    H0_si = 67.4 * 1000.0 / 3.0856775814913673e22
+    a0 = c_light * H0_si / (2.0 * math.pi)
+    assert 1.0e-10 < a0 < 1.1e-10
+    G_si, M_gal, r_kpc = 6.67430e-11, 5.0e10 * 1.98847e30, 15.0 * 3.0856775814913673e19
+    v_flat = (G_si * M_gal * a0) ** 0.25
+    assert math.isclose(((v_flat ** 2 / r_kpc) ** 2) / a0, G_si * M_gal / (r_kpc ** 2), rel_tol=1e-12)
+
+
+
 
 
 

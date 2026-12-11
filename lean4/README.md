@@ -1,6 +1,6 @@
 # `lean4` — Formal Verification Core (`0 sorry`, `0` custom axioms)
 
-Lean `v4.37.0-rc1` + `Mathlib` formal core of **Torus Physics** (`92` core modules + `4` external Apache-2.0 Hasse–Davenport modules + `7` English thematic entry facades `Part1..Part7` in [`TorusPhysics/`](TorusPhysics/)).
+Lean `v4.37.0-rc1` + `Mathlib` formal core of **Torus Physics** (`94` core modules + `4` external Apache-2.0 Hasse–Davenport modules + `7` English thematic entry facades `Part1..Part7` in [`TorusPhysics/`](TorusPhysics/)).
 
 ## Build & Verify
 

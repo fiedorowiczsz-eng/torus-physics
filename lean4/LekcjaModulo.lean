@@ -71,6 +71,8 @@ import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 import TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure
 import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
+import TorusPhysics.Branch3_EmergentPhysics.WeakPMNSAndNeutrinos
+import TorusPhysics.Branch3_EmergentPhysics.NuclearBaryonsDeuteronAndDarkSector
 
 /-!
 Zbiorczy moduł książki: domyślny cel `lake build` sprawdza wszystkie moduły

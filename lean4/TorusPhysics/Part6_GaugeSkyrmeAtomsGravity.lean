@@ -10,6 +10,8 @@ import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
+import TorusPhysics.Branch3_EmergentPhysics.NuclearBaryonsDeuteronAndDarkSector
+import TorusPhysics.Branch3_EmergentPhysics.WeakPMNSAndNeutrinos
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.QuantumGravity
 import TorusPhysics.QuantumGravity.ArealClockComparison
@@ -44,6 +46,14 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.SilnikFizyczny.derrick_zakaz_3d_i_stabilizacja_skyrme
 -- Edge [E126] 3D Kogut–Susskind Gauss Law -> Noether ± Charge & 3D Skyrme: D-dim Derrick HasDerivAt & 3-term Skyrme
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.derrick_wymiar_d_rachunek_i_pelny_skyrme_potencjal
+-- Edge [E153] Kramers T²=−I & Dirac g = 2 -> Noether ± Charge & 3D Skyrme: Sargent Δ⁵/30 & helicity 1−v_e
+#check @_root_.TorusPhysics.WeakPMNSAndNeutrinos.beta_decay_sargent_fifth_power_and_parity_asymmetry
+-- Edge [E154] 3/5 Self-Energy, 3/8 & N_gen=3 -> Noether ± Charge & 3D Skyrme: Neutron Q=0, ⟨r²⟩_n < 0 & m_n > m_p
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.neutron_charge_profile_negative_ms_radius_and_mass_window
+-- Edge [E155] Spin ½ (4π) & Pauli Exclusion -> Noether ± Charge & 3D Skyrme: Deuteron S₁₂ & Positive Q_d > 0
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.deuteron_tensor_operator_triplet_mixing_and_positive_quadrupole
+-- Edge [E157] Hurwitz 1..8D vs 16D & SU(3) 4/3 -> Noether ± Charge & 3D Skyrme: S³ Pions & Octet GMO 4m_K²=3m_η²+m_π²
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.pseudoscalar_meson_octet_goldstone_pions_and_gell_mann_okubo
 -- Edge [E55] 3D Mandelbrot Cardioid -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: 1/5 → j(1/5)=148176/25
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.most_holonomia_jedna_piata_do_j288
 -- Edge [E56] Mirror χ=1/8 ⟹ Physics Pivot -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: Koide 1/8 ↔ 2/3
@@ -70,6 +80,8 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.AtomyMendelejew.pojemnoscPowloki_eq_2n_kw
 -- Node [powloki_2n2] Closed Shell Capacities 2n²
 #check @_root_.LekcjaModulo.AtomyMendelejew.pojemnosci_pieciu_powlok
+-- Edge [E156] Noether ± Charge & 3D Skyrme -> Closed Shell Capacities 2n²: Magic Shells [2,8,20,28,50,82,126] & Halo
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.mayer_jensen_nuclear_magic_shells_and_yukawa_halo_divergence
 -- Edge [E59] Closed Shell Capacities 2n² -> Madelung ⟹ 118 Elements: Madelung 118 Count
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.most_s3_fock_pauli_mendelejew_118
 -- Node [madelung_mendelejew_118] Madelung ⟹ 118 Elements
@@ -92,6 +104,8 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.SilnikFizyczny.przekladnia_zegarow_wykladnicza
 -- Node [przekladnia_zegarow_newton] Clock Metric e^(-Φ) & Newton
 #check @_root_.LekcjaModulo.Czesc4.IV_13_16
+-- Edge [E158] Reversible Verlet & Unruh -> Clock Metric e^(-Φ) & Newton: Dark Hopfion & Unruh a₀=cH₀/(2π) ⇒ v⁴=GMa₀
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.dark_sector_neutral_hopfion_bound_and_unruh_horizon_acceleration
 -- Edge [E63] Clock Metric e^(-Φ) & Newton -> BH Shadow +4.63% (2e>3√3): Shadow +4.63%
 #check @_root_.LekcjaModulo.SilnikFizyczny.cien_yilmaza_wiekszy_od_einsteina
 -- Edge [E64] BH Shadow +4.63% (2e>3√3) -> Painlevé–Gullstrand River: PG River Cones
@@ -142,5 +156,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.pakiet_hurwitz_16d_i_su3_casimir
 -- Edge [E103] PPN γ=β=1 & Photon Sphere -> Throat b=2R, 16/15 & 2 TT Modes: Throat b=2R, 16/15 & 2 TT
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.metryka_zegarowa_obserwable_ppn_gardziel_i_ugiecie2
+-- Edge [E151] j(1/5)→α⁻¹ & Koide 1/8↔2/3 -> 3/5 Self-Energy, 3/8 & N_gen=3: PMNS U_TBM, -1/3 & θ₁₃ (2/9)/√2
+#check @_root_.TorusPhysics.WeakPMNSAndNeutrinos.pmns_tribimaximal_tetrahedral_equator_and_holonomy_reactor
 
 end TorusPhysics

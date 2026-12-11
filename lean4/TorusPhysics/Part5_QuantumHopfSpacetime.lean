@@ -11,6 +11,7 @@ import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
 import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
+import TorusPhysics.Branch3_EmergentPhysics.NuclearBaryonsDeuteronAndDarkSector
 import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 import TorusPhysics.CompactionCore
 
@@ -98,5 +99,9 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.CompactionCore.canonicalWedge_su2_invariant
 -- Edge [E143] Schur (n,1) & B→C GPE Limit -> Contact Shrink & Hückel 4m+2: Carbon sp³ Hadamard O(4) & arccos(-1/3)
 #check @_root_.TorusPhysics.ChemistryMappingsAndFineStructure.sp3_hadamard_hybridization_and_tetrahedral_angle
+-- Edge [E155] Spin ½ (4π) & Pauli Exclusion -> Noether ± Charge & 3D Skyrme: Deuteron S₁₂ & Positive Q_d > 0
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.deuteron_tensor_operator_triplet_mixing_and_positive_quadrupole
+-- Edge [E158] Reversible Verlet & Unruh -> Clock Metric e^(-Φ) & Newton: Dark Hopfion & Unruh a₀=cH₀/(2π) ⇒ v⁴=GMa₀
+#check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.dark_sector_neutral_hopfion_bound_and_unruh_horizon_acceleration
 
 end TorusPhysics

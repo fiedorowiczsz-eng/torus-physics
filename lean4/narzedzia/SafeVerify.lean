@@ -75,6 +75,8 @@ private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation ||
   m == `TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure ||
   m == `TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.WeakPMNSAndNeutrinos ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.NuclearBaryonsDeuteronAndDarkSector ||
   m == `LekcjaModulo.MilenijneMosty ||
   m == `LekcjaModulo.FizykaStaleZjawiska ||
   m == `LekcjaModulo.LabAbcGRH ||

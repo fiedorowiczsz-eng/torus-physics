@@ -114,7 +114,7 @@ const t1 = await (
 ).json();
 const ov = JSON.parse(t1.result.content[0].text);
 assert.equal(ov.graph_statistics.nodes, 79);
-assert.equal(ov.graph_statistics.proved_edges, 149);
+assert.equal(ov.graph_statistics.proved_edges, 158);
 assert.ok(ov.quantum_gravity_spotlight.paper.includes("Paper 3"));
 
 const t2 = await (
@@ -154,6 +154,17 @@ const t4 = await (
 const pr = JSON.parse(t4.result.content[0].text);
 assert.equal(pr.id, "E140");
 assert.ok(pr.lean_signature.length > 10);
+
+const t4ow = await (
+  await rpc(
+    "tools/call",
+    { name: "torus_get_lean_proof", arguments: { edge_or_theorem: "E151" } },
+    60
+  )
+).json();
+const prow = JSON.parse(t4ow.result.content[0].text);
+assert.equal(prow.id, "E151");
+assert.ok(prow.lean_signature.length > 10);
 
 const t5 = await (
   await rpc(
