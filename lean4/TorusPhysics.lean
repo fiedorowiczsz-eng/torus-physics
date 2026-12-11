@@ -21,6 +21,8 @@ import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
+import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 import TorusPhysics.QuantumGravity
 import TorusPhysics.Part1_Geometry3DMandelbrot
 import TorusPhysics.Part2_ArithmeticCRT
@@ -31,9 +33,9 @@ import TorusPhysics.Part6_GaugeSkyrmeAtomsGravity
 import TorusPhysics.Part7_MillenniumAndEmergentConstants
 
 /-!
-English umbrella module for Torus Physics (`Lekcja modulo`, Wave 2.1 Post-Audit).
+English umbrella module for Torus Physics (`Lekcja modulo`, Wave 2.3 Audited).
 Imports frozen pure-Mathlib `TorusPhysics.Spec`, `TorusPhysics.CompactionCore`,
-`TorusPhysics.Main` (28 verified targets), all 20 modular `Branch1..3` proof
+`TorusPhysics.Main` (28 verified targets), all 22 modular `Branch1..3` proof
 modules, `TorusPhysics.QuantumGravity` (14 modules), and all seven thematic entry
 facades covering Bands P1..P14 with `0 sorry`.
 -/

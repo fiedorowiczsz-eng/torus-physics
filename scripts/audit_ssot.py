@@ -298,7 +298,7 @@ def main() -> int:
         txt = mf.read_text(encoding="utf-8")
         for m in re.finditer(r"\]\(([^)]+)\)", txt):
             target = m.group(1).strip()
-            if target.startswith(("http://", "https://", "#")):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             path_part = target.split("#")[0]
             resolved = (mf.parent / path_part).resolve()

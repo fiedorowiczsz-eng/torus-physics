@@ -7,8 +7,10 @@ import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.Stozek
 import LekcjaModulo.TorusFraktalHolonomia
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
+import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 import TorusPhysics.CompactionCore
 
 /-
@@ -25,6 +27,10 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu
 -- Node [hopf_su2_faza] Hopf S³→S² & SU(2) Norm
 #check @_root_.LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi
+-- Node [hopf_su2_faza] Hopf S³→S² & SU(2) Norm
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.coupledOscillatorS3_on_unit_S3_and_S2
+-- Edge [E138] Hopf S³→S² & SU(2) Norm -> Passive Outflow: 1st/2nd Law: S³ vs S²: Internal Reference Clock
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2
 -- Edge [E41] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Hopf S³→S² & SU(2) Norm: Hopf 4π fiber
 #check @_root_.LekcjaModulo.TorusFraktalHolonomia.podwojny_obieg_spinora_hopf
 -- Edge [E42] Hopf S³→S² & SU(2) Norm -> Spin ½ (4π) & Pauli Exclusion: Pauli exclusion
@@ -51,10 +57,20 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.JednoLustro.lorentz_SL2C
 -- Edge [E46] Bell 2√2 & Bit Cost (HB) -> SL(2,ℂ): Sky Sphere = Qubit: Sky = Qubit
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza
+-- Node [sl2c_niebo_kubit] SL(2,ℂ): Sky Sphere = Qubit
+#check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.lightcone_and_interior_proper_time_from_wedge
+-- Edge [E140] Canonical Wedge Ω(u,v) -> SL(2,ℂ): Sky Sphere = Qubit: Code Reconstruction: 4D & τ² ⇒ SU(2)
+#check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff
 -- Edge [E49] SL(2,ℂ): Sky Sphere = Qubit -> Schur (n,1) & B→C GPE Limit: Schur (n,1)
 #check @_root_.LekcjaModulo.Odzysk.Q_schur
 -- Edge [E48] Light Cone & Speed Limit -> Schur (n,1) & B→C GPE Limit: B ⟹ C GPE limit
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja
+-- Node [schur_redukcja_bc] Schur (n,1) & B→C GPE Limit
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.convex_interior_fourth_point_zero_marginal_cost
+-- Node [schur_redukcja_bc] Schur (n,1) & B→C GPE Limit
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.regular_tetrahedron_lift_and_cost_sandwich
+-- Edge [E137] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Schur (n,1) & B→C GPE Limit: 3+1=4: Tetrahedron, Tripod 9/4 & Schur
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz
 -- Edge [E50] Passive Outflow: 1st/2nd Law -> Reversible Verlet & Unruh: Exact Verlet
 #check @_root_.LekcjaModulo.SilnikFizyczny.krokVerleta_odwracalnosc
 -- Edge [E51] Schur (n,1) & B→C GPE Limit -> Reversible Verlet & Unruh: Wick & Unruh

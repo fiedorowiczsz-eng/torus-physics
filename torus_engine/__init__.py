@@ -58,6 +58,10 @@ from .lab_abc_grh import (
     radykal_int,
     szufladkowy_powrot_fazy,
 )
+from .primordial_creation_unit import (
+    krok_jednostki_kreacji,
+    symuluj_zagniezdzone_swiaty,
+)
 
 __all__ = [
     "WiezaCRT",
@@ -96,4 +100,6 @@ __all__ = [
     "audyt_klina_mumforda_noethera_sl2c",
     "audyt_ataku_eulera_hadamarda_grh",
     "audyt_mostu_posredniego_p_vs_np",
+    "krok_jednostki_kreacji",
+    "symuluj_zagniezdzone_swiaty",
 ]

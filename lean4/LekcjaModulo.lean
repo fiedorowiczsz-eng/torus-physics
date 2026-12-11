@@ -67,6 +67,8 @@ import TorusPhysics.Branch3_EmergentPhysics.ClockGravityPPNAndShadow
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
+import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 
 /-!
 Zbiorczy moduł książki: domyślny cel `lake build` sprawdza wszystkie moduły

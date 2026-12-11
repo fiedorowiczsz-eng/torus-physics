@@ -2,10 +2,10 @@
 
 Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil RH, Mason–Stothers, domino `abc/GRH/Skolem`) i **cztery twierdzenia mostu Matematyka ⟹ Fizyka**, po mechanikę kwantową, relatywistykę `SL(2,ℂ)`, układ okresowy (`Z=1..118`) oraz grawitację zegarową (`+4,63%`).
 
-- **Lean 4 Modules (`LekcjaModulo`):** `88` (+ `4` Apache-2.0 Hasse–Davenport)
-- **Verified Kernel Constants:** `2658` (`1984` theorems, **`0 sorryAx`**, **`0` custom axioms**)
-- **Verified Graph Edges:** **`136/136` (`100%`)**
-- **Executable Engine (`silnik_modulo`):** **`48/48 PASS`**
+- **Lean 4 Modules (`LekcjaModulo`):** `90` (+ `4` Apache-2.0 Hasse–Davenport)
+- **Verified Kernel Constants:** `2694` (`1994` theorems, **`0 sorryAx`**, **`0` custom axioms**)
+- **Verified Graph Edges:** **`141/141` (`100%`)**
+- **Executable Engine (`silnik_modulo`):** **`50/50 PASS`**
 
 ## 1. All Machine-Verified Links / Wykaz Wszystkich Udowodnionych Łącz
 
@@ -147,3 +147,8 @@ Kompletny graf przejść od aktu modularnego, przez teorię liczb (`𝔽_p` Weil
 | `E134` | `kalibracja_kontrprzyklad` | **PPN γ=β=1 & Photon Sphere** → **Quantum Gravity & TT Detector** *(PL: PPN γ=β=1 & Sfera Fotonowa → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.TidalCurvature.tidal_tendsto_atBot` | [`TidalCurvature.lean:242`](../lean4/TorusPhysics/QuantumGravity/TidalCurvature.lean#L242) | `propext, Classical.choice, Quot.sound` |
 | `E135` | `model_fizyczny` | **Noether ± Charge & 3D Skyrme** → **Quantum Gravity & TT Detector** *(PL: Noether ±ωA² & Skyrme 3D → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.CoreRegularization.core_exponential_tidal` | [`CoreRegularization.lean:235`](../lean4/TorusPhysics/QuantumGravity/CoreRegularization.lean#L235) | `propext, Classical.choice, Quot.sound` |
 | `E136` | `model_fizyczny` | **3/5 Self-Energy, 3/8 & N_gen=3** → **Quantum Gravity & TT Detector** *(PL: Kula 3/5, Weinberg 3/8 & N=3 → Kwantowa grawitacja i detektor TT)* | `TorusPhysics.QuantumGravity.UnifiedActionBridge.torus_action_unifies_detector_and_bmv` | [`UnifiedActionBridge.lean:202`](../lean4/TorusPhysics/QuantumGravity/UnifiedActionBridge.lean#L202) | `propext, Classical.choice, Quot.sound` |
+| `E137` | `model_fizyczny` | **ℂ² Spinor ⟹ 3+1D Cone & U(1)** → **Schur (n,1) & B→C GPE Limit** *(PL: Fazy ℂ² ⟹ Stożek 3+1D & U(1) → Schur (n,1) & Redukcja B→C)* | `TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz` | [`FourSpaceDiversityAndReferenceClock.lean:246`](../lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean#L246) | `propext, Classical.choice, Quot.sound` |
+| `E138` | `model_fizyczny` | **Hopf S³→S² & SU(2) Norm** → **Passive Outflow: 1st/2nd Law** *(PL: Sfera Hopfa S³→S² & SU(2) → Pasywny odpływ: I i II zasada)* | `TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2` | [`FourSpaceDiversityAndReferenceClock.lean:412`](../lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean#L412) | `propext, Classical.choice, Quot.sound` |
+| `E139` | `dedukcja` | **Canonical Wedge Ω(u,v)** → **P vs NP CRT Roots Corridor** *(PL: Klin kanoniczny Ω(u,v) → Korytarz P vs NP (CRT x²≡a))* | `TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse` | [`FourSpaceDiversityAndReferenceClock.lean:573`](../lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean#L573) | `propext, Classical.choice, Quot.sound` |
+| `E140` | `model_fizyczny` | **Canonical Wedge Ω(u,v)** → **SL(2,ℂ): Sky Sphere = Qubit** *(PL: Klin kanoniczny Ω(u,v) → SL(2,ℂ): Niebo = Kubit)* | `TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff` | [`PrimordialOscillatorSelfSimulation.lean:290`](../lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean#L290) | `propext, Classical.choice, Quot.sound` |
+| `E141` | `dedukcja` | **Modular Turn x = nT + r** → **3D Solenoid & 2¹⁷ Tower** *(PL: Akt modulo x = nT + r → Solenoid 3D i wieża 2¹⁷)* | `TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound` | [`PrimordialOscillatorSelfSimulation.lean:403`](../lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean#L403) | `propext, Classical.choice, Quot.sound` |

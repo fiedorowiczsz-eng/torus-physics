@@ -6,6 +6,7 @@ import LekcjaModulo.Kandydaci
 import LekcjaModulo.SilnikFizyczny
 import LekcjaModulo.TorusFraktalHolonomia
 import LekcjaModulo.ZanurzenieFraktal3D
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 
 /-
 Torus Physics (`TorusPhysics.Part1_Geometry3DMandelbrot`)
@@ -21,6 +22,10 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.Czesc1.I_01_1
 -- Node [akt_modulo] Modular Turn x = nT + r
 #check @_root_.LekcjaModulo.Czesc1.I_01_12
+-- Node [akt_modulo] Modular Turn x = nT + r
+#check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_quadrature_code_conservation_and_reversibility
+-- Edge [E141] Modular Turn x = nT + r -> 3D Solenoid & 2¹⁷ Tower: Nested Self-Simulation & 1-Qubit Bound
+#check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound
 -- Edge [E01] Modular Turn x = nT + r -> 3:1 Threshold K ≥ 13: Threshold K≥13
 #check @_root_.LekcjaModulo.TorusFraktalHolonomia.prog_trwalosci_bohatera_3_1_K13
 -- Node [prog_3_1_k13] 3:1 Threshold K ≥ 13

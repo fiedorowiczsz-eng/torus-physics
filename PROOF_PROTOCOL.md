@@ -47,6 +47,6 @@ This repository implements an end-to-end zero-trust formal verification boundary
 ## 3. Run Verification Locally
 
 ```bash
-./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C/D/F, 0 sorry) + 48 NumPy pytest
+./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C/D/F, 0 sorry) + 50 NumPy pytest
 cd lean4 && lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify && lake env .lake/build/bin/safeverify  # Full build & C++ kernel replay
 ```

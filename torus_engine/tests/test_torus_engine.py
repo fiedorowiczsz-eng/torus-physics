@@ -932,6 +932,115 @@ def test_kwantowa_grawitacja_wspolna_skala_kappa_G_i_rdzen_r0() -> None:
     assert math.isclose(b_ph, 2.0 * math.e * M, rel_tol=1e-12)
 
 
+def test_cztery_przestrzenie_czworoscian_trojnog_i_zegar_odniesienia_s3_vs_s2() -> None:
+    """Fala 2.2b (E137-E139): otoczka 3+1=4, czworościan, trójnóg K1,3↔Schur, S3 vs S2 i mod 2."""
+    import itertools
+    import math
+    import numpy as np
+
+    # 1. Czworościan foremny i darmowy 4. punkt w otoczce trójkąta
+    a = 2.4
+    p1 = np.array([0.0, 0.0, 0.0])
+    p2 = np.array([a, 0.0, 0.0])
+    p3 = np.array([0.5 * a, 0.5 * math.sqrt(3.0) * a, 0.0])
+    centroid = (p1 + p2 + p3) / 3.0
+    p4_tet = centroid + np.array([0.0, 0.0, math.sqrt(2.0 / 3.0) * a])
+
+    assert math.isclose(np.linalg.norm(p4_tet - p1), a, rel_tol=1e-12)
+    assert math.isclose(np.linalg.norm(p4_tet - p2), a, rel_tol=1e-12)
+    assert math.isclose(np.linalg.norm(p4_tet - p3), a, rel_tol=1e-12)
+
+    rng = np.random.default_rng(2026)
+    dirs = rng.normal(size=(24, 3))
+    tri = np.vstack([p1, p2, p3])
+    flat4 = np.vstack([tri, centroid])
+    tet4 = np.vstack([tri, p4_tet])
+    for u in dirs:
+        w3 = float((tri @ u).max() - (tri @ u).min())
+        w4_flat = float((flat4 @ u).max() - (flat4 @ u).min())
+        assert math.isclose(w4_flat, w3, rel_tol=1e-12)
+    w3_z = float((tri @ np.array([0.0, 0.0, 1.0])).ptp())
+    w4_z = float((tet4 @ np.array([0.0, 0.0, 1.0])).ptp())
+    assert math.isclose(w3_z, 0.0, abs_tol=1e-15)
+    assert math.isclose(w4_z, math.sqrt(2.0 / 3.0) * a, rel_tol=1e-12)
+
+    cost_tri = 1.5 * a
+    cost_tet = (3.0 * a / math.pi) * math.acos(-1.0 / 3.0)
+    assert cost_tri < cost_tet < 2.0 * a
+
+    # 2. Trójnóg K1,3 (9/4) i próg Schura 1/sqrt(3) dla sygnatury (- + + +)
+    assert math.isclose(6.0 / (8.0 / 3.0), 9.0 / 4.0, rel_tol=1e-12)
+    k1 = 1.0
+    for k2, want_neg in ((0.55, False), (0.60, True)):
+        M = np.array([
+            [k1, k2, k2, k2],
+            [k2, k1, 0.0, 0.0],
+            [k2, 0.0, k1, 0.0],
+            [k2, 0.0, 0.0, k1],
+        ])
+        eigs = np.linalg.eigvalsh(M)
+        assert bool(eigs[0] < 0.0 and np.all(eigs[1:] > 0.0)) is want_neg
+
+    # 3. Sprzężone fazy na S3 vs S2: wewnętrzny zegar odniesienia (odpływ & TwoMassPhase)
+    eta, alpha, beta = 0.62, 0.41, -1.17
+    u = np.array([
+        math.cos(eta) * np.exp(1j * alpha),
+        math.sin(eta) * np.exp(1j * beta),
+    ])
+    assert math.isclose(float(np.sum(np.abs(u) ** 2)), 1.0, rel_tol=1e-12)
+    for delta in (0.0, 0.85, math.pi, 4.1):
+        v = np.exp(1j * delta) * u
+        wedge = u[0] * v[1] - u[1] * v[0]
+        assert abs(wedge) < 1e-12
+        chord = float(np.linalg.norm(u - v))
+        odplyw = float(np.sum(np.abs(u - v) ** 2) / 4.0)
+        bright = float(np.sum(np.abs(u + v) ** 2) / 4.0)
+        assert math.isclose(chord, 2.0 * abs(math.sin(delta / 2.0)), rel_tol=1e-12)
+        assert math.isclose(odplyw, math.sin(delta / 2.0) ** 2, rel_tol=1e-12)
+        assert math.isclose(bright + odplyw, 1.0, rel_tol=1e-12)
+        twomass = 0.5 * np.array([[1.0, 1.0], [1.0, np.exp(1j * delta)]])
+        assert math.isclose(4.0 * abs(np.linalg.det(twomass)), chord, rel_tol=1e-12)
+    assert math.isclose(float(np.linalg.norm(u - (-u))), 2.0, rel_tol=1e-12)
+
+    # 4. Charakterystyka 2: permanent == det (mod 2)
+    for n_dim in (3, 4):
+        A = rng.integers(0, 2, size=(n_dim, n_dim))
+        perm_mod2 = sum(
+            int(np.prod([A[i, sigma[i]] for i in range(n_dim)]))
+            for sigma in itertools.permutations(range(n_dim))
+        ) % 2
+        det_mod2 = int(round(float(np.linalg.det(A)))) % 2
+        assert perm_mod2 == det_mod2
+
+
+def test_jednostka_kreacji_rekonstrukcja_i_zagniezdzona_samosymulacja() -> None:
+    """Fala 2.2b (E140-E141): 4-linijkowy kod Cayleya, stożek 4|Ω|² i 4 piętra samosymulacji."""
+    import math
+    from torus_engine import krok_jednostki_kreacji, symuluj_zagniezdzone_swiaty
+
+    z1, z2 = krok_jednostki_kreacji(0.6 + 0.2j, -0.3 + 0.7j, 0.25)
+    assert math.isclose(
+        abs(z1) ** 2 + abs(z2) ** 2,
+        abs(0.6 + 0.2j) ** 2 + abs(-0.3 + 0.7j) ** 2,
+        rel_tol=1e-12,
+    )
+
+    res = symuluj_zagniezdzone_swiaty(kroki_tla=512, dzielnik_pietra=4, liczba_pieter=4)
+    assert abs(res["single_ray_null_sq"]) < 1e-12
+    assert res["proper_time_sq"] > 0.35
+    assert math.isclose(res["qubit_no_go_lhs_norm_sq"], 3.0, rel_tol=1e-12)
+    assert math.isclose(res["qubit_no_go_rhs_norm_sq"], 2.0, rel_tol=1e-12)
+    assert len(res["levels"]) == 4
+    for idx, lv in enumerate(res["levels"]):
+        assert lv["host_ticks_per_internal_tick"] == 4 ** idx
+        assert lv["max_s3_drift"] < 1e-11
+        assert lv["single_ray_null_err"] < 1e-12
+        assert lv["proper_time_err"] < 1e-11
+        assert lv["odplyw_err"] < 1e-11
+
+
+
+
 
 
 

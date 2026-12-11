@@ -18,6 +18,8 @@ import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
 import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
+import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
 import TorusPhysics.CompactionCore
 
@@ -131,6 +133,8 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.CompactionCore.arithmetic_wedge_iff_effective_abc
 -- Node [klin_kompaktyzacja_dwukierunkowa] Canonical Wedge Ω(u,v)
 #check @_root_.TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master
+-- Edge [E140] Canonical Wedge Ω(u,v) -> SL(2,ℂ): Sky Sphere = Qubit: Code Reconstruction: 4D & τ² ⇒ SU(2)
+#check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff
 -- Edge [E29] Zeta C: Mirror & Hardy Z(t) -> Open Goal: Dirichlet GRH: L-function Prop
 #check @_root_.LekcjaModulo.RzutLustra.lustro_dzety
 -- Edge [E31] Orthogonality & ×/+ Barrier -> Hermitian Hilbert–Pólya: Hardy frame
@@ -183,5 +187,9 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.KorytarzPvsNP.most_progu_mandersa_adlemana_faktoryzuje_crt
 -- Edge [E131] Canonical Wedge Ω(u,v) -> P vs NP CRT Roots Corridor: Grenet 7×7 det=perm₃
 #check @_root_.LekcjaModulo.KorytarzPvsNP.grenet_perm3_jako_wyznacznik_7x7
+-- Edge [E137] ℂ² Spinor ⟹ 3+1D Cone & U(1) -> Schur (n,1) & B→C GPE Limit: 3+1=4: Tetrahedron, Tripod 9/4 & Schur
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz
+-- Edge [E139] Canonical Wedge Ω(u,v) -> P vs NP CRT Roots Corridor: CharP 2 (1+1=0) ⇒ perm = det
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse
 
 end TorusPhysics

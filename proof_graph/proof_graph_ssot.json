@@ -1,24 +1,24 @@
 {
   "statystyki": {
-    "liczba_modulow_lean": 88,
+    "liczba_modulow_lean": 90,
     "liczba_modulow_zewnetrznych": 4,
-    "liczba_stalych_lean": 2658,
-    "liczba_twierdzen_lean": 1984,
+    "liczba_stalych_lean": 2694,
+    "liczba_twierdzen_lean": 1994,
     "liczba_wezlow": 79,
-    "liczba_krawedzi": 136,
-    "krawedzie_udowodnione_lean": 136,
+    "liczba_krawedzi": 141,
+    "krawedzie_udowodnione_lean": 141,
     "rozklad_relacji": {
-      "dedukcja": 59,
+      "dedukcja": 61,
       "warunkowa": 15,
       "most_strukturalny": 7,
-      "model_fizyczny": 49,
+      "model_fizyczny": 52,
       "kalibracja_kontrprzyklad": 6
     },
     "liczba_autorskich_wezlow": 24,
-    "liczba_autorskich_krawedzi": 39,
+    "liczba_autorskich_krawedzi": 44,
     "sorry_ax": 0,
     "obce_aksjomaty": 0,
-    "testy_silnik_modulo": 48
+    "testy_silnik_modulo": 50
   },
   "pasy": [
     {
@@ -135,7 +135,9 @@
       "silnik": "warstwa_a_obiegi.WiezaCRT",
       "twierdzenia": [
         "LekcjaModulo.Czesc1.I_01_1",
-        "LekcjaModulo.Czesc1.I_01_12"
+        "LekcjaModulo.Czesc1.I_01_12",
+        "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_quadrature_code_conservation_and_reversibility",
+        "TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound"
       ],
       "silnik_en": "layer_a_windings.CRT",
       "silnik_pl": "warstwa_a_obiegi.WiezaCRT",
@@ -167,6 +169,30 @@
             "Quot.sound"
           ],
           "wypowiedz": "∀ (k : ℕ),\n  0 < k →\n    (∀ (t : ℝ), ↑(↑k * t) = k • ↑t) ∧\n      (↑1, ↑(↑k * 1)) = (0, 0) ∧ (∀ (t : ℝ), 0 < t → t < 1 → (↑t, ↑(↑k * t)) ≠ (0, 0)) ∧ {s | 0 ≤ s ∧ s < 1 ∧ ∃ m, ↑k * s = ↑m}.ncard = k"
+        },
+        {
+          "nazwa": "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_quadrature_code_conservation_and_reversibility",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+          "linia": 130,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (a : ℝ) (u v : ℂ × ℂ),\n    ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.cayleyQuadratureCode a u).1‖ ^ 2 +\n          ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.cayleyQuadratureCode a u).2‖ ^ 2 =\n        ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 ∧\n      TorusPhysics.Spec.canonicalWedge (TorusPhysics.PrimordialOscillatorSelfSimulation.cayleyQuadratureCode a u)\n            (TorusPhysics.PrimordialOscillatorSelfSimulation.cayleyQuadratureCode a v) =\n          TorusPhysics.Spec.canonicalWedge u v ∧\n        TorusPhysics.PrimordialOscillatorSelfSimulation.cayleyQuadratureCode (-a) (TorusPhysics.PrimordialOscillatorSelfSimulation.cayleyQuadratureCode a u) =\n          u) ∧\n  (∀ (ω : ℝ) (u v : ℂ × ℂ),\n      ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω u).1‖ ^ 2 +\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω u).2‖ ^ 2 =\n          ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 ∧\n        TorusPhysics.Spec.canonicalWedge (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω u)\n              (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω v) =\n            TorusPhysics.Spec.canonicalWedge u v ∧\n          TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep (-ω) (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω u) = u) ∧\n    ∀ (ω₁ ω₂ : ℝ) (u : ℂ × ℂ),\n      TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₁ (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₂ u) =\n        TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep (ω₁ + ω₂) u"
+        },
+        {
+          "nazwa": "TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+          "linia": 403,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "((¬∃ a b c d,\n        (∀ (u : ℂ × ℂ),\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n                ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n              ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0 ∧\n            TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit (Real.pi / 2)) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit Real.pi) ∧\n    ∀ (ϕ : ℝ), Complex.exp (↑ϕ * Complex.I) * Complex.exp (↑ϕ * Complex.I) = Complex.exp (↑(2 * ϕ) * Complex.I)) ∧\n  ∀ (ms : List ℕ) (ω₀ : ℝ),\n    (∀ (z : ℂ × ℂ),\n        (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod] z =\n          TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep (↑ms.prod * ω₀) z) ∧\n      ((∀ m ∈ ms, 2 ≤ m) → 2 ^ ms.length ≤ ms.prod) ∧\n        have F := (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod];\n        (∀ (u : ℂ × ℂ), ‖(F u).1‖ ^ 2 + ‖(F u).2‖ ^ 2 = ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          (∀ (u v : ℂ × ℂ),\n              TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec (F u) (F v)) =\n                TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec u v)) ∧\n            ∀ (u : ℂ × ℂ) (δ : ℝ),\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (F u) (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ (F u)) =\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u)"
         }
       ]
     },
@@ -283,7 +309,8 @@
       "twierdzenia": [
         "LekcjaModulo.ZanurzenieFraktal3D.kodowanieSolenoidu_pelna_bijekcja",
         "LekcjaModulo.ZanurzenieFraktal3D.kodowanieSolenoidu_surjekcja",
-        "LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera"
+        "LekcjaModulo.ZanurzenieFraktal3D.objetosc_przekroju_wiezy_dazy_do_zera",
+        "TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound"
       ],
       "silnik_en": "layer_a_windings.binary_solenoid",
       "silnik_pl": "warstwa_a_obiegi.solenoid_binarny",
@@ -327,6 +354,18 @@
             "Quot.sound"
           ],
           "wypowiedz": "∀ (r₀ rho : ℝ) (m : ℕ),\n  0 < r₀ →\n    0 < rho →\n      1 ≤ m →\n        ↑m * rho ^ 2 < 1 →\n          (∀ (k : ℕ), LekcjaModulo.ZanurzenieFraktal3D.polePrzekrojuWiezy r₀ rho m (k + 1) < LekcjaModulo.ZanurzenieFraktal3D.polePrzekrojuWiezy r₀ rho m k) ∧\n            Filter.Tendsto (fun k => LekcjaModulo.ZanurzenieFraktal3D.polePrzekrojuWiezy r₀ rho m k) Filter.atTop (nhds 0)"
+        },
+        {
+          "nazwa": "TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+          "linia": 403,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "((¬∃ a b c d,\n        (∀ (u : ℂ × ℂ),\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n                ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n              ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0 ∧\n            TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit (Real.pi / 2)) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit Real.pi) ∧\n    ∀ (ϕ : ℝ), Complex.exp (↑ϕ * Complex.I) * Complex.exp (↑ϕ * Complex.I) = Complex.exp (↑(2 * ϕ) * Complex.I)) ∧\n  ∀ (ms : List ℕ) (ω₀ : ℝ),\n    (∀ (z : ℂ × ℂ),\n        (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod] z =\n          TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep (↑ms.prod * ω₀) z) ∧\n      ((∀ m ∈ ms, 2 ≤ m) → 2 ^ ms.length ≤ ms.prod) ∧\n        have F := (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod];\n        (∀ (u : ℂ × ℂ), ‖(F u).1‖ ^ 2 + ‖(F u).2‖ ^ 2 = ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          (∀ (u v : ℂ × ℂ),\n              TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec (F u) (F v)) =\n                TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec u v)) ∧\n            ∀ (u : ℂ × ℂ) (δ : ℝ),\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (F u) (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ (F u)) =\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u)"
         }
       ]
     },
@@ -2438,7 +2477,8 @@
         "TorusPhysics.CompactionCore.canonicalWedge_su2_invariant",
         "TorusPhysics.CompactionCore.reyssat_refutes_polynomial_wedge_bound",
         "TorusPhysics.CompactionCore.arithmetic_wedge_iff_effective_abc",
-        "TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master"
+        "TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master",
+        "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff"
       ],
       "silnik_en": "TorusPhysics.CompactionCore (Goal_22)",
       "silnik_pl": "TorusPhysics.CompactionCore (Goal_22)",
@@ -2529,6 +2569,18 @@
             "Quot.sound"
           ],
           "wypowiedz": "TorusPhysics.Spec.Goal_22_BidirectionalWedgeCompaction"
+        },
+        {
+          "nazwa": "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+          "linia": 290,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (a b c d : ℂ),\n  ((∀ (u : ℂ × ℂ),\n        ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n          ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n      ∀ (u v : ℂ × ℂ),\n        TorusPhysics.Spec.canonicalWedge (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u)\n            (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d v) =\n          TorusPhysics.Spec.canonicalWedge u v) ↔\n    c = -star b ∧ d = star a ∧ ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1"
         }
       ]
     },
@@ -2546,7 +2598,9 @@
       "silnik": "warstwa_c_t3_gpe.faza_berry_hopfa",
       "twierdzenia": [
         "LekcjaModulo.SilnikFizyczny.su2_zachowuje_norme_dubletu",
-        "LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi"
+        "LekcjaModulo.SilnikFizyczny.manakov_energia_niezalezna_od_chi",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.coupledOscillatorS3_on_unit_S3_and_S2",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2"
       ],
       "silnik_en": "layer_c_t3_gpe.hopf_berry_phase",
       "silnik_pl": "warstwa_c_t3_gpe.faza_berry_hopfa",
@@ -2578,6 +2632,30 @@
             "Quot.sound"
           ],
           "wypowiedz": "∀ (R χ : ℝ), ((R * Real.cos (2 * Real.pi * χ)) ^ 2 + (R * Real.sin (2 * Real.pi * χ)) ^ 2) ^ 2 = R ^ 4"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.coupledOscillatorS3_on_unit_S3_and_S2",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 365,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (η α β : ℝ),\n  have u := TorusPhysics.FourSpaceDiversityAndReferenceClock.coupledOscillatorS3 η α β;\n  ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 ∧\n    (TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u).2.2 = Real.cos (2 * η) ∧\n      (TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u).1 ^ 2 + (TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u).2.1 ^ 2 +\n          (TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u).2.2 ^ 2 =\n        1"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 412,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (u : ℂ × ℂ) (δ : ℝ),\n    TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) = 0 ∧\n      TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n  (∀ (u : ℂ × ℂ),\n      ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n        ∀ (δ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n              2 * |Real.sin (δ / 2)| ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                Real.cos (δ / 2) ^ 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                  Real.sin (δ / 2) ^ 2 ∧\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) +\n                      TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    1 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    2 *\n                      √(TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u\n                          (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u))) ∧\n    (∀ (u : ℂ × ℂ),\n        ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u = (-u.1, -u.2) ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) = 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                  1 ∧\n                ‖TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u)‖ = 0 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                    TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n      (∀ (δ : ℝ),\n          4 * ‖Matrix.det (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ))‖ =\n              2 * |Real.sin (δ / 2)| ∧\n            (0 < δ →\n              δ < 2 * Real.pi →\n                ¬TorusPhysics.QuantumGravity.IsProductAmplitude\n                    (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ)))) ∧\n        ∀ (u v : ℂ × ℂ) (θ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u v ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u v"
         }
       ]
     },
@@ -2691,7 +2769,8 @@
       "silnik": "warstwa_c_t3_gpe.PasywnyOdplyw",
       "twierdzenia": [
         "LekcjaModulo.TorusFraktalHolonomia.bilans_odplywu_pierwsza_i_druga_zasada",
-        "LekcjaModulo.Czesc4.IV_13_8"
+        "LekcjaModulo.Czesc4.IV_13_8",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2"
       ],
       "silnik_en": "layer_c_t3_gpe.PassiveOutflow",
       "silnik_pl": "warstwa_c_t3_gpe.PasywnyOdplyw",
@@ -2723,6 +2802,18 @@
             "Quot.sound"
           ],
           "wypowiedz": "∀ (n : ℤ), ↑(n + 12) = ↑n"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 412,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (u : ℂ × ℂ) (δ : ℝ),\n    TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) = 0 ∧\n      TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n  (∀ (u : ℂ × ℂ),\n      ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n        ∀ (δ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n              2 * |Real.sin (δ / 2)| ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                Real.cos (δ / 2) ^ 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                  Real.sin (δ / 2) ^ 2 ∧\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) +\n                      TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    1 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    2 *\n                      √(TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u\n                          (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u))) ∧\n    (∀ (u : ℂ × ℂ),\n        ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u = (-u.1, -u.2) ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) = 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                  1 ∧\n                ‖TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u)‖ = 0 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                    TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n      (∀ (δ : ℝ),\n          4 * ‖Matrix.det (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ))‖ =\n              2 * |Real.sin (δ / 2)| ∧\n            (0 < δ →\n              δ < 2 * Real.pi →\n                ¬TorusPhysics.QuantumGravity.IsProductAmplitude\n                    (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ)))) ∧\n        ∀ (u v : ℂ × ℂ) (θ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u v ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u v"
         }
       ]
     },
@@ -2872,7 +2963,9 @@
       "silnik": "warstwa_c_t3_gpe.sl2c_dzialanie_na_czterowektor",
       "twierdzenia": [
         "LekcjaModulo.JednoLustro.lorentz_SL2C",
-        "LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza"
+        "LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza",
+        "TorusPhysics.PrimordialOscillatorSelfSimulation.lightcone_and_interior_proper_time_from_wedge",
+        "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff"
       ],
       "silnik_en": "layer_c_t3_gpe.sl2c_fourvector_action",
       "silnik_pl": "warstwa_c_t3_gpe.sl2c_dzialanie_na_czterowektor",
@@ -2904,6 +2997,30 @@
             "Quot.sound"
           ],
           "wypowiedz": "(∀ (c s : ℝ),\n    0 ≤ c →\n      0 ≤ s → ((∀ (x : Fin 4 → ℝ), LekcjaModulo.JednoLustro.torus c s x → LekcjaModulo.JednoLustro.torus c s (LekcjaModulo.JednoLustro.Pz.mulVec x)) ↔ c = s)) ∧\n  (∀ (x1 y1 x2 y2 : ℝ),\n      have s3 := x1 ^ 2 + y1 ^ 2 + x2 ^ 2 + y2 ^ 2;\n      have hx := 2 * (x1 * x2 + y1 * y2);\n      have hy := 2 * (x1 * y2 - y1 * x2);\n      have hz := x1 ^ 2 + y1 ^ 2 - (x2 ^ 2 + y2 ^ 2);\n      hx ^ 2 + hy ^ 2 + hz ^ 2 = s3 ^ 2 ∧ - -x1 = x1) ∧\n    ∀ (A X : Matrix (Fin 2) (Fin 2) ℂ), A.det = 1 → (A * X * A.conjTranspose).det = X.det"
+        },
+        {
+          "nazwa": "TorusPhysics.PrimordialOscillatorSelfSimulation.lightcone_and_interior_proper_time_from_wedge",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+          "linia": 258,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (u v : ℂ × ℂ),\n  TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.spinorFourVec u) = 0 ∧\n    TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec u v) =\n        4 * ‖TorusPhysics.Spec.canonicalWedge u v‖ ^ 2 ∧\n      (0 < TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec u v) ↔\n        TorusPhysics.Spec.canonicalWedge u v ≠ 0)"
+        },
+        {
+          "nazwa": "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+          "linia": 290,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (a b c d : ℂ),\n  ((∀ (u : ℂ × ℂ),\n        ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n          ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n      ∀ (u v : ℂ × ℂ),\n        TorusPhysics.Spec.canonicalWedge (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u)\n            (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d v) =\n          TorusPhysics.Spec.canonicalWedge u v) ↔\n    c = -star b ∧ d = star a ∧ ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1"
         }
       ]
     },
@@ -2921,7 +3038,10 @@
       "silnik": "warstwa_b_relatywistyczna.redukcja_do_gpe",
       "twierdzenia": [
         "LekcjaModulo.Odzysk.Q_schur",
-        "LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja"
+        "LekcjaModulo.GrafPokrycWynikan.przejscie_warstwa_b_do_warstwy_c_dyspersja",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.convex_interior_fourth_point_zero_marginal_cost",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.regular_tetrahedron_lift_and_cost_sandwich",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz"
       ],
       "silnik_en": "layer_b_relativistic.reduce_to_gpe",
       "silnik_pl": "warstwa_b_relatywistyczna.redukcja_do_gpe",
@@ -2953,6 +3073,42 @@
             "Quot.sound"
           ],
           "wypowiedz": "∀ (μ k ω : ℝ),\n  0 < μ → 0 < ω → ω ^ 2 - k ^ 2 = μ ^ 2 → μ ≤ ω ∧ ω - μ = k ^ 2 / (ω + μ) ∧ 0 ≤ k ^ 2 / (2 * μ) - (ω - μ) ∧ k ^ 2 / (2 * μ) - (ω - μ) ≤ k ^ 4 / (8 * μ ^ 3)"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.convex_interior_fourth_point_zero_marginal_cost",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 61,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "(∀ (u p₁ p₂ p₃ : Fin 3 → ℝ) (w₁ w₂ w₃ : ℝ),\n    0 ≤ w₁ →\n      0 ≤ w₂ →\n        0 ≤ w₃ →\n          w₁ + w₂ + w₃ = 1 →\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.fourPointDirWidth u p₁ p₂ p₃ (w₁ • p₁ + w₂ • p₂ + w₃ • p₃) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleDirWidth u p₁ p₂ p₃) ∧\n  ∀ (p₁ p₂ p₃ p₄ : Fin 3 → ℝ) (h : ℝ),\n    p₁ 2 = 0 →\n      p₂ 2 = 0 →\n        p₃ 2 = 0 →\n          p₄ 2 = h →\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleDirWidth ![0, 0, 1] p₁ p₂ p₃ = 0 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.fourPointDirWidth ![0, 0, 1] p₁ p₂ p₃ p₄ = |h|"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.regular_tetrahedron_lift_and_cost_sandwich",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 140,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ (a : ℝ),\n  0 < a →\n    ∀ (h : ℝ),\n      (TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n              (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV2 a) =\n            a ^ 2 ∧\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV3 a) =\n              a ^ 2 ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV2 a)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV3 a) =\n              a ^ 2) ∧\n        (∀ (u : Fin 3 → ℝ),\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.fourPointDirWidth u (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV2 a) (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV3 a)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a 0) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleDirWidth u (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV2 a) (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV3 a)) ∧\n          (TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                  (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                a ^ 2 / 3 + h ^ 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV2 a)\n                    (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                  a ^ 2 / 3 + h ^ 2 ∧\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV3 a)\n                      (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                    a ^ 2 / 3 + h ^ 2 ∧\n                  (TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                        (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                      a ^ 2 ↔\n                    h ^ 2 = 2 / 3 * a ^ 2)) ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleBitCost a < TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a < 2 * a"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 246,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "((∀ (b₁ b₂ : ZMod 2), b₁ + b₂ + (b₁ + b₂) = 0) ∧ 3 / 2 < 2) ∧\n  (∀ (a : ℝ),\n      0 < a →\n        ∀ (h : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleBitCost a < TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a < 2 * a ∧\n              (TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                    (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                  a ^ 2 ↔\n                h ^ 2 = 2 / 3 * a ^ 2)) ∧\n    ((∀ (r₁ r₂ r₃ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodLeafPerimeter r₁ r₂ r₃ =\n            2 * TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodDiversity r₁ r₂ r₃) ∧\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodLeafPerimeter 1 1 1 = 6 ∧ 6 / (8 / 3) = 9 / 4 ∧ 2 < 9 / 4) ∧\n      ∀ (κ₁ κ₂ : ℝ), 0 < κ₁ → (LekcjaModulo.Odzysk.Sygnatura_n_1 (LekcjaModulo.Odzysk.Q κ₁ (fun x => κ₂) (Matrix.diagonal fun x => κ₁)) ↔ κ₁ ^ 2 < 3 * κ₂ ^ 2)"
         }
       ]
     },
@@ -4360,7 +4516,8 @@
         "LekcjaModulo.KorytarzPvsNP.crt_hiperszescian_2_do_k_i_siodla_faktoryzacji",
         "LekcjaModulo.KorytarzPvsNP.most_progu_mandersa_adlemana_faktoryzuje_crt",
         "LekcjaModulo.KorytarzPvsNP.grenet_perm3_jako_wyznacznik_7x7",
-        "LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw"
+        "LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw",
+        "TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse"
       ],
       "silnik_en": "Pólya det/perm & CRT 2^k bisection (Lean 4)",
       "silnik_pl": "Bariera Pólyi det/perm i bisekcja 2^k CRT (Lean 4)",
@@ -4476,6 +4633,18 @@
             "Quot.sound"
           ],
           "wypowiedz": "((∀ (A : Matrix (Fin 2) (Fin 2) ℝ), A.permanent = (Matrix.of fun i j => (if i = 0 ∧ j = 1 then -1 else 1) * A i j).det) ∧\n    ∀ (S : Matrix (Fin 3) (Fin 3) ℝ), ¬∀ (A : Matrix (Fin 3) (Fin 3) ℝ), A.permanent = (Matrix.of fun i j => S i j * A i j).det) ∧\n  ((∀ (A : Matrix (Fin 2) (Fin 2) ℂ), A.permanent = (Matrix.of fun i j => (if i = 0 ∧ j = 1 then -1 else 1) * A i j).det) ∧\n      ∀ (S : Matrix (Fin 3) (Fin 3) ℂ), ¬∀ (A : Matrix (Fin 3) (Fin 3) ℂ), A.permanent = (Matrix.of fun i j => S i j * A i j).det) ∧\n    (∀ (primes : List ℕ) (N : ℕ) [inst : NeZero N],\n        N = primes.prod →\n          primes.Nodup →\n            (∀ p ∈ primes, Nat.Prime p ∧ p ≠ 2) →\n              Fintype.card { x // x ^ 2 = 1 } = 2 ^ primes.length ∧\n                (2 ≤ primes.length →\n                  Fintype.card { x // x ^ 2 = 1 ∧ x ≠ 1 ∧ x ≠ -1 } = 2 ^ primes.length - 2 ∧\n                    (∃ x, x ^ 2 = 1 ∧ x ≠ 1 ∧ x ≠ -1) ∧\n                      ∀ (x : ZMod N),\n                        x ^ 2 = 1 →\n                          x ≠ 1 →\n                            x ≠ -1 → 2 ≤ x.val ∧ x.val ≤ N - 2 ∧ x.val ^ 2 % N = 1 ∧ 1 < (x.val - 1).gcd N ∧ (x.val - 1).gcd N < N ∧ (x.val - 1).gcd N ∣ N)) ∧\n      ∀ (primes : List ℕ) (N : ℕ) [NeZero N],\n        N = primes.prod →\n          primes.Nodup →\n            (∀ p ∈ primes, Nat.Prime p ∧ p ≠ 2) →\n              2 ≤ primes.length →\n                ∀ (steps : ℕ),\n                  N - 4 < 2 ^ steps →\n                    ∀ (oracle : ℕ → Bool),\n                      (∀ (B : ℕ), oracle B = true ↔ ∃ x ≤ B, 2 ≤ x ∧ x ≤ N - 2 ∧ x ^ 2 % N = 1) →\n                        have x₀ := LekcjaModulo.KorytarzPvsNP.bisekcjaProguCRT oracle 2 (N - 2) steps;\n                        have d := (x₀ - 1).gcd N;\n                        2 ≤ x₀ ∧ x₀ ≤ N - 2 ∧ x₀ ^ 2 % N = 1 ∧ (∀ y < x₀, ¬(2 ≤ y ∧ y ≤ N - 2 ∧ y ^ 2 % N = 1)) ∧ 1 < d ∧ d < N ∧ d ∣ N"
+        },
+        {
+          "nazwa": "TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse",
+          "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+          "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+          "linia": 573,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "wypowiedz": "∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] {R : Type} [inst_2 : CommRing R] [CharP R 2] (A : Matrix n n R), A.permanent = A.det"
         }
       ]
     },
@@ -9350,6 +9519,171 @@
       "wypowiedz": "∀ (K c ℏ V ω m₁ m₂ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have G := TorusPhysics.QuantumGravity.UnifiedActionBridge.emergentNewtonG K c;\n  have s := TorusPhysics.QuantumGravity.UnifiedActionBridge.zeroPointStrain K c ℏ V ω;\n  have τ := Real.pi / (2 * ↑ω);\n  have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s (↑ω) t u);\n  have phaseScale := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Phi := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  TorusPhysics.QuantumGravity.UnifiedActionBridge.vacuumModeEnergy (TorusPhysics.QuantumGravity.UnifiedActionBridge.ttModalMass K c V) (↑ω) (↑ℏ) s =\n      1 / 2 * ↑ℏ * ↑ω ∧\n    (∀ (v : TorusPhysics.QuantumGravity.TensorMode.State),\n        (TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) ((TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) v) -\n            (TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) ((TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) v) =\n          (Complex.I * ↑↑ℏ) • v) ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ Complex.I = 0 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ (-Complex.I) =\n            8 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n            TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n              phaseScale * TorusPhysics.QuantumGravity.relativePhase Phi = newton ∧\n                ((∀ (i j : TorusPhysics.QuantumGravity.Arm), |Phi i j| ≤ 1) →\n                  TorusPhysics.QuantumGravity.budget phaseScale Phi < newton →\n                    newton + TorusPhysics.QuantumGravity.budget phaseScale Phi < 2 * Real.pi →\n                      ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n                        have θ := fun i j => TorusPhysics.QuantumGravity.clockGate phaseScale Phi i j + l i + q j;\n                        ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n                          |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget phaseScale Phi ∧\n                            ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ))",
       "wypowiedz_lean": "∀ (K c ℏ V ω m₁ m₂ : TorusPhysics.QuantumGravity.PositiveReal) (T : NNReal) (r : TorusPhysics.QuantumGravity.Distances),\n  have G := TorusPhysics.QuantumGravity.UnifiedActionBridge.emergentNewtonG K c;\n  have s := TorusPhysics.QuantumGravity.UnifiedActionBridge.zeroPointStrain K c ℏ V ω;\n  have τ := Real.pi / (2 * ↑ω);\n  have C := fun t u => ↑(TorusPhysics.QuantumGravity.TensorMode.classicalTidalCovariance s (↑ω) t u);\n  have phaseScale := TorusPhysics.QuantumGravity.restPhaseScale m₁ c ℏ T;\n  have Phi := TorusPhysics.QuantumGravity.sourceDepth G m₂ c r;\n  have newton :=\n    TorusPhysics.QuantumGravity.relativePhase\n      (TorusPhysics.QuantumGravity.dynamicalPhases (↑T) ℏ (TorusPhysics.QuantumGravity.newtonEnergy (↑G * ↑m₁ * ↑m₂) r));\n  TorusPhysics.QuantumGravity.UnifiedActionBridge.vacuumModeEnergy (TorusPhysics.QuantumGravity.UnifiedActionBridge.ttModalMass K c V) (↑ω) (↑ℏ) s =\n      1 / 2 * ↑ℏ * ↑ω ∧\n    (∀ (v : TorusPhysics.QuantumGravity.TensorMode.State),\n        (TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) ((TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) v) -\n            (TorusPhysics.QuantumGravity.TensorMode.momentum s ↑ℏ) ((TorusPhysics.QuantumGravity.TensorMode.strain s (↑ω) 0) v) =\n          (Complex.I * ↑↑ℏ) • v) ∧\n      TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ Complex.I = 0 ∧\n        TorusPhysics.QuantumGravity.TidalDetector.pulseWeight (TorusPhysics.QuantumGravity.TensorMode.orderedVacuum s ↑ω) τ (-Complex.I) =\n            8 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n          TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ Complex.I = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n            TorusPhysics.QuantumGravity.TidalDetector.pulseWeight C τ (-Complex.I) = 4 * Real.pi * ↑G * ↑ℏ * ↑ω ^ 3 / (↑c ^ 2 * ↑V) ∧\n              phaseScale * TorusPhysics.QuantumGravity.relativePhase Phi = newton ∧\n                ((∀ (i j : TorusPhysics.QuantumGravity.Arm), |Phi i j| ≤ 1) →\n                  TorusPhysics.QuantumGravity.budget phaseScale Phi < newton →\n                    newton + TorusPhysics.QuantumGravity.budget phaseScale Phi < 2 * Real.pi →\n                      ∀ (l q : TorusPhysics.QuantumGravity.Arm → ℝ),\n                        have θ := fun i j => TorusPhysics.QuantumGravity.clockGate phaseScale Phi i j + l i + q j;\n                        ∑ i, ∑ j, ‖TorusPhysics.QuantumGravity.phaseState θ i j‖ ^ 2 = 1 ∧\n                          |TorusPhysics.QuantumGravity.relativePhase θ - newton| ≤ TorusPhysics.QuantumGravity.budget phaseScale Phi ∧\n                            ¬TorusPhysics.QuantumGravity.IsProductAmplitude (TorusPhysics.QuantumGravity.phaseState θ))",
       "kod_dowodu": " 202 | /-- Master missing-link theorem: from ONE quadratic Torus stiffness `K > 0`, the emergent\n 203 | Newton constant `G = c⁴/(64πK)` simultaneously fixes:\n 204 | (1) exact TT canonical commutation and harmonic ground-state energy `ħω/2`,\n 205 | (2) parameter-free resonant two-pulse detector weights `0` and `8πGħω³/(c²V)` (quantum)\n 206 |     vs `4πGħω³/(c²V)` (classical), and\n 207 | (3) exact agreement with the two-mass Newtonian phase contrast and certified BMV entanglement\n 208 |     for any gauge/local phases in the weak-field budget window. -/\n 209 | theorem torus_action_unifies_detector_and_bmv\n 210 |     (K c ℏ V ω m₁ m₂ : PositiveReal) (T : ℝ≥0) (r : Distances) :\n 211 |     let G := emergentNewtonG K c\n 212 |     let s := zeroPointStrain K c ℏ V ω\n 213 |     let τ := Real.pi / (2 * (ω : ℝ))\n 214 |     let C : ℝ → ℝ → ℂ := fun t u => (classicalTidalCovariance s (ω : ℝ) t u : ℂ)\n 215 |     let phaseScale := restPhaseScale m₁ c ℏ T\n 216 |     let Phi := sourceDepth G m₂ c r\n 217 |     let newton := relativePhase (dynamicalPhases (T : ℝ) ℏ (newtonEnergy ((G : ℝ) * m₁ * m₂) r))\n 218 |     vacuumModeEnergy (ttModalMass K c V) (ω : ℝ) (ℏ : ℝ) s = (1 / 2 : ℝ) * (ℏ : ℝ) * (ω : ℝ) ∧\n 219 |     (∀ v : State, strain s (ω : ℝ) 0 (momentum s (ℏ : ℝ) v) -\n 220 |       momentum s (ℏ : ℝ) (strain s (ω : ℝ) 0 v) = (Complex.I * ((ℏ : ℝ) : ℂ)) • v) ∧\n 221 |     pulseWeight (orderedVacuum s (ω : ℝ)) τ Complex.I = 0 ∧\n 222 |     pulseWeight (orderedVacuum s (ω : ℝ)) τ (-Complex.I) =\n 223 |       8 * Real.pi * (G : ℝ) * (ℏ : ℝ) * (ω : ℝ) ^ 3 / ((c : ℝ) ^ 2 * (V : ℝ)) ∧\n 224 |     pulseWeight C τ Complex.I =\n 225 |       4 * Real.pi * (G : ℝ) * (ℏ : ℝ) * (ω : ℝ) ^ 3 / ((c : ℝ) ^ 2 * (V : ℝ)) ∧\n 226 |     pulseWeight C τ (-Complex.I) =\n 227 |       4 * Real.pi * (G : ℝ) * (ℏ : ℝ) * (ω : ℝ) ^ 3 / ((c : ℝ) ^ 2 * (V : ℝ)) ∧\n 228 |     phaseScale * relativePhase Phi = newton ∧\n 229 |     ((∀ i j, |Phi i j| ≤ 1) → budget phaseScale Phi < newton →\n 230 |       newton + budget phaseScale Phi < 2 * Real.pi →\n 231 |       ∀ l q : Arm → ℝ,\n 232 |         let θ : BranchValues := fun i j => clockGate phaseScale Phi i j + l i + q j\n 233 |         (∑ i, ∑ j, ‖phaseState θ i j‖ ^ 2 = 1) ∧\n 234 |         |relativePhase θ - newton| ≤ budget phaseScale Phi ∧\n 235 |         ¬IsProductAmplitude (phaseState θ)) := by\n 236 |   dsimp only\n 237 |   let G := emergentNewtonG K c\n 238 |   let s := zeroPointStrain K c ℏ V ω\n 239 |   have hs_pos : 0 < s := zeroPointStrain_pos K c ℏ V ω\n 240 |   have hμ_pos : 0 < ttModalMass K c V := ttModalMass_pos K c V\n 241 |   have hvac_diff := vacuumModeEnergy_diff_sq (ttModalMass K c V) (ω : ℝ) (ℏ : ℝ) s\n 242 |     hμ_pos.ne' hs_pos.ne'\n 243 |   have hvac : vacuumModeEnergy (ttModalMass K c V) (ω : ℝ) (ℏ : ℝ) s =\n 244 |       (1 / 2 : ℝ) * (ℏ : ℝ) * (ω : ℝ) := by\n 245 |     have hz : 2 * ttModalMass K c V * (ω : ℝ) * s ^ 2 - (ℏ : ℝ) = 0 := by\n 246 |       have hsq : s ^ 2 = (ℏ : ℝ) / (2 * ttModalMass K c V * (ω : ℝ)) := zeroPointStrain_sq K c ℏ V ω\n 247 |       have hm_ne : ttModalMass K c V ≠ 0 := hμ_pos.ne'\n 248 |       have hω_ne : (ω : ℝ) ≠ 0 := ω.property.ne'\n 249 |       rw [hsq]\n 250 |       field_simp [hm_ne, hω_ne]\n 251 |       ring\n 252 |     rw [hz, zero_pow (by norm_num), zero_div] at hvac_diff\n 253 |     linarith\n 254 |   obtain ⟨hw0, hw1, hc0, hc1⟩ := two_pulse_transition_weights s (ω : ℝ) ω.property\n 255 |   have hκ := unified_tidalScale_sq K c ℏ V ω\n 256 |   have hbmv := weak_clock_contrast_eq_newton G m₁ m₂ c ℏ T r\n 257 |   have hent := supported_masses_entangle G m₁ m₂ c ℏ T r\n 258 |   refine ⟨hvac, fun v => canonical_commutator s (ω : ℝ) (ℏ : ℝ) hs_pos.ne' v,\n 259 |     hw0, ?_, ?_, ?_, hbmv, hent⟩\n 260 |   · rw [hw1, hκ]; ring\n 261 |   · rw [hc0, hκ]; ring\n 262 |   · rw [hc1, hκ]; ring\n 263 | "
+    },
+    {
+      "id": "E137",
+      "z": "most_mf_stozek_3plus1",
+      "do": "schur_redukcja_bc",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "3+1=4: Czworościan, Trójnóg 9/4 & Schur",
+      "etykieta_en": "3+1=4: Tetrahedron, Tripod 9/4 & Schur",
+      "twierdzenie": "TorusPhysics.FourSpaceDiversityAndReferenceClock.four_space_tripod_tetrahedron_and_schur_lorentz",
+      "opis_pl": "Zamknięcie 3 + 1 = 4 (Bryant–Tupper 2012, Strassen 1988, geometria tensorów 2026): 4. punkt wewnątrz otoczki trójkąta ma zerowy koszt krańcowy, uniesienie na wysokość h² = (2/3)a² tworzy czworościan foremny o koszcie (3a/π)·arccos(-1/3) ∈ ((3/2)a, 2a) (≈ 1,825 a), trójnóg K₁,₃ daje 6 / (8/3) = 9/4, a to samo sprzężenie K₁,₃ odwraca znak 4. osi Schura (3, 1) dla κ₁² < 3κ₂².",
+      "opis_en": "3 + 1 = 4 closure (Bryant–Tupper 2012 diversity, Strassen 1988, 2026 tensor geometry): a 4th point inside a triangle's convex hull adds 0 marginal width, lifting it to height h² = (2/3)a² forms a regular tetrahedron of bit-sharing cost (3a/π)·arccos(-1/3) ∈ ((3/2)a, 2a) (≈ 1.825 a), tripod K₁,₃ gives 6 / (8/3) = 9/4, and the same K₁,₃ coupling flips Schur's 4th axis negative to (- + + +) iff κ₁² < 3κ₂².",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "I",
+      "etykieta": "3+1=4: Czworościan, Trójnóg 9/4 & Schur",
+      "opis": "Zamknięcie 3 + 1 = 4 (Bryant–Tupper 2012, Strassen 1988, geometria tensorów 2026): 4. punkt wewnątrz otoczki trójkąta ma zerowy koszt krańcowy, uniesienie na wysokość h² = (2/3)a² tworzy czworościan foremny o koszcie (3a/π)·arccos(-1/3) ∈ ((3/2)a, 2a) (≈ 1,825 a), trójnóg K₁,₃ daje 6 / (8/3) = 9/4, a to samo sprzężenie K₁,₃ odwraca znak 4. osi Schura (3, 1) dla κ₁² < 3κ₂².",
+      "docstring": "**Unified `3 + 1 = 4` Law (Edge `E137`): Cycle XOR `3/2`, Tetrahedron `(3a/π)arccos(-1/3)`, Bryant–Tupper `K₁,₃` Tripod `9/4` & Schur Lorentz Signature `(3, 1)` (`κ₂/κ₁ > 1/√3`):** Unites four faces of the exact `3 + 1 = 4` closure: 1. Over a 3-edge `ZMod 2` cycle `b₁ + b₂ + b₃ = 0`, `XOR` phase sharing lowers the edge cost to `3/2 < 2`, while a 4th point inside the convex hull adds `0` cost; 2. Lifting the 4th point out of the plane to the regular tetrahedron `h² = (2/3)a²` raises the cost strictly into `((3/2)a, 2a)`; 3. On the 4-vertex tripod star `K₁,₃` (3 leaves + 1 central hub), leaf perimeter is twice tree diversity and at unit arms with shared cost `8/3` gives `6 / (8/3) = 9/4`; 4. Coupling 3 spatial axes `diag(κ₁, κ₁, κ₁)` to 1 central clock hub `(κ₂, κ₂, κ₂)` flips the 4th eigenvalue negative (Sylvester inertia `(3, 1)` via `LekcjaModulo.Odzysk`) iff `κ₁² < 3 κ₂²`.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Connects 3+1=4 convex-hull zero-marginal-cost / regular tetrahedron bounds ((3/2)a < (3a/pi)arccos(-1/3) < 2a) and Bryant-Tupper K_{1,3} tripod diversity (9/4) with Schur (3,1) Lorentz transition (kappa_1^2 < 3 kappa_2^2), resolves S^3 (2|sin(delta/2)|) vs S^2 (|Omega|=0) via internal reference-clock odplyw & TwoMassPhase channels, and proves CharP 2 perm=det collapse. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Spina geometrię 3+1=4 (zerowy koszt 4. punktu w otoczce, czworościan (3a/π)arccos(-1/3), trójnóg K₁,₃ 9/4 Bryanta–Tuppera i próg Schura (3,1) κ₁² < 3κ₂²), rozstrzyga S³ vs S² przez wewnętrzny zegar odniesienia (kanał odpływ i TwoMassPhase) oraz dowodzi perm=det w CharP 2. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Fazy ℂ² ⟹ Stożek 3+1D & U(1)",
+      "do_tytul": "Schur (n,1) & Redukcja B→C",
+      "z_tytul_en": "ℂ² Spinor ⟹ 3+1D Cone & U(1)",
+      "do_tytul_en": "Schur (n,1) & B→C GPE Limit",
+      "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+      "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+      "linia": 246,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "((∀ (b₁ b₂ : ZMod 2), b₁ + b₂ + (b₁ + b₂) = 0) ∧ 3 / 2 < 2) ∧\n  (∀ (a : ℝ),\n      0 < a →\n        ∀ (h : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleBitCost a < TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a < 2 * a ∧\n              (TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                    (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                  a ^ 2 ↔\n                h ^ 2 = 2 / 3 * a ^ 2)) ∧\n    ((∀ (r₁ r₂ r₃ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodLeafPerimeter r₁ r₂ r₃ =\n            2 * TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodDiversity r₁ r₂ r₃) ∧\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodLeafPerimeter 1 1 1 = 6 ∧ 6 / (8 / 3) = 9 / 4 ∧ 2 < 9 / 4) ∧\n      ∀ (κ₁ κ₂ : ℝ), 0 < κ₁ → (LekcjaModulo.Odzysk.Sygnatura_n_1 (LekcjaModulo.Odzysk.Q κ₁ (fun x => κ₂) (Matrix.diagonal fun x => κ₁)) ↔ κ₁ ^ 2 < 3 * κ₂ ^ 2)",
+      "wypowiedz_lean": "((∀ (b₁ b₂ : ZMod 2), b₁ + b₂ + (b₁ + b₂) = 0) ∧ 3 / 2 < 2) ∧\n  (∀ (a : ℝ),\n      0 < a →\n        ∀ (h : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.triangleBitCost a < TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.tetrahedronBitCost a < 2 * a ∧\n              (TorusPhysics.FourSpaceDiversityAndReferenceClock.euclidDistSq3 (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV1 a)\n                    (TorusPhysics.FourSpaceDiversityAndReferenceClock.tetV4 a h) =\n                  a ^ 2 ↔\n                h ^ 2 = 2 / 3 * a ^ 2)) ∧\n    ((∀ (r₁ r₂ r₃ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodLeafPerimeter r₁ r₂ r₃ =\n            2 * TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodDiversity r₁ r₂ r₃) ∧\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.tripodLeafPerimeter 1 1 1 = 6 ∧ 6 / (8 / 3) = 9 / 4 ∧ 2 < 9 / 4) ∧\n      ∀ (κ₁ κ₂ : ℝ), 0 < κ₁ → (LekcjaModulo.Odzysk.Sygnatura_n_1 (LekcjaModulo.Odzysk.Q κ₁ (fun x => κ₂) (Matrix.diagonal fun x => κ₁)) ↔ κ₁ ^ 2 < 3 * κ₂ ^ 2)",
+      "kod_dowodu": " 246 | /-- **Unified `3 + 1 = 4` Law (Edge `E137`): Cycle XOR `3/2`, Tetrahedron `(3a/π)arccos(-1/3)`,\n 247 | Bryant–Tupper `K₁,₃` Tripod `9/4` & Schur Lorentz Signature `(3, 1)` (`κ₂/κ₁ > 1/√3`):**\n 248 | Unites four faces of the exact `3 + 1 = 4` closure:\n 249 | 1. Over a 3-edge `ZMod 2` cycle `b₁ + b₂ + b₃ = 0`, `XOR` phase sharing lowers the edge cost to\n 250 |    `3/2 < 2`, while a 4th point inside the convex hull adds `0` cost;\n 251 | 2. Lifting the 4th point out of the plane to the regular tetrahedron `h² = (2/3)a²` raises the cost\n 252 |    strictly into `((3/2)a, 2a)`;\n 253 | 3. On the 4-vertex tripod star `K₁,₃` (3 leaves + 1 central hub), leaf perimeter is twice tree\n 254 |    diversity and at unit arms with shared cost `8/3` gives `6 / (8/3) = 9/4`;\n 255 | 4. Coupling 3 spatial axes `diag(κ₁, κ₁, κ₁)` to 1 central clock hub `(κ₂, κ₂, κ₂)` flips the\n 256 |    4th eigenvalue negative (Sylvester inertia `(3, 1)` via `LekcjaModulo.Odzysk`) iff `κ₁² < 3 κ₂²`. -/\n 257 | theorem four_space_tripod_tetrahedron_and_schur_lorentz :\n 258 |     ((∀ b₁ b₂ : ZMod 2, b₁ + b₂ + (b₁ + b₂) = 0) ∧ (3 / 2 : ℝ) < 2) ∧\n 259 |     (∀ a : ℝ, 0 < a → ∀ h : ℝ,\n 260 |       triangleBitCost a < tetrahedronBitCost a ∧ tetrahedronBitCost a < 2 * a ∧\n 261 |       (euclidDistSq3 (tetV1 a) (tetV4 a h) = a ^ 2 ↔ h ^ 2 = (2 / 3 : ℝ) * a ^ 2)) ∧\n 262 |     ((∀ r₁ r₂ r₃ : ℝ, tripodLeafPerimeter r₁ r₂ r₃ = 2 * tripodDiversity r₁ r₂ r₃) ∧\n 263 |      tripodLeafPerimeter 1 1 1 = 6 ∧\n 264 |      (6 : ℝ) / (8 / 3 : ℝ) = 9 / 4 ∧\n 265 |      (2 : ℝ) < 9 / 4) ∧\n 266 |     (∀ κ₁ κ₂ : ℝ, 0 < κ₁ →\n 267 |       (LekcjaModulo.Odzysk.Sygnatura_n_1\n 268 |         (LekcjaModulo.Odzysk.Q κ₁ (fun _ : Fin 3 => κ₂) (Matrix.diagonal (fun _ : Fin 3 => κ₁))) ↔\n 269 |         κ₁ ^ 2 < 3 * κ₂ ^ 2)) := by\n 270 |   refine ⟨⟨?_, by norm_num⟩, ?_, ⟨?_, ?_, by norm_num, by norm_num⟩, ?_⟩\n 271 |   · intro b1 b2\n 272 |     have h2 : (2 : ZMod 2) = 0 := rfl\n 273 |     calc\n 274 |       b1 + b2 + (b1 + b2) = (2 : ZMod 2) * (b1 + b2) := by ring\n 275 |       _ = 0 := by rw [h2, zero_mul]\n 276 |   · intro a ha h\n 277 |     have ht := regular_tetrahedron_lift_and_cost_sandwich a ha h\n 278 |     exact ⟨ht.2.2.2.1, ht.2.2.2.2, ht.2.2.1.2.2.2⟩\n 279 |   · intro r1 r2 r3\n 280 |     unfold tripodLeafPerimeter tripodDiversity\n 281 |     ring\n 282 |   · unfold tripodLeafPerimeter\n 283 |     norm_num\n 284 |   · intro κ1 κ2 hκ1\n 285 |     rw [LekcjaModulo.Odzysk.sygnatura_przekatna_iff κ1 (fun _ : Fin 3 => κ1) (fun _ => hκ1)\n 286 |       (fun _ : Fin 3 => κ2)]\n 287 |     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]\n 288 |     have hmul : κ1 < 3 * (κ2 ^ 2 / κ1) ↔ κ1 * κ1 < 3 * κ2 ^ 2 := by\n 289 |       calc\n 290 |         κ1 < 3 * (κ2 ^ 2 / κ1) ↔ κ1 < (3 * κ2 ^ 2) / κ1 := by ring_nf\n 291 |         _ ↔ κ1 * κ1 < 3 * κ2 ^ 2 := (lt_div_iff₀ hκ1)\n 292 |     rw [hmul, ← sq κ1]\n 293 | "
+    },
+    {
+      "id": "E138",
+      "z": "hopf_su2_faza",
+      "do": "odplyw_termodynamika",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "S³ vs S²: Wewnętrzny Zegar Odniesienia",
+      "etykieta_en": "S³ vs S²: Internal Reference Clock",
+      "twierdzenie": "TorusPhysics.FourSpaceDiversityAndReferenceClock.internal_reference_clock_resolves_S3_vs_S2",
+      "opis_pl": "Dwie sprzężone fazy (cos η e^{iα}, sin η e^{iβ}) ∈ S³: lokalny klin Ω i rzut Hopfa S² są ślepe na wspólny obrót δ (Ω = 0 nawet przy antypodzie δ = π), natomiast drugi podukład działający jako wewnętrzny zegar odniesienia przez kanał odpływ sin²(δ/2) i wyznacznik TwoMassPhase (4‖det‖ = 2|sin(δ/2)|) mierzy pełną odległość cięciwową 2|sin(δ/2)| (równą 2 w δ = π) przy niezmienniczości fazy łącznej.",
+      "opis_en": "Coupled phases (cos η e^{iα}, sin η e^{iβ}) ∈ S³: local wedge Ω and Bloch map S² see zero change under common rotation δ (Ω = 0 even at antipode δ = π), whereas an internal reference clock subsystem reading through dark port odplywDarkPortProb sin²(δ/2) and TwoMassPhase (4‖det‖ = 2|sin(δ/2)|) recovers full S³ chordal distance 2|sin(δ/2)| (= 2 at δ = π) while preserving global-shift gauge invariance.",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "III",
+      "etykieta": "S³ vs S²: Wewnętrzny Zegar Odniesienia",
+      "opis": "Dwie sprzężone fazy (cos η e^{iα}, sin η e^{iβ}) ∈ S³: lokalny klin Ω i rzut Hopfa S² są ślepe na wspólny obrót δ (Ω = 0 nawet przy antypodzie δ = π), natomiast drugi podukład działający jako wewnętrzny zegar odniesienia przez kanał odpływ sin²(δ/2) i wyznacznik TwoMassPhase (4‖det‖ = 2|sin(δ/2)|) mierzy pełną odległość cięciwową 2|sin(δ/2)| (równą 2 w δ = π) przy niezmienniczości fazy łącznej.",
+      "docstring": "**Measurement Dichotomy `S³` vs `S²` via an Internal Reference Clock (Edge `E138`):** 1. **Local Spinor / Bloch Blindness:** For any state `u` and common rotation `δ`, the local wedge vanishes (`canonicalWedge u (phaseRotate δ u) = 0`) and `hopfBloch` stays invariant. 2. **`S³` Chordal Cost & `δ = π` Antipode Contrast (`2` vs `0`):** For any unit state `u ∈ S³`, `chordalDist u (phaseRotate δ u) = 2 * |sin(δ/2)|`, reaching `2` at `δ = π` while `|Ω| = 0`. 3. **Internal Reference Clock Dynamics (No External Wall Clock Needed):** Interfering a subsystem against an internal reference copy shifts probabilities smoothly into the dark `odpływ` channel `sin²(δ/2)` (`= 1` at `δ = π`, with `chordalDist = 2 √(odpływ)`), forces non-zero two-branch contrast `4‖det(phaseState)‖ = 2|sin(δ/2)|` (entangled across all `δ ∈ (0, 2π)`, including `δ = π`), and remains invariant under simultaneous phase rotation `θ` of both subsystems.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Connects 3+1=4 convex-hull zero-marginal-cost / regular tetrahedron bounds ((3/2)a < (3a/pi)arccos(-1/3) < 2a) and Bryant-Tupper K_{1,3} tripod diversity (9/4) with Schur (3,1) Lorentz transition (kappa_1^2 < 3 kappa_2^2), resolves S^3 (2|sin(delta/2)|) vs S^2 (|Omega|=0) via internal reference-clock odplyw & TwoMassPhase channels, and proves CharP 2 perm=det collapse. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Spina geometrię 3+1=4 (zerowy koszt 4. punktu w otoczce, czworościan (3a/π)arccos(-1/3), trójnóg K₁,₃ 9/4 Bryanta–Tuppera i próg Schura (3,1) κ₁² < 3κ₂²), rozstrzyga S³ vs S² przez wewnętrzny zegar odniesienia (kanał odpływ i TwoMassPhase) oraz dowodzi perm=det w CharP 2. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Sfera Hopfa S³→S² & SU(2)",
+      "do_tytul": "Pasywny odpływ: I i II zasada",
+      "z_tytul_en": "Hopf S³→S² & SU(2) Norm",
+      "do_tytul_en": "Passive Outflow: 1st/2nd Law",
+      "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+      "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+      "linia": 412,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "(∀ (u : ℂ × ℂ) (δ : ℝ),\n    TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) = 0 ∧\n      TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n  (∀ (u : ℂ × ℂ),\n      ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n        ∀ (δ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n              2 * |Real.sin (δ / 2)| ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                Real.cos (δ / 2) ^ 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                  Real.sin (δ / 2) ^ 2 ∧\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) +\n                      TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    1 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    2 *\n                      √(TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u\n                          (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u))) ∧\n    (∀ (u : ℂ × ℂ),\n        ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u = (-u.1, -u.2) ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) = 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                  1 ∧\n                ‖TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u)‖ = 0 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                    TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n      (∀ (δ : ℝ),\n          4 * ‖Matrix.det (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ))‖ =\n              2 * |Real.sin (δ / 2)| ∧\n            (0 < δ →\n              δ < 2 * Real.pi →\n                ¬TorusPhysics.QuantumGravity.IsProductAmplitude\n                    (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ)))) ∧\n        ∀ (u v : ℂ × ℂ) (θ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u v ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u v",
+      "wypowiedz_lean": "(∀ (u : ℂ × ℂ) (δ : ℝ),\n    TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) = 0 ∧\n      TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n        TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n  (∀ (u : ℂ × ℂ),\n      ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n        ∀ (δ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n              2 * |Real.sin (δ / 2)| ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                Real.cos (δ / 2) ^ 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                  Real.sin (δ / 2) ^ 2 ∧\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.carrierBrightPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) +\n                      TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    1 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u) =\n                    2 *\n                      √(TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u\n                          (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u))) ∧\n    (∀ (u : ℂ × ℂ),\n        ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u = (-u.1, -u.2) ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) = 2 ∧\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                  1 ∧\n                ‖TorusPhysics.Spec.canonicalWedge u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u)‖ = 0 ∧\n                  TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate Real.pi u) =\n                    TorusPhysics.FourSpaceDiversityAndReferenceClock.hopfBloch u) ∧\n      (∀ (δ : ℝ),\n          4 * ‖Matrix.det (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ))‖ =\n              2 * |Real.sin (δ / 2)| ∧\n            (0 < δ →\n              δ < 2 * Real.pi →\n                ¬TorusPhysics.QuantumGravity.IsProductAmplitude\n                    (TorusPhysics.QuantumGravity.phaseState (TorusPhysics.FourSpaceDiversityAndReferenceClock.referenceClockBranches δ)))) ∧\n        ∀ (u v : ℂ × ℂ) (θ : ℝ),\n          TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.chordalDist u v ∧\n            TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ u)\n                (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate θ v) =\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u v",
+      "kod_dowodu": " 412 | /-- **Measurement Dichotomy `S³` vs `S²` via an Internal Reference Clock (Edge `E138`):**\n 413 | 1. **Local Spinor / Bloch Blindness:** For any state `u` and common rotation `δ`, the local wedge\n 414 |    vanishes (`canonicalWedge u (phaseRotate δ u) = 0`) and `hopfBloch` stays invariant.\n 415 | 2. **`S³` Chordal Cost & `δ = π` Antipode Contrast (`2` vs `0`):** For any unit state `u ∈ S³`,\n 416 |    `chordalDist u (phaseRotate δ u) = 2 * |sin(δ/2)|`, reaching `2` at `δ = π` while `|Ω| = 0`.\n 417 | 3. **Internal Reference Clock Dynamics (No External Wall Clock Needed):**\n 418 |    Interfering a subsystem against an internal reference copy shifts probabilities smoothly into\n 419 |    the dark `odpływ` channel `sin²(δ/2)` (`= 1` at `δ = π`, with `chordalDist = 2 √(odpływ)`),\n 420 |    forces non-zero two-branch contrast `4‖det(phaseState)‖ = 2|sin(δ/2)|` (entangled across all\n 421 |    `δ ∈ (0, 2π)`, including `δ = π`), and remains invariant under simultaneous phase rotation `θ`\n 422 |    of both subsystems. -/\n 423 | theorem internal_reference_clock_resolves_S3_vs_S2 :\n 424 |     (∀ (u : ℂ × ℂ) (δ : ℝ),\n 425 |       canonicalWedge u (phaseRotate δ u) = 0 ∧ hopfBloch (phaseRotate δ u) = hopfBloch u) ∧\n 426 |     (∀ (u : ℂ × ℂ), ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 → ∀ δ : ℝ,\n 427 |       chordalDist u (phaseRotate δ u) = 2 * |Real.sin (δ / 2)| ∧\n 428 |       carrierBrightPortProb u (phaseRotate δ u) = Real.cos (δ / 2) ^ 2 ∧\n 429 |       odplywDarkPortProb u (phaseRotate δ u) = Real.sin (δ / 2) ^ 2 ∧\n 430 |       carrierBrightPortProb u (phaseRotate δ u) + odplywDarkPortProb u (phaseRotate δ u) = 1 ∧\n 431 |       chordalDist u (phaseRotate δ u) = 2 * Real.sqrt (odplywDarkPortProb u (phaseRotate δ u))) ∧\n 432 |     (∀ (u : ℂ × ℂ), ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 →\n 433 |       phaseRotate Real.pi u = (-u.1, -u.2) ∧\n 434 |       chordalDist u (phaseRotate Real.pi u) = 2 ∧\n 435 |       odplywDarkPortProb u (phaseRotate Real.pi u) = 1 ∧\n 436 |       ‖canonicalWedge u (phaseRotate Real.pi u)‖ = 0 ∧\n 437 |       hopfBloch (phaseRotate Real.pi u) = hopfBloch u) ∧\n 438 |     (∀ δ : ℝ,\n 439 |       4 * ‖(phaseState (referenceClockBranches δ)).det‖ = 2 * |Real.sin (δ / 2)| ∧\n 440 |       (0 < δ → δ < 2 * Real.pi →\n 441 |         ¬ IsProductAmplitude (phaseState (referenceClockBranches δ)))) ∧\n 442 |     (∀ (u v : ℂ × ℂ) (θ : ℝ),\n 443 |       chordalDist (phaseRotate θ u) (phaseRotate θ v) = chordalDist u v ∧\n 444 |       odplywDarkPortProb (phaseRotate θ u) (phaseRotate θ v) = odplywDarkPortProb u v) := by\n 445 |   have hlocal : ∀ (u : ℂ × ℂ) (δ : ℝ),\n 446 |       canonicalWedge u (phaseRotate δ u) = 0 ∧ hopfBloch (phaseRotate δ u) = hopfBloch u := by\n 447 |     intro u δ\n 448 |     refine ⟨?_, ?_⟩\n 449 |     · unfold canonicalWedge phaseRotate\n 450 |       ring\n 451 |     · set c : ℂ := Complex.exp ((δ : ℂ) * Complex.I)\n 452 |       have hc_norm : ‖c‖ = 1 := Complex.norm_exp_ofReal_mul_I δ\n 453 |       have hc_mul_star : c * star c = 1 := by\n 454 |         simpa [Complex.star_def, Complex.normSq_eq_norm_sq, hc_norm] using Complex.mul_conj c\n 455 |       have hstar_mul_c : star c * c = 1 := by\n 456 |         rw [mul_comm]\n 457 |         exact hc_mul_star\n 458 |       have h1 : (c * u.1) * star (c * u.2) = u.1 * star u.2 := by\n 459 |         rw [star_mul]\n 460 |         calc\n 461 |           (c * u.1) * (star u.2 * star c) = (c * star c) * (u.1 * star u.2) := by ring\n 462 |           _ = u.1 * star u.2 := by rw [hc_mul_star, one_mul]\n 463 |       have h2 : star (c * u.1) * (c * u.2) = star u.1 * u.2 := by\n 464 |         rw [star_mul]\n 465 |         calc\n 466 |           (star u.1 * star c) * (c * u.2) = (star c * c) * (star u.1 * u.2) := by ring\n 467 |           _ = star u.1 * u.2 := by rw [hstar_mul_c, one_mul]\n 468 |       have h3 : ‖c * u.1‖ ^ 2 - ‖c * u.2‖ ^ 2 = ‖u.1‖ ^ 2 - ‖u.2‖ ^ 2 := by\n 469 |         simp only [Complex.norm_mul, hc_norm, one_mul]\n 470 |       change (2 * ((c * u.1) * star (c * u.2)).re, 2 * (star (c * u.1) * (c * u.2)).im,\n 471 |         ‖c * u.1‖ ^ 2 - ‖c * u.2‖ ^ 2) = hopfBloch u\n 472 |       rw [h1, h2, h3]\n 473 |       rfl\n 474 |   have hunit_laws : ∀ (u : ℂ × ℂ), ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1 → ∀ δ : ℝ,\n 475 |       chordalDist u (phaseRotate δ u) = 2 * |Real.sin (δ / 2)| ∧\n 476 |       carrierBrightPortProb u (phaseRotate δ u) = Real.cos (δ / 2) ^ 2 ∧\n 477 |       odplywDarkPortProb u (phaseRotate δ u) = Real.sin (δ / 2) ^ 2 ∧\n 478 |       carrierBrightPortProb u (phaseRotate δ u) + odplywDarkPortProb u (phaseRotate δ u) = 1 ∧\n 479 |       chordalDist u (phaseRotate δ u) = 2 * Real.sqrt (odplywDarkPortProb u (phaseRotate δ u)) := by\n 480 |     intro u hu δ\n 481 |     set c : ℂ := Complex.exp ((δ : ℂ) * Complex.I)\n 482 |     have hdark : odplywDarkPortProb u (phaseRotate δ u) = Real.sin (δ / 2) ^ 2 := by\n 483 |       unfold odplywDarkPortProb phaseRotate\n 484 |       dsimp only\n 485 |       have hfac1 : u.1 - c * u.1 = (1 - c) * u.1 := by ring\n 486 |       have hfac2 : u.2 - c * u.2 = (1 - c) * u.2 := by ring\n 487 |       rw [hfac1, hfac2, Complex.norm_mul, Complex.norm_mul, mul_pow, mul_pow, ← mul_add, hu,\n 488 |         mul_one, exp_sub_one_norm_sq]\n 489 |       ring\n 490 |     have hbright : carrierBrightPortProb u (phaseRotate δ u) = Real.cos (δ / 2) ^ 2 := by\n 491 |       unfold carrierBrightPortProb phaseRotate\n 492 |       dsimp only\n 493 |       have hfac1 : u.1 + c * u.1 = (1 + c) * u.1 := by ring\n 494 |       have hfac2 : u.2 + c * u.2 = (1 + c) * u.2 := by ring\n 495 |       rw [hfac1, hfac2, Complex.norm_mul, Complex.norm_mul, mul_pow, mul_pow, ← mul_add, hu,\n 496 |         mul_one, exp_add_one_norm_sq]\n 497 |       ring\n 498 |     have hchord_sq : chordalDistSq u (phaseRotate δ u) = 4 * Real.sin (δ / 2) ^ 2 := by\n 499 |       have heq :\n 500 |           chordalDistSq u (phaseRotate δ u) = 4 * odplywDarkPortProb u (phaseRotate δ u) := by\n 501 |         unfold chordalDistSq odplywDarkPortProb"
+    },
+    {
+      "id": "E139",
+      "z": "klin_kompaktyzacja_dwukierunkowa",
+      "do": "korytarz_p_vs_np",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "CharP 2 (1+1=0) ⇒ perm = det",
+      "etykieta_en": "CharP 2 (1+1=0) ⇒ perm = det",
+      "twierdzenie": "TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse",
+      "opis_pl": "Nad każdym pierścieniem przemiennym R charakterystyki 2 (1 + 1 = 0, brak antyspacji znaków ±1) zachodzi bezwarunkowo A.permanent = A.det w każdym wymiarze n × n — precyzyjnie domykając wyjątek char ≠ 2 obok przeszkody Pólyi 3×3 (E127).",
+      "opis_en": "Over every commutative ring R with CharP R 2 (1 + 1 = 0, collapsing ±1 spin signs), A.permanent = A.det holds unconditionally in every dimension n × n, pinpointing the exact char ≠ 2 exception alongside Polya's 3×3 sign-matrix no-go barrier (E127).",
+      "relacja": "dedukcja",
+      "autorska_klasa": "I",
+      "etykieta": "CharP 2 (1+1=0) ⇒ perm = det",
+      "opis": "Nad każdym pierścieniem przemiennym R charakterystyki 2 (1 + 1 = 0, brak antyspacji znaków ±1) zachodzi bezwarunkowo A.permanent = A.det w każdym wymiarze n × n — precyzyjnie domykając wyjątek char ≠ 2 obok przeszkody Pólyi 3×3 (E127).",
+      "docstring": "**Char-2 `perm = det` Collapse (Complementing Pólya `E127` & `VP ≠ VNP` over `char ≠ 2`):** Over every commutative ring `R` of characteristic `2` (`1 + 1 = 0`, where spin sign opposition `-1 ≠ +1` collapses), `Matrix.permanent A = Matrix.det A` holds unconditionally in every matrix dimension `n`, explaining the universal `char ≠ 2` exception in `VP ≠ VNP` separations.",
+      "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Connects 3+1=4 convex-hull zero-marginal-cost / regular tetrahedron bounds ((3/2)a < (3a/pi)arccos(-1/3) < 2a) and Bryant-Tupper K_{1,3} tripod diversity (9/4) with Schur (3,1) Lorentz transition (kappa_1^2 < 3 kappa_2^2), resolves S^3 (2|sin(delta/2)|) vs S^2 (|Omega|=0) via internal reference-clock odplyw & TwoMassPhase channels, and proves CharP 2 perm=det collapse. Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Spina geometrię 3+1=4 (zerowy koszt 4. punktu w otoczce, czworościan (3a/π)arccos(-1/3), trójnóg K₁,₃ 9/4 Bryanta–Tuppera i próg Schura (3,1) κ₁² < 3κ₂²), rozstrzyga S³ vs S² przez wewnętrzny zegar odniesienia (kanał odpływ i TwoMassPhase) oraz dowodzi perm=det w CharP 2. Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Klin kanoniczny Ω(u,v)",
+      "do_tytul": "Korytarz P vs NP (CRT x²≡a)",
+      "z_tytul_en": "Canonical Wedge Ω(u,v)",
+      "do_tytul_en": "P vs NP CRT Roots Corridor",
+      "modul": "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+      "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean",
+      "linia": 573,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] {R : Type} [inst_2 : CommRing R] [CharP R 2] (A : Matrix n n R), A.permanent = A.det",
+      "wypowiedz_lean": "∀ {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] {R : Type} [inst_2 : CommRing R] [CharP R 2] (A : Matrix n n R), A.permanent = A.det",
+      "kod_dowodu": " 573 | /-- **Char-2 `perm = det` Collapse (Complementing Pólya `E127` & `VP ≠ VNP` over `char ≠ 2`):**\n 574 | Over every commutative ring `R` of characteristic `2` (`1 + 1 = 0`, where spin sign opposition\n 575 | `-1 ≠ +1` collapses), `Matrix.permanent A = Matrix.det A` holds unconditionally in every matrix\n 576 | dimension `n`, explaining the universal `char ≠ 2` exception in `VP ≠ VNP` separations. -/\n 577 | theorem char_two_permanent_eq_det_collapse {n : Type} [Fintype n] [DecidableEq n]\n 578 |     {R : Type} [CommRing R] [CharP R 2] (A : Matrix n n R) :\n 579 |     A.permanent = A.det := by\n 580 |   rw [Matrix.permanent, Matrix.det_apply]\n 581 |   refine Finset.sum_congr rfl fun σ _ => ?_\n 582 |   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]\n 583 |   · simp [one_smul]\n 584 |   · rw [Units.smul_def, Units.val_neg, Units.val_one, neg_smul, one_smul]\n 585 |     have h2 : (2 : R) = 0 := CharP.cast_eq_zero R 2\n 586 |     have hadd : (∏ i, A (σ i) i) + (∏ i, A (σ i) i) = 0 := by\n 587 |       calc\n 588 |         (∏ i, A (σ i) i) + (∏ i, A (σ i) i) = (2 : R) * (∏ i, A (σ i) i) := by ring\n 589 |         _ = 0 := by rw [h2, zero_mul]\n 590 |     exact eq_neg_of_add_eq_zero_left hadd\n 591 | "
+    },
+    {
+      "id": "E140",
+      "z": "klin_kompaktyzacja_dwukierunkowa",
+      "do": "sl2c_niebo_kubit",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Rekonstrukcja Kodu SU(2) z 4D & τ²",
+      "etykieta_en": "Code Reconstruction: 4D & τ² ⇒ SU(2)",
+      "twierdzenie": "TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff",
+      "opis_pl": "Twierdzenie o Rekonstrukcji Pierwotnej Jednostki Kreacji: dowolna liniowa reguła przemian na ℂ² ≃ ℝ⁴ zachowuje normę 4D oraz klin czasu własnego wewnątrz stożka 3+1D (τ² = 4‖Ω‖²) wtedy i tylko wtedy, gdy ma postać sprzężonego kodu SU(2) (c = −star b, d = star a, ‖a‖² + ‖b‖² = 1).",
+      "opis_en": "Reconstruction Theorem for the Primordial Creation Unit: a linear evolution law on ℂ² ≃ ℝ⁴ preserves both 4D S³ norm and the interior spacetime proper-time wedge (τ² = 4‖Ω‖²) if and only if it has the exact coupled SU(2) structure (c = −star b, d = star a, ‖a‖² + ‖b‖² = 1).",
+      "relacja": "model_fizyczny",
+      "autorska_klasa": "I",
+      "etykieta": "Rekonstrukcja Kodu SU(2) z 4D & τ²",
+      "opis": "Twierdzenie o Rekonstrukcji Pierwotnej Jednostki Kreacji: dowolna liniowa reguła przemian na ℂ² ≃ ℝ⁴ zachowuje normę 4D oraz klin czasu własnego wewnątrz stożka 3+1D (τ² = 4‖Ω‖²) wtedy i tylko wtedy, gdy ma postać sprzężonego kodu SU(2) (c = −star b, d = star a, ‖a‖² + ‖b‖² = 1).",
+      "docstring": "**Reconstruction Theorem (Edge `E140`):** Any complex linear update rule `linearStep a b c d` on `ℂ² ≃ ℝ⁴` preserves both total 4D norm `‖z₁‖² + ‖z₂‖²` and the proper-time wedge `canonicalWedge` **if and only if** it has the exact coupled `SU(2)` structure `c = -star b`, `d = star a`, and `‖a‖² + ‖b‖² = 1`.",
+      "mech_en": "🔬 Verified Physical-Model Theorem — rigorously proved in Lean 4 within the modular torus model; physical claims remain falsifiable against experiment. Mechanism: Formalizes the 4-line Cayley/quadrature creation code on C^2 = R^4, exact interior 3+1D proper time tau^2 = 4|Omega|^2, SU(2) uniqueness reconstruction (E140), single-qubit phase-doubling no-go (3 != 2), and K-level nested self-simulation (E141). Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "🔬 Twierdzenie modelu fizycznego (Lean 4) — ściśle udowodnione w jądrowej strukturze modelu; hipotezy fizyczne podlegają falsyfikacji pomiarowej. Mechanizm: Formalizuje 4-linijkowy kod kwadraturowy Cayleya na C² ≃ R⁴, wejście do wnętrza stożka 3+1D (τ² = 4‖Ω‖²), twierdzenie o rekonstrukcji kodu SU(2) (E140), no-go pojedynczego kubitu (3 ≠ 2) oraz K-piętrową zagnieżdżoną samosymulację (E141). Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Klin kanoniczny Ω(u,v)",
+      "do_tytul": "SL(2,ℂ): Niebo = Kubit",
+      "z_tytul_en": "Canonical Wedge Ω(u,v)",
+      "do_tytul_en": "SL(2,ℂ): Sky Sphere = Qubit",
+      "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+      "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+      "linia": 290,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "∀ (a b c d : ℂ),\n  ((∀ (u : ℂ × ℂ),\n        ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n          ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n      ∀ (u v : ℂ × ℂ),\n        TorusPhysics.Spec.canonicalWedge (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u)\n            (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d v) =\n          TorusPhysics.Spec.canonicalWedge u v) ↔\n    c = -star b ∧ d = star a ∧ ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1",
+      "wypowiedz_lean": "∀ (a b c d : ℂ),\n  ((∀ (u : ℂ × ℂ),\n        ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n          ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n      ∀ (u v : ℂ × ℂ),\n        TorusPhysics.Spec.canonicalWedge (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u)\n            (TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d v) =\n          TorusPhysics.Spec.canonicalWedge u v) ↔\n    c = -star b ∧ d = star a ∧ ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1",
+      "kod_dowodu": " 290 | /-- **Reconstruction Theorem (Edge `E140`):**\n 291 | Any complex linear update rule `linearStep a b c d` on `ℂ² ≃ ℝ⁴` preserves both total 4D norm\n 292 | `‖z₁‖² + ‖z₂‖²` and the proper-time wedge `canonicalWedge` **if and only if** it has the exact\n 293 | coupled `SU(2)` structure `c = -star b`, `d = star a`, and `‖a‖² + ‖b‖² = 1`. -/\n 294 | theorem primordial_su2_code_reconstruction_iff (a b c d : ℂ) :\n 295 |     ((∀ u : ℂ × ℂ,\n 296 |         ‖(linearStep a b c d u).1‖ ^ 2 + ‖(linearStep a b c d u).2‖ ^ 2 =\n 297 |           ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n 298 |      (∀ u v : ℂ × ℂ,\n 299 |         canonicalWedge (linearStep a b c d u) (linearStep a b c d v) =\n 300 |           canonicalWedge u v)) ↔\n 301 |     (c = -star b ∧ d = star a ∧ ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1) := by\n 302 |   constructor\n 303 |   · rintro ⟨hnorm, hwedge⟩\n 304 |     have hn10 : ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1 := by\n 305 |       have h := hnorm (1, 0)\n 306 |       simpa [linearStep] using h\n 307 |     have hn01 : ‖c‖ ^ 2 + ‖d‖ ^ 2 = 1 := by\n 308 |       have h := hnorm (0, 1)\n 309 |       simpa [linearStep] using h\n 310 |     have hdet : a * d - b * c = 1 := by\n 311 |       have h := hwedge (1, 0) (0, 1)\n 312 |       simpa [linearStep, canonicalWedge] using h\n 313 |     have hn11 : ‖a + c‖ ^ 2 + ‖b + d‖ ^ 2 = 2 := by\n 314 |       have h := hnorm (1, 1)\n 315 |       simp only [linearStep, mul_one, norm_one] at h\n 316 |       norm_num at h\n 317 |       exact h\n 318 |     have hn1i : ‖a + c * Complex.I‖ ^ 2 + ‖b + d * Complex.I‖ ^ 2 = 2 := by\n 319 |       have h := hnorm (1, Complex.I)\n 320 |       simp only [linearStep, mul_one, norm_one, Complex.norm_I] at h\n 321 |       norm_num at h\n 322 |       exact h\n 323 |     have hort_re : (star a * c + star b * d).re = 0 := by\n 324 |       have hexp : ‖a + c‖ ^ 2 + ‖b + d‖ ^ 2 =\n 325 |           (‖a‖ ^ 2 + ‖b‖ ^ 2) + (‖c‖ ^ 2 + ‖d‖ ^ 2) +\n 326 |             2 * (star a * c + star b * d).re := by\n 327 |         simp only [complex_norm_sq_eq_re_im, Complex.add_re, Complex.add_im, Complex.mul_re,\n 328 |           Complex.star_def, Complex.conj_re, Complex.conj_im]\n 329 |         ring\n 330 |       rw [hn11, hn10, hn01] at hexp\n 331 |       linarith\n 332 |     have hort_im : (star a * c + star b * d).im = 0 := by\n 333 |       have hexp : ‖a + c * Complex.I‖ ^ 2 + ‖b + d * Complex.I‖ ^ 2 =\n 334 |           (‖a‖ ^ 2 + ‖b‖ ^ 2) + (‖c‖ ^ 2 + ‖d‖ ^ 2) -\n 335 |             2 * (star a * c + star b * d).im := by\n 336 |         simp only [complex_norm_sq_eq_re_im, Complex.add_re, Complex.add_im, Complex.mul_re,\n 337 |           Complex.mul_im, Complex.I_re, Complex.I_im, Complex.star_def, Complex.conj_re,\n 338 |           Complex.conj_im]\n 339 |         ring\n 340 |       rw [hn1i, hn10, hn01] at hexp\n 341 |       linarith\n 342 |     have hort : star a * c + star b * d = 0 := by\n 343 |       apply Complex.ext\n 344 |       · exact hort_re\n 345 |       · exact hort_im\n 346 |     have ha_star : a * star a = (Complex.normSq a : ℂ) := by\n 347 |       simpa [Complex.star_def] using Complex.mul_conj a\n 348 |     have hb_star : b * star b = (Complex.normSq b : ℂ) := by\n 349 |       simpa [Complex.star_def] using Complex.mul_conj b\n 350 |     have hunit : a * star a + b * star b = 1 := by\n 351 |       rw [ha_star, hb_star, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq,\n 352 |         ← Complex.ofReal_add, hn10, Complex.ofReal_one]\n 353 |     have hd_eq : d = star a := by\n 354 |       calc\n 355 |         d = (a * star a + b * star b) * d := by rw [hunit, one_mul]\n 356 |         _ = star a * (a * d - b * c) + b * (star a * c + star b * d) := by ring\n 357 |         _ = star a := by rw [hdet, hort, mul_one, mul_zero, add_zero]\n 358 |     have hc_eq : c = -star b := by\n 359 |       calc\n 360 |         c = (a * star a + b * star b) * c := by rw [hunit, one_mul]\n 361 |         _ = a * (star a * c + star b * d) - star b * (a * d - b * c) := by ring\n 362 |         _ = -star b := by rw [hdet, hort, mul_zero, mul_one, zero_sub]\n 363 |     exact ⟨hc_eq, hd_eq, hn10⟩\n 364 |   · rintro ⟨rfl, rfl, h1⟩\n 365 |     refine ⟨?_, ?_⟩\n 366 |     · intro u\n 367 |       exact su2_linear_norm_sq a b h1 u\n 368 |     · intro u v\n 369 |       exact su2_linear_wedge a b h1 u v\n 370 | "
+    },
+    {
+      "id": "E141",
+      "z": "akt_modulo",
+      "do": "solenoid_3d",
+      "typ": "bezwarunkowe",
+      "etykieta_pl": "Samosymulacja K Pięter & No-Go 1 Kubitu",
+      "etykieta_en": "Nested Self-Simulation & 1-Qubit Bound",
+      "twierdzenie": "TorusPhysics.PrimordialOscillatorSelfSimulation.nested_self_simulation_and_qubit_resource_bound",
+      "opis_pl": "Pojedynczy kubit nie podwaja deterministycznie nieortogonalnej fazy (3 ≠ 2), natomiast w wieży zagnieżdżenia ms po ms.prod ≥ 2^K krokach układu nadrzędnego podukład wykonuje dokładnie 1 krok tego samego kodu kwadraturowego, zachowując niezmienniczo normę S³, czas własny 3+1D i odczyt zegara odniesienia odpływ.",
+      "opis_en": "A single qubit cannot deterministically double phase (3 ≠ 2), whereas across any nesting tower ms after ms.prod ≥ 2^K host ticks a subsystem executes one exact step of the identical quadrature code with identical S³ norm, 3+1D proper time, and internal reference-clock dark port readout (odplywDarkPortProb) at every depth.",
+      "relacja": "dedukcja",
+      "autorska_klasa": "I",
+      "etykieta": "Samosymulacja K Pięter & No-Go 1 Kubitu",
+      "opis": "Pojedynczy kubit nie podwaja deterministycznie nieortogonalnej fazy (3 ≠ 2), natomiast w wieży zagnieżdżenia ms po ms.prod ≥ 2^K krokach układu nadrzędnego podukład wykonuje dokładnie 1 krok tego samego kodu kwadraturowego, zachowując niezmienniczo normę S³, czas własny 3+1D i odczyt zegara odniesienia odpływ.",
+      "docstring": "**Single-Qubit Phase-Doubling No-Go (`3 ≠ 2`) & Exact Nested Self-Simulation (Edge `E141`):** 1. **Single-Qubit Resource Bound:** No norm-preserving linear gate on a single qubit can send `ϕ = 0 ↦ 0` and `ϕ = π/2 ↦ π` (`|ψ(0) + ψ(π/2)|² = 3 ≠ 2 = |ψ(0) + ψ(π)|²`), whereas two coupled copies realize phase doubling directly by multiplication `e^{iϕ} · e^{iϕ} = e^{i·2ϕ}`. 2. **Exact Self-Simulation Across Arbitrary Nesting Depth `ms : List ℕ`:** After `ms.prod` host steps (`2^(ms.length) ≤ ms.prod` when every divider `m ≥ 2`), the nested level executes **one exact step of the identical `quadratureStep` rule**, leaving 4D `S³` norm, interior spacetime proper time `minkowskiIntervalSq (coupledFourVec · ·)`, and the internal reference-clock readout `odplywDarkPortProb` completely indistinguishable across all nesting levels.",
+      "mech_en": "✅ Unconditional Mathematical Theorem — proved outright over ℕ, ℤ, ℝ, ℂ, or Fin n with zero unproved hypotheses. Mechanism: Formalizes the 4-line Cayley/quadrature creation code on C^2 = R^4, exact interior 3+1D proper time tau^2 = 4|Omega|^2, SU(2) uniqueness reconstruction (E140), single-qubit phase-doubling no-go (3 != 2), and K-level nested self-simulation (E141). Verified axioms: [propext, Classical.choice, Quot.sound], sorryAx count = 0.",
+      "mech_pl": "✅ Bezwarunkowe twierdzenie matematyczne — udowodnione wprost nad ℕ, ℤ, ℝ, ℂ lub Fin n bez dodatkowych założeń. Mechanizm: Formalizuje 4-linijkowy kod kwadraturowy Cayleya na C² ≃ R⁴, wejście do wnętrza stożka 3+1D (τ² = 4‖Ω‖²), twierdzenie o rekonstrukcji kodu SU(2) (E140), no-go pojedynczego kubitu (3 ≠ 2) oraz K-piętrową zagnieżdżoną samosymulację (E141). Zweryfikowane aksjomaty: [propext, Classical.choice, Quot.sound], liczba sorryAx = 0.",
+      "z_tytul": "Akt modulo x = nT + r",
+      "do_tytul": "Solenoid 3D i wieża 2¹⁷",
+      "z_tytul_en": "Modular Turn x = nT + r",
+      "do_tytul_en": "3D Solenoid & 2¹⁷ Tower",
+      "modul": "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
+      "plik": "lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean",
+      "linia": 403,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "wypowiedz": "((¬∃ a b c d,\n        (∀ (u : ℂ × ℂ),\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n                ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n              ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0 ∧\n            TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit (Real.pi / 2)) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit Real.pi) ∧\n    ∀ (ϕ : ℝ), Complex.exp (↑ϕ * Complex.I) * Complex.exp (↑ϕ * Complex.I) = Complex.exp (↑(2 * ϕ) * Complex.I)) ∧\n  ∀ (ms : List ℕ) (ω₀ : ℝ),\n    (∀ (z : ℂ × ℂ),\n        (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod] z =\n          TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep (↑ms.prod * ω₀) z) ∧\n      ((∀ m ∈ ms, 2 ≤ m) → 2 ^ ms.length ≤ ms.prod) ∧\n        have F := (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod];\n        (∀ (u : ℂ × ℂ), ‖(F u).1‖ ^ 2 + ‖(F u).2‖ ^ 2 = ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          (∀ (u v : ℂ × ℂ),\n              TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec (F u) (F v)) =\n                TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec u v)) ∧\n            ∀ (u : ℂ × ℂ) (δ : ℝ),\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (F u) (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ (F u)) =\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u)",
+      "wypowiedz_lean": "((¬∃ a b c d,\n        (∀ (u : ℂ × ℂ),\n            ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).1‖ ^ 2 +\n                ‖(TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d u).2‖ ^ 2 =\n              ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit 0 ∧\n            TorusPhysics.PrimordialOscillatorSelfSimulation.linearStep a b c d (TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit (Real.pi / 2)) =\n              TorusPhysics.PrimordialOscillatorSelfSimulation.equatorQubit Real.pi) ∧\n    ∀ (ϕ : ℝ), Complex.exp (↑ϕ * Complex.I) * Complex.exp (↑ϕ * Complex.I) = Complex.exp (↑(2 * ϕ) * Complex.I)) ∧\n  ∀ (ms : List ℕ) (ω₀ : ℝ),\n    (∀ (z : ℂ × ℂ),\n        (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod] z =\n          TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep (↑ms.prod * ω₀) z) ∧\n      ((∀ m ∈ ms, 2 ≤ m) → 2 ^ ms.length ≤ ms.prod) ∧\n        have F := (TorusPhysics.PrimordialOscillatorSelfSimulation.quadratureStep ω₀)^[ms.prod];\n        (∀ (u : ℂ × ℂ), ‖(F u).1‖ ^ 2 + ‖(F u).2‖ ^ 2 = ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n          (∀ (u v : ℂ × ℂ),\n              TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec (F u) (F v)) =\n                TorusPhysics.PrimordialOscillatorSelfSimulation.minkowskiIntervalSq (TorusPhysics.PrimordialOscillatorSelfSimulation.coupledFourVec u v)) ∧\n            ∀ (u : ℂ × ℂ) (δ : ℝ),\n              TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb (F u) (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ (F u)) =\n                TorusPhysics.FourSpaceDiversityAndReferenceClock.odplywDarkPortProb u (TorusPhysics.FourSpaceDiversityAndReferenceClock.phaseRotate δ u)",
+      "kod_dowodu": " 403 | /-- **Single-Qubit Phase-Doubling No-Go (`3 ≠ 2`) & Exact Nested Self-Simulation (Edge `E141`):**\n 404 | 1. **Single-Qubit Resource Bound:** No norm-preserving linear gate on a single qubit can send\n 405 |    `ϕ = 0 ↦ 0` and `ϕ = π/2 ↦ π` (`|ψ(0) + ψ(π/2)|² = 3 ≠ 2 = |ψ(0) + ψ(π)|²`), whereas two\n 406 |    coupled copies realize phase doubling directly by multiplication `e^{iϕ} · e^{iϕ} = e^{i·2ϕ}`.\n 407 | 2. **Exact Self-Simulation Across Arbitrary Nesting Depth `ms : List ℕ`:**\n 408 |    After `ms.prod` host steps (`2^(ms.length) ≤ ms.prod` when every divider `m ≥ 2`), the\n 409 |    nested level executes **one exact step of the identical `quadratureStep` rule**, leaving 4D\n 410 |    `S³` norm, interior spacetime proper time `minkowskiIntervalSq (coupledFourVec · ·)`, and the\n 411 |    internal reference-clock readout `odplywDarkPortProb` completely indistinguishable across all\n 412 |    nesting levels. -/\n 413 | theorem nested_self_simulation_and_qubit_resource_bound :\n 414 |     ((¬ ∃ a b c d : ℂ,\n 415 |         (∀ u : ℂ × ℂ,\n 416 |           ‖(linearStep a b c d u).1‖ ^ 2 + ‖(linearStep a b c d u).2‖ ^ 2 =\n 417 |             ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n 418 |         linearStep a b c d (equatorQubit 0) = equatorQubit 0 ∧\n 419 |         linearStep a b c d (equatorQubit (Real.pi / 2)) = equatorQubit Real.pi) ∧\n 420 |      (∀ ϕ : ℝ, Complex.exp ((ϕ : ℂ) * Complex.I) * Complex.exp ((ϕ : ℂ) * Complex.I) =\n 421 |         Complex.exp (((2 * ϕ : ℝ) : ℂ) * Complex.I))) ∧\n 422 |     (∀ (ms : List ℕ) (ω₀ : ℝ),\n 423 |       (∀ z : ℂ × ℂ, ((quadratureStep ω₀)^[ms.prod]) z =\n 424 |         quadratureStep ((ms.prod : ℝ) * ω₀) z) ∧\n 425 |       ((∀ m ∈ ms, 2 ≤ m) → 2 ^ ms.length ≤ ms.prod) ∧\n 426 |       (let F : ℂ × ℂ → ℂ × ℂ := (quadratureStep ω₀)^[ms.prod]\n 427 |        (∀ u : ℂ × ℂ, ‖(F u).1‖ ^ 2 + ‖(F u).2‖ ^ 2 = ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2) ∧\n 428 |        (∀ u v : ℂ × ℂ,\n 429 |           minkowskiIntervalSq (coupledFourVec (F u) (F v)) =\n 430 |             minkowskiIntervalSq (coupledFourVec u v)) ∧\n 431 |        (∀ (u : ℂ × ℂ) (δ : ℝ),\n 432 |           odplywDarkPortProb (F u) (phaseRotate δ (F u)) =\n 433 |             odplywDarkPortProb u (phaseRotate δ u)))) := by\n 434 |   refine ⟨⟨?_, ?_⟩, ?_⟩\n 435 |   · rintro ⟨a, b, c, d, hnorm, h0, hpi2⟩\n 436 |     have hs2 : ((1 / Real.sqrt 2 : ℝ) ^ 2 : ℝ) = 1 / 2 := by\n 437 |       rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]\n 438 |     have hadd :\n 439 |         linearStep a b c d\n 440 |             ((equatorQubit 0).1 + (equatorQubit (Real.pi / 2)).1,\n 441 |              (equatorQubit 0).2 + (equatorQubit (Real.pi / 2)).2) =\n 442 |           ((equatorQubit 0).1 + (equatorQubit Real.pi).1,\n 443 |            (equatorQubit 0).2 + (equatorQubit Real.pi).2) := by\n 444 |       have hlin : ∀ u v : ℂ × ℂ,\n 445 |           linearStep a b c d (u.1 + v.1, u.2 + v.2) =\n 446 |             ((linearStep a b c d u).1 + (linearStep a b c d v).1,\n 447 |              (linearStep a b c d u).2 + (linearStep a b c d v).2) := by\n 448 |         intro u v; unfold linearStep; ext <;> dsimp <;> ring\n 449 |       rw [hlin, h0, hpi2]\n 450 |     have hnorm_eq :\n 451 |         ‖(equatorQubit 0).1 + (equatorQubit Real.pi).1‖ ^ 2 +\n 452 |           ‖(equatorQubit 0).2 + (equatorQubit Real.pi).2‖ ^ 2 =\n 453 |         ‖(equatorQubit 0).1 + (equatorQubit (Real.pi / 2)).1‖ ^ 2 +\n 454 |           ‖(equatorQubit 0).2 + (equatorQubit (Real.pi / 2)).2‖ ^ 2 := by\n 455 |       calc\n 456 |         ‖(equatorQubit 0).1 + (equatorQubit Real.pi).1‖ ^ 2 +\n 457 |             ‖(equatorQubit 0).2 + (equatorQubit Real.pi).2‖ ^ 2\n 458 |             = ‖(linearStep a b c d\n 459 |                   ((equatorQubit 0).1 + (equatorQubit (Real.pi / 2)).1,\n 460 |                    (equatorQubit 0).2 + (equatorQubit (Real.pi / 2)).2)).1‖ ^ 2 +\n 461 |               ‖(linearStep a b c d\n 462 |                   ((equatorQubit 0).1 + (equatorQubit (Real.pi / 2)).1,\n 463 |                    (equatorQubit 0).2 + (equatorQubit (Real.pi / 2)).2)).2‖ ^ 2 := by\n 464 |               rw [hadd]\n 465 |         _ = ‖(equatorQubit 0).1 + (equatorQubit (Real.pi / 2)).1‖ ^ 2 +\n 466 |             ‖(equatorQubit 0).2 + (equatorQubit (Real.pi / 2)).2‖ ^ 2 := hnorm _\n 467 |     have hlhs :\n 468 |         ‖(equatorQubit 0).1 + (equatorQubit Real.pi).1‖ ^ 2 +\n 469 |           ‖(equatorQubit 0).2 + (equatorQubit Real.pi).2‖ ^ 2 = 2 := by\n 470 |       unfold equatorQubit\n 471 |       dsimp only\n 472 |       rw [Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one, Complex.exp_pi_mul_I,\n 473 |         mul_neg_one, add_neg_cancel, norm_zero, zero_pow (by norm_num : 2 ≠ 0), add_zero]\n 474 |       have hreal2 : ‖(((1 / Real.sqrt 2 : ℝ) : ℂ) + ((1 / Real.sqrt 2 : ℝ) : ℂ))‖ ^ 2 =\n 475 |           4 * ((1 / Real.sqrt 2 : ℝ) ^ 2) := by\n 476 |         rw [← Complex.ofReal_add, Complex.norm_real, Real.norm_eq_abs, sq_abs]\n 477 |         ring\n 478 |       rw [hreal2, hs2]\n 479 |       norm_num\n 480 |     have hrhs :\n 481 |         ‖(equatorQubit 0).1 + (equatorQubit (Real.pi / 2)).1‖ ^ 2 +\n 482 |           ‖(equatorQubit 0).2 + (equatorQubit (Real.pi / 2)).2‖ ^ 2 = 3 := by\n 483 |       unfold equatorQubit\n 484 |       dsimp only\n 485 |       have hexp_pi2 : Complex.exp (((Real.pi / 2 : ℝ) : ℂ) * Complex.I) = Complex.I := by\n 486 |         apply Complex.ext\n 487 |         · rw [Complex.exp_ofReal_mul_I_re, Real.cos_pi_div_two, Complex.I_re]\n 488 |         · rw [Complex.exp_ofReal_mul_I_im, Real.sin_pi_div_two, Complex.I_im]\n 489 |       rw [Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one, hexp_pi2]\n 490 |       simp only [complex_norm_sq_eq_re_im, Complex.add_re, Complex.add_im, Complex.mul_re,\n 491 |         Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]\n 492 |       calc"
     }
   ],
   "moduly_lean": [
@@ -9424,13 +9758,15 @@
     "LekcjaModulo.LabAbcGRH",
     "TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge",
     "LekcjaModulo.KorytarzPvsNP",
+    "TorusPhysics.QuantumGravity.TwoMassPhase",
+    "TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock",
+    "TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation",
     "TorusPhysics.CompactionCore",
     "TorusPhysics.Main",
     "TorusPhysics.QuantumGravity.RadialBoundary",
     "TorusPhysics.QuantumGravity.ArealClockComparison",
     "TorusPhysics.QuantumGravity.TidalCurvature",
     "TorusPhysics.QuantumGravity.ClockPhase",
-    "TorusPhysics.QuantumGravity.TwoMassPhase",
     "TorusPhysics.QuantumGravity.SkyQubit",
     "TorusPhysics.QuantumGravity.MatterGravityBridge",
     "TorusPhysics.QuantumGravity.SupportedMasses",

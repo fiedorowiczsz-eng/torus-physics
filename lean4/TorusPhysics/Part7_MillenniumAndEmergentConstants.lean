@@ -2,6 +2,7 @@ import TorusPhysics.Branch1_CarryFree.FermatAndBSDRankZero
 import TorusPhysics.Branch1_CarryFree.LagariasBakerSkolemAndPNT
 import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
 import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
+import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.WeinbergKoideAndQuantumInfo
@@ -70,6 +71,8 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.KorytarzPvsNP.grenet_perm3_jako_wyznacznik_7x7
 -- Node [korytarz_p_vs_np] P vs NP CRT Roots Corridor
 #check @_root_.LekcjaModulo.KorytarzPvsNP.p_vs_np_most_posredni_klin_crt_zestaw
+-- Edge [E139] Canonical Wedge Ω(u,v) -> P vs NP CRT Roots Corridor: CharP 2 (1+1=0) ⇒ perm = det
+#check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse
 -- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3
 #check @_root_.LekcjaModulo.FizykaStaleZjawiska.energia_wlasna_kuli_wspolczynnik_trzy_piate
 -- Node [stale_kula_weinberg_koide3] 3/5 Self-Energy, 3/8 & N_gen=3

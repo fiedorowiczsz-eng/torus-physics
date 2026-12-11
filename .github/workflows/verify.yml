@@ -17,5 +17,5 @@ jobs:
           python-version: "3.11"
       - name: Install Python dependencies
         run: python -m pip install --upgrade pip pytest numpy
-      - name: Run SSOT audit & 47 NumPy tests (--fast)
+      - name: Run SSOT audit & NumPy engine tests (--fast)
         run: ./verify.sh --fast
