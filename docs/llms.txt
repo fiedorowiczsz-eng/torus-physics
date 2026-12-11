@@ -4,6 +4,8 @@
 > Note: This plain-text endpoint on torusphysics.com mirrors every theorem, transition, and module URL without GitHub's robots.txt restrictions.
 
 ## Primary Reading & Machine-Readable Endpoints
+- [Paste-Ready AI Onboarding & Graph Navigation Pack (TORUS_PHYSICS_AI_BRIEFING.md)](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md): Compact self-contained briefing (~24 KB) explaining the Fundamental Postulate, all 12 flagship discoveries, strict open-conjecture boundaries, and exact graph traversal instructions for ChatGPT / Claude / Gemini.
+- [Zero-Dependency Graph MCP Server (torus_mcp_server.py)](https://torusphysics.com/torus_mcp_server.py): Standalone Python 3 stdio MCP server exposing 5 tools over `proof_graph_ssot.json` (`torus_postulate_and_overview`, `torus_list_original_discoveries`, `torus_trace_causal_path`, `torus_get_lean_proof`, `torus_search_graph`).
 - [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Seed & 3 Branches Architecture + 7-Term Primordial Glossary + Narrative §1-§9 + 79 nodes + 141/141 interactive proofs across 14 bands (with static no-JS HTML appendix).
 - [Zero-Trust Lean 4 Verification Protocol (PROOF_PROTOCOL.md)](https://torusphysics.com/PROOF_PROTOCOL.md): Pure-Mathlib `Spec.lean`, Six Safeguards A–F, Reyssat anti-tautologies, and dynamic `Lean.Kernel.Environment.replay` (`SafeVerify`) + Rust `nanoda`.
 - [Flagship Discovery Thesis & 10 Main Theorems (DISCOVERY_THESIS.md)](https://torusphysics.com/DISCOVERY_THESIS.md): The Primordial Oscillator (`x = nT + r`, wedge `Ω`) as pre-spacetime generator of both mathematics and physics, plus all 10 verified main theorems and 3 standalone preprints (`Papers 1–3`).

@@ -56,7 +56,9 @@ cd torus-physics
 ```
 
 ### AI & Automated Crawler Endpoints (Zero Login / No `robots.txt` Blocks)
-If external AI assistants cannot browse `github.com` HTML/raw paths directly due to search-index lag or `github.com/robots.txt`, point them to the open plain-text mirror hosted on Cloudflare/GitHub Pages:
+If external AI assistants cannot browse `github.com` HTML/raw paths directly due to search-index lag or `github.com/robots.txt`, paste our dedicated onboarding briefing or point them to the open mirrors hosted on Cloudflare/GitHub Pages:
+- **Paste-Ready AI Onboarding Briefing (`~24 KB`, Ideal for ChatGPT / Claude / Gemini):** [**`TORUS_PHYSICS_AI_BRIEFING.md`**](TORUS_PHYSICS_AI_BRIEFING.md) · [`https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md`](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md)
+- **Zero-Dependency Graph MCP Server (`stdio`, 5 Tools):** [`scripts/torus_mcp_server.py`](scripts/torus_mcp_server.py) (`python3 scripts/torus_mcp_server.py`, or [`https://torusphysics.com/torus_mcp_server.py`](https://torusphysics.com/torus_mcp_server.py))
 - **Complete Single-File Markdown Digest:** [`https://torusphysics.com/llms-full.txt`](https://torusphysics.com/llms-full.txt)
 - **LLM Directory Index (`llms.txt`):** [`https://torusphysics.com/llms.txt`](https://torusphysics.com/llms.txt)
 - **Interactive Bilingual Monograph:** [`https://torusphysics.com/`](https://torusphysics.com/)
@@ -67,8 +69,9 @@ If external AI assistants cannot browse `github.com` HTML/raw paths directly due
 
 | Path | Description |
 |---|---|
-| [`docs/`](docs/) | Bilingual (`EN / PL`) Interactive Proof Monograph (`§1–§9` + Seed & 3 Branches Explorer + Split-View Lean Inspector + crawler mirrors) deployed at **[https://torusphysics.com/](https://torusphysics.com/)**. |
-| [`lean4/`](lean4/) | Lean `v4.37.0-rc1` + Mathlib formal core: **`Spec` + `CompactionCore` + `Main` + 20 modular `Branch1..3` proof files (`<820` LOC each) + 7 entry facades (`Part1..Part7`)** in [`TorusPhysics/`](lean4/TorusPhysics/) + backwards-compat & base modules in [`LekcjaModulo/`](lean4/LekcjaModulo/) + `4` Apache-2.0 Hasse–Davenport modules. |
+| [`TORUS_PHYSICS_AI_BRIEFING.md`](TORUS_PHYSICS_AI_BRIEFING.md) | Self-contained AI prompt/upload pack summarizing the Fundamental Postulate, epistemic boundaries, 12 original breakthroughs (`★`), and graph traversal rules. |
+| [`docs/`](docs/) | Bilingual (`EN / PL`) Interactive Proof Monograph (`§1–§9` + 1-Click AI Onboarding Bar + Seed & 3 Branches Explorer + Split-View Lean Inspector + Newsletter & Contact) deployed at **[https://torusphysics.com/](https://torusphysics.com/)**. |
+| [`lean4/`](lean4/) | Lean `v4.37.0-rc1` + Mathlib formal core: **`Spec` + `CompactionCore` + `Main` + 22 modular `Branch1..3` proof files (`<820` LOC each) + 7 entry facades (`Part1..Part7`)** in [`TorusPhysics/`](lean4/TorusPhysics/) + backwards-compat & base modules in [`LekcjaModulo/`](lean4/LekcjaModulo/) + `4` Apache-2.0 Hasse–Davenport modules. |
 | [`papers/`](papers/) | Three standalone LaTeX & Markdown preprints: [`PAPER1_UNIMODULAR_SKOLEM.md`](papers/PAPER1_UNIMODULAR_SKOLEM.md) / `.tex` (single-pass unimodular Skolem), [`PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md`](papers/PAPER2_ABC_LOCAL_VS_PASTEN_WEDGE.md) / `.tex` (`8ℤ ⊋ 16ℤ` Pasten `abc` ideals), and [`PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md`](papers/PAPER3_QUANTUM_GRAVITY_UNIFIED_ACTION.md) / `.tex` (unified Torus `κ ↔ G` & `r → 0⁺` core). |
 | [`research/quantum-gravity/`](research/quantum-gravity/README.md) | Quantum Gravity formal audit & 14-module extension (`0 sorryAx`, Rust `nanoda`-verified): unified Torus action (`κ ↔ G`), TT detector (`0, 4κ²` vs `2κ²`), BMV entanglement, `r → 0⁺` divergence & `ℓ > 0` core regularization (`E135`–`E136`). |
 | [`LEAN_MODULES.md`](LEAN_MODULES.md) | Complete English $\leftrightarrow$ Polish guide & clickable index of all Lean 4 modules. |

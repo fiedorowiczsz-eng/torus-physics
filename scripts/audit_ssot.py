@@ -276,6 +276,8 @@ def main() -> int:
     # Check relative links across all public Markdown files
     md_files = [
         ROOT / "README.md",
+        ROOT / "DISCOVERY_THESIS.md",
+        ROOT / "TORUS_PHYSICS_AI_BRIEFING.md",
         ROOT / "TRANSITIONS.md",
         ROOT / "LEAN_MODULES.md",
         ROOT / "PROOF_PROTOCOL.md",
