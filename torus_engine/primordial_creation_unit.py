@@ -4,7 +4,8 @@ Demonstrates operationally what `PrimordialOscillatorSelfSimulation.lean` proves
 1. A 4-line purely rational quadrature rule on two coupled complex amplitudes `(z₁, z₂) ∈ ℂ²`
    preserves exact 4D `S³` normalization without transcendentals or renormalization.
 2. Any single uncoupled state lies on the 3+1D null light cone (`t² - x² - y² - z² = 0`), while
-   two coupled states generate strict interior proper time (`τ² = 4|Ω(u, v)|² > 0`).
+   the sum for two states has square `4|Ω(u, v)|²`, positive exactly when Ω ≠ 0.
+   Interpreting this as physical elapsed time requires additional assumptions.
 3. Every nested level `L` (`dzielnik_pietra^L` host ticks per internal tick) obeys the exact
    same conservation, proper-time, and internal reference-clock laws as Level 0.
 """
@@ -32,7 +33,7 @@ def klin_omega(u: tuple[complex, complex], v: tuple[complex, complex]) -> comple
 
 
 def czterowektor_spinora(u: tuple[complex, complex]) -> tuple[float, float, float, float]:
-    """Maps `(z₁, z₂) ∈ ℂ²` to 3+1D spacetime `(‖u‖², Hopf_x, Hopf_y, Hopf_z)`."""
+    """Maps `(z₁, z₂) ∈ ℂ²` to a 3+1D readout `(‖u‖², Hopf_x, Hopf_y, Hopf_z)`."""
     t = abs(u[0]) ** 2 + abs(u[1]) ** 2
     x = 2.0 * (u[0] * u[1].conjugate()).real
     y = 2.0 * (u[0].conjugate() * u[1]).imag

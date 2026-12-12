@@ -1,4 +1,4 @@
-"""Warstwa C: Granica niskich prędkości Manakov SU(2) + dynamiczny Maxwell + SL(2, ℂ) + odpływ."""
+"""Warstwa C: Sprawdzenia cechowania, prawa Gaussa, SL(2, ℂ) i odpływu. Brak sprzężonej ewolucji Manakov–Maxwell."""
 from __future__ import annotations
 
 import math
@@ -97,7 +97,7 @@ def sl2c_dzialanie_na_czterowektor(M: np.ndarray, x: np.ndarray) -> dict:
 
 @dataclass
 class T3CechowanieEM:
-    """Granica niskich prędkości: dublet Manakova SU(2) + linki U(1) w konwencji `torus_fiz` + Maxwell 3D."""
+    """Testy energii linków U(1) i pojedynczego kroku Ampère’a z zadanym prądem i ładunkiem."""
 
     N_1d: int = 32
     kappa: float = 0.5
