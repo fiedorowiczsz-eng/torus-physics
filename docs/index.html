@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torus Physics — Interactive Lean 4 Proof Monograph (79 Nodes · 158/158 Links · 0 sorryAx)</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="description" content="Machine-verified Lean 4 (2025 declarations across 94 modules, 0 sorryAx, Paper 0-3) scientific monograph and causal proof graph from x = nT + r and SU(2) code reconstruction to F_p Weil RH, GL(2,Z) Skolem, sp3 O(4) chemistry, Z3 Koide Q=2/3, Boyle-Turok zero-Higgs, +4.63% clock gravity and unified K <-> G quantum gravity.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://torusphysics.com/">
@@ -1431,6 +1434,7 @@ if ((window.location.hash || "").toLowerCase() === "#openwave") {
 }
 
 function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function hrefAttr(u) { return "hr" + 'ef="' + esc(u).replace(/"/g,"&quot;") + '"'; }
 
 function ancestorsAndDescendants(rootId) {
   const hit = ancDescCache.get(rootId);
@@ -1535,7 +1539,7 @@ function renderNlStatus() {
   const mailHref = `mailto:torusphysics@gmail.com?subject=${subj}&body=${encodeURIComponent(bodyTxt)}`;
   const msg = state.nlStatus === "ok" ? t.nlOk : t.nlFallback;
   const cls = state.nlStatus === "ok" ? "nl-status ok" : "nl-status warn";
-  box.innerHTML = `<div class="${cls}"><span>${esc(msg)}</span> <a class="pill orig" href="${mailHref}">${esc(t.nlMailBtn)}</a></div>`;
+  box.innerHTML = `<div class="${cls}"><span>${esc(msg)}</span> <a class="pill orig" ${hrefAttr(mailHref)}>${esc(t.nlMailBtn)}</a></div>`;
 }
 
 function renderGraph() {
@@ -1760,7 +1764,7 @@ function renderInspector() {
       <div class="wt-step">
         <h4>${t.inspPart3}</h4>
         <div style="font-size:12px;"><strong>${t.inspThm}:</strong> <span class="mono">${esc(k.twierdzenie)}</span></div>
-        <div style="font-size:12px;margin-top:4px;"><strong>${t.inspSrc}:</strong> <span class="mono">${esc(k.plik)}:${k.linia || "?"}</span> · <a class="gh" href="${ghUrl}" target="_blank" rel="noopener">${t.openGitHub} ↗</a></div>
+        <div style="font-size:12px;margin-top:4px;"><strong>${t.inspSrc}:</strong> <span class="mono">${esc(k.plik)}:${k.linia || "?"}</span> · <a class="gh" ${hrefAttr(ghUrl)} target="_blank" rel="noopener">${t.openGitHub} ↗</a></div>
         <div style="font-size:12px;margin-top:4px;"><strong>${t.inspAx}:</strong> <span class="mono" style="color:#16a34a;">${esc(axList)} ${t.axClean}</span></div>
       </div>
     </div>
@@ -1831,7 +1835,7 @@ function renderAppendix() {
       + `<div class="muted">${esc(t.edgeLabel(k))} &middot; ${esc(t.edgeDesc(k))}</div>`
       + `<div class="muted" style="margin-top:2px;">${esc(t.edgeIntuition(k))}</div></td>`
       + `<td class="mono">${esc(k.twierdzenie)}</td>`
-      + `<td><a class="gh" href="${ghUrl}" target="_blank" rel="noopener">${esc(fName)}:${lin}</a></td></tr>`;
+      + `<td><a class="gh" ${hrefAttr(ghUrl)} target="_blank" rel="noopener">${esc(fName)}:${lin}</a></td></tr>`;
   }).join("");
   const hNodes = isPl
     ? `Pełny spis węzłów (${DATA.wezly.length})`

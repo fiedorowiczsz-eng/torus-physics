@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Torus Physics Proof Explorer",
+  "name_for_model": "torus_physics",
+  "description_for_human": "Explore 79 nodes, 158 machine-checked Lean 4 transitions (0 sorryAx, C++ SafeVerify + Rust nanoda), and Papers 0-3 of Torus Physics.",
+  "description_for_model": "Query the Torus Physics Lean 4 causal proof graph, inspect Primordial Creation Unit postulates, trace causal paths across number theory and physics, and read full Lean 4 theorem statements and proofs.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://torusphysics.com/openapi.json"
+  },
+  "logo_url": "https://torusphysics.com/favicon.png",
+  "contact_email": "torusphysics@gmail.com",
+  "legal_info_url": "https://torusphysics.com/PROOF_PROTOCOL.md"
+}

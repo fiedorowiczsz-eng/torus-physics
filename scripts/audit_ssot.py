@@ -285,6 +285,7 @@ def main() -> int:
         ROOT / "LEAN_MODULES.md",
         ROOT / "PROOF_PROTOCOL.md",
         ROOT / "CLAUDE.md",
+        ROOT / "AGENTS.md",
         ROOT / "proof_graph" / "PROOF_GRAPH.md" if False else PROOF_MD,
         ROOT / "lean4" / "README.md",
         ROOT / "torus_engine" / "README.md",
