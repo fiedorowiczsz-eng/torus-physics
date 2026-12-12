@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co potrafi jeden oscylator? · PCU II · Torus Physics</title>
+<meta name="description" content="Kiedy zegar pamięta liczbę obrotów i jak cztery kolejne odczyty mogą utworzyć czworościan foremny? Polskie objaśnienie PCU II.">
+<meta name="citation_title" content="Co potrafi jeden oscylator?">
+<meta name="citation_language" content="pl">
+<meta name="citation_date" content="2026/12/12">
+<link rel="alternate" hreflang="en" href="./pcu-ii.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --paper: #fff;
+  --ink: #1b2230;
+  --muted: #4b5563;
+  --accent: #0b5d56;
+  --accent2: #8a5200;
+  --border: #d8d3c8;
+  --soft: #f2efe7;
+  --code-bg: #f4f6f8;
+  --thm-bg: #f3f8f6;
+  --def-bg: #f8f5ef;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+  scroll-padding-top: 6rem;
+}
+@media screen {
+  html[data-theme="dark"] {
+    --bg: #0b101b;
+    --paper: #111827;
+    --ink: #eef2ff;
+    --muted: #b0bac9;
+    --accent: #42dca3;
+    --accent2: #fbbf24;
+    --border: rgba(255,255,255,.19);
+    --soft: #1a2335;
+    --code-bg: #0f172a;
+    --thm-bg: rgba(52,211,153,.07);
+    --def-bg: rgba(251,191,36,.07);
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] .tbtn.primary { color: #06221b; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 1.04rem/1.65 Charter, Georgia, "Times New Roman", serif;
+}
+a { color: var(--accent); text-underline-offset: .15em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+.skip { position: absolute; top: -10em; left: 1rem; z-index: 99; background: var(--paper); padding: .6em; }
+.skip:focus { top: .5rem; }
+.topbar, .topbar .grp, .paper-links-strip, .paper-foot { display: flex; flex-wrap: wrap; gap: .45rem; }
+.topbar, .topbar .grp { align-items: center; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  justify-content: space-between;
+  padding: .65rem 1.15rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .3rem .72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--soft);
+  font: 600 .78rem/1.35 var(--ui);
+  text-decoration: none;
+  cursor: pointer;
+}
+button.tbtn { display: none; }
+.js button.tbtn { display: inline-flex; }
+.tbtn:hover { border-color: var(--accent); }
+.tbtn.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+.paper-sheet {
+  max-width: 820px;
+  margin: 24px auto 48px;
+  padding: 46px 56px 58px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.07);
+  background: var(--paper);
+}
+.journal-kicker, .abstract-title {
+  color: var(--accent);
+  font: 750 .72rem/1.55 var(--ui);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  margin: 0 0 .6rem;
+}
+.paper-title { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.15rem); line-height: 1.2; }
+.paper-subtitle { margin: 0 0 .9rem; color: var(--muted); font-size: 1.15rem; line-height: 1.45; font-style: italic; }
+.paper-meta, .paper-foot, .proof-links, figcaption, .contents ol, .module {
+  font: .83rem/1.6 var(--ui);
+  color: var(--muted);
+}
+.paper-meta { padding: .75rem 0 1rem; border-block: 1px solid var(--border); }
+.paper-links-strip { margin-top: .5rem; gap: .3rem 1rem; }
+.paper-meta strong, .proof-links strong, figcaption strong, .module h4 { color: var(--ink); }
+.abstract-box, .thm-box { padding: .9rem 1.05rem; margin: 1.1rem 0; }
+.abstract-box { background: var(--soft); border-left: 3px solid var(--accent); font-size: .99rem; }
+.sec-head, .contents h2 {
+  font: 700 1.23rem/1.4 var(--ui);
+  margin: 2.1rem 0 .8rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--border);
+}
+.sub-head { font: 700 1.06rem/1.45 var(--ui); margin: 1.4rem 0 .55rem; }
+.contents ol, .ref-list { padding-left: 1.3em; }
+.contents li, .ref-list li { margin-bottom: .4rem; }
+.ref-list { font-size: .97rem; }
+p { margin: 0 0 .85rem; }
+p:last-child { margin-bottom: 0; }
+.thm-box { background: var(--thm-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 4px; }
+.thm-head { font: 700 .96rem/1.5 var(--ui); }
+.thm-box.note { background: var(--def-bg); border-left-color: var(--accent2); }
+.proof { border-left: 2px solid var(--border); padding-left: .95rem; }
+.proof-links { margin: .75rem 0 1rem; }
+.proof-links strong { margin-right: .4rem; }
+.proof-links a { font-family: var(--mono); font-size: .94em; }
+.module { padding: .75rem 0; border-top: 1px solid var(--border); }
+.module h4, .module p { margin: 0 0 .28rem; }
+.module code { overflow-wrap: anywhere; }
+.eq-block {
+  max-width: 100%;
+  margin: .9rem 0 1.05rem;
+  padding: .78rem;
+  background: var(--soft);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 1.03rem;
+}
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+.eq-block math { width: max-content; min-width: 100%; }
+.inline-math { max-width: 100%; }
+figure { margin: 1.1rem 0; }
+.illustration, img { display: block; width: 100%; height: auto; }
+img { border-radius: 4px; }
+figcaption { margin-top: .6rem; }
+.lean-code { padding: .8rem; overflow-x: auto; border: 1px solid var(--border); border-radius: 5px; background: var(--code-bg); }
+code { font: .82rem/1.55 var(--mono); }
+.journal-table { width: 100%; border-collapse: collapse; margin: 1em 0; font: .9rem/1.5 var(--ui); }
+.journal-table td, .journal-table th { border: 1px solid var(--border); padding: .35em .6em; text-align: center; }
+.journal-table thead th { background: var(--soft); }
+.journal-table caption { font-weight: 700; text-align: left; padding-bottom: .45em; }
+.paper-foot { margin-top: 2rem; padding-top: .85rem; border-top: 1px solid var(--border); justify-content: space-between; }
+@media screen and (max-width: 950px) {
+  :root { scroll-padding-top: .75rem; }
+  .topbar { position: static; }
+}
+@media screen and (max-width: 720px) {
+  .paper-sheet { margin: .65rem; padding: 1.5rem 1rem 2rem; }
+  .topbar { padding: .65rem .8rem; }
+  .tbtn { min-height: 2.3rem; padding-inline: .62rem; }
+  .abstract-box, .thm-box, .eq-block { padding: .65rem .75rem; }
+  .journal-table { font-size: .8rem; }
+  .proof-links { line-height: 1.85; }
+  .inline-math { display: inline-block; vertical-align: middle; overflow-x: auto; }
+}
+@media screen and (max-width: 400px) {
+  .paper-sheet { margin: 0; padding-inline: .9rem; border: 0; border-radius: 0; }
+  .journal-table td, .journal-table th { padding: .35em; }
+}
+@page { size: A4; margin: 18mm 18mm 20mm; }
+@media print {
+  .no-print, .skip, .paper-foot { display: none !important; }
+  body { background: white; font-size: 10.6pt; line-height: 1.45; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .paper-meta, .proof-links, .module, .contents ol, figcaption, code { font-size: 9pt; }
+  .sec-head, .sub-head, h4 { break-after: avoid; }
+  figure, .thm-box, .eq-block, pre, .module, .proof-links, li, table { break-inside: avoid; }
+  .eq-block, pre { overflow: visible; font-size: 10pt; }
+  a { text-decoration: none; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<script>
+document.documentElement.classList.add("js");
+try {
+  const theme = localStorage.getItem("torusTheme");
+  document.documentElement.dataset.theme = ["light","dark"].includes(theme)
+    ? theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+} catch (err) {}
+function togglePaperTheme() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("torusTheme", next); } catch (err) {}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="topbar no-print">
+  <nav class="grp" aria-label="Artykuły i dowody"><a class="tbtn" href="../index.html">← Atlas dowodów</a><a class="tbtn" href="../paper.html">Artykuł 0</a><a class="tbtn" href="../proof-catalog.html">Katalog dowodów</a></nav>
+  <div class="grp">
+    <a class="tbtn" href="./pcu-ii.html" lang="en" hreflang="en">English article</a>
+    <a class="tbtn primary" href="./pcu-ii.pdf">PDF po angielsku</a><a class="tbtn" href="./pcu-ii.tex">LaTeX</a>
+    <button class="tbtn" type="button" onclick="window.print()">Drukuj</button>
+    <button class="tbtn" type="button" onclick="togglePaperTheme()">Motyw</button>
+  </div>
+</header>
+<main id="main" class="paper-sheet">
+<article>
+  <div class="journal-kicker">Torus Physics · Seria monografii · PCU II</div>
+  <h1 class="paper-title">Co potrafi jeden oscylator?</h1>
+  <p class="paper-subtitle">Dwa doświadczenia myślowe do artykułu The Primordial Creation Unit II</p>
+  <div class="paper-meta">
+    <div><strong>Objaśnienie do pracy z programu Torus Physics Szymona Fiedorowicza</strong> · <time datetime="2026-12-12">12 grudnia 2026</time> · v2.6.0</div>
+    <div>Preprint bez recenzji naukowej. W opracowaniu pomogła sztuczna inteligencja. Tekst nie zgłasza pierwszeństwa ani nie powołuje się na poparcie zewnętrznych instytucji.</div>
+    <div class="paper-links-strip">
+      <a href="../paper.html">Poprawiony artykuł 0</a>
+      <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/papers/PCU_II.md">Tekst w GitHubie</a>
+      <a href="../proof-catalog.html">Katalog dowodów</a>
+      <a href="https://github.com/fiedorowiczsz-eng/torus-physics/tree/88cea4584567f2ce8b659b8b6ecd62e1978878d8">Wydanie historyczne 88cea458</a>
+    </div>
+  </div>
+<section id="abstract">
+
+<div class="abstract-box">
+
+<p>Na zegarze bez datownika północ wygląda tak samo każdego dnia. Czy z samego mechanizmu zegara da się odczytać, ile dni upłynęło? W modelu z <a href="../paper.html">Paper 0</a> rolę mechanizmu pełnią dwie liczby zespolone. W <a href="./pcu-ii.html">PCU II</a> sprawdzamy, co da się z nich odczytać po jednym i po dwóch pełnych obrotach wskazówki.</p>
+
+</div>
+
+<aside class="thm-box note"><p><strong class="thm-head">Najkrócej.</strong> Po trzech krokach zmienionej reguły można odróżnić pierwszy obrót od początku. Po sześciu krokach wraca dokładnie cały stan. Żeby zachować różnicę między tymi dwiema historiami, trzeba ją gdzieś zapisać.</p></aside>
+
+</section>
+
+<section id="mechanizm">
+
+<h2 class="sec-head">1. Wskazówka i znak</h2>
+
+<p>Stan opisuje para amplitud <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u=(z_1,z_2)</annotation></semantics></math></span>. Wyobraźmy sobie dwa sygnały, które można dodać albo odjąć. Suma <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">z_1+z_2</annotation></semantics></math></span> i różnica <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><msub><mi>z</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">z_1-z_2</annotation></semantics></math></span> obracają się w regule <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> w przeciwnych kierunkach. Ich wzajemne przesunięcie fazowe wyznacza kierunek wskazówki <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span>. Osobno mierzymy, który z tych dwóch sygnałów jest silniejszy. Odpowiada za to znak liczby <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span>.</p>
+
+<div class="eq-block" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mover><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><msub><mi>z</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">¯</mo></mover><mo>,</mo><mspace width="2.0em"></mspace><mi>X</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mn>1</mn></msub><mo>−</mo><msub><mi>z</mi><mn>2</mn></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">C=(z_1+z_2)\overline{(z_1-z_2)},\qquad X=\frac{|z_1+z_2|^2-|z_1-z_2|^2}{2}.</annotation></semantics></math></div>
+
+<p>Kreska nad wyrażeniem oznacza sprzężenie zespolone. Wspólny obrót obu amplitud pozostawia <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span> i <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span> bez zmian. Gdy jeden z sygnałów znika, <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C=0</annotation></semantics></math></span> i wskazówka traci kierunek. Przy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X=0</annotation></semantics></math></span> sygnały są równie silne i znak nie rozróżnia stanów.</p>
+
+<h3 class="sub-head">Dlaczego rozważamy dwie reguły?</h3>
+
+<p>Zgodnie z <a href="./pcu-ii.html#classification">twierdzeniem 2</a> przy ustalonym obrocie wskazówki oraz zachowaniu normy i interwału każdej pary są dwie możliwości dla odczytów. Reguła <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> zachowuje <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span>. Reguła <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> zmienia jego znak przy każdym kroku. W obu przypadkach wskazówka obraca się tak samo. Wybór między tymi dwiema regułami jest dodatkowym założeniem modelu.</p>
+
+<aside class="thm-box note"><p><strong class="thm-head">Co dokładnie poprawiono w E140.</strong> Dla przekształceń zespolono-liniowych norma i liczba <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">Ω</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4|\Omega|^2</annotation></semantics></math></span> dopuszczają całą grupę unitarną <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">U</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm U(2)</annotation></semantics></math></span>. Nawet pomnożenie obu amplitud przez <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> zachowuje te dane, choć ma wyznacznik <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>. <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean#L294-L301">Dowód w Lean</a> wymaga pełnej zespolonej wartości wyznacznika pary, czyli klina <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span>. To daje grupę <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">U</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{SU}(2)</annotation></semantics></math></span> o wyznaczniku jeden. <a href="../paper.html#e140">Poprawione Paper 0</a> uściśla opis z <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/papers/paper0_primordial_creation_unit_foundational_theory.tex#L250-L262">wersji 88cea458</a>. Dokładna symetria zamiany kanałów wybiera z tej grupy rodzinę <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>, pozostawiając kąt swobodny. Reguła <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> sprzęga klin, więc nie wynika z E140.</p></aside>
+
+</section>
+
+<section id="zegar">
+
+<h2 class="sec-head">2. Ile obrotów pamięta zegar?</h2>
+
+<p>Ustawmy wskazówkę pionowo do góry. Przyjmijmy dodatni początkowy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span> i obrót wskazówki o jedną trzecią okręgu na krok. Wybieramy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span>. Porównajmy kroki 0, 3 i 6.</p>
+
+<figure id="fig-dial"><a href="./pcu-dial.svg" class="illustration"><img src="./pcu-dial.svg" width="820" height="196" alt="Siedem tarcz od 0 do 6. Wskazówka kolejno celuje w górę, w prawo w dół i w lewo w dół. Położenia się powtarzają. Znaki pod krokami 0, 3 i 6 to plus, minus i plus."></a><figcaption><strong>Rysunek 1.</strong> Wskazówka wraca na górę po trzech krokach. Znak pod tarczą mówi, który sygnał jest silniejszy. Po sześciu krokach odtwarzają się nawet obie początkowe amplitudy.</figcaption></figure>
+
+<p>Po pierwszym obrocie znak zmienił się z dodatniego na ujemny. Po drugim jest znowu dodatni. Znak mówi więc, czy liczba obrotów jest parzysta, czy nieparzysta. <a href="../proof-catalog.html#TorusPhysics.PCU.Generation.full_return" title="TorusPhysics.PCU.Generation.full_return">Dowód pełnego powrotu</a> pokazuje więcej. Po dwóch obrotach nawet obserwator znający cały stan nie odróżni go od stanu początkowego.</p>
+
+<h3 class="sub-head">Dziesięć odczytów i pięć stanów pamięci</h3>
+
+<p>Chcemy rozróżnić dziesięć chwil od 0 do 9 pełnych obrotów. W chwilach 0, 2, 4, 6 i 8 oscylator jest identyczny. Potrzebujemy co najmniej pięciu różnych zapisów w dodatkowej pamięci. Pięć wystarcza, jeśli zapisujemy liczbę par obrotów.</p>
+
+<table class="journal-table"><caption>Jak odczytać liczbę obrotów</caption><thead><tr><th scope="col">Stan rejestru</th><th scope="col">Dodatni X</th><th scope="col">Ujemny X</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>1</td></tr><tr><th scope="row">1</th><td>2</td><td>3</td></tr><tr><th scope="row">2</th><td>4</td><td>5</td></tr><tr><th scope="row">3</th><td>6</td><td>7</td></tr><tr><th scope="row">4</th><td>8</td><td>9</td></tr></tbody></table>
+
+<p>Wartość w pamięci mnożymy przez dwa i dodajemy jeden, gdy znak jest ujemny. Dla zapisu 3 i znaku ujemnego otrzymamy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2\cdot3+1=7</annotation></semantics></math></span> obrotów. Ogólnie dla <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span> odczytów od zera potrzebujemy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>K</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil K/2\rceil</annotation></semantics></math></span> stanów, czyli połowy liczby odczytów zaokrąglonej w górę. To liczba <strong>stanów pamięci</strong>, nie liczba bitów. Wynik dotyczy ustalonej reguły <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span>, nieparzystej liczby kroków na obrót i znanego dodatniego <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span> na początku.</p>
+
+<h3 class="sub-head">Kto uruchamia zapis?</h3>
+
+<p>W tym przykładzie wystarczy przed każdym krokiem sprawdzić, czy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X&lt;0</annotation></semantics></math></span> i czy wskazówka jest w górnej połowie tarczy. Tylko gdy oba warunki zachodzą, zwiększamy rejestr o jeden. Pierwszy zapis następuje przy przejściu od kroku 3 do 4. Podczas odczytu po kroku 6 pamięć zawiera już 1. <a href="../proof-catalog.html#TorusPhysics.PCU.Generation.autonomous_counter" title="TorusPhysics.PCU.Generation.autonomous_counter">Dowód w Lean</a> pokazuje, że przy takim ustawieniu reguła działa po dowolnej liczbie pełnych obrotów. Sam rejestr i operację dodania jedynki dostarczamy z zewnątrz.</p>
+
+</section>
+
+<section id="przestrzen">
+
+<h2 class="sec-head">3. Skąd bierze się trzeci kierunek?</h2>
+
+<p>Zapiszmy trzy liczby dla każdego stanu. Pierwszą jest <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></span>. Pozostałe dwie, <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> i <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math></span>, opisują położenie końca wskazówki <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>Z</mi><mo>+</mo><mi>i</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">C=Z+iY</annotation></semantics></math></span>. Teraz wybierzmy ćwierć obrotu na krok i ten sam stan początkowy dla obu reguł. Suma kwadratów modułów amplitud ma wynosić jeden, a <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">X^2=1/3</annotation></semantics></math></span>.</p>
+
+<figure id="fig-geometry"><a href="./pcu-geometry.svg" class="illustration"><img src="./pcu-geometry.svg" width="800" height="310" alt="Przy Q wszystkie punkty leżą w jednej płaszczyźnie. Przy F punkty 0 i 2 leżą nad punktami 1 i 3. Przed rzutowaniem sześć krawędzi czworościanu ma tę samą długość."></a><figcaption><strong>Rysunek 2.</strong> Punkty 0, 1, 2 i 3 to kolejne odczyty. Po lewej reguła <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> daje kwadrat w jednej płaszczyźnie. Po prawej reguła <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> daje czworościan foremny. Rzut na kartkę zniekształca długości.</figcaption></figure>
+
+<p>W regule <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> pierwsza współrzędna jest stała, więc wszystkie punkty leżą w jednej płaszczyźnie. Przy <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> trafiają na przemian na dwie płaszczyzny. Przy wybranym ustawieniu <a href="../proof-catalog.html#TorusPhysics.PCU.Generation.tetrahedron" title="TorusPhysics.PCU.Generation.tetrahedron">wszystkie sześć odległości</a> jest równych. Czterech różnych punktów o tej własności nie da się umieścić na płaskiej kartce bez zmiany odległości.</p>
+
+<p>W przykładzie z trzema krokami na obrót także otrzymujemy cztery punkty poza jedną płaszczyzną, choć odległości nie są już wszystkie równe. Z kolei przy czterech krokach na obrót początkowy znak wraca po każdym obrocie. Przykład najlepszy dla objętości i przykład z zapamiętaną parzystością różnią się kątem kroku.</p>
+
+</section>
+
+<section id="granice">
+
+<h2 class="sec-head">4. Co trzeba jeszcze wyjaśnić?</h2>
+
+<p>Wszystkie odczyty trzeba porównać w tym samym układzie odniesienia. Oglądanie co drugiego kroku ukrywa różnicę między <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></span> i <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span>. Jeśli zmierzymy kolejne stany przy tym samym kącie i tej samej kalibracji, interwał dla <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> powinien być większy o <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4X^2</annotation></semantics></math></span>. To przewidywanie warunkowe. Zaprogramowanie urządzenia tak, żeby wykonywało <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span>, sprawdzi jedynie wykonanie tej instrukcji.</p>
+
+<p>Wariant <span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span> wymaga sprzężenia zespolonego. W standardowej mechanice kwantowej nie da się go wykonać jako deterministycznej bramki działającej na każdym nieznanym kubicie. W <a href="./pcu-ii.html#interpretation">części fizycznej</a> podano uzasadnienie oraz inny przykład, w którym do uzyskania trzech kierunków dostarczamy drugą oś obrotu i bit sterujący.</p>
+
+<aside class="thm-box note"><p><strong class="thm-head">Granica wniosku.</strong> Wynik dotyczy geometrii czterech zapisów. Nie dowodzi powstania przestrzeni fizycznej ani upływu czasu własnego. Pozostaje wskazać mechanizm, który zachowa orientację odczytów i zapisze różnicę między krokiem 0 a krokiem 6.</p></aside>
+
+<p><a href="./pcu-ii.html">Pełny artykuł po angielsku</a> zawiera dowody, <a href="./pcu-ii.html#evidence">zakres formalizacji i źródła</a>. W <a href="../proof-catalog.html">katalogu dowodów</a> można sprawdzić założenia poszczególnych twierdzeń.</p>
+
+</section>
+</article>
+<footer class="paper-foot"><span>Torus Physics · PCU II · v2.6.0</span>
+  <a href="#main">Wróć do tytułu ↑</a>
+</footer>
+</main>
+</body>
+</html>

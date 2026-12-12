@@ -1,0 +1,436 @@
+% Torus Physics. PCU II. Standalone LaTeX with inline vector figures.
+% Typeset using Tectonic 0.17.0, or run XeLaTeX twice to resolve page references.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,fontspec,unicode-math}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Scale=.91,Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10-regular.otf}[Scale=.9]
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[inner=22mm,outer=22mm,top=23mm,bottom=23mm,headheight=24pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{tikz,xcolor,fancyhdr,microtype,fancyvrb}
+\usepackage[unicode,pdfencoding=auto]{hyperref}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{sea}{HTML}{006559}
+\definecolor{soft}{HTML}{EFF6F4}
+\definecolor{dim}{HTML}{445A64}
+\definecolor{linegray}{HTML}{C1D1D1}
+\hypersetup{
+  pdfinfo={PCUSourceSHA256={aa5f42d33f175d7473a9491f514a494cc87fb0065d08d8e8c30486ac41aaf252}},
+  pdftitle={The Primordial Creation Unit II},
+  pdfsubject={Internal time, minimal memory and the geometry of four readings},
+  pdfauthor={Torus Physics},
+  pdfkeywords={spinor, relative phase, affine dimension, storage, Lean 4},
+  pdflang={en},colorlinks=true,urlcolor=sea,linkcolor=sea,
+  bookmarksnumbered=true,bookmarksopen=true
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\fboxsep}{7pt}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\running}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{dim}#1}}
+\fancyhead[L]{\running{\bfseries\color{sea}TORUS PHYSICS}}
+\fancyhead[R]{\running{Research Monograph Series \hspace{.5em}/\hspace{.5em} PCU II}}
+\fancyfoot[L]{\running{12 December 2026 \hspace{.5em}/\hspace{.5em} Unrefereed preprint \hspace{.5em}/\hspace{.5em} v2.6.0}}
+\fancyfoot[R]{\running{\bfseries PCU II \hspace{.5em}/\hspace{.5em} \thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height .55pt\hfill}\vskip 6pt}
+\newcommand{\PaperSection}[3]{%
+  \clearpage\phantomsection\label{sec:#2}%
+  \pdfbookmark[1]{#1. #3}{chapter-#2}%
+  {\fontsize{20}{24}\selectfont\bfseries{\color{sea}#1.}\enspace #3\par}%
+  \vspace{2pt}}
+\newcommand{\PaperSub}[1]{%
+  \par\addvspace{8pt}{\sffamily\bfseries\color{sea}\fontsize{12}{14}\selectfont #1\par}\nobreak\vspace{-2pt}}
+\newcommand{\PaperNote}[2]{%
+  \par\addvspace{7pt}\noindent\colorbox{soft}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \fontsize{10.5}{13.5}\selectfont\textbf{\color{sea}#1.}\enspace #2}}\par}
+\newcommand{\PaperTheorem}[2]{%
+  \par\addvspace{7pt}\noindent
+  {\bfseries\color{sea}#1.}\enspace #2\par}
+\newcommand{\PaperProof}[1]{%
+  \par\textit{Proof.}\enspace #1\unskip\nobreak\hspace{.5em}{\color{sea}$\mdlgwhtsquare$}\par}
+\newcommand{\ProofLinks}[2]{%
+  \par\begingroup\sffamily\fontsize{9.1}{11.6}\selectfont\raggedright
+  \textbf{\color{ink}Lean 4 \textperiodcentered{} #1}\enspace\color{dim}#2\par\endgroup}
+\newcommand{\PaperFigure}[3]{%
+  \par\begingroup\centering\resizebox{.96\linewidth}{!}{#3}\par\endgroup
+  {\sffamily\fontsize{9.7}{12.3}\selectfont\color{dim}\textbf{Figure #1.}\enspace #2\par}}
+\newcommand{\GuideLine}[3]{%
+  \par{\sffamily\fontsize{10.3}{13}\selectfont
+  \makebox[1.9em][l]{\color{dim}0#1}\hyperref[sec:#2]{#3}\hfill
+  \hyperref[sec:#2]{\pageref*{sec:#2}}\par}}
+\newcommand{\Module}[5]{%
+  \par{\sffamily\fontsize{10}{12}\selectfont
+  \textbf{#1}\hfill #2\par\vspace{-3pt}%
+  \texttt{TorusPhysics.PCU.#4}\quad #3 theorems.\enspace #5\par}}
+\newcommand{\Reference}[2]{%
+  \par\begingroup\fontsize{9.6}{12.1}\selectfont\raggedright
+  \hangindent=1.6em\makebox[1.6em][l]{\textbf{#1.}}#2\par\endgroup}
+\DefineVerbatimEnvironment{Commands}{Verbatim}{fontsize=\small,frame=leftline,framesep=6pt,rulecolor=\color{linegray}}
+\begin{document}
+\color{ink}
+\fontsize{11}{14.4}\selectfont
+\setlength{\abovedisplayskip}{3.5pt}
+\setlength{\belowdisplayskip}{3.5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[1]{The Primordial Creation Unit II}{front}
+{\sffamily\bfseries\color{sea}\fontsize{9}{11}\selectfont
+MATHEMATICAL FOUNDATIONS \hspace{.5em}/\hspace{.5em} DISCRETE DYNAMICS\par}
+\vspace{5pt}
+{\bfseries\fontsize{27}{32}\selectfont The Primordial Creation Unit II\par}
+{\itshape\color{sea}\fontsize{15.5}{19}\selectfont Internal time, minimal memory and the geometry of four readings\par}
+\vspace{5pt}
+{\sffamily\color{dim}\fontsize{9.6}{12.4}\selectfont
+\textbf{A research note for Szymon Fiedorowicz's Torus Physics programme}\par
+Unrefereed research preprint. Prepared with AI assistance. No priority or external endorsement is claimed.\par
+\href{https://torusphysics.com/paper.html}{Paper 0} \quad\textperiodcentered\quad \href{https://torusphysics.com/papers/pcu-ii.html}{Web edition} \quad\textperiodcentered\quad \href{https://torusphysics.com/papers/pcu-ii-pl.html}{Polish companion} \quad\textperiodcentered\quad \href{https://torusphysics.com/proof-catalog.html}{Proof catalogue} \quad\textperiodcentered\quad \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialGeneration.lean}{Lean sources}\par}
+\vspace{5pt}
+
+\PaperSub{Abstract}
+
+What can two complex amplitudes record about their own evolution? We use the relative phase of two modes as a clock dial. Preserving the squared norm and every pair interval while prescribing the dial advance leaves exactly two actions on Bloch vectors. The quadrature step of \href{https://torusphysics.com/paper.html}{Paper 0} fixes one coordinate, so every trajectory is planar. An alternative antiunitary step reverses that coordinate. Four consecutive readings then span three affine dimensions on an open set. At a quarter turn and a particular initial latitude they form a regular tetrahedron.
+
+Let the nonzero dial make one turn in $q$ steps at $\omega=\pi/q$. The chosen antiunitary representative restores the entire spinor after two turns. For odd $q$ and $X_0>0$, the sign of the first Bloch coordinate $X$ records the parity of the turn count. Distinguishing the first $K$ return samples requires exactly $\lceil K/2\rceil$ additional register states, even if the decoder sees the spinor. With three steps per turn, the incoming state can trigger a reversible carry into a supplied register.
+
+\PaperSub{From the postulate to a test}
+
+\href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/papers/paper0_primordial_creation_unit_foundational_theory.tex\#L151-L167}{Paper 0, \S{}2} proposes that a single reversible rule generates both a time reference and spatial relations. Its decomposition $x=nT+r$ separates a return count from a remainder. A phase can supply the remainder. Where is the integer $n$ stored? And how many independent directions can one trajectory reveal when records are compared in the same frame? Both questions have finite tests.
+
+\PaperNote{Scope}{The dimension here belongs to a set of observation records. Identifying a physical space, a proper time or a realizable quantum evolution requires further evidence. The alternative step changes the assumptions of Paper 0.}
+
+\PaperSub{Contents}
+\GuideLine{1}{reconstruction}{What does the original rule fix?}
+\GuideLine{2}{classification}{Two actions on observable states}
+\GuideLine{3}{geometry}{When do four readings span space?}
+\GuideLine{4}{returns}{What survives a return of the dial?}
+\GuideLine{5}{counting}{From a phase to a reversible count}
+\GuideLine{6}{interpretation}{What would distinguish the two rules?}
+\GuideLine{7}{evidence}{Formal scope and reproducibility}
+
+\PaperSection{1}{reconstruction}{What does the original rule fix?}
+
+For $u=(z_1,z_2)$ and $v$ in $\mathbb C^2$, write $N$ for the squared norm, $\Omega$ for the complex alternating form and $I$ for the pair interval of \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/papers/paper0_primordial_creation_unit_foundational_theory.tex\#L237-L249}{Paper 0, \S{}3}.
+
+\[N(u)=|z_1|^2+|z_2|^2,\quad \Omega(u,v)=z_1v_2-z_2v_1,\quad I(u,v)=4|\Omega(u,v)|^2.\]
+
+The \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L244-L266}{spinor identity} evaluates the Minkowski square of the \textbf{sum} of two assigned null four-vectors. It is positive exactly when $\Omega(u,v)\ne0$. Taking this number as elapsed proper time between events would require a separate construction.
+
+\PaperNote{The E140 correction}{In \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/papers/paper0_primordial_creation_unit_foundational_theory.tex\#L250-L262}{edition 88cea458}, the prose required $N$ and $I$. For a complex-linear $L$, norm preservation gives $L\in\mathrm U(2)$ by polarization. Every such $L$ preserves $I$ since $\Omega(Lu,Lv)=\det(L)\Omega(u,v)$. For instance, $iI_2$ has determinant $-1$. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L294-L301}{E140 in Lean} uses the full complex $\Omega$. The \href{https://torusphysics.com/paper.html\#e140}{revised Paper 0} corrects the prose. The theorem in Lean is unchanged.}
+
+\PaperTheorem{Proposition 1. Reconstruction without assumed linearity}{If $G$ preserves $\Omega$ on all pairs, then $G$ is complex-linear with determinant one. If it also preserves $N$, then $G\in\mathrm{SU}(2)$. Conversely every such matrix preserves both quantities.}
+
+\PaperProof{Put $p=G(e_1)$ and $q=G(e_2)$ for the standard basis. Since $\Omega(p,q)=1$, they form a basis. The coordinates of $G(u)$ in it are $\Omega(G(u),q)=z_1$ and $\Omega(p,G(u))=z_2$. Thus $G(u)=z_1p+z_2q$. Norm preservation gives unitarity. The converse follows from the determinant identity.}
+
+Now impose exact commutation with $S(z_1,z_2)=(z_2,z_1)$. In the special unitary matrix with columns $(a,b)$ and $(-\bar b,\bar a)$ this makes $a$ real and $b$ imaginary. The resulting family and its finite \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L43-L58}{Cayley parametrization} are
+
+\[Q_\omega=\begin{pmatrix}\cos\omega&i\sin\omega\\ i\sin\omega&\cos\omega\end{pmatrix},\qquad \omega=2\arctan t,\quad t\in\mathbb R.\]
+
+The field, two channels and swap are inputs. The angle remains free. The finite chart omits $-I_2$. It has $\cos\omega=(1-t^2)/(1+t^2)$ and $\sin\omega=2t/(1+t^2)$.
+
+\ProofLinks{SeedAudit}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.paper_counterexample}{paper\_counterexample}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.wedge_forces_linear}{wedge\_forces\_linear}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.exchange_selects_quadrature}{exchange\_selects\_quadrature}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.reconstruction_without_linearity}{reconstruction\_without\_linearity}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.cayley_angle}{cayley\_angle}}}
+
+\PaperSub{A dial within one state}
+
+\[X=2\operatorname{Re}(z_1\bar z_2),\qquad C=(z_1+z_2)\overline{(z_1-z_2)}.\]
+
+The two modes $z_1\pm z_2$ acquire factors $e^{\pm i\omega}$. Hence $Q_\omega$ fixes $X$ and multiplies $C$ by $e^{2i\omega}$. A common phase shift leaves both readings unchanged. If $C=0$ the phase is undefined. For $\omega\in\pi\mathbb Z$ the dial is stationary. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean\#L423-L446}{E138} compares a state with a phase-shifted reference. Advancing both signals by the same $Q_\omega$ keeps the dark-port contrast $\|u-v\|^2/4$ constant by unitarity. Here a single state supplies both modes.
+
+\ProofLinks{SeedAudit}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.fixed_axis}{fixed\_axis}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.orbit_in_plane}{orbit\_in\_plane}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.common_clock_constant}{common\_clock\_constant}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.clock_common_phase}{clock\_common\_phase}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.clock_advance}{clock\_advance}}}
+
+\PaperSection{2}{classification}{Two actions on observable states}
+
+We now replace exact preservation of $\Omega$ by preservation of its magnitude, drop exact commutation with the swap, and prescribe the advance of $C$. For the \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean\#L301-L326}{Bloch convention} $B=(X,Y,Z)$, we have $Y=2\operatorname{Im}(\bar z_1z_2)$ and $Z=|z_1|^2-|z_2|^2$. Expanding gives
+
+\[C=Z+iY,\qquad X^2+|C|^2=N^2,\]
+
+\[I(u,v)+(N(u)-N(v))^2=(X(u)-X(v))^2+|C(u)-C(v)|^2.\]
+
+At equal norm, $I$ is the squared Euclidean distance between readings.
+
+\PaperTheorem{Theorem 2. A single global sign}{Let $G$ be any map on $\mathbb C^2$ preserving $N$ for every state and $I$ for every pair. Fix $\omega\in\mathbb R$ and suppose $C(Gu)=e^{2i\omega}C(u)$ for all $u$. Then one sign $\varepsilon\in\{+1,-1\}$ works for every input, so $X(Gu)=\varepsilon X(u)$.}
+
+\PaperProof{The radial identity gives $X(Gu)^2=X(u)^2$. The distance identity preserves squared differences of $X$. Subtraction yields $X(Gu)X(Gv)=X(u)X(v)$. Set $v=(1,1)$, with $X(v)=2$, to fix the sign globally.}
+
+This classifies readings. An input-dependent common phase can still change the spinor representative. Both signs occur.
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.clock_coordinates}{clock\_coordinates}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.metric_identity}{metric\_identity}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.radius}{radius}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.two_branches}{two\_branches}}}
+
+\PaperSub{A fixed representative for the second sign}
+
+Use $Q_\omega$ for the positive sign. For the negative sign set
+
+\[J(z_1,z_2)=(i\bar z_1,-i\bar z_2),\qquad F_\omega=Q_\omega J.\]
+
+Direct substitution gives $J^2=I_2$, $JQ_\omega=Q_\omega J$, $C(Ju)=C(u)$ and $X(Ju)=-X(u)$. Consequently $F_\omega$ is antiunitary, preserves $N$ and $I$, and satisfies
+
+\[F_\omega^{-1}=F_{-\omega},\quad F_\omega^2=Q_{2\omega},\quad \Omega(F_\omega u,F_\omega v)=\overline{\Omega(u,v)}.\]
+
+Also $F_\omega S=-SF_\omega$. The minus sign disappears on rays. Exact exchange and the full wedge condition each exclude this choice. It adds conjugation without an external switch or an additional continuous parameter.
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.J_twice}{J\_twice}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.J_commutes}{J\_commutes}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.J_clock}{J\_clock}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_inverse}{F\_inverse}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_twice}{F\_twice}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_swap}{F\_swap}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_norm}{F\_norm}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_wedge}{F\_wedge}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_interval}{F\_interval}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_axis}{F\_axis}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_clock}{F\_clock}}}
+
+\PaperSub{Comparing successive records}
+
+For $G$ as in Theorem 2, $I(u,Gu)=|C(Gu)-C(u)|^2+(1-\varepsilon)^2X(u)^2$. For $Q=Q_\omega$ the interval is just the squared dial chord. With $F=F_\omega$, the identity $\Omega(u,Qu)=i\sin\omega\,(z_1^2-z_2^2)$ gives
+
+\[I(u,Qu)=4\sin^2\omega\,|z_1^2-z_2^2|^2,\qquad I(u,Fu)=I(u,Qu)+4X(u)^2.\]
+
+As $F^n=J^nQ^n$, reflecting odd records would flatten the orbit but generally alter cross-time distances. We need one calibrated frame and access to earlier records.
+
+\ProofLinks{SeedAudit}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.successor_wedge}{successor\_wedge}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.successor_interval}{successor\_interval}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.SeedAudit.clock_chord_interval}{clock\_chord\_interval}}}
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_successor_interval}{F\_successor\_interval}}}
+
+\PaperSection{3}{geometry}{When do four readings span space?}
+
+Put $p_j=B(G^ju)$ and take the differences from $p_0$ as columns. Define
+
+\[V=\det[p_1-p_0,\ p_2-p_0,\ p_3-p_0].\]
+
+The tetrahedral volume is $|V|/6$. Nonzero $V$ means affine dimension three. Every $Q$ trajectory has constant $X$, even with a different angle at each step. Thus $V=0$.
+
+\PaperTheorem{Theorem 3. Rank criterion}{For $G=F_\omega$, write $s=\sin(2\omega)$, $c=\cos(2\omega)$ and $p_0=(x,y,z)$. Then $V=8s^3x(y^2+z^2)$. Full rank holds exactly when $s$, $X(u)$ and $C(u)$ are all nonzero. No normalization is required.}
+
+\PaperProof{The induced motion is $(x,y,z)\mapsto(-x,cy+sz,cz-sy)$. Substituting three iterates into the determinant gives $2sx(y^2+z^2)((c^2+s^2+1)^2-4c^2)$. Use $c^2+s^2=1$ and $y^2+z^2=|C|^2$.}
+
+The three strict conditions persist on an open set by continuity.
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.original_zero}{original\_zero}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.F_move}{F\_move}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.signed_volume}{signed\_volume}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.rank_formula}{rank\_formula}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.rank_criterion}{rank\_criterion}}}
+
+\PaperSub{The sharp bound and the regular tetrahedron}
+
+For $N=1$ let $t=x^2\in[0,1]$. Then $V^2=64s^6t(1-t)^2$. The factorization
+
+\[4-27t(1-t)^2=(3t-1)^2(4-3t)\]
+
+gives $27V^2\le256$, with equality exactly at $t=1/3$ and $|s|=1$. At $\omega=\pi/4$, opposite indices have scalar product $2x^2-1$ and adjacent indices have scalar product $-x^2$ for the $F$ orbit. At this latitude both equal $-1/3$, giving six squared distances $8/3$. An explicit choice is
+
+\[u_0=(\cos\theta,\sin\theta),\qquad \theta=\tfrac12\arcsin(1/\sqrt3).\]
+
+\PaperFigure{1}{The same $u_0$ and quarter turn give a square under $Q$ and a regular tetrahedron under $F$. Solid segments join consecutive records. Dashes complete the six pairs. These are orthographic projections. Maximizing volume fixes the initial latitude up to sign.}{%
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\definecolor{figink}{HTML}{17324A}
+\definecolor{figgreen}{HTML}{006D60}
+\definecolor{figorange}{HTML}{AB481A}
+\definecolor{figfog}{HTML}{F2F7F6}
+\definecolor{figguide}{HTML}{A8BEC2}
+\definecolor{figdash}{HTML}{718D96}
+\definecolor{figwhite}{HTML}{FFFFFF}
+\fill[figfog] (0,0) rectangle (800,310);
+\draw[figguide,line width=1pt] (400.00,18.00) -- (400.00,292.00);
+\node[inner sep=0pt,text=figink] at (200.00,24.00) {\fontsize{20}{21}\selectfont\bfseries Q  /  Fixed sign};
+\draw[figguide,line width=1.4pt] (249.79,128.04) -- (254.76,129.40) -- (259.50,130.89) -- (263.99,132.50) -- (268.20,134.23) -- (272.11,136.06) -- (275.72,137.99) -- (279.01,140.01) -- (281.96,142.11) -- (284.55,144.28) -- (286.79,146.52) -- (288.65,148.81) -- (290.13,151.14) -- (291.23,153.51) -- (291.93,155.90) -- (292.25,158.30) -- (292.16,160.71) -- (291.69,163.11) -- (290.82,165.49) -- (289.56,167.84) -- (287.92,170.16) -- (285.90,172.42) -- (283.51,174.63) -- (280.77,176.78) -- (277.68,178.85) -- (274.25,180.83) -- (270.51,182.72) -- (266.47,184.51) -- (262.14,186.18) -- (257.55,187.75) -- (252.71,189.18) -- (247.65,190.49) -- (242.38,191.67) -- (236.93,192.70) -- (231.32,193.59) -- (225.57,194.34) -- (219.72,194.93) -- (213.78,195.36) -- (207.79,195.65) -- (201.76,195.77) -- (195.72,195.74) -- (189.70,195.55) -- (183.73,195.20) -- (177.82,194.70) -- (172.01,194.04) -- (166.32,193.24) -- (160.78,192.29) -- (155.40,191.19) -- (150.21,189.96) -- (145.24,188.60) -- (140.50,187.11) -- (136.01,185.50) -- (131.80,183.77) -- (127.89,181.94) -- (124.28,180.01) -- (120.99,177.99) -- (118.04,175.89) -- (115.45,173.72) -- (113.21,171.48) -- (111.35,169.19) -- (109.87,166.86) -- (108.77,164.49) -- (108.07,162.10) -- (107.75,159.70) -- (107.84,157.29) -- (108.31,154.89) -- (109.18,152.51) -- (110.44,150.16) -- (112.08,147.84) -- (114.10,145.58) -- (116.49,143.37) -- (119.23,141.22) -- (122.32,139.15) -- (125.75,137.17) -- (129.49,135.28) -- (133.53,133.49) -- (137.86,131.82) -- (142.45,130.25) -- (147.29,128.82) -- (152.35,127.51) -- (157.62,126.33) -- (163.07,125.30) -- (168.68,124.41) -- (174.43,123.66) -- (180.28,123.07) -- (186.22,122.64) -- (192.21,122.35) -- (198.24,122.23) -- (204.28,122.26) -- (210.30,122.45) -- (216.27,122.80) -- (222.18,123.30) -- (227.99,123.96) -- (233.68,124.76) -- (239.22,125.71) -- (244.60,126.81) -- (249.79,128.04);
+\draw[figdash,line width=1.8pt,dash pattern=on 6pt off 5pt] (249.79,128.04) -- (150.21,189.96);
+\draw[figdash,line width=1.8pt,dash pattern=on 6pt off 5pt] (249.79,128.04) -- (122.32,139.15);
+\draw[figdash,line width=1.8pt,dash pattern=on 6pt off 5pt] (277.68,178.85) -- (122.32,139.15);
+\draw[figink,line width=3.4pt] (249.79,128.04) -- (277.68,178.85) -- (150.21,189.96) -- (122.32,139.15);
+\draw[figwhite,fill=figgreen,line width=2pt] (249.79,128.04) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (249.79,128.04) {\fontsize{17}{18}\selectfont\bfseries 0};
+\draw[figwhite,fill=figgreen,line width=2pt] (277.68,178.85) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (277.68,178.85) {\fontsize{17}{18}\selectfont\bfseries 1};
+\draw[figwhite,fill=figgreen,line width=2pt] (150.21,189.96) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (150.21,189.96) {\fontsize{17}{18}\selectfont\bfseries 2};
+\draw[figwhite,fill=figgreen,line width=2pt] (122.32,139.15) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (122.32,139.15) {\fontsize{17}{18}\selectfont\bfseries 3};
+\node[inner sep=0pt,text=figgreen] at (200.00,287.00) {\fontsize{18}{19}\selectfont\bfseries One plane};
+\node[inner sep=0pt,text=figink] at (600.00,24.00) {\fontsize{20}{21}\selectfont\bfseries F  /  Alternating sign};
+\draw[figguide,line width=1.4pt] (649.79,68.20) -- (654.76,69.57) -- (659.50,71.06) -- (663.99,72.67) -- (668.20,74.40) -- (672.11,76.23) -- (675.72,78.16) -- (679.01,80.17) -- (681.96,82.27) -- (684.55,84.45) -- (686.79,86.68) -- (688.65,88.97) -- (690.13,91.31) -- (691.23,93.67) -- (691.93,96.06) -- (692.25,98.47) -- (692.16,100.87) -- (691.69,103.27) -- (690.82,105.65) -- (689.56,108.01) -- (687.92,110.32) -- (685.90,112.59) -- (683.51,114.80) -- (680.77,116.95) -- (677.68,119.01) -- (674.25,121.00) -- (670.51,122.88) -- (666.47,124.67) -- (662.14,126.35) -- (657.55,127.91) -- (652.71,129.35) -- (647.65,130.66) -- (642.38,131.84) -- (636.93,132.87) -- (631.32,133.76) -- (625.57,134.50) -- (619.72,135.09) -- (613.78,135.53) -- (607.79,135.81) -- (601.76,135.94) -- (595.72,135.90) -- (589.70,135.71) -- (583.73,135.37) -- (577.82,134.87) -- (572.01,134.21) -- (566.32,133.41) -- (560.78,132.45) -- (555.40,131.36) -- (550.21,130.13) -- (545.24,128.77) -- (540.50,127.27) -- (536.01,125.66) -- (531.80,123.94) -- (527.89,122.11) -- (524.28,120.18) -- (520.99,118.16) -- (518.04,116.06) -- (515.45,113.89) -- (513.21,111.65) -- (511.35,109.36) -- (509.87,107.03) -- (508.77,104.66) -- (508.07,102.27) -- (507.75,99.87) -- (507.84,97.46) -- (508.31,95.06) -- (509.18,92.68) -- (510.44,90.33) -- (512.08,88.01) -- (514.10,85.74) -- (516.49,83.53) -- (519.23,81.39) -- (522.32,79.32) -- (525.75,77.34) -- (529.49,75.45) -- (533.53,73.66) -- (537.86,71.98) -- (542.45,70.42) -- (547.29,68.98) -- (552.35,67.67) -- (557.62,66.50) -- (563.07,65.46) -- (568.68,64.57) -- (574.43,63.83) -- (580.28,63.24) -- (586.22,62.80) -- (592.21,62.52) -- (598.24,62.40) -- (604.28,62.43) -- (610.30,62.62) -- (616.27,62.97) -- (622.18,63.47) -- (627.99,64.12) -- (633.68,64.93) -- (639.22,65.88) -- (644.60,66.97) -- (649.79,68.20);
+\draw[figguide,line width=1.4pt] (649.79,187.87) -- (654.76,189.23) -- (659.50,190.73) -- (663.99,192.34) -- (668.20,194.06) -- (672.11,195.89) -- (675.72,197.82) -- (679.01,199.84) -- (681.96,201.94) -- (684.55,204.11) -- (686.79,206.35) -- (688.65,208.64) -- (690.13,210.97) -- (691.23,213.34) -- (691.93,215.73) -- (692.25,218.13) -- (692.16,220.54) -- (691.69,222.94) -- (690.82,225.32) -- (689.56,227.67) -- (687.92,229.99) -- (685.90,232.26) -- (683.51,234.47) -- (680.77,236.61) -- (677.68,238.68) -- (674.25,240.66) -- (670.51,242.55) -- (666.47,244.34) -- (662.14,246.02) -- (657.55,247.58) -- (652.71,249.02) -- (647.65,250.33) -- (642.38,251.50) -- (636.93,252.54) -- (631.32,253.43) -- (625.57,254.17) -- (619.72,254.76) -- (613.78,255.20) -- (607.79,255.48) -- (601.76,255.60) -- (595.72,255.57) -- (589.70,255.38) -- (583.73,255.03) -- (577.82,254.53) -- (572.01,253.88) -- (566.32,253.07) -- (560.78,252.12) -- (555.40,251.03) -- (550.21,249.80) -- (545.24,248.43) -- (540.50,246.94) -- (536.01,245.33) -- (531.80,243.60) -- (527.89,241.77) -- (524.28,239.84) -- (520.99,237.83) -- (518.04,235.73) -- (515.45,233.55) -- (513.21,231.32) -- (511.35,229.03) -- (509.87,226.69) -- (508.77,224.33) -- (508.07,221.94) -- (507.75,219.53) -- (507.84,217.13) -- (508.31,214.73) -- (509.18,212.35) -- (510.44,209.99) -- (512.08,207.68) -- (514.10,205.41) -- (516.49,203.20) -- (519.23,201.05) -- (522.32,198.99) -- (525.75,197.00) -- (529.49,195.12) -- (533.53,193.33) -- (537.86,191.65) -- (542.45,190.09) -- (547.29,188.65) -- (552.35,187.34) -- (557.62,186.16) -- (563.07,185.13) -- (568.68,184.24) -- (574.43,183.50) -- (580.28,182.91) -- (586.22,182.47) -- (592.21,182.19) -- (598.24,182.06) -- (604.28,182.10) -- (610.30,182.29) -- (616.27,182.63) -- (622.18,183.13) -- (627.99,183.79) -- (633.68,184.59) -- (639.22,185.55) -- (644.60,186.64) -- (649.79,187.87);
+\draw[figdash,line width=1.8pt,dash pattern=on 6pt off 5pt] (649.79,68.20) -- (550.21,130.13);
+\draw[figdash,line width=1.8pt,dash pattern=on 6pt off 5pt] (649.79,68.20) -- (522.32,198.99);
+\draw[figdash,line width=1.8pt,dash pattern=on 6pt off 5pt] (677.68,238.68) -- (522.32,198.99);
+\draw[figink,line width=3.4pt] (649.79,68.20) -- (677.68,238.68) -- (550.21,130.13) -- (522.32,198.99);
+\draw[figwhite,fill=figgreen,line width=2pt] (649.79,68.20) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (649.79,68.20) {\fontsize{17}{18}\selectfont\bfseries 0};
+\draw[figwhite,fill=figorange,line width=2pt] (677.68,238.68) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (677.68,238.68) {\fontsize{17}{18}\selectfont\bfseries 1};
+\draw[figwhite,fill=figgreen,line width=2pt] (550.21,130.13) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (550.21,130.13) {\fontsize{17}{18}\selectfont\bfseries 2};
+\draw[figwhite,fill=figorange,line width=2pt] (522.32,198.99) circle [radius=13pt];
+\node[inner sep=0pt,text=figwhite] at (522.32,198.99) {\fontsize{17}{18}\selectfont\bfseries 3};
+\node[inner sep=0pt,text=figgreen] at (600.00,287.00) {\fontsize{18}{19}\selectfont\bfseries Six equal edges};
+\end{tikzpicture}%
+}
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.volume_bound}{volume\_bound}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.tetrahedron}{tetrahedron}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.volume_attained}{volume\_attained}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.witness}{witness}}}
+
+\PaperSection{4}{returns}{What survives a return of the dial?}
+
+Fix an integer $q\ge1$ and $\omega=\pi/q$. Let $u_n=F_\omega^nu_0$ and use subscripts for its readings. The dial multiplier $e^{2\pi i/q}$ has order $q$. For $C_0\ne0$, sample each completed turn at $n=qk$, including $k=0$. At $q=1$ the dial appears stationary. Calling each step a turn uses the specified angular convention.
+
+\[X_{qk}=(-1)^{qk}X_0,\qquad C_{qk}=C_0,\qquad F_\omega^{2q}=Q_{2\omega}^q=Q_{2\pi}=I_2.\]
+
+For odd $q$ and $X_0>0$, the sign gives the parity of $k$. A known negative initial sign reverses the convention. At $X_0=0$ this test fails. For even $q$ the readings already repeat at $q$, while $F_\omega^q=Q_\pi=-I_2$. In every case the chosen representative returns exactly at $2q$. Some special inputs may have a shorter period.
+
+\PaperFigure{2}{Three steps per turn, starting with $C_0$ real and positive and $X_0>0$. The hand gives the phase of $C$, with positive $Z$ upward and positive $Y$ to the right. At steps 0 and 3 the hands agree and the signs differ. At steps 0 and 6 even the spinors agree.}{%
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\definecolor{figink}{HTML}{17324A}
+\definecolor{figgreen}{HTML}{006D60}
+\definecolor{figorange}{HTML}{AB481A}
+\definecolor{figfog}{HTML}{F2F7F6}
+\definecolor{figguide}{HTML}{A8BEC2}
+\definecolor{figdash}{HTML}{718D96}
+\definecolor{figwhite}{HTML}{FFFFFF}
+\fill[figfog] (0,0) rectangle (820,196);
+\node[inner sep=0pt,text=figink] at (62.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 0};
+\draw[figguide,line width=2pt] (62.00,76.00) circle [radius=32pt];
+\draw[figgreen,line width=3.8pt] (62.00,76.00) -- (62.00,48.00);
+\draw[figwhite,fill=figgreen,line width=2pt] (62.00,48.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figgreen] at (62.00,130.00) {\fontsize{19}{20}\selectfont\bfseries +X};
+\node[inner sep=0pt,text=figink] at (62.00,172.00) {\fontsize{18}{19}\selectfont\bfseries Start};
+\node[inner sep=0pt,text=figink] at (178.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 1};
+\draw[figguide,line width=2pt] (178.00,76.00) circle [radius=32pt];
+\draw[figorange,line width=3.8pt] (178.00,76.00) -- (202.25,90.00);
+\draw[figwhite,fill=figorange,line width=2pt] (202.25,90.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figorange] at (178.00,130.00) {\fontsize{19}{20}\selectfont\bfseries -X};
+\node[inner sep=0pt,text=figink] at (294.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 2};
+\draw[figguide,line width=2pt] (294.00,76.00) circle [radius=32pt];
+\draw[figgreen,line width=3.8pt] (294.00,76.00) -- (269.75,90.00);
+\draw[figwhite,fill=figgreen,line width=2pt] (269.75,90.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figgreen] at (294.00,130.00) {\fontsize{19}{20}\selectfont\bfseries +X};
+\node[inner sep=0pt,text=figink] at (410.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 3};
+\draw[figguide,line width=2pt] (410.00,76.00) circle [radius=32pt];
+\draw[figorange,line width=3.8pt] (410.00,76.00) -- (410.00,48.00);
+\draw[figwhite,fill=figorange,line width=2pt] (410.00,48.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figorange] at (410.00,130.00) {\fontsize{19}{20}\selectfont\bfseries -X};
+\node[inner sep=0pt,text=figink] at (410.00,172.00) {\fontsize{18}{19}\selectfont\bfseries One turn};
+\node[inner sep=0pt,text=figink] at (526.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 4};
+\draw[figguide,line width=2pt] (526.00,76.00) circle [radius=32pt];
+\draw[figgreen,line width=3.8pt] (526.00,76.00) -- (550.25,90.00);
+\draw[figwhite,fill=figgreen,line width=2pt] (550.25,90.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figgreen] at (526.00,130.00) {\fontsize{19}{20}\selectfont\bfseries +X};
+\node[inner sep=0pt,text=figink] at (642.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 5};
+\draw[figguide,line width=2pt] (642.00,76.00) circle [radius=32pt];
+\draw[figorange,line width=3.8pt] (642.00,76.00) -- (617.75,90.00);
+\draw[figwhite,fill=figorange,line width=2pt] (617.75,90.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figorange] at (642.00,130.00) {\fontsize{19}{20}\selectfont\bfseries -X};
+\node[inner sep=0pt,text=figink] at (758.00,20.00) {\fontsize{19}{20}\selectfont\bfseries 6};
+\draw[figguide,line width=2pt] (758.00,76.00) circle [radius=32pt];
+\draw[figgreen,line width=3.8pt] (758.00,76.00) -- (758.00,48.00);
+\draw[figwhite,fill=figgreen,line width=2pt] (758.00,48.00) circle [radius=6pt];
+\node[inner sep=0pt,text=figgreen] at (758.00,130.00) {\fontsize{19}{20}\selectfont\bfseries +X};
+\node[inner sep=0pt,text=figink] at (758.00,172.00) {\fontsize{18}{19}\selectfont\bfseries Two turns};
+\draw[figguide,line width=1.6pt] (104.00,172.00) -- (347.00,172.00);
+\draw[figguide,line width=1.6pt] (473.00,172.00) -- (684.00,172.00);
+\end{tikzpicture}%
+}
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.orbit_readout}{orbit\_readout}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.signed_returns}{signed\_returns}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.dial_return}{dial\_return}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.full_return}{full\_return}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.no_counter_at_return}{no\_counter\_at\_return}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.no_full_counter}{no\_full\_counter}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.no_counter_even_on_spinors}{no\_counter\_even\_on\_spinors}}}
+
+\PaperTheorem{Theorem 4. Sharp storage for odd returns}{Let a decoder see the full spinor and a supplementary register in a finite set $A$. Exact recovery of $k=0,\ldots,K-1$ requires $|A|\ge\lceil K/2\rceil$. For odd $q$ and $X_0>0$ this many states suffice.}
+
+\PaperProof{At all even returns the spinor is $u_0$. An exact decoder therefore needs distinct register values on these $\lceil K/2\rceil$ samples, for any $q$. Conversely assign $j=\lfloor k/2\rfloor$. For odd $q$ the decoder returns $2j+[X_{qk}<0]$, where brackets denote an indicator. This equals $k$, and the assigned slots lie in the stated range.}
+
+For $K=0$ the slot assertion is vacuous. For $K\ge1$ the register can be cyclic. No function of the recurring spinor alone can distinguish every return, even with unlimited precision. The bound concerns this $F_\omega$ and this sampling rule. Theorem 2 alone fixes no common phase history.
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.memory_bound}{memory\_bound}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.decode_turn}{decode\_turn}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.sharp_storage}{sharp\_storage}}}
+
+\PaperNote{Smallest joint example}{For $q=1,2$ the determinant vanishes. At $q=3$, the state of \S{}3 gives $V^2=4$ and a parity bit. At $q=4$ it maximizes volume but the sign repeats at a complete return. Minimality is within this one-turn family.}
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.three_steps}{three\_steps}}}
+
+\PaperSection{5}{counting}{From a phase to a reversible count}
+
+Assigning a register slot to each sample proves a capacity bound. To implement the assignment we must update the register without being told the value of $k$. First consider the return section for odd $q$, $q\omega=\pi$ and $X_0>0$.
+
+\PaperTheorem{Proposition 5. Reversible carry}{Let $b=[X<0]$ be the observed bit and $j\in\mathbb Z$ a supplied high digit. A reversible update on $\{0,1\}\times\mathbb Z$ advances $L(b,j)=2j+b$ by one.}
+
+\[T(b,j)=(1-b,j+b),\qquad T^{-1}(b,j)=(1-b,j-(1-b)).\]
+
+\PaperProof{Substitution gives both inverse laws and $L(T(b,j))=L(b,j)+1$. The parity of $L$ determines $b$, hence $L$ is injective. By Theorem 4 the sampled pair and the $k$th iterate from $(0,0)$ both have value $k$, so they coincide.}
+
+\[([X_{qk}<0],\lfloor k/2\rfloor)=T^k(0,0).\]
+
+For a finite horizon $K\ge1$, reduce $j$ modulo $\lceil K/2\rceil$ in both directions. The integer formula agrees with the cyclic one up to the last required sample.
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.reversible_carry}{reversible\_carry}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.sample_eq}{sample\_eq}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.value_injective}{value\_injective}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.samples_iterate}{samples\_iterate}}}
+
+\PaperSub{A trigger on each elementary step}
+
+With $\omega=\pi/3$, assume $X_0>0$, $Y_0=0$ and $Z_0>0$. Use the current state to trigger a write to an integer register. Define
+
+\[A(u,j)=(F_{\pi/3}u,\ j+[X(u)<0\ \land\ Z(u)>0]).\]
+
+The three incoming values of $Z$ in a turn are $Z_0,-Z_0/2,-Z_0/2$. Only the first can trigger a carry, precisely when $X<0$. The dial then returns, and the sign flips. Induction with Proposition 5 gives
+
+\[A^{3k}(u_0,0)=(F_{\pi/3}^{3k}u_0,\lfloor k/2\rfloor).\]
+
+Undo the spinor step first and subtract the indicator evaluated there to reverse the update. No step number enters $A$. For the same exact step angle the sign pattern also persists when $|\arg C_0|<\pi/6$, since the cosines at the next two phases remain negative. This phase margin is an analytical extension.
+
+\ProofLinks{Generation}{\mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.tick_inverse}{tick\_inverse}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.section_signs}{section\_signs}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.tick_three}{tick\_three}} \textperiodcentered{} \mbox{\href{https://torusphysics.com/proof-catalog.html\#TorusPhysics.PCU.Generation.autonomous_counter}{autonomous\_counter}}}
+
+\PaperNote{Resources}{The sign provides the low bit. The writable register and unit increment are supplied. An unbounded count needs unbounded capacity. For instance, ten samples indexed from zero need five register states because returns $0,2,4,6,8$ share one spinor.}
+
+\PaperSub{Outside exact resonance}
+
+If $\omega/\pi$ is irrational and $C_0\ne0$, equal readings at distinct steps would give $e^{2i(n-m)\omega}=1$, a contradiction. An inverse on that orbit can label steps given the initial phase and unlimited precision. A continuous real readout on the compact normalized state sphere is bounded. Such a readout cannot count indefinitely.
+
+\PaperSection{6}{interpretation}{What would distinguish the two rules?}
+
+\PaperSub{Six distances and a common frame}
+
+For four normalized records set $D_{ij}=I(u_i,u_j)$. The Gram matrix of the three differences from the initial record has entries
+
+\[H_{ij}=\tfrac12(D_{0i}+D_{0j}-D_{ij}),\qquad i,j\in\{1,2,3\}.\]
+
+Indeed $H=M^{\mathrm{T}}M$ for the column matrix $M$ in \S{}3, by polarization. Hence $\det H=V^2$. A positive determinant excludes every planar realization of the six distances. For the regular tetrahedron the diagonal is $8/3$, the off-diagonal entries are $4/3$, and $\det H=256/27$. These data determine the squared determinant but lose its sign.
+
+The Bloch representation already bounds the Euclidean embedding dimension by three. Saturating it concerns four records on a sphere. It does not derive a spatial manifold, locality, signal propagation or a conversion from ticks to proper time. Preserving intervals under a simultaneous update of both inputs supplies no apparatus for comparing different instants.
+
+\PaperSub{Why orientation matters}
+
+Unitary and antiunitary symmetries are familiar from \href{https://doi.org/10.1063/1.1704188}{Wigner's theorem}. With a prescribed dial action the elementary argument in \S{}2 selects two particular actions on rays. No continuous path of norm- and interval-preserving actions starting at the identity reaches $F$. On the unit Bloch sphere a distance isometry preserves scalar products. The images of an orthonormal basis thus determine its orthogonal extension to all of $\mathbb R^3$. Along a continuous path the determinant stays $+1$, whereas the action of $F$ has determinant $-1$.
+
+There is also a \href{https://doi.org/10.1016/0024-3795(75)90075-0}{complete positivity} obstruction. On pure density matrices $F$ acts as $\rho\mapsto U\rho^{\mathrm{T}}U^\dagger$, with $U=Q_\omega\operatorname{diag}(i,-i)$. Pure projectors span the Hermitian matrices, fixing any linear channel extension. Partial transposition of the projector on $(|00\rangle+|11\rangle)/\sqrt2$ gives half the swap, with eigenvalue $-1/2$ on the antisymmetric state. Unitary conjugation leaves that eigenvalue unchanged. This excludes a deterministic gate on an arbitrary unknown qubit. Classical complex amplitudes obey different constraints.
+
+\PaperNote{A discriminating test}{Fix the initial state, dial advance and calibration independently. For $X_0\ne0$, measure the sign at each step and compare consecutive intervals. The predicted difference is $4X_0^2$. Reconstruct $H$ from four records in the full-rank regime. Sampling every second step loses the distinction because $F_\omega^2=Q_{2\omega}$. Programming a device to implement $F$ tests that implementation. The primordial hypothesis needs an independently identified physical system.}
+
+\PaperSub{A control and an open question}
+
+Rank alone cannot identify $F$. Take the Cayley parameter $1/2$, so $r=3/5$, $s=4/5$. From $(1,0)$, alternate $Q$ with $R=\operatorname{diag}(r+is,r-is)$. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/research/pcu-ii/two_axis_control.py}{Direct substitution} for the sequence $Q,R,Q$ gives $V=-6193152/9765625$. This control supplies a second axis and a switching bit. Can a single physical mechanism preserve the frame and distinguish histories at steps 0 and 6 of the three-step model? Any such record must reside beyond the recurring spinor.
+
+\PaperSection{7}{evidence}{Formal scope and reproducibility}
+
+\PaperSub{Reading the Lean results}
+
+Each Lean link opens a named result in the \href{https://torusphysics.com/proof-catalog.html}{proof catalogue}. The two modules contain 57 theorem declarations. In this edition, queries for all 57 in Lean 4.37.0-rc1 returned only the standard axioms propext, Classical.choice and Quot.sound.
+
+\Module{Reconstruction and the internal dial}{\href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialReconstruction.lean}{PrimordialReconstruction.lean}}{13}{SeedAudit}{The scalar counterexample, forced linearity, exact exchange, the Cayley chart, the constant axis, the dark port and the dial chord.}
+
+\Module{Observable dynamics and storage}{\href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialGeneration.lean}{PrimordialGeneration.lean}}{44}{Generation}{The two actions, the fixed representative, the determinant and bound, the tetrahedron, returns, finite storage, reversible carry and the three-step trigger.}
+
+The exchange proof invokes \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L294-L301}{E140}. The return proofs use the iteration identity of \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L413-L433}{E141}. The earlier tetrahedron in E137 and the reference comparison in \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean\#L423-L446}{E138} provide context. Neither supplies the alternative update. The new results use the earlier Bloch map and interval conventions.
+
+\PaperNote{Analytical scope}{The unitary-group observation for the weaker hypotheses, openness, the full equality characterization, minimal turn size, cyclic reduction, phase margin, irrational case, Gram test, two-axis control, orientation and channel arguments are given here in prose. Lean proves the volume bound and exhibits equality separately. The finite-slot theorem gives a decoder. The autonomous update uses an integer register.}
+
+\PaperSub{Reproducing the declarations}
+
+Use the \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/lean4/lean-toolchain}{pinned toolchain} and project dependencies. Run these commands at the repository root.
+
+\begin{Commands}
+cd lean4
+lake build TorusPhysics.Branch3_EmergentPhysics.PrimordialGeneration
+lake env lean --stdin <<'LEAN'
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialGeneration
+#print axioms TorusPhysics.PCU.SeedAudit.reconstruction_without_linearity
+#print axioms TorusPhysics.PCU.Generation.full_return
+LEAN
+\end{Commands}
+
+The second module imports the first. The two Lean queries inspect the axioms of representative results. The \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/PROOF_PROTOCOL.md}{verification protocol} covers wider checks. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/research/pcu-ii/check_examples.py}{Spinor examples} use floating point for trajectories and exact fractions for a determinant sweep. A \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/research/pcu-ii/two_axis_control.py}{two-axis control} uses rational arithmetic. These are mathematical checks. A physical hypothesis needs data.
+
+\PaperSub{Sources}
+
+\Reference{1}{S. Fiedorowicz. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/papers/paper0_primordial_creation_unit_foundational_theory.tex}{The Primordial Creation Unit}, Paper 0, Torus Physics, December 2026, \S{}\S{}2 and 3. Historical edition \href{https://github.com/fiedorowiczsz-eng/torus-physics/tree/88cea4584567f2ce8b659b8b6ecd62e1978878d8}{88cea458} and \href{https://torusphysics.com/paper.html}{revised Paper 0}.}
+
+\Reference{2}{S. Fiedorowicz. Torus Physics formalization at \href{https://github.com/fiedorowiczsz-eng/torus-physics/tree/88cea4584567f2ce8b659b8b6ecd62e1978878d8}{88cea458}. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean}{PrimordialOscillatorSelfSimulation.lean}, lines \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L43-L58}{43-58}, \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L244-L301}{244-301}, \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/PrimordialOscillatorSelfSimulation.lean\#L413-L433}{413-433}. \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean}{FourSpaceDiversityAndReferenceClock.lean}, lines \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean\#L301-L326}{301-326}, \href{https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch3_EmergentPhysics/FourSpaceDiversityAndReferenceClock.lean\#L423-L446}{423-446}.}
+
+\Reference{3}{V. Bargmann. \href{https://doi.org/10.1063/1.1704188}{Note on Wigner's Theorem on Symmetry Operations}. Journal of Mathematical Physics 5 (7), 862-868 (1964). \href{https://doi.org/10.1063/1.1704188}{DOI 10.1063/1.1704188}.}
+
+\Reference{4}{M.-D. Choi. \href{https://doi.org/10.1016/0024-3795(75)90075-0}{Completely positive linear maps on complex matrices}. Linear Algebra and its Applications 10 (3), 285-290 (1975). \href{https://doi.org/10.1016/0024-3795(75)90075-0}{DOI 10.1016/0024-3795(75)90075-0}.}
+\end{document}
