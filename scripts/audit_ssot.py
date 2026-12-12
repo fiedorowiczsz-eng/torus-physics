@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -286,7 +287,7 @@ def main() -> int:
         ROOT / "PROOF_PROTOCOL.md",
         ROOT / "CLAUDE.md",
         ROOT / "AGENTS.md",
-        ROOT / "proof_graph" / "PROOF_GRAPH.md" if False else PROOF_MD,
+        PROOF_MD,
         ROOT / "lean4" / "README.md",
         ROOT / "torus_engine" / "README.md",
         ROOT / "papers" / "PAPER0_PRIMORDIAL_CREATION_UNIT.md",
@@ -314,26 +315,23 @@ def main() -> int:
             if not resolved.exists():
                 errors.append(f"Broken relative link in {mf.relative_to(ROOT)}: {target}")
 
-    # Zero /Users/ path leaks anywhere in tracked text files
-    for p in ROOT.rglob("*"):
-        if not p.is_file():
-            continue
-        if any(
-            part in {
-                ".git", ".lake", "__pycache__", ".pytest_cache",
-                "node_modules", ".wrangler",
-            }
-            for part in p.parts
-        ):
-            continue
-        if p.suffix.lower() in {".png", ".jpg", ".ico", ".pdf"} or p.name == "audit_ssot.py":
-            continue
-        try:
-            content = p.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue
-        if "/Users/" in content:
-            errors.append(f"Local path leak '/Users/' found in {p.relative_to(ROOT)}")
+    # Prune dependencies before walking a checkout and its build cache.
+    excluded = {".git", ".lake", "__pycache__", ".pytest_cache", "node_modules", ".wrangler"}
+    for folder, dirs, names in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in excluded]
+        for name in names:
+            p = Path(folder) / name
+            if p.suffix.lower() in {".png", ".jpg", ".ico", ".pdf"} or p.name == "audit_ssot.py":
+                continue
+            if p.is_symlink():
+                errors.append(f"Unexpected symlink in {p.relative_to(ROOT)}")
+                continue
+            try:
+                content = p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            if "/Users/" in content:
+                errors.append(f"Local path leak '/Users/' found in {p.relative_to(ROOT)}")
 
     # Verify official A4 PDF publications (Papers 0-3) in both papers/ and docs/papers/
     pdf_names = (
