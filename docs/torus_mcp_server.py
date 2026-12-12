@@ -1,124 +1,187 @@
 #!/usr/bin/env python3
 """Zero-dependency Graph MCP Server for Torus Physics (Lekcja modulo).
 
-Exposes the 79-node, 158-edge Lean 4 Proof & Transition Graph over stdio MCP
+Exposes the Lean 4 proof graph and declaration catalog over stdio MCP
 (JSON-RPC 2.0, auto-detecting newline-delimited and Content-Length framing).
 """
 from __future__ import annotations
 
-from collections import deque
+from collections import defaultdict, deque
 import json
 import os
 from pathlib import Path
+import re
 import sys
+import tempfile
+import time
 import urllib.request
 from typing import Any
 
-SERVER_INFO = {"name": "torus-physics-mcp", "version": "2.5.0"}
+LEGACY_VERSION = "2.5.0"
 REMOTE_GRAPH_URL = "https://torusphysics.com/proof_graph_ssot.json"
 REMOTE_BRIEFING_URL = "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md"
+CACHE_TTL_SECONDS = 300
 GITHUB_BLOB_BASE = "https://github.com/fiedorowiczsz-eng/torus-physics/blob/main/"
 ALLOWED_CLASSES = ("I", "II", "III", "IV")
+LEAN_KINDS = {
+    "twierdzenie": "theorem", "definicja": "definition", "typ": "type",
+    "konstruktor": "constructor", "rekursor": "recursor",
+}
+
+# The published 2.5.0 graph predates the release block. Only that graph uses this snapshot.
+LEGACY_VERIFICATION = {
+    "lean_version": "v4.37.0-rc1 + Mathlib",
+    "safeverify_theorems": 5012,
+    "safeverify_modules": 99,
+    "safeverify_replayed_constants": 2033,
+    "safeguard_a_theorems": 344,
+    "nanoda_checked_declarations": {
+        "quantum_gravity_14_modules": 45455,
+        "four_space_diversity_and_clock": 27310,
+        "primordial_oscillator_self_sim": 17647,
+        "chemistry_mappings_and_fine_structure": 29152,
+        "koide_and_boyle_turok_zero_higgs": 28981,
+        "weak_pmns_and_neutrinos": 20578,
+        "nuclear_baryons_deuteron_and_dark_sector": 21676,
+    },
+    "sorry_ax": 0,
+    "custom_axioms": 0,
+    "authored_custom_structures": 0,
+    "frozen_spec_sha256": "80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f",
+    "numpy_tests": "54/54 PASS",
+}
+
+E140_STATEMENT = (
+    "A complex-linear map on ℂ² belongs to SU(2) if and only if it preserves the norm and "
+    "the full complex wedge Ω(u,v) for all pairs. The scalar interval 4|Ω|² loses the "
+    "determinant phase. The map iI preserves the norm and interval but has determinant −1."
+)
+
+LEGACY_E140 = {
+    "etykieta_en": "SU(2) code reconstruction from the norm and full complex wedge Ω",
+    "etykieta_pl": "Rekonstrukcja SU(2) z normy i pełnej wartości zespolonej Ω",
+    "opis_en": E140_STATEMENT,
+    "opis_pl": (
+        "Odwzorowanie zespolono-liniowe na ℂ² należy do SU(2) wtedy i tylko wtedy, gdy "
+        "zachowuje normę i pełną zespoloną wartość klina Ω(u,v) dla każdej pary. Interwał "
+        "4|Ω|² gubi fazę wyznacznika. Przekształcenie iI zachowuje normę i interwał, a ma "
+        "wyznacznik −1."
+    ),
+    "intuicja_en": "Preserving Ω fixes the determinant to one. Preserving its magnitude leaves the phase free.",
+    "intuicja_pl": "Zachowanie Ω wymusza wyznacznik równy jeden. Zachowanie modułu Ω pozostawia fazę dowolną.",
+    "mech_en": (
+        "Evaluate the full wedge on the standard basis to recover the determinant. Use "
+        "the norm identities to recover the SU(2) coefficients."
+    ),
+}
+
+LEGACY_E141_MECHANISM = (
+    "E141 proves a resource bound for nested applications of Q. E140 separately "
+    "characterizes SU(2) by preservation of the norm and full complex wedge Ω."
+)
 
 POSTULATE_SUMMARY = {
     "postulate_title": "Fundamental Postulate — The Primordial Creation Unit",
     "author": "Szymon Fiedorowicz",
     "statement_en": (
-        "At the very foundation exists one primordial object: a pair of mutually "
-        "quadrature-coupled complex phase oscillations (z1, z2) in C^2 ~= R^4 "
-        "governed by one reversible 4-line Cayley/quadrature rule (x = nT + r, "
-        "canonical wedge Omega(u,v) = u1*v2 - u2*v1). Every field of mathematics "
-        "and every law of physics emerge from this object — hence all reality "
-        "originates from it, and the goal of this work is to prove this theorem "
-        "by theorem."
+        "The Primordial Creation Unit postulates two complex amplitudes in ℂ² evolving by "
+        "a reversible quadrature rule Q. The project studies which mathematical and "
+        "physical models can be built from this rule and the canonical wedge Ω(u,v) = "
+        "u₁v₂ − u₂v₁."
     ),
-    "verification": {
-        "lean_version": "v4.37.0-rc1 + Mathlib",
-        "safeverify_theorems": 5012,
-        "safeverify_modules": 99,
-        "safeverify_replayed_constants": 2033,
-        "safeguard_a_theorems": 344,
-        "nanoda_checked_declarations": {
-            "quantum_gravity_14_modules": 45455,
-            "four_space_diversity_and_clock": 27310,
-            "primordial_oscillator_self_sim": 17647,
-            "chemistry_mappings_and_fine_structure": 29152,
-            "koide_and_boyle_turok_zero_higgs": 28981,
-            "weak_pmns_and_neutrinos": 20578,
-            "nuclear_baryons_deuteron_and_dark_sector": 21676,
-        },
-        "sorry_ax": 0,
-        "custom_axioms": 0,
-        "authored_custom_structures": 0,
-        "frozen_spec_sha256": (
-            "80e6231573f7f4ceab64896d3b6632e0df3a6e01737558ef469eb36825761a3f"
-        ),
-        "numpy_tests": "54/54 PASS",
-    },
     "epistemic_boundaries": (
-        "Open Clay problems (EffectiveAbc, DirichletGRH, ValiantPermanentGap) "
-        "are explicitly typed as unassumed `Conjecture_* : Prop` definitions in "
-        "Spec.lean, never axioms or sorry. Classical literature pillars "
-        "(Fermat 3,4, Weil RH over F_p, Polya 1913, Grenet 2011, Strassen 1988, "
-        "Koide 1982/1983, Boyle-Turok 2021, Fock 1935, Yilmaz 1958, "
-        "Makukov-Mychelkin 2018) are cleanly "
-        "separated from Author's Original Contributions (Classes I-V)."
+        "Lean checks the stated implications under their hypotheses. The abc conjecture, "
+        "GRH and P vs NP remain open. Deriving physical 3+1D spacetime remains a research "
+        "programme. The lattice is a postulate. Spatial coupling is not derived from the "
+        "single-site rule. Torus Physics is an OpenWave M12 applicant only. The author’s "
+        "criteria mapping carries no platform score or external endorsement."
     ),
     "mathematics_and_complexity_highlights": [
-        "E140-E141 (Seed): SU(2) code reconstruction iff (S^3 norm + 3+1D tau^2) & K-level nested self-simulation",
-        "E112-E114/E139: Bilinear wedge rigidity, flat Z collapse & CharP 2 perm=det collapse in every dim",
-        "E67 (Paper 1 PDF): Constructive cutoff B & O(B) single-pass GL(2,Z) Skolem zero scanner",
-        "E130 (Paper 2 PDF): Pasten-Leibniz 8Z != 16Z local radical vs global ideal gap on 3+13=16",
-        "E127-E131 (Goal_28): Polya 2x2 vs 3x3 no-go (0/512), Grenet 7x7 lift & 2^k CRT bisection",
-        "Goal_27 / E01-E05: Unconditional F_p Weil RH, Catalan, AKS, sharp sqrt(5) Hurwitz, cardioid 1/5",
+        "E140. " + E140_STATEMENT,
+        "E67 gives a finite single-pass zero test for the specified unimodular recurrence.",
+        "E130 separates local and global determinant images on 3 + 13 = 16.",
+        (
+            "E127–E131 study determinant representations and arithmetic examples. They "
+            "leave the general complexity questions open."
+        ),
     ],
     "physics_and_spacetime_highlights": [
-        "E137: 3+1=4 regular tetrahedron (3a/pi)arccos(-1/3), K_{1,3} ratio 9/4 & Schur signature (3,1)",
-        "E138: Internal reference clock odplywDarkPortProb resolves S^3 metric 2|sin(delta/2)| over Bloch S^2",
-        "E80 / E98: SU(2) equator chi=1/8 (Open Problem 43), N=3 Koide generation lock & 118 Fock elements",
-        "E142-E146: Two-sided Fock R^3 <-> S^3 & Hopf-KS Coulomb, O(4) sp^3 -1/3, S^3 Madelung Z=2..168, Z/N Z Huckel 4m+2 & AGM invAlphaGeom(1/5) in (137.049, 137.051) with alpha = Z_0/(2 R_K)",
-        "E147-E149: First-principles Z_3 equipartition Q=2/3 (no Brannen assumed), theta_0=2/9 & 6*pi^5 brackets, and Boyle-Turok (arXiv:2110.06258) Weyl zero-Higgs (0,12,36,48) via composite SU(2) wedge Omega(u,v)",
-        "E150-E158 (external 31-criteria mapping, M12 applicant): Neutrino neutrality Y_L=-1/2 & chiral parity (E150), uTBM PMNS + tetrahedral -1/3 + holonomy sin^2(theta_13) in (0.024,0.025) (E151), G_F/sqrt(2)=1/(2v^2) Michel 1/2 (E152), Sargent Delta^5/30 beta decay (E153), neutron negative <r^2>_n (E154), deuteron Q_d>0 (E155), Mayer-Jensen magic [2,8,20,28,50,82,126] (E156), Goldstone pion S^3 & GMO 4m_K^2=3m_eta8^2+m_pi^2 (E157), and dark hopfion H!=0 + a_0=cH_0/(2*pi) (E158)",
-        "E86-E87/E103: Unique ! PPN=(1,1,1), throat b/R=2 & falsifiable +4.63% EHT shadow (b_crit=2eM)",
+        "The interval 4|Ω|² is positive exactly when Ω ≠ 0.",
+        "E137 studies a tetrahedron and a Schur signature criterion under specified couplings.",
+        (
+            "E138 uses an internal reference to detect a common phase shift invisible to "
+            "a single Bloch readout."
+        ),
+        "E141 relates nested executions of Q to the number of host ticks.",
+        "E150–E158 describe weak, nuclear and dark-sector models in the author’s OpenWave mapping.",
     ],
     "quantum_gravity_spotlight": {
-        "paper": "Paper 3 (14 Lean 4 modules, 131 public QG theorems, 45,455 nanoda-checked declarations, 0 sorryAx)",
+        "paper": "Paper 3 — Quantum Gravity",
         "summary": (
-            "A single quadratic Torus phase-strain stiffness K > 0 locks both Newton's G = c^4/(64*pi*K) "
-            "and GW modal mass mu_TT = c^2*V/(16*pi*G) with zero free relative couplings, while Skyrme core "
-            "regularization s_ell(r) = sqrt(r^2 + ell^2) gives global radial null completeness on (-inf, +inf) "
-            "and preserves the testable +4.63% EHT black-hole shadow b_crit = 2eM."
+            "The model relates the weak-field detector and two-mass clock couplings "
+            "through one stiffness parameter."
         ),
         "highlights": [
-            "E132 (TidalDetector): Two-pulse TT Fock vacuum weights (0, 4*kappa^2) vs classical (2*kappa^2, 2*kappa^2)",
-            "E133 (SupportedMasses): Non-separable BMV two-mass clock entanglement inside (0, 2*pi)",
-            "E136 (UnifiedActionBridge): Same stiffness K locks kappa^2 = 2*pi*G*hbar*omega^3/(c^2*V) to BMV G",
-            "E134-E135 (CoreRegularization): Cures -M^2*E^2/r^4 via throat E^2*(M-ell)/ell^3 & keeps 2eM",
+            "E132–E133 treat two-pulse detectors and two-mass entanglement.",
+            "E134–E135 compare singular and regularized tidal behaviour.",
+            "E136 connects the detector and clock couplings in the chosen action.",
         ],
-        "scope_note": "Linearized weak-field TT quantization + prescribed Skyrme core ansatz; nonlinear backreaction open.",
+        "scope_note": (
+            "The calculation uses linearized modes and a prescribed core profile. "
+            "Nonlinear backreaction remains open."
+        ),
     },
     "next_steps_trajectory": (
-        "Extending Lean 4 formalization of emergent gauge/matter dynamics, "
-        "interactive 3D/4D S^3 and nested simulation visuals, high-precision "
-        "torus_engine benchmarks, dual-kernel tooling, and experimental tests "
-        "(EHT +4.63% shadow, BMV clock entanglement, two-pulse TT detectors)."
+        "Test physical predictions and investigate which additional assumptions are "
+        "needed to obtain spatial dynamics."
     ),
-    "links": {
-        "website": "https://torusphysics.com/",
-        "openwave_criteria_mapping": "https://torusphysics.com/#openwave",
-        "remote_mcp": "https://torusphysics.com/mcp",
-        "openapi_spec": "https://torusphysics.com/openapi.json",
-        "paper0_pdf": "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
-        "paper0_web": "https://torusphysics.com/paper.html",
-        "paper1_pdf": "https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf",
-        "paper2_pdf": "https://torusphysics.com/papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf",
-        "paper3_pdf": "https://torusphysics.com/papers/paper3_quantum_gravity_unified_action_lean4.pdf",
-        "ai_briefing": "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md",
-        "github": "https://github.com/fiedorowiczsz-eng/torus-physics",
-        "email": "torusphysics@gmail.com",
-        "x_twitter": "https://x.com/TorusPhysics",
-    },
 }
+
+BASE_LINKS = {
+    "website": "https://torusphysics.com/",
+    "openwave_criteria_mapping": "https://torusphysics.com/#openwave",
+    "remote_mcp": "https://torusphysics.com/mcp",
+    "openapi_spec": "https://torusphysics.com/openapi.json",
+    "paper0_pdf": "https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf",
+    "paper0_web": "https://torusphysics.com/paper.html",
+    "paper1_pdf": "https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf",
+    "paper2_pdf": "https://torusphysics.com/papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf",
+    "paper3_pdf": "https://torusphysics.com/papers/paper3_quantum_gravity_unified_action_lean4.pdf",
+    "ai_briefing": "https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md",
+    "github": "https://github.com/fiedorowiczsz-eng/torus-physics",
+    "email": "torusphysics@gmail.com",
+    "x_twitter": "https://x.com/TorusPhysics",
+}
+
+CATALOG_LINKS = {
+    "pcu_ii": "https://torusphysics.com/papers/pcu-ii.html",
+    "paper2_supplement": "https://torusphysics.com/papers/paper2-supplement.html",
+    "comparisons": "https://torusphysics.com/papers/comparisons.html",
+    "proof_catalog": "https://torusphysics.com/proof-catalog.html",
+    "ring": "https://torusphysics.com/ring.html",
+}
+
+CATALOG_MATHEMATICS = [
+    (
+        "The Paper 2 supplement treats 32 + 49 = 81. Both determinant images are 3024ℤ, "
+        "yet a particular lift extends exactly when 20 divides its parameter."
+    ),
+    (
+        "The comparison results keep Conjecture_SourceBound, Conjecture_SourceGRH, lower "
+        "and compile as hypotheses where required."
+    ),
+]
+
+PCU_II_SCOPE = (
+    "PCU II keeps Q as the Paper 0 rule. Exact preservation of Ω forces complex "
+    "linearity. Adding norm preservation and exchange symmetry selects the quadrature "
+    "family Q with a free angle. A different hypothesis preserves the norm and all "
+    "pairwise intervals and fixes the relative phase advance. It permits two actions on "
+    "Bloch readouts, represented by Q and antiunitary F. F conjugates Ω, so E140 excludes "
+    "it. F cannot act as a universal deterministic gate on an unknown qubit. The "
+    "tetrahedron is a geometry of readouts. The counter uses a supplied register and "
+    "increment operation."
+)
 
 
 def _candidate_graph_paths() -> list[Path]:
@@ -132,12 +195,103 @@ def _candidate_graph_paths() -> list[Path]:
         here / "./proof_graph_ssot.json",
         here / "../docs/proof_graph_ssot.json",
         here / "../wydanie-przyczynowe/GRAF_POKRYC_I_WYNIKAN_LEAN.json",
-        Path.home() / ".cache" / "torus-physics" / "proof_graph_ssot.json",
     ])
     return [p.resolve() for p in cands]
 
 
+def _release_version(graph: dict[str, Any]) -> str:
+    return graph.get("release", {}).get("version", LEGACY_VERSION)
+
+
+def _proof_search_rows(rows: list[dict[str, Any]]) -> list[tuple]:
+    # Folding the full Lean signatures and bilingual text on each query is
+    # much costlier than scanning the compact declaration names.
+    fields = ("id", "opis_en", "opis_pl", "modul", "plik", "group", "wypowiedz")
+    return [
+        (row, row.get("id", "").lower(), row["twierdzenie"].lower(),
+         row.get("etykieta_en", "").lower(), row.get("etykieta_pl", "").lower(),
+         " ".join(row.get(field, "") for field in fields).lower(),
+         tuple(dep.lower() for dep in row.get("dependencies", [])))
+        for row in rows
+    ]
+
+
+class _Graph(dict):
+    """Keep the lookup tables on this snapshot, outside its JSON payload."""
+
+    def __init__(self, raw: dict[str, Any]):
+        super().__init__(raw)
+        self.by_id = defaultdict(list)
+        self.by_name = defaultdict(list)
+        self.declarations = []
+        self.edge_search = _proof_search_rows(raw.get("krawedzie", []))
+        self.catalog_search = _proof_search_rows(raw.get("proof_catalog", []))
+        self.node_search = [
+            (w, " ".join([
+                w["id"], w.get("tytul_en", ""), w.get("tytul_pl", ""),
+                w.get("podtytul_en", ""), w.get("podtytul_pl", ""),
+                " ".join(w.get("twierdzenia", [])),
+            ]).lower())
+            for w in raw.get("wezly", [])
+        ]
+        inline = set()
+        for row in raw.get("krawedzie", []) + raw.get("proof_catalog", []):
+            name = row["twierdzenie"]
+            inline.add(name)
+            self.by_name[name.lower()].append(row)
+            if "id" in row:
+                self.by_id[row["id"].lower()].append(row)
+
+        # Index rows are [name, module, line, kind, type, axioms]. They all
+        # participate in search. An existing edge or catalog entry owns its
+        # exact name for proof lookup, including its original source range.
+        index = raw.get("declaration_index", [])
+        if len(index) != raw.get("release", {}).get("declarations", len(index)):
+            raise ValueError("Declaration index does not match the graph release")
+        for row in index:
+            name, module = row[:2]
+            lower_name = name.lower()
+            self.declarations.append((lower_name, module.lower(), row, name in inline))
+            if name not in inline:
+                self.by_name[lower_name].append({"twierdzenie": name, "index_row": row})
+
+    def proof_matches(self, key: str) -> list[dict[str, Any]]:
+        q = key.lower()
+        if q in self.by_id:
+            return self.by_id[q]
+        if q in self.by_name:
+            hits = self.by_name[q]
+            return [r for r in hits if r["twierdzenie"] == key] or hits
+        return [
+            row for name, rows in self.by_name.items() for row in rows
+            if q in name or q in row.get("etykieta_en", "").lower()
+            or q in row.get("etykieta_pl", "").lower()
+        ]
+
+    def search_declarations(self, key: str, limit: int) -> list[dict[str, Any]]:
+        q = key.lower()
+        exact, folded, partial, modules = [], [], [], []
+        for name, module, row, inline in self.declarations:
+            if row[0] == key:
+                group = exact
+            elif name == q:
+                group = folded
+            elif q in name:
+                group = partial
+            elif q in module:
+                group = modules
+            else:
+                continue
+            if len(group) < limit:
+                group.append((row, inline))
+            if len(exact) >= limit:
+                break
+        hits = (exact + folded + partial + modules)[:limit]
+        return [_declaration_brief(row, inline) for row, inline in hits]
+
+
 def _normalize_graph(raw: dict[str, Any]) -> dict[str, Any]:
+    legacy = _release_version(raw) == LEGACY_VERSION
     for w in raw.get("wezly", []):
         w.setdefault("tytul_en", w.get("tytul") or w.get("tytul_pl") or w["id"])
         w.setdefault("podtytul_en", w.get("podtytul") or w.get("podtytul_pl") or "")
@@ -151,7 +305,12 @@ def _normalize_graph(raw: dict[str, Any]) -> dict[str, Any]:
         k.setdefault("opis_en", k.get("opis") or k.get("opis_pl") or "")
         k.setdefault("mech_en", k.get("mech_pl") or "")
         k.setdefault("autorska_klasa", "")
-    return raw
+        # Correct the legacy presentation without changing any Lean payload.
+        if k["id"] == "E140" and (legacy or "4D & τ²" in k["etykieta_en"]):
+            k.update(LEGACY_E140)
+        if k["id"] == "E141" and legacy:
+            k["mech_en"] = LEGACY_E141_MECHANISM
+    return _Graph(raw)
 
 
 def load_graph() -> dict[str, Any]:
@@ -159,14 +318,46 @@ def load_graph() -> dict[str, Any]:
         if path.is_file():
             data = json.loads(path.read_text(encoding="utf-8"))
             return _normalize_graph(data)
-    cache_path = (
-        Path.home() / ".cache" / "torus-physics" / "proof_graph_ssot.json"
-    )
+    # Only the standalone download expires. Explicit paths and bundled graphs
+    # remain pinned and fully offline, including older releases.
+    cache_path = Path.home() / ".cache" / "torus-physics" / "proof_graph_ssot.json"
+    if cache_path.is_file() and 0 <= time.time() - cache_path.stat().st_mtime < CACHE_TTL_SECONDS:
+        return _normalize_graph(json.loads(cache_path.read_bytes()))
+    try:
+        with urllib.request.urlopen(REMOTE_GRAPH_URL, timeout=20) as resp:
+            raw_bytes = resp.read()
+    except OSError:
+        if not cache_path.is_file():
+            raise
+        graph = _normalize_graph(json.loads(cache_path.read_bytes()))
+        print(f"Offline: using expired graph cache for release {_release_version(graph)}", file=sys.stderr)
+        return graph
+    graph = _normalize_graph(json.loads(raw_bytes))
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(REMOTE_GRAPH_URL, timeout=20) as resp:
-        raw_bytes = resp.read()
-    cache_path.write_bytes(raw_bytes)
-    return _normalize_graph(json.loads(raw_bytes.decode("utf-8")))
+    with tempfile.TemporaryDirectory(dir=cache_path.parent) as tmp:
+        staged = Path(tmp) / cache_path.name
+        staged.write_bytes(raw_bytes)
+        staged.replace(cache_path)
+    return graph
+
+
+def _briefing_text(graph: dict[str, Any], text: str = "") -> str:
+    # Pages and the graph can switch versions at different times. The old
+    # briefing also contained the scalar-only reading of E140.
+    version = _release_version(graph)
+    has_catalog_link = any(url.rsplit("/", 1)[1] in text for url in CATALOG_LINKS.values())
+    tag = re.search(r"\b(?:release|torus physics)\s+v?(\d+\.\d+\.\d+)\b", text, re.I)
+    matches = tag[1] == version if tag else version in re.findall(r"\b\d+\.\d+\.\d+\b", text)
+    if matches and (version != LEGACY_VERSION or not has_catalog_link):
+        return text
+    return json.dumps(
+        {
+            "postulate": tool_postulate_and_overview(graph, {}),
+            "stats": graph.get("statystyki", {}),
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
 
 
 def _load_briefing_text(graph: dict[str, Any]) -> str:
@@ -180,13 +371,12 @@ def _load_briefing_text(graph: dict[str, Any]) -> str:
     for p in cands:
         rp = p.resolve()
         if rp.is_file():
-            return rp.read_text(encoding="utf-8")
+            return _briefing_text(graph, rp.read_text(encoding="utf-8"))
     try:
         with urllib.request.urlopen(REMOTE_BRIEFING_URL, timeout=15) as resp:
-            return resp.read().decode("utf-8")
+            return _briefing_text(graph, resp.read().decode("utf-8"))
     except Exception:
-        stats = graph.get("statystyki", {})
-        return json.dumps({"postulate": POSTULATE_SUMMARY, "stats": stats}, indent=2)
+        return _briefing_text(graph)
 
 
 def _node_brief(w: dict[str, Any]) -> dict[str, Any]:
@@ -204,8 +394,12 @@ def _node_brief(w: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _source_url(file: str, line: int | None) -> str:
+    return GITHUB_BLOB_BASE + file + (f"#L{line}" if line else "")
+
+
 def _edge_brief(k: dict[str, Any], nodes_by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    lin = k.get("linia") or 1
+    lin = k.get("linia") or None
     z_node = nodes_by_id.get(k["z"], {})
     do_node = nodes_by_id.get(k["do"], {})
     return {
@@ -223,7 +417,37 @@ def _edge_brief(k: dict[str, Any], nodes_by_id: dict[str, dict[str, Any]]) -> di
         "theorem": k.get("twierdzenie"),
         "file": k.get("plik"),
         "line": lin,
-        "github_url": f"{GITHUB_BLOB_BASE}{k.get('plik', '')}#L{lin}",
+        "github_url": _source_url(k.get("plik", ""), lin),
+    }
+
+
+def _catalog_brief(k: dict[str, Any]) -> dict[str, Any]:
+    # A catalog declaration has a Lean name, never a synthetic graph edge.
+    return {
+        "id": k["twierdzenie"],
+        "theorem": k["twierdzenie"],
+        "kind": LEAN_KINDS.get(k["rodzaj"], k["rodzaj"]),
+        "module": k["modul"],
+        "file": k["plik"],
+        "line": k["linia"],
+        "github_url": _source_url(k["plik"], k["linia"]),
+        "label_en": k["etykieta_en"],
+        "label_pl": k["etykieta_pl"],
+        "description_en": k["opis_en"],
+        "description_pl": k["opis_pl"],
+        "publication": k["publication"],
+        "group": k["group"],
+        "dependencies": k["dependencies"],
+    }
+
+
+def _declaration_brief(row: list[Any], inline: bool) -> dict[str, Any]:
+    name, module, line, kind, _, _ = row
+    file = "lean4/" + module.replace(".", "/") + ".lean"
+    return {
+        "id": name, "theorem": name, "module": module, "kind": LEAN_KINDS.get(kind, kind),
+        "file": file, "line": line, "github_url": _source_url(file, line),
+        "has_inline_source": inline,
     }
 
 
@@ -231,8 +455,13 @@ def tool_postulate_and_overview(
     graph: dict[str, Any], _args: dict[str, Any]
 ) -> dict[str, Any]:
     stats = graph.get("statystyki", {})
-    return {
+    release = graph.get("release")
+    catalog = graph.get("proof_catalog", [])
+    overview = {
         **POSTULATE_SUMMARY,
+        "release_version": _release_version(graph),
+        "verification": release["verification"] if release else LEGACY_VERIFICATION,
+        "links": BASE_LINKS,
         "graph_statistics": {
             "bands": len(graph.get("pasy", [])),
             "nodes": stats.get("liczba_wezlow", len(graph.get("wezly", []))),
@@ -243,6 +472,22 @@ def tool_postulate_and_overview(
             "relation_counts": stats.get("rozklad_relacji", {}),
         },
     }
+    if catalog and overview["release_version"] != LEGACY_VERSION:
+        overview["links"] = {**BASE_LINKS, **CATALOG_LINKS}
+        if release.get("index_url"):
+            overview["links"]["declaration_index"] = release["index_url"]
+        overview["pcu_ii_scope"] = PCU_II_SCOPE
+        overview["mathematics_and_complexity_highlights"] = (
+            POSTULATE_SUMMARY["mathematics_and_complexity_highlights"] + CATALOG_MATHEMATICS
+        )
+        overview["graph_statistics"].update({
+            "catalog_declarations": len(catalog),
+            "catalog_theorems": sum(k["rodzaj"] == "twierdzenie" for k in catalog),
+            "catalog_definitions": sum(k["rodzaj"] == "definicja" for k in catalog),
+        })
+    if "declaration_index" in graph:
+        overview["graph_statistics"]["indexed_declarations"] = len(graph["declaration_index"])
+    return overview
 
 
 def tool_list_original_discoveries(
@@ -348,40 +593,73 @@ def tool_trace_causal_path(
     }
 
 
+def _search_proofs(rows: list[tuple], key: str) -> list[dict[str, Any]]:
+    """Search the richer fields available on graph edges and catalog entries."""
+    q = key.lower()
+    by_id, exact, folded, partial, other = [], [], [], [], []
+    for row, edge_id, lower_name, en, pl, text, deps in rows:
+        if q == edge_id:
+            by_id.append(row)
+        elif key == row["twierdzenie"]:
+            exact.append(row)
+        elif q == lower_name:
+            folded.append(row)
+        elif q in lower_name or q in en or q in pl:
+            partial.append(row)
+        elif q in text or any(q in dep for dep in deps):
+            other.append(row)
+    return by_id + exact + folded + partial + other
+
+
 def tool_get_lean_proof(
     graph: dict[str, Any], args: dict[str, Any]
 ) -> dict[str, Any]:
-    key = str(args.get("edge_or_theorem", "")).strip()
-    if not key:
+    key = args.get("edge_or_theorem", "")
+    if not isinstance(key, str) or not key.strip():
         raise ValueError("edge_or_theorem is required")
-    nodes_by_id = {w["id"]: w for w in graph.get("wezly", [])}
-    edges = graph.get("krawedzie", [])
-    matches = [k for k in edges if k["id"].lower() == key.lower()]
-    if not matches:
-        kl = key.lower()
-        matches = [
-            k
-            for k in edges
-            if kl in k.get("twierdzenie", "").lower()
-            or kl in k.get("etykieta_en", "").lower()
-        ]
-    if not matches:
+    key = key.strip()
+    if not isinstance(graph, _Graph):
+        graph = _Graph(graph)
+    matches = graph.proof_matches(key)
+    if len(matches) != 1:
         return {
-            "error": f"No edge or theorem matching {key!r}",
-            "hint": "Pass an edge ID E01..E158 or theorem name substring.",
+            "error": (f"Ambiguous Lean declaration '{key}'" if matches
+                      else f"No edge or Lean declaration matching '{key}'"),
+            "error_code": "ambiguous" if matches else "not_found",
+            "match_count": len(matches),
+            "matches": [
+                {"id": m.get("id", m["twierdzenie"]), "theorem": m["twierdzenie"]}
+                for m in matches[:15]
+            ],
+            "hint": "Use an edge ID or a fully qualified Lean name. Use torus_search_graph to narrow the results.",
         }
-    k = matches[0]
-    info = _edge_brief(k, nodes_by_id)
+    (k,) = matches
+    if "index_row" in k:
+        row = k["index_row"]
+        return {
+            **_declaration_brief(row, False),
+            "lean_signature": row[4],
+            "axioms": row[5],
+            "lean_source_proof": None,
+            "additional_matches": [],
+        }
+    if "rodzaj" in k:
+        info = _catalog_brief(k)
+    else:
+        nodes_by_id = {w["id"]: w for w in graph.get("wezly", [])}
+        info = _edge_brief(k, nodes_by_id)
+        info.update({
+            "description_en": k.get("opis_en", ""),
+            "description_pl": k.get("opis_pl", ""),
+            "causal_intuition_en": k.get("intuicja_en", ""),
+            "causal_intuition_pl": k.get("intuicja_pl", ""),
+            "mechanism_en": k.get("mech_en", ""),
+        })
     info.update({
-        "description_en": k.get("opis_en", ""),
-        "description_pl": k.get("opis_pl", ""),
-        "causal_intuition_en": k.get("intuicja_en", ""),
-        "causal_intuition_pl": k.get("intuicja_pl", ""),
-        "mechanism_en": k.get("mech_en", ""),
         "axioms": k.get("axioms", []),
         "lean_signature": k.get("wypowiedz", ""),
         "lean_source_proof": k.get("kod_dowodu", ""),
-        "additional_matches": [m["id"] for m in matches[1:6]],
+        "additional_matches": [],
     })
     return info
 
@@ -389,48 +667,35 @@ def tool_get_lean_proof(
 def tool_search_graph(
     graph: dict[str, Any], args: dict[str, Any]
 ) -> dict[str, Any]:
-    q = str(args.get("query", "")).strip().lower()
-    if not q:
+    key = args.get("query", "")
+    if not isinstance(key, str) or not key.strip():
         raise ValueError("query is required")
+    key = key.strip()
+    q = key.lower()
     limit = max(1, min(50, int(args.get("limit", 15))))
+    if not isinstance(graph, _Graph):
+        graph = _Graph(graph)
     nodes_by_id = {w["id"]: w for w in graph.get("wezly", [])}
 
     hit_nodes = []
-    for w in graph.get("wezly", []):
-        hay = " ".join([
-            w["id"],
-            w.get("tytul_en", ""),
-            w.get("tytul_pl", ""),
-            w.get("podtytul_en", ""),
-            w.get("podtytul_pl", ""),
-            " ".join(w.get("twierdzenia", [])),
-        ]).lower()
+    for w, hay in graph.node_search:
         if q in hay:
             hit_nodes.append(_node_brief(w))
             if len(hit_nodes) >= limit:
                 break
 
-    hit_edges = []
-    for k in graph.get("krawedzie", []):
-        hay = " ".join([
-            k["id"],
-            k.get("etykieta_en", ""),
-            k.get("etykieta_pl", ""),
-            k.get("opis_en", ""),
-            k.get("twierdzenie", ""),
-            k.get("plik", ""),
-        ]).lower()
-        if q in hay:
-            eb = _edge_brief(k, nodes_by_id)
-            eb["description_en"] = k.get("opis_en", "")
-            hit_edges.append(eb)
-            if len(hit_edges) >= limit:
-                break
+    edges = _search_proofs(graph.edge_search, key)
+    catalog = _search_proofs(graph.catalog_search, key)
 
     return {
         "query": q,
         "matching_nodes": hit_nodes,
-        "matching_edges": hit_edges,
+        "matching_edges": [
+            {**_edge_brief(k, nodes_by_id), "description_en": k.get("opis_en", "")}
+            for k in edges[:limit]
+        ],
+        "matching_catalog": [_catalog_brief(k) for k in catalog[:limit]],
+        "matching_declarations": graph.search_declarations(key, limit),
     }
 
 
@@ -438,10 +703,8 @@ TOOL_SPECS = [
     {
         "name": "torus_postulate_and_overview",
         "description": (
-            "Return the Fundamental Postulate (all mathematics and physics "
-            "emerge from the quadrature-coupled Primordial Creation Unit), "
-            "dual-kernel SafeVerify + Rust nanoda metrics, epistemic rules, "
-            "flagship original discoveries, and project roadmap."
+            "Return the loaded release, postulate, verification results, "
+            "claim boundaries, research programme and available publications."
         ),
         "inputSchema": {"type": "object", "properties": {}},
     },
@@ -464,7 +727,7 @@ TOOL_SPECS = [
     {
         "name": "torus_trace_causal_path",
         "description": (
-            "Trace the shortest proved Lean 4 causal chain from the primordial "
+            "Trace the shortest graph path from the primordial "
             "seed (`akt_modulo` or `klin_kompaktyzacja_dwukierunkowa`) to any "
             "target node ID, plus incoming/outgoing theorem links."
         ),
@@ -486,15 +749,16 @@ TOOL_SPECS = [
     {
         "name": "torus_get_lean_proof",
         "description": (
-            "Fetch the verified Lean 4 type signature, source proof code, "
-            "kernel axioms, and GitHub line link for any edge E01..E158 or theorem."
+            "Fetch the Lean type, axioms and GitHub location of an edge or indexed declaration. "
+            "Edges and catalog entries include source. Other declarations have null "
+            "lean_source_proof. Ambiguous queries return candidates."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "edge_or_theorem": {
                     "type": "string",
-                    "description": "Edge ID (e.g. 'E140') or Lean theorem substring.",
+                    "description": "Edge ID (e.g. E140), fully qualified Lean name or unique substring.",
                 }
             },
             "required": ["edge_or_theorem"],
@@ -503,14 +767,15 @@ TOOL_SPECS = [
     {
         "name": "torus_search_graph",
         "description": (
-            "Search the 79-node, 158-edge proof graph across titles, Lean 4 "
-            "theorem names, mathematical statements, and descriptions."
+            "Search all indexed Lean declarations by name or module. Also search nodes, "
+            "edges and catalog entries by type, description or file. Exact names come first."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "Search keyword."},
-                "limit": {"type": "integer", "description": "Max items per section."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 50,
+                          "description": "Max items per section (default 15)."},
             },
             "required": ["query"],
         },
@@ -540,7 +805,7 @@ def handle_rpc(msg: dict[str, Any], graph: dict[str, Any]) -> dict[str, Any] | N
             res = {
                 "protocolVersion": ver,
                 "capabilities": {"tools": {}, "resources": {}},
-                "serverInfo": SERVER_INFO,
+                "serverInfo": {"name": "torus-physics-mcp", "version": _release_version(graph)},
             }
         elif method == "ping":
             res = {}
@@ -560,7 +825,7 @@ def handle_rpc(msg: dict[str, Any], graph: dict[str, Any]) -> dict[str, Any] | N
                 "content": [
                     {"type": "text", "text": json.dumps(out, ensure_ascii=False, indent=2)}
                 ],
-                "isError": False,
+                "isError": "error_code" in out,
             }
         elif method == "resources/list":
             res = {
@@ -572,7 +837,7 @@ def handle_rpc(msg: dict[str, Any], graph: dict[str, Any]) -> dict[str, Any] | N
                     },
                     {
                         "uri": "torus://bands",
-                        "name": "14-Band Knowledge Graph Index",
+                        "name": "Knowledge Graph Band Index",
                         "mimeType": "application/json",
                     },
                 ]

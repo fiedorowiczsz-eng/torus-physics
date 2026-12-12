@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional comparisons with OpenAI’s mathematics preprints · Comparative research note · Torus Physics</title>
+<meta name="description" content="What the abc, Dirichlet GRH and permanent statements would imply in Torus Physics. Unrefereed, AI-assisted research note for Szymon Fiedorowicz’s Torus Physics programme.">
+<link rel="canonical" href="https://torusphysics.com/papers/comparisons.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --paper: #fff;
+  --ink: #1b2230;
+  --muted: #4b5563;
+  --accent: #0b5d56;
+  --border: #d8d3c8;
+  --soft: #f2efe7;
+  --code: #f4f6f8;
+  --theorem: #f3f8f6;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  scroll-padding-top: 85px;
+}
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b101b;
+    --paper: #111827;
+    --ink: #eef2ff;
+    --muted: #b0b8c5;
+    --accent: #4cdfa8;
+    --border: #384354;
+    --soft: #1a2335;
+    --code: #0f172a;
+    --theorem: #102a2b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 10.6pt/1.62 Charter, Georgia, "Times New Roman", serif;
+}
+a { color: var(--accent); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: -10000px; }
+.skip:focus { left: 12px; top: 10px; padding: 6px; background: var(--paper); z-index: 3; }
+.topbar, .topbar div, .paper-links-strip, .paper-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-family: var(--sans);
+}
+.topbar, .paper-foot { justify-content: space-between; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+}
+.topbar a, .topbar button {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+  font: 600 12px/1.45 var(--sans);
+  cursor: pointer;
+}
+.topbar a:hover, .topbar button:hover { border-color: var(--accent); }
+.topbar a[href$=".pdf"], .topbar [aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.paper-sheet {
+  max-width: 820px;
+  margin: 24px auto 48px;
+  padding: 46px 56px 58px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.07);
+}
+.journal-kicker, .abstract-title {
+  color: var(--accent);
+  font: 750 10.5px/1.6 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.paper-title { margin: 0 0 8px; font-size: 21pt; line-height: 1.24; text-wrap: balance; }
+.paper-subtitle { margin: 0 0 12px; color: var(--muted); font-style: italic; font-size: 11.5pt; }
+.paper-meta, .paper-foot { font: 11.5px/1.55 var(--sans); color: var(--muted); border-top: 1px solid var(--border); }
+.paper-meta { padding: 10px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.paper-meta strong { color: var(--ink); }
+.paper-links-strip { margin-top: 5px; gap: 12px; }
+.abstract-box { background: var(--soft); border-left: 3px solid var(--accent); padding: 13px 18px; margin: 16px 0; font-size: 10pt; }
+.abstract-title { font-size: 10px; margin-bottom: 4px; }
+.paper-foot { margin-top: 26px; padding-top: 12px; }
+summary { color: var(--accent); cursor: pointer; font: 600 13px/1.5 var(--sans); }
+details p { margin: 9px 0 0; }
+h2, h3 { font-family: var(--sans); line-height: 1.35; break-after: avoid; text-wrap: balance; }
+h2 { font-size: 13pt; margin: 24px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 11pt; margin: 16px 0 7px; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+p, li { orphans: 3; widows: 3; }
+ul, ol { padding-left: 1.55em; }
+li { margin-bottom: .65em; }
+blockquote {
+  background: var(--theorem);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 4px;
+  padding: 11px 15px;
+  margin: 13px 0;
+  break-inside: avoid;
+}
+code {
+  font: .88em/1.4 "SF Mono", Menlo, Consolas, monospace;
+  background: var(--code);
+  padding: 1px 3px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.07em; }
+.eq-block, .table-wrap { margin: 11px 0; overflow-x: auto; break-inside: avoid; }
+.eq-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: .55em 2em;
+  background: var(--soft);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 1.12em;
+}
+.eq-block math { min-width: max-content; margin: 0; font-size: inherit; }
+blockquote .eq-block { background: transparent; padding: 4px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+th, td { padding: 6px 10px; border: 1px solid var(--border); text-align: left; }
+th { background: var(--soft); font-family: var(--sans); }
+@media screen and (max-width: 720px) {
+  :root { scroll-padding-top: 8px; }
+  .topbar { position: static; padding: 9px 12px; }
+  .topbar div { gap: 5px; }
+  .topbar a, .topbar button { padding: 6px 9px; }
+  .paper-sheet { margin: 10px; padding: 24px 16px 34px; }
+  .paper-title { font-size: 19pt; }
+  .paper-links-strip { gap: 6px 12px; }
+  .paper-subtitle { font-size: 11pt; }
+  th, td { padding: 5px 6px; }
+  .abstract-box, blockquote { padding: 11px 12px; }
+  math[display="inline"] { max-width: 100%; overflow-x: auto; }
+  .eq-block { gap: .65em 1.15em; padding-inline: 5px; font-size: clamp(13px,3.8vw,16px); }
+  blockquote .eq-block { margin-inline: -8px; }
+}
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+  @bottom-left {
+    content: "Torus Physics  ·  12 December 2026";
+    font: 8pt -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #4b5563;
+  }
+  @bottom-right {
+    content: counter(page) "  /  " counter(pages);
+    font: 8pt -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #4b5563;
+  }
+}
+@media print {
+  html, body { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .paper-sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .sheet-part + .sheet-part { break-before: page; }
+  .sheet-part + .sheet-part > h2:first-child { margin-top: 0; }
+  .sheet-part p { text-wrap: pretty; }
+  .eq-block, .table-wrap { overflow: visible; }
+  a { text-decoration-thickness: .5px; }
+}
+
+</style>
+<script>
+  try {
+    const saved = localStorage.getItem("torusTheme")
+    if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved
+  } catch (e) {}
+</script>
+</head>
+<body class="comparisons">
+<a class="skip no-print" href="#article">Skip to article</a>
+<nav class="topbar no-print" aria-label="Publication tools">
+  <div><a href="../index.html">← Proof Atlas</a><a href="paper2.html">Paper 2</a><a href="paper2-supplement.html">Supplement</a></div>
+  <div><a href="COMPARISONS.md">Markdown</a><button id="print" type="button">Print</button><button id="theme" type="button" aria-pressed="false">Dark theme</button></div>
+</nav>
+<main id="article" class="paper-sheet">
+  <header>
+    <div class="journal-kicker">Torus Physics · Research Monograph Series · Comparative research note</div>
+    <h1 class="paper-title">Conditional comparisons with OpenAI’s mathematics preprints</h1>
+    <p class="paper-subtitle">What the abc, Dirichlet GRH and permanent statements would imply in Torus Physics</p>
+    <div class="paper-meta">
+      <div><strong>12 December 2026</strong> · Torus Physics v2.6.0</div>
+      <div>Unrefereed, AI-assisted research note for Szymon Fiedorowicz’s Torus Physics programme.</div>
+      <div class="paper-links-strip"><a href="paper2.html">Paper 2</a><a href="paper2-supplement.html">Supplement</a><a href="../proof-catalog.html">Lean proof catalogue</a></div>
+    </div>
+    <div class="abstract-box">
+      <div class="abstract-title">Abstract</div>
+      <p>Three comparisons require different inputs. An abc estimate gives a strict integer inequality after increasing a multiplier by one. A statement about primitive Dirichlet characters implies the project's version of GRH after checking which zeros are excluded. A circuit lower bound for the permanent still needs a compatible upper bound for computing affine determinants. All three deductions retain their hypotheses.</p>
+    </div>
+    <details class="no-print" id="pl" lang="pl">
+      <summary>Streszczenie po polsku</summary>
+      <p>Porównujemy treść twierdzeń z ustaloną wersją repozytorium OpenAI. W oszacowaniu abc zwiększamy mnożnik o jeden. Dla GRH sprawdzamy, które zera pomija każda definicja. Przy permanencie potrzebne są dwie przesłanki dotyczące tej samej miary kosztu. Torus Physics nie importuje dowodów OpenAI. Te implikacje nie rozstrzygają samodzielnie żadnej z omawianych hipotez. Dodatek do Paper 2 osobno opisuje włókno dla <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mn>49</mn><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">32+49=81</annotation></semantics></math>.</p>
+    </details>
+  </header>
+  <div class="sheet-part">
+<h2 id="which-statements-are-being-compared">1. Which statements are being compared?</h2>
+<p>All OpenAI links below refer to <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/README.md#L1-L13"><code>openai/math</code> at <code>0a7d702ba75db81ba09de7600adeefcd637588c1</code></a>. Its README describes research materials at different stages of verification. The <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#L5-L28">12 December release history</a> lists the abc and Dedekind zeta manuscripts, both dated <strong>11 December 2026</strong>. The circuit paper is from <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#L47-L60">24 November 2026</a>. The pinned revision reached the main branch on 12 December at 17:28:30 UTC (GitHub activity 54396328933). These dates distinguish editions and repository events. We draw no conclusion about priority or influence.</p>
+<p>The local module <code>ConditionalComparisons.lean</code> imports <code>TorusPhysics.Main</code>. Its declarations are in <code>TorusPhysics.AbcBridge</code>. The <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/lean-toolchain">Torus Physics baseline</a> and the <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/lean-toolchain">pinned OpenAI source</a> use Lean 4.37.0-rc1 and 4.34.1 respectively. The comparisons use local formulations of selected statements. No OpenAI proof is imported or independently certified here.</p>
+<h2 id="from-a-real-abc-bound-to-the-local-wedge">2. From a real abc bound to the local wedge</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> be positive coprime integers with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a+b=c</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mi mathvariant="normal">rad</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>b</mi><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R=\operatorname{rad}(abc)</annotation></semantics></math>, the product of the distinct primes dividing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">abc</annotation></semantics></math>. The <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Basic.lean#L9-L13">external definition</a> uses the product over <code>primeFactors</code>. The local lemma <a href="../proof-catalog.html#TorusPhysics.AbcBridge.same_radical" title="TorusPhysics.AbcBridge.same_radical"><code>same_radical</code></a> identifies that expression with the project's radical by definition.</p>
+<p><strong>Source.</strong> In <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L125-L154"><em>The abc conjecture</em>, Theorem A</a>, OpenAI gives a bound of the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>δ</mi></msub><mo>,</mo><msup><mi>R</mi><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c\le\max(B_\delta,R^{1+\delta})</annotation></semantics></math> for each real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>δ</mi></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B_\delta\ge1</annotation></semantics></math>, so this would also give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><msub><mi>B</mi><mi>δ</mi></msub><msup><mi>R</mi><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c\le B_\delta R^{1+\delta}</annotation></semantics></math>. The comparison follows the multiplicative statement <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L55-L59"><code>explicit_abc_bound</code></a>. Its <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean#L28-L41">Lean cutoff</a> is written differently. We do not identify their numerical values.</p>
+<blockquote>
+<p><strong>Assumption.</strong> Fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi mathvariant="double-struck">ℝ</mi><mo>→</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">f:\mathbb R\to\mathbb N</annotation></semantics></math>. The proposition <a href="../proof-catalog.html#TorusPhysics.AbcBridge.Conjecture_SourceBound" title="TorusPhysics.AbcBridge.Conjecture_SourceBound"><code>TorusPhysics.AbcBridge.Conjecture_SourceBound</code></a> requires, for every real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math> and every triple above,</p>
+<div class="eq-block" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>R</mi><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c\le f(\delta)\,R^{1+\delta}.
+</annotation></semantics></math></div>
+<p>The multiplier depends on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> alone. The local module takes this entire assertion as a hypothesis.</p>
+</blockquote>
+<p>Choose natural numbers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p&gt;q&gt;0</annotation></semantics></math>. Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta=p/q-1</annotation></semantics></math> using real division and <a href="../proof-catalog.html#TorusPhysics.AbcBridge.K" title="TorusPhysics.AbcBridge.K">define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></a> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K=f(\delta)+1</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R&gt;0</annotation></semantics></math>, increasing the multiplier makes the comparison strict. Raising to the positive power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> then gives exactly the integer target</p>
+<div class="eq-block" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>R</mi><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo>&lt;</mo><mi>K</mi><msup><mi>R</mi><mrow><mi>p</mi><mi>/</mi><mi>q</mi></mrow></msup><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msup><mi>c</mi><mi>q</mi></msup><mo>&lt;</mo><msup><mi>K</mi><mi>q</mi></msup><msup><mi>R</mi><mi>p</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c\le f(\delta)R^{1+\delta}&lt;K R^{p/q}
+\quad\Longrightarrow\quad c^q&lt;K^qR^p.
+</annotation></semantics></math></div>
+<p>This is <a href="../proof-catalog.html#TorusPhysics.AbcBridge.effective" title="TorusPhysics.AbcBridge.effective"><code>effective</code></a>. It preserves the exponent and supplies one admissible <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> under the stated hypothesis. It gives no bound with a freely prescribed smaller constant.</p>
+<h3 id="what-changes-in-paper-2">What changes in Paper 2?</h3>
+<p>By <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/CompactionCore.lean#L225-L239">E113</a>, for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q&gt;0</annotation></semantics></math> the integer target is equivalent to the <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Spec.lean#L720-L731">local wedge postulate</a> at the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">p,q,K</annotation></semantics></math>. Each triple must admit an additive local lift with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W\ne0</annotation></semantics></math> satisfying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>W</mi><msup><mo stretchy="false" form="prefix">|</mo><mi>q</mi></msup><msup><mi>R</mi><mi>q</mi></msup><mo>&lt;</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>b</mi><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>q</mi></msup><msup><mi>R</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">|W|^qR^q&lt;(abK)^qR^p</annotation></semantics></math>. The smallest possible <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>W</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|W|</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>a</mi><mi>b</mi><mi>c</mi><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">D=abc/R</annotation></semantics></math>. Substituting it and cancelling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">(ab)^q</annotation></semantics></math> recovers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>q</mi></msup><mo>&lt;</mo><msup><mi>K</mi><mi>q</mi></msup><msup><mi>R</mi><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">c^q&lt;K^qR^p</annotation></semantics></math>. This explains the conditional implication <a href="../proof-catalog.html#TorusPhysics.AbcBridge.local_wedge" title="TorusPhysics.AbcBridge.local_wedge"><code>local_wedge</code></a>.</p>
+<p>The <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L420-L452">arithmetic saving in §1.6</a> also uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>/</mi><mrow><mi mathvariant="normal">rad</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x/\operatorname{rad}(x)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x=a,b,c</annotation></semantics></math>. In its introductory model, the three divisibility factors multiply to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mrow><mi>T</mi><mi>/</mi><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">D^{T/2}</annotation></semantics></math> for even <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>. The text then passes to three integral matrices with a choice at each place. The common factor alone supplies no derivation of the <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Branch2_CarryCollision/PastenLocalGlobalWedge.lean#L577-L601">E130 classification</a> or bound on prime weights.</p>
+<p>Two local results in the same module are independent of this external bound. For every positive primitive triple, <a href="../proof-catalog.html#TorusPhysics.AbcBridge.weighted_image" title="TorusPhysics.AbcBridge.weighted_image"><code>weighted_image</code></a> identifies divisibility by the global generator with the existence of integer prime weights producing that determinant and satisfying additivity on the triple. The <a href="paper2-supplement.html">Paper 2 supplement</a> explains why this leaves a further question about extending a particular lift.</p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K&gt;0</annotation></semantics></math>, <a href="../proof-catalog.html#TorusPhysics.AbcBridge.height_iff" title="TorusPhysics.AbcBridge.height_iff"><code>height_iff</code></a> identifies the <a href="../proof-catalog.html#TorusPhysics.AbcBridge.HeightWitness" title="TorusPhysics.AbcBridge.HeightWitness">four scalar conditions in E108</a> with the integer abc target. In the reverse direction, one can take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>q</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mspace width="0.167em"></mspace><mi>c</mi></mrow><annotation encoding="application/x-tex">w=q\,\log\,c</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mi>w</mi><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">\lambda_1=w/12</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>13</mn><mi>w</mi><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">\lambda_2=13w/12</annotation></semantics></math>. Proving those conditions from independent geometric data would require a further argument.</p>
+<h3 id="the-precise-consequences-of-the-assumed-bound">The precise consequences of the assumed bound</h3>
+<p>For the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p&gt;q&gt;0</annotation></semantics></math>, <a href="../proof-catalog.html#TorusPhysics.AbcBridge.modified_frey" title="TorusPhysics.AbcBridge.modified_frey"><code>modified_frey</code></a> yields the project's <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Spec.lean#L517-L522">modified Frey inequality</a> with multiplier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4096</mn><msup><mi>K</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">4096K^6</annotation></semantics></math>. In its notation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>16</mn><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>b</mi><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Delta=16(abc)^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>4</mn></msub><mo>=</mo><mn>16</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c_4=16(a^2+ab+b^2)</annotation></semantics></math>. The conclusion is</p>
+<div class="eq-block" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><msubsup><mi>c</mi><mn>4</mn><mn>3</mn></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mi>q</mi></msup><mo>&lt;</mo><mo stretchy="false" form="prefix">(</mo><mn>4096</mn><msup><mi>K</mi><mn>6</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>q</mi></msup><mrow><mi mathvariant="normal">rad</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>6</mn><mi>p</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\max(\Delta,c_4^3)^q&lt;(4096K^6)^q\operatorname{rad}(\Delta)^{6p}.
+</annotation></semantics></math></div>
+<p>The formula concerns this specified family and radical. It makes no assertion for arbitrary elliptic curves with their minimal discriminants and conductors.</p>
+<p>The following seven deductions each assume <a href="../proof-catalog.html#TorusPhysics.AbcBridge.Conjecture_SourceBound" title="TorusPhysics.AbcBridge.Conjecture_SourceBound"><code>Conjecture_SourceBound</code></a>. In each item <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> uses <strong>that item's</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">p/q</annotation></semantics></math>. All variables in the displayed Diophantine conditions are natural numbers. The suffixes refer to existing graph edges. The links open the exact local declarations.</p>
+<ul>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.from_bound_E25" title="TorusPhysics.AbcBridge.from_bound_E25"><code>from_bound_E25</code></a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>7</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">p/q=7/6</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x,y&gt;0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z\ge2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n\ge4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(x,y)=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>n</mi></msup><mo>+</mo><msup><mi>y</mi><mi>n</mi></msup><mo>=</mo><msup><mi>z</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x^n+y^n=z^n</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mrow><mn>6</mn><mi>n</mi><mo>−</mo><mn>21</mn></mrow></msup><mo>&lt;</mo><msup><mi>K</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">z^{6n-21}&lt;K^6</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>3</mn></msup><mo>&lt;</mo><msup><mi>K</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">z^3&lt;K^6</annotation></semantics></math>.</li>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.from_bound_E26" title="TorusPhysics.AbcBridge.from_bound_E26"><code>from_bound_E26</code></a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>6</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">p/q=6/5</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x,y,c&gt;0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m,n\ge3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mi>n</mi></msup><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(y^n,c)=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mi>n</mi></msup><mo>+</mo><mi>c</mi><mo>=</mo><msup><mi>x</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">y^n+c=x^m</annotation></semantics></math>, both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>m</mi></msup><annotation encoding="application/x-tex">x^m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>y</mi><mi>n</mi></msup><annotation encoding="application/x-tex">y^n</annotation></semantics></math> are less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mn>5</mn></msup><msup><mi>c</mi><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">K^5c^6</annotation></semantics></math>.</li>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.from_bound_E27" title="TorusPhysics.AbcBridge.from_bound_E27"><code>from_bound_E27</code></a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>10</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">p/q=10/9</annotation></semantics></math>. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x,y,d&gt;0</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mn>3</mn></msup><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(y^3,d)=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>3</mn></msup><mo>+</mo><mi>d</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y^3+d=x^2</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><msup><mi>K</mi><mn>9</mn></msup><msup><mi>d</mi><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">x&lt;K^9d^{10}</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(x^2,d)=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><mo>=</mo><msup><mi>y</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^2+d=y^3</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>&lt;</mo><msup><mi>K</mi><mn>9</mn></msup><msup><mi>d</mi><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">y^2&lt;K^9d^{10}</annotation></semantics></math>.</li>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.non_wieferich" title="TorusPhysics.AbcBridge.non_wieferich"><code>non_wieferich</code></a> (E71), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>6</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">p/q=6/5</annotation></semantics></math>. Infinitely many primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math> satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℓ</mi><mn>2</mn></msup><mo>∤</mo><msup><mn>2</mn><mrow><mi>ℓ</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ell^2\nmid 2^{\ell-1}-1</annotation></semantics></math>.</li>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.from_bound_E74" title="TorusPhysics.AbcBridge.from_bound_E74"><code>from_bound_E74</code></a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>7</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">p/q=7/6</annotation></semantics></math>. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,x,y,D&gt;0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≤</mo><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y\le ax</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><msup><mi>y</mi><mi>n</mi></msup><mo>,</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(by^n,D)=1</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><msup><mi>y</mi><mi>n</mi></msup><mo>+</mo><mi>D</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">by^n+D=ax^n</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><msup><mi>x</mi><mi>n</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>6</mn></msup><mo>&lt;</mo><msup><mi>K</mi><mn>6</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>7</mn></msup><msup><mi>a</mi><mn>7</mn></msup><msup><mi>x</mi><mn>14</mn></msup><msup><mi>D</mi><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">(ax^n)^6&lt;K^6(ab)^7a^7x^{14}D^7</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> denotes the difference in this equation.</li>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.from_bound_E88" title="TorusPhysics.AbcBridge.from_bound_E88"><code>from_bound_E88</code></a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>11</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">p/q=11/10</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>c</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x,c\ge1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z\ge2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mi>m</mi></msup><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(x^m,c)=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>m</mi></msup><mo>+</mo><mi>c</mi><mo>=</mo><msup><mi>z</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x^m+c=z^n</annotation></semantics></math>, both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>z</mi><mi>n</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">(z^n)^5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mi>m</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">(x^m)^5</annotation></semantics></math> are less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mn>60</mn></msup><msup><mi>c</mi><mn>66</mn></msup></mrow><annotation encoding="application/x-tex">K^{60}c^{66}</annotation></semantics></math>.</li>
+<li><a href="../proof-catalog.html#TorusPhysics.AbcBridge.from_bound_E109" title="TorusPhysics.AbcBridge.from_bound_E109"><code>from_bound_E109</code></a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>q</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">p/q=2/1</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x,y&gt;0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z\ge2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n\ge7</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(x,y)=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>n</mi></msup><mo>+</mo><msup><mi>y</mi><mi>n</mi></msup><mo>=</mo><msup><mi>z</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x^n+y^n=z^n</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mrow><mi>n</mi><mo>−</mo><mn>6</mn></mrow></msup><mo>&lt;</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">z^{n-6}&lt;K</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">2\le K</annotation></semantics></math>.</li>
+</ul>
+<h2 id="primitive-dirichlet-characters-and-trivial-zeros">3. Primitive Dirichlet characters and trivial zeros</h2>
+<p>The December manuscript <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/README.md"><em>The extended Riemann hypothesis for Dedekind zeta functions</em></a> concerns Dedekind zeta functions. The premise compared here follows the form of the accompanying <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L176-L182">Dirichlet GRH declaration</a>.</p>
+<blockquote>
+<p><strong>Assumption.</strong> <a href="../proof-catalog.html#TorusPhysics.AbcBridge.Conjecture_SourceGRH" title="TorusPhysics.AbcBridge.Conjecture_SourceGRH"><code>Conjecture_SourceGRH</code></a> says that for every modulus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q\ge1</annotation></semantics></math>, primitive Dirichlet character <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math> modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> and complex zero <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>χ</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(\chi,s)</annotation></semantics></math> outside the following set of trivial zeros, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Re</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)=1/2</annotation></semantics></math>.</p>
+</blockquote>
+<p>The <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L40-L50">external convention</a> and the local <a href="../proof-catalog.html#TorusPhysics.AbcBridge.trivialZeros" title="TorusPhysics.AbcBridge.trivialZeros"><code>trivialZeros</code></a> use the same cases, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">n=0,1,\ldots</annotation></semantics></math>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Character</th>
+<th style="text-align: left;">Excluded integers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Modulus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-2(n+1)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Modulus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q&gt;1</annotation></semantics></math>, odd <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-2n-1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Modulus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q&gt;1</annotation></semantics></math>, even <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>χ</mi><annotation encoding="application/x-tex">\chi</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">-2n</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Spec.lean#L527-L538">Torus Physics statement</a> excludes negative even integers for all moduli. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q&gt;1</annotation></semantics></math> it also excludes negative odd integers and zero, regardless of parity. It separately requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s\ne1</annotation></semantics></math>. Thus every zero tested by the project passes the source's exclusions. The extra condition at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> is unused in <a href="../proof-catalog.html#TorusPhysics.AbcBridge.primitive_grh" title="TorusPhysics.AbcBridge.primitive_grh"><code>primitive_grh</code></a>. The implication runs from the assumed source statement to the project's formulation.</p>
+<p>Under the <strong>same assumption</strong>, <a href="../proof-catalog.html#TorusPhysics.AbcBridge.ordinary_rh" title="TorusPhysics.AbcBridge.ordinary_rh"><code>ordinary_rh</code></a> uses <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Main.lean#L112-L113">Goal 14</a> to reach Mathlib's <code>RiemannHypothesis</code>. Neither conclusion here removes the hypothesis or treats imprimitive characters.</p>
+<h2 id="the-permanent-and-affine-determinants">4. The permanent and affine determinants</h2>
+<p>OpenAI's <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/README.md"><em>Circuit lower bounds for Hamiltonian cycle and the permanent</em></a> is a November paper. In the accompanying <a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Computability/VPVNP/Separation.lean#L31-L36"><code>corollary12</code></a>, the permanent clause concerns exact arithmetic circuits over fields of characteristic other than two. Specializing the clause to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℚ</mi><annotation encoding="application/x-tex">\mathbb Q</annotation></semantics></math> motivates the first assumption below.</p>
+<p>The <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/lean4/TorusPhysics/Spec.lean#L1011-L1016">project's projection question</a> asks whether, for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">d\in\mathbb N</annotation></semantics></math>, some order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math> admits no representation of the form</p>
+<div class="eq-block" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">per</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mn>0</mn></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\operatorname{per}(A)=\det\left(L_0+\sum_{i,j=1}^n A_{ij}L_{ij}\right)
+</annotation></semantics></math></div>
+<p>for all rational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math> matrices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, using fixed rational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">m\times m</annotation></semantics></math> matrices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>,</mo><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_0,L_{ij}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><msup><mi>n</mi><mi>d</mi></msup><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">m\le n^d+d</annotation></semantics></math>.</p>
+<blockquote>
+<p><strong>Two assumptions on a single function.</strong> Fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cost</mi><mo>&#8289;</mo></mrow><mo>:</mo><mi mathvariant="double-struck">ℕ</mi><mo>→</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">\operatorname{cost}:\mathbb N\to\mathbb N</annotation></semantics></math>. The local theorem <a href="../proof-catalog.html#TorusPhysics.AbcBridge.projection_gap" title="TorusPhysics.AbcBridge.projection_gap"><code>projection_gap</code></a> requires both statements below.</p>
+<ol type="1">
+<li><strong><code>lower</code>.</strong> For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">C\in\mathbb N</annotation></semantics></math> there is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> such that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>C</mi></msup><mo>&lt;</mo><mrow><mi mathvariant="normal">cost</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n^C&lt;\operatorname{cost}(n)</annotation></semantics></math> for all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">n\ge M</annotation></semantics></math>.</li>
+<li><strong><code>compile</code>.</strong> For each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">d\in\mathbb N</annotation></semantics></math> there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">C,N</annotation></semantics></math> such that, for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">n\ge N</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><msup><mi>n</mi><mi>d</mi></msup><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">m\le n^d+d</annotation></semantics></math>, any such representation valid on every input implies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cost</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msup><mi>n</mi><mi>C</mi></msup></mrow><annotation encoding="application/x-tex">\operatorname{cost}(n)\le n^C</annotation></semantics></math>.</li>
+</ol>
+</blockquote>
+<p>For a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">C,N</annotation></semantics></math> from <code>compile</code> and then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> from <code>lower</code> at that same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>N</mi><mo>+</mo><mi>M</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=N+M+1</annotation></semantics></math> a representation would force incompatible inequalities. This proves the projection statement conditional on both inputs.</p>
+<p>The local theorem leaves <code>cost</code> abstract. An application to circuit size would still have to connect the external polynomial and circuit conventions to this function and justify the polynomial cost of computing the affine forms and determinant. The module supplies neither that construction nor the circuit lower bound. This reduction gives no conclusion about Boolean P versus NP.</p>
+</div>
+  <footer class="paper-foot no-print">
+    <span>Torus Physics · Comparative research note · v2.6.0</span>
+    <a href="#article">Back to top ↑</a>
+  </footer>
+</main>
+<script>
+  const toggle = document.getElementById("theme")
+  const root = document.documentElement
+  const reflect = () => toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"))
+  reflect()
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light"
+    reflect()
+    try { localStorage.setItem("torusTheme", root.dataset.theme) } catch (e) {}
+  })
+  document.getElementById("print").addEventListener("click", () => window.print())
+  if (location.hash === "#pl") document.getElementById("pl").open = true
+</script>
+</body>
+</html>

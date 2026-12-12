@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="description"
-  content="Official Foundational Paper of Torus Physics by Szymon Fiedorowicz: 158/158 Lean 4 theorems.">
+  content="A quadrature rule, the corrected E140 statement and the assumed spatial coupling of the 1D field.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://torusphysics.com/paper.html">
 <meta property="og:title"
@@ -194,6 +194,18 @@
     }
     a { color: #1d4ed8 !important; text-decoration: none; }
   }
+  @media screen {
+    .sheet, .sheet code, .box-label, .topbar-in { overflow-wrap: anywhere; }
+    .toc-grid { grid-template-columns: repeat(auto-fit, minmax(min(260px,100%),1fr)); }
+    .sheet [id] { scroll-margin-top: 85px; }
+    .table-scroll { max-width: 100%; overflow-x: auto; }
+    .table-scroll table { min-width: 600px; }
+    .topbar-in > * { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+  }
+  @media screen and (max-width: 960px) {
+    .topbar { position: static; }
+    .sheet [id] { scroll-margin-top: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -233,76 +245,28 @@
     Torus Physics (Lekcja modulo) &middot; Flagship Foundational Preprint (Paper 0)
   </div>
   <h1 class="title">
-    The Primordial Creation Unit: Emergence of Mathematical Structure,
-    3+1D Spacetime, and Physical Law from a Single Quadrature-Coupled
-    Phase Process
+    The Primordial Creation Unit. A Quadrature Rule and the Programme of Emergent Spacetime
   </h1>
   <div class="authors">
     <strong>Szymon Fiedorowicz</strong> &middot; Torus Physics Project
   </div>
   <div class="meta-line">
-    December 2026 &middot;
+    12 December 2026 &middot; Revision 2.6.0 &middot;
     <a href="https://torusphysics.com/">torusphysics.com</a> &middot;
     <a href="mailto:torusphysics@gmail.com">torusphysics@gmail.com</a> &middot;
     <a href="https://x.com/TorusPhysics" target="_blank" rel="noopener">@TorusPhysics</a>
     <br>
-    Dual-Kernel Corpus: Lean <code>v4.37.0-rc1</code> + Mathlib
-    (<code>0 sorryAx</code>, 94 authored + 4 ext modules,
-    4,950 SafeVerify theorems, Rust <code>nanoda</code>, 79 nodes,
-    158/158 proved links, 54/54 NumPy checks)<br>
+    Lean 4 + Mathlib &middot; 98 authored and 4 external modules &middot;
+    79 nodes, 158 links and 67/67 NumPy tests<br>
     Frozen <code>Spec.lean</code> SHA-256:
     <code>80e6231573f7f4ceab64896d&hellip;</code> &middot;
     Wave-2 Book SHA-256: <code>a423270f10e7ce29fd8faa6e&hellip;</code>
   </div>
-
+  <p class="meta-line">Preprint. This revision corrects the statement of E140 in the prose, preserves the existing Lean proof and records the field equation in Section 5. AI tools assisted with drafting, code and checks. Formal verification concerns the stated propositions. Independent scientific review remains open. <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/88cea4584567f2ce8b659b8b6ecd62e1978878d8/papers/paper0_primordial_creation_unit.pdf">Previous PDF</a></p>
   <section class="abstract-box">
     <h2>Abstract</h2>
     <p style="margin:0;">
-      Whenever a candidate fundamental theory claims that spacetime and
-      quantum observables are emergent, it faces a background-regress
-      question: <em>what oscillates, in what time, and inside what
-      ambient space?</em> We formulate the
-      <strong>Primordial Creation Unit Hypothesis</strong>, postulating
-      that at the ontological base lies a single self-contained process:
-      two mutually quadrature-coupled complex phase oscillations
-      <code>(z<sub>1</sub>, z<sub>2</sub>) &isin; &#8450;<sup>2</sup>
-      &#8771; &#8477;<sup>4</sup></code> governed by one reversible
-      rational Cayley step, the return decomposition <code>x = nT + r</code>
-      (<code>r/T &isin; &#8477;/&#8484;</code>, <code>n &isin; &#8484;</code>),
-      and the canonical symplectic wedge
-      <code>&Omega;(u, v) = u<sub>1</sub>v<sub>2</sub> &minus;
-      u<sub>2</sub>v<sub>1</sub></code>.
-      First, we prove from first principles why this law is not arbitrary:
-      a linear rule on <code>&#8450;<sup>2</sup></code> preserves both
-      <code>4D</code> norm <code>S<sup>3</sup></code> and emergent
-      <code>3+1D</code> proper-time interval
-      <code>&tau;<sup>2</sup> = 4&Vert;&Omega;(u, v)&Vert;<sup>2</sup>
-      &gt; 0</code> <em>if and only if</em> it has the exact coupled
-      <code>SU(2)</code> form (<code>E140</code>), while any nesting
-      tower reproduces the identical creation code above
-      <code>&prod; m<sub>j</sub> &ge; 2<sup>K</sup></code> (<code>E141</code>).
-      Second, we trace how the same process splits into
-      <strong>mathematics</strong> (carry-free <code>&times;</code>, CRT
-      rings, <code>&#120125;<sub>p</sub></code> Weil RH, determinant
-      class <code>P</code>, unconditional <code>GL(2,&#8484;)</code>
-      Skolem in <a href="./papers/paper1_unimodular_skolem_lean4.pdf">Paper 1</a>
-      vs. <code>+/&times;</code> carry collisions in <code>abc</code>,
-      Pasten's <code>8&#8484; &supneq; 16&#8484;</code> separation in
-      <a href="./papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf">Paper 2</a>,
-      <code>GRH</code>, and <code>perm</code> vs. <code>det</code> /
-      <code>CharP 2</code> in <code>P vs NP</code>) and
-      <strong>physics</strong> (<code>3+1=4</code> tetrahedron &amp; Schur
-      <code>(3,1)</code> <code>E137</code>, internal reference clocks
-      resolving <code>S<sup>3</sup></code> over <code>S<sup>2</sup></code>
-      <code>E138</code>, equator <code>&chi; = 1/8</code>,
-      <code>N = 3</code> generations, <code>118</code> Fock atoms, unique
-      PPN <code>(1,1,1)</code> with <code>+4.63%</code> EHT shadow
-      <code>2eM</code>, and single stiffness <code>K</code> locking
-      <code>G</code> and GW detector noise <code>&kappa; &harr; G</code>
-      with a regular <code>r &rarr; 0<sup>+</sup></code> core in
-      <a href="./papers/paper3_quantum_gravity_unified_action_lean4.pdf">Paper 3</a>).
-      The full machine-verified proof atlas lives interactively at
-      <a href="./index.html">torusphysics.com</a>.
+      Can a single reversible rule account for the structures used in mathematics and physics? We study a candidate made of two complex amplitudes. We separate consequences of its invariants from assumptions needed to build larger models. A complex-linear map preserves both the norm and the full complex alternating form exactly when it belongs to SU(2). The scalar interval alone loses the determinant phase. Exchange symmetry selects a quadrature family with a free angle. The sequel, PCU II, studies a second action under weaker invariants and a prescribed dial advance. We also specify an executable field on a one-dimensional ring. The ring and its spatial coupling are additional postulates. The arithmetic results, the geometry of the readouts and the consequences of a chosen metric have distinct hypotheses. Deriving physical spacetime and a universal theory from the original rule remains an open research programme.
     </p>
   </section>
 
@@ -311,9 +275,9 @@
     <div class="toc-grid">
       <a href="#s1">&sect;1. Background Regress, Reverse Engineering &amp; Two Orders</a>
       <a href="#s2">&sect;2. Fundamental Postulate, x = nT + r &amp; One Mirror</a>
-      <a href="#s3">&sect;3. Bidirectional SU(2) Reconstruction &amp; Self-Simulation</a>
-      <a href="#s4">&sect;4. Emergence of Math: Carry-Free &times; vs. +/&times; Barriers</a>
-      <a href="#s5">&sect;5. 3+1=4 Geometry, S&sup3; Clocks, Matter &amp; Atoms</a>
+      <a href="#e140">&sect;3. E140 correction and reconstruction</a>
+      <a href="#s4">&sect;4. Arithmetic and carry barriers</a>
+      <a href="#ring">&sect;5. Field equation and assumptions</a>
       <a href="#s6">&sect;6. Clock Gravity, &kappa; &harr; G Quantum Gravity &amp; Tests</a>
       <a href="#s7">&sect;7. Epistemic Protocol &amp; Honest Open Frontiers</a>
       <a href="#s8">&sect;8. Guide to the Living Proof Corpus &amp; References</a>
@@ -338,6 +302,7 @@
     analytic continuation of <code>L</code>-functions, and symplectic
     matrix algebras as separate axiomatic domains.
   </p>
+  <p>The algebra assigns an interval to two spinors. Interpreting that interval as elapsed physical time requires additional assumptions about clocks, observers and measurement. In particular, one local update does not specify which sites are neighbours.</p>
   <h3 class="sub">Genesis via Systems Reverse Engineering</h3>
   <p>
     The research program presented here began from systems reverse
@@ -356,12 +321,7 @@
        target="_blank" rel="noopener">Lake (2025)</a>
     proved that in standard <code>4D</code> algebra, swapping time and
     space axis labels without new dynamics leaves kinematics unchanged.
-    That critique forced our central insight: if
-    <code>(1,3) &harr; (3,1)</code> duality reflects physical structure
-    rather than notation, both sectors must emerge from a
-    <strong>coupled dynamical rule on two complex phase oscillations</strong>
-    whose symplectic wedge and Schur complement generate Lorentz signature
-    and proper time directly.
+    We ask which additional dynamics could give physical meaning to the algebraic signature.
   </p>
   <h3 class="sub">Two Orders: Inquiry, Dead Ends, and Bottom-Up Proof</h3>
   <p>
@@ -384,18 +344,14 @@
     <code>r &rarr; 0<sup>+</sup></code>.
   </p>
   <p>
-    Yet the order of human discovery is inverse to the order of mathematical
-    proof. Following the modern <em>Blueprint + Machine-Verified Proof
-    Atlas</em> standard (cf. Scholze&rsquo;s <em>Liquid Tensor
-    Experiment</em> and Tao&rsquo;s <em>PFR</em>), we reorganize the entire
-    hierarchy from the ground up inside Lean 4: pure-Mathlib target specs,
-    zero <code>sorry</code>, zero custom structures, and dual-kernel
-    verification.
+    We distinguish exploratory calculations from the formal proof corpus.
+    The latter records explicit targets in <code>Spec.lean</code>. Each kernel check has a specific scope.
   </p>
 
   <h2 class="sec" id="s2">
     2. Fundamental Postulate, Return Decomposition, and the One Mirror
   </h2>
+  <p>The following paragraph states the motivating hypothesis in the author's words. The universal claim is a research objective. Each theorem below has its own assumptions.</p>
   <div class="postulate-box">
     <div class="box-label">
       Fundamental Postulate &mdash; Primordial Creation Unit (Szymon Fiedorowicz)
@@ -468,62 +424,59 @@
   </p>
 
   <h2 class="sec" id="s3">
-    3. First-Principles Necessity: SU(2) Reconstruction &amp; Self-Simulation
+    3. Reconstruction from the full complex wedge
   </h2>
   <p>
     In <code>PrimordialOscillatorSelfSimulation.lean</code> and
-    <code>torus_engine/primordial_creation_unit.py</code>, unitary
-    evolution reduces to a 4-line purely rational Cayley step
-    (<code>a &isin; &#8477;</code>, zero square roots or transcendentals):
+    <code>torus_engine/primordial_creation_unit.py</code>, the quadrature rule
+    has a rational Cayley form for real <code>a</code>.
   </p>
   <div class="eq">
     z'<sub>1</sub> = ((1 &minus; a<sup>2</sup>) z<sub>1</sub> + 2ai z<sub>2</sub>) / (1 + a<sup>2</sup>),
-    &qquad
+    &emsp;
     z'<sub>2</sub> = (2ai z<sub>1</sub> + (1 &minus; a<sup>2</sup>) z<sub>2</sub>) / (1 + a<sup>2</sup>).
   </div>
   <p>
     Every single spinor <code>u &isin; &#8450;<sup>2</sup></code> defines a
     null 4-vector on the light cone <code>t<sub>u</sub><sup>2</sup> &minus;
     &Vert;<strong>x</strong><sub>u</sub>&Vert;<sup>2</sup> = 0</code>,
-    whereas coupling two states <code>(u, v)</code> opens strict interior
-    proper time: <code>&tau;<sup>2</sup> = (t<sub>u</sub> + t<sub>v</sub>)<sup>2</sup>
+    and a pair of states gives the interval
+    <code>&tau;<sup>2</sup> = (t<sub>u</sub> + t<sub>v</sub>)<sup>2</sup>
     &minus; &Vert;<strong>x</strong><sub>u</sub> +
     <strong>x</strong><sub>v</sub>&Vert;<sup>2</sup> =
     4&Vert;&Omega;(u, v)&Vert;<sup>2</sup> &gt; 0 &hArr; &Omega;(u, v) &ne; 0</code>.
   </p>
-  <div class="thm-box">
+  <div id="e140" class="thm-box">
     <div class="box-label">
       Theorem E140 &middot; Bidirectional SU(2) Code Reconstruction
       (primordial_su2_code_reconstruction_iff)
     </div>
-    A linear evolution rule <code>(z<sub>1</sub>, z<sub>2</sub>) &mapsto;
-    (az<sub>1</sub> + cz<sub>2</sub>, bz<sub>1</sub> + dz<sub>2</sub>)</code>
-    on <code>&#8450;<sup>2</sup></code> preserves both total
-    <code>4D</code> norm and interior proper time
-    <code>4&Vert;&Omega;(u, v)&Vert;<sup>2</sup></code> <em>if and only
-    if</em> <code>c = &minus;conj(b)</code>, <code>d = conj(a)</code>, and
-    <code>|a|<sup>2</sup> + |b|<sup>2</sup> = 1</code> (exact
-    <code>SU(2)</code> quadrature coupling).
+    A complex-linear map <code>L(z₁,z₂) = (az₁ + cz₂, bz₁ + dz₂)</code>
+    preserves the norm of every state and the full complex wedge
+    <code>Ω(Lu,Lv) = Ω(u,v)</code> for every pair if and only if
+    <code>c = −conj(b)</code>, <code>d = conj(a)</code> and <code>|a|² + |b|² = 1</code>.
+    Equivalently, <code>L ∈ SU(2)</code>.
   </div>
+  <p><strong>Correction.</strong> Since <code>Ω(Lu,Lv) = det(L) Ω(u,v)</code>,
+    norm preservation allows U(2) and the scalar <code>4|Ω|²</code> loses the determinant phase.
+    The map <code>iI</code> preserves both but has determinant −1. The full complex wedge fixes the determinant to one.
+    The interval is positive exactly when <code>Ω(u,v) ≠ 0</code>.</p>
   <div class="thm-box">
-    <div class="box-label">
-      Theorem E141 &middot; Qubit Bound (3 &ne; 2) &amp; Self-Simulation
-      (nested_self_simulation_and_qubit_resource_bound)
-    </div>
-    One uncoupled qubit cannot clone or double non-orthogonal phases
-    (<code>3 &ne; 2</code>), whereas across any solenoid nesting tower
-    <code>m<sub>1</sub>, &dots;, m<sub>K</sub> &ge; 2</code>, after
-    <code>&prod; m<sub>j</sub> &ge; 2<sup>K</sup></code> host ticks an
-    internal subsystem runs the exact same creation code with invariant
-    <code>S<sup>3</sup></code> norm
-    (<code>~5.5&times;10<sup>&minus;14</sup></code> across
-    <code>L<sub>0</sub>..L<sub>3</sub></code>), <code>&tau;<sup>2</sup></code>,
-    and reference-clock readout.
+    <div class="box-label">Theorem E141 · Phase doubling and a prescribed hierarchy</div>
+    No complex-linear norm-preserving map sends the equatorial states at phases zero and a quarter turn to those at zero and a half turn, respectively. Their inner product would change. For an independently specified list of K periods, each at least two, their product M is at least two to the power K. Iterating Q through M steps multiplies its angle by M and preserves the norm, the pair interval and the stated reference-clock readout.
   </div>
+  <p>PCU II proves that exact preservation of the alternating form on every pair already forces complex linearity. With the norm and exact exchange symmetry one obtains Q with a free angle. A different question fixes the advance of a relative phase and preserves norms and all pairwise scalar intervals. There are then two possible actions on the Bloch readouts. The alternative F is antiunitary and conjugates the wedge, so E140 excludes it. Four successive readouts can span affine dimension three for F. This is a geometry of records with a common reference. Counting returns additionally uses a supplied memory register and increment operation.</p>
+  <p><a href="https://torusphysics.com/papers/pcu-ii.html">PCU II</a> ·
+    <a href="https://torusphysics.com/proof-catalog.html#TorusPhysics.PCU.SeedAudit.paper_counterexample">Counterexample</a> ·
+    <a href="https://torusphysics.com/proof-catalog.html#TorusPhysics.PCU.Generation.two_branches">Classification</a> ·
+    <a href="https://torusphysics.com/proof-catalog.html#TorusPhysics.PCU.Generation.memory_bound">Memory bound</a></p>
 
   <h2 class="sec" id="s4">
-    4. Emergence of Mathematics: Carry-Free Cancellation (&times;) vs. +/&times; Barriers
+    4. Arithmetic, carry-free cancellation and carry barriers
   </h2>
+  <p>The determinant is shared notation across these models. Deriving arithmetic from single-site dynamics would require a separate theorem. The supplement to Paper 2 treats 32 + 49 = 81. Both determinant images have generator 3024, yet an individual lift extends exactly when 20 divides its parameter. The comparisons with external manuscripts preserve their hypotheses.</p>
+  <p><a href="https://torusphysics.com/papers/paper2-supplement.html">Paper 2 supplement</a> ·
+     <a href="https://torusphysics.com/papers/comparisons.html">Conditional comparisons</a></p>
   <ul>
     <li>
       <strong>Branch I &mdash; Carry-Free Multiplication (&times;, Bands
@@ -580,8 +533,19 @@
   </ul>
 
   <h2 class="sec" id="s5">
-    5. Emergence of 3+1D Spacetime, Reference Clocks, Matter &amp; Chemistry
+    5. A postulated field, reference clocks and geometric readouts
   </h2>
+  <h3 class="sub" id="ring">Dynamics on a one-dimensional ring</h3>
+  <p>Postulate a periodic chain of N sites with spacing one. Each site x carries a complex two-component field and velocity. Each oriented link from x to x+1 is a fixed unit complex number. Indices are taken modulo N. The ring and the spatial coupling are extra assumptions. Their derivation from Q remains open.</p>
+  <p>Let <code>Ψₓ, Πₓ ∈ ℂ²</code>, <code>Uₓ ∈ U(1)</code> and <code>ρₓ = |Ψₓ,₁|² + |Ψₓ,₂|²</code>.</p>
+  <div class="eq">dΨₓ/dt = Πₓ &emsp; dUₓ/dt = 0<br>
+    dΠₓ/dt = κ (conj(Uₓ) Ψₓ₊₁ + Uₓ₋₁ Ψₓ₋₁ − 2Ψₓ) − μ² Ψₓ − λ ρₓ Ψₓ</div>
+  <p>The real coefficients κ, μ and λ specify the spatial coupling, mass scale and cubic interaction, respectively. The implementation defaults to 1, 1 and 0. The number of sites, background links and initial fields and velocities are separate input data. The numerical step h enters velocity Verlet. First advance the velocity by half a step using the old force, then advance the field by a full step using that velocity. Recompute the force on the entire new field and complete the velocity step. The field is left unnormalized.</p>
+  <p>The one-dimensional equation has no Skyrme force, dynamical gauge field or U(2) link. The static scaling test and the free linear envelope calculation are separate. A reduction to coupled Manakov–Maxwell dynamics has not been established.</p>
+  <p><a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/5d4d3d1ae51e2edbcf213e6b5e2e804b8f227497/torus_engine/layer_b_relativistic.py#L10-L76">Implementation at 5d4d3d1</a> ·
+     <a href="https://torusphysics.com/ring.html">Field note and integrator</a></p>
+  <h3 class="sub">Related geometric and static results</h3>
+  <p>The following models use additional assumptions.</p>
   <ul>
     <li>
       <strong>3+1=4 Geometry, Tetrahedron Cost &amp; Schur (3,1)
@@ -623,9 +587,8 @@
       yields operator Tsirelson <code>2&radic;2</code>
       (<code>Goal_08</code>), Open Problem 43 selection <code>&chi; = 1/8</code>
       (<code>E80</code>), <code>4&pi;</code> Hopf spinors and Pauli
-      exclusion, <code>3D</code> lattice gauge links with Gauss
-      conservation, <code>3D</code> Derrick&ndash;Skyrme soliton radius
-      <code>R<sub>*</sub> = &radic;(E<sub>4</sub>/E<sub>2</sub>)</code>,
+      exclusion. Other results concern lattice gauge links and the static
+      scaling condition <code>E₄ = E₂ + 3E₀</code> at unit scale. Additional relations include
       <code>sin<sup>2</sup>&theta;<sub>W</sub> = 3/8 &hArr; N<sub>c</sub> =
       3</code>, strict <code>N = 3</code> Koide exclusivity
       (<code>E98</code>), and Fock&rsquo;s <code>&#8477;<sup>3</sup> &rarr;
@@ -658,18 +621,19 @@
   <h2 class="sec" id="s6">
     6. Clock Gravity, Unified &kappa; &harr; G Quantum Gravity &amp; Tests
   </h2>
+  <p>Here the exponential metric is an additional model choice. Its weak-field parameters and critical impact parameter are consequences of that choice. They have not been obtained by evolving the ring. The table gives conditional comparisons. A measurement would need an independently calibrated source and a detector model.</p>
   <p>
-    Multiplicative clock scaling <code>d&tau;<sup>2</sup> =
-    e<sup>&minus;2&Phi;</sup>dt<sup>2</sup> &minus;
-    e<sup>2&Phi;</sup>d<strong>x</strong><sup>2</sup></code> satisfies
-    exact cosmological redshift composition <code>1+z =
-    e<sup>&Delta;&Phi;</sup></code> at fixed shape <code>&vartheta; =
-    1/5</code>, uniquely selects weak-field PPN <code>(&alpha;, &beta;,
-    &gamma;) = (1, 1, 1)</code> (<code>E86</code>), enforces
-    <code>d = 3 &hArr; 2</code> TT GW polarizations, and predicts a
-    strong-field critical photon shadow radius
-    <code>b<sub>crit</sub> = 2eM</code>, exceeding Schwarzschild&rsquo;s
-    <code>3&radic;3 M</code> by <code>+4.63%</code> (<code>E87</code>).
+    For <code>d&tau;<sup>2</sup> = e<sup>&minus;2&Phi;</sup>dt<sup>2</sup>
+    &minus; e<sup>2&Phi;</sup>d<strong>x</strong><sup>2</sup></code>, the defined factor
+    <code>1+z = e<sup>&Phi;<sub>obs</sub>&minus;&Phi;<sub>em</sub></sup></code>
+    composes multiplicatively (<code>E65</code>). The separate cardioid calculation
+    (<code>E05</code>) gives <code>&vartheta; = 1/5</code>. It does not derive charge running
+    or its absence. Matching the weak-field expansion gives
+    <code>(&alpha;<sub>PPN</sub>, &beta;<sub>PPN</sub>, &gamma;<sub>PPN</sub>) = (1, 1, 1)</code>
+    in the stated convention (<code>E86</code>). The critical impact parameter
+    <code>b<sub>crit</sub> = 2eM</code> exceeds Schwarzschild&rsquo;s
+    <code>3&radic;3 M</code> by about 4.63% (<code>E87</code>). Separately, a transverse
+    traceless wave in three spatial dimensions has two polarization components.
   </p>
   <p>
     In <strong><a href="./papers/paper3_quantum_gravity_unified_action_lean4.pdf">Paper 3</a></strong>
@@ -686,25 +650,26 @@
     = &radic;(r<sup>2</sup> + &ell;<sup>2</sup>)</code> (<code>&ell; =
     &radic;(E<sub>4</sub>/E<sub>2</sub>)</code>) cures the
     <code>&minus;M<sup>2</sup>E<sup>2</sup>/r<sup>4</sup></code> tidal
-    divergence (<code>E134</code>), proves global null completeness on
+    divergence (<code>E134</code>), extends the specified radial null curve over
     <code>(&minus;&infin;, +&infin;)</code> with finite center curvature
     <code>E<sup>2</sup>(M&minus;&ell;)/&ell;<sup>3</sup></code>, recovers the
     singular limit as <code>&ell; &rarr; 0<sup>+</sup></code>, and
     preserves <code>b<sub>crit</sub> = 2eM</code> for
     <code>0 &lt; &ell; &le; 2M</code> (<code>E135</code>).
   </p>
-  <table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Observables and model predictions">
+    <table>
     <thead>
       <tr>
-        <th>Empirical Test / Protocol</th>
-        <th>Standard Prediction</th>
-        <th>Torus Physics Prediction</th>
+        <th>Observable</th>
+        <th>Reference case</th>
+        <th>Model consequence</th>
         <th>Lean 4 Anchor</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Compact horizon shadow (Space-VLBI)</td>
+        <td>Critical impact parameter</td>
         <td><code>b<sub>crit</sub> = 3&radic;3 M</code></td>
         <td>
           <code>b<sub>crit</sub> = 2eM</code> (<code>+4.63%</code>,
@@ -714,34 +679,32 @@
       </tr>
       <tr>
         <td>Quarter-period TT noise vs. BMV <code>G</code></td>
-        <td>Independent <code>&kappa;</code>, symmetric <code>W</code></td>
+        <td>Classical symmetric weights</td>
         <td>
-          <code>(0, 8&pi;G&#295;&omega;<sup>3</sup>/c<sup>2</sup>V)</code>
+          <code>(0, 8&pi;G&#295;&omega;<sup>3</sup>/(c<sup>2</sup>V))</code>
           locked to BMV <code>G</code> (0 free ratios)
         </td>
         <td><code>E132</code>, <code>E136</code></td>
       </tr>
       <tr>
-        <td>Cosmological redshift &amp; fine-structure lock</td>
-        <td>Free running parameterizations</td>
-        <td>
-          Exact <code>1+z = e<sup>&Delta;&Phi;</sup></code> with discrete
-          <code>&vartheta; = 1/5</code> stability
-        </td>
-        <td><code>SilnikFizyczny</code>, <code>E05</code></td>
+        <td>Redshift factor</td>
+        <td>Equal potentials (<code>1+z = 1</code>)</td>
+        <td><code>1+z = e<sup>&Delta;&Phi;</sup></code></td>
+        <td><code>E65</code></td>
       </tr>
     </tbody>
-  </table>
+    </table>
+  </div>
 
   <h2 class="sec" id="s7">7. Epistemic Protocol and Explicit Open Frontiers</h2>
+  <p>SafeVerify audited 5,137 theorem objects across 103 modules. The C++ kernel replayed 2,191 constants in the target closures. Safeguard A checked 423 public theorems. Rust nanoda checked 56,029 declarations in the combined dependency closure of 79 new theorems and 14,706 in the separate Paper 1 run. These sets overlap.</p>
   <ul>
     <li>
       <strong>Six Architectural Safeguards
       (<a href="./PROOF_PROTOCOL.md" target="_blank" rel="noopener">PROOF_PROTOCOL.md</a>):</strong>
       Frozen pure-Mathlib <a href="./Spec.lean" target="_blank" rel="noopener"><code>Spec.lean</code></a>
       (<code>9</code> Reyssat/imprimitive anti-tautology tests +
-      <code>28</code> <code>Goal_*</code> targets), Safeguard A (no unused
-      binders), Safeguard B (<code>0</code> custom structures/inductives),
+      <code>28</code> <code>Goal_*</code> targets), Safeguard A (selected public theorems), Safeguard B (<code>0</code> custom structures/inductives),
       Safeguard C (one-way imports; numerical Category B hypotheses outside
       <code>Spec.lean</code>), C++ <code>SafeVerify</code> isolated replay +
       Rust <code>nanoda</code>, and Safeguard F semantic grounding.
@@ -765,7 +728,8 @@
     <a href="./torus_mcp_server.py" download="torus_mcp_server.py"><code>torus_mcp_server.py</code></a>,
     or verified locally via <code>./verify.sh</code>.
   </p>
-  <table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Paper sections and Lean sources">
+    <table>
     <thead>
       <tr>
         <th>Paper Section</th>
@@ -835,7 +799,8 @@
         </td>
       </tr>
     </tbody>
-  </table>
+    </table>
+  </div>
 
   <h3 class="sub">References</h3>
   <ol class="refs">

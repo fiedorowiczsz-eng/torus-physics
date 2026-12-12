@@ -44,9 +44,19 @@ This repository implements an end-to-end zero-trust formal verification boundary
 5. **Safeguard E (Dynamic Auto-Discovery & Isolated-Memory C++ Kernel Replay):** `SafeVerify` discovers all public `Spec` calibrations (`≥ 9`) and `Goal_*` boundaries (`≥ 28`) paired with `Main`, tracks `_private.*` dependency cones via module index, and runs a single memoized audit pass inside `@[noinline] loadAuditAndExtractCone` before freeing `fullEnv` prior to loading clean `mathlibBaseEnv` for `Lean.Kernel.Environment.replay` (cross-checked externally by Rust `nanoda_lib` over 94,658+ dependent declarations).
 6. **Safeguard F (Semantic Label, Equation & Relation Grounding):** Both [`scripts/audit_ssot.py`](scripts/audit_ssot.py) and upstream `straznik_ssot.py` enforce a 5-way semantic relation classifier (`dedukcja`, `warunkowa`, `most_strukturalny`, `model_fizyczny`, `kalibracja_kontrprzyklad`), require verbatim `wypowiedz_lean` parity with `graf-aktualny-lean.json`, and reject ungrounded decimals or functional value claims (e.g. `j(1/5)=0` or `57,6` vs Lean's `148176/25 = 5927.04`).
 
-## 3. Run Verification Locally
+## 3. Run verification locally
+
+The fast check requires Python 3.10+, pytest, NumPy and Node 22+. It checks the release manifest, the graph, sources, publication links and both MCP implementations offline. It reads the test count from this run. The two optional nanoda commands require leanexport and nanoda_bin on the Lake path after the full build.
+
+SafeVerify audited 5,137 theorem objects across 103 modules. The C++ kernel replayed 2,191 constants in the target closures. Safeguard A checked 423 public theorems. Rust nanoda checked 56,029 declarations in the combined dependency closure of 79 new theorems and 14,706 in the separate Paper 1 run. These sets overlap.
 
 ```bash
-./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C/D/F, 0 sorry) + 54 NumPy pytest
+python3 scripts/verify_nanoda.py
+python3 scripts/verify_nanoda.py --paper1
+```
+
+
+```bash
+./verify.sh --fast                                                                        # SSOT audit (SHA-256, Safeguards B/C/D/F, 0 sorry) + 67 NumPy pytest
 cd lean4 && lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify && lake env .lake/build/bin/safeverify  # Full build & C++ kernel replay
 ```

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A field on a ring · Torus Physics</title><link rel="canonical" href="https://torusphysics.com/ring.html">
+<meta name="description" content="Equation, conventions and assumptions of the 1D Torus Physics field model."><link rel="icon" href="favicon.ico">
+<style>:root{color-scheme:light dark;--paper:#fbfaf7;--ink:#172a38;--accent:#086664;--muted:#476371;--rule:#cdd8d8;--panel:#edf3f1;--warm:#995019}
+@media(prefers-color-scheme:dark){:root{--paper:#101b22;--ink:#e7eeed;--accent:#83d6ca;--muted:#b3c9cc;--rule:#375057;--panel:#192a32;--warm:#f8bc70}}
+*{box-sizing:border-box}html{scroll-padding-top:18px}html[lang=en] [lang=pl],html[lang=pl] [lang=en]{display:none}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.58 Georgia,serif;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--rule)}nav,footer,.links{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font:600 14px/1.5 system-ui,sans-serif}
+nav,main,footer{max-width:950px;margin:auto;padding:20px clamp(16px,5vw,56px)}footer{border-top:1px solid var(--rule);padding-block:26px 52px;color:var(--muted)}
+main{padding-block:clamp(38px,7vw,80px)}.brand{font:bold 23px/1.2 Georgia,serif;color:var(--ink);margin-right:auto;letter-spacing:-.7px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{color:var(--warm)}nav a{text-decoration:none}a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+button,input{font:inherit;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink);padding:8px 13px}button{cursor:pointer}
+h1,h2{font-weight:500;line-height:1.13;letter-spacing:-.03em}h1{font-size:clamp(40px,7vw,72px);margin:14px 0 22px}h2{font-size:clamp(25px,4vw,36px);margin:10px 0 18px}
+h3,.eyebrow,.find label,small{font:650 12px/1.65 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--warm)}h3{margin-bottom:0}h3+p{margin-top:5px}
+.intro{font-size:clamp(21px,3vw,26px);line-height:1.42;max-width:38em}.note,.record{color:var(--muted);font:15px/1.58 system-ui,sans-serif}
+section{padding:30px 0;border-top:1px solid var(--rule);margin-top:25px}section p{max-width:43em}
+.find{margin:30px 0 20px;padding:18px;background:var(--panel);border-radius:9px}.find label{display:block;margin-bottom:8px}.find input{width:100%;font:15px/1.5 ui-monospace,monospace}
+#hits{font:14px/1.45 ui-monospace,monospace}#hits a{display:block;padding:9px 0;border-bottom:1px solid var(--rule)}
+details{border-top:1px solid var(--rule);padding:11px 0}details[open]{padding-bottom:22px}details:target{border-top:3px solid var(--warm)}summary{cursor:pointer;color:var(--accent);padding:4px 0}summary small{float:right;color:var(--muted)}
+code,pre,.permalink{font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.record{padding-top:12px}.record p{max-width:100%}pre,.equation{border-left:3px solid var(--accent);background:var(--panel);color:var(--ink);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.source{border-left-color:var(--rule)}.equation{font:clamp(17px,2.4vw,22px)/1.8 Georgia,serif}
+@media(max-width:600px){body{font-size:17px}.brand{width:100%}nav{gap:10px 15px}summary small{float:none;display:block;padding-left:17px}pre{padding:12px;font-size:13px}.find{padding:12px}section{margin-top:15px;padding:20px 0}}
+@media print{header,.find{display:none}body{font-size:11pt}section,details{break-inside:avoid}main{padding:0}}
+</style></head>
+<body><header><nav><a class="brand" href="./">Torus Physics</a><a href="paper.html">Paper 0</a><a href="papers/pcu-ii.html">PCU II</a>
+<a href="proof-catalog.html"><span lang="en">Proofs</span><span lang="pl">Dowody</span></a><a href="ring.html"><span lang="en">1D field</span><span lang="pl">Pole 1D</span></a>
+<button id="lang" type="button" aria-label="Polski / English">PL</button></nav></header>
+<main><div class="eyebrow">Torus Physics &nbsp; / &nbsp; 2.6.0</div><h1><span lang="en">A field on a ring</span><span lang="pl">Pole na pierścieniu</span></h1>
+<p class="intro"><span lang="en">What evolves in the executable model? Each site carries two complex amplitudes and their velocities. Neighbouring sites interact through fixed phases.</span><span lang="pl">Co ewoluuje w działającym modelu? Każdy punkt ma dwie zespolone amplitudy i ich prędkości. Sąsiednie punkty oddziałują za pośrednictwem stałych faz.</span></p>
+<p><a href="paper.html#ring"><span lang="en">Paper 0 · §5</span><span lang="pl">Paper 0 · §5</span></a> &nbsp; · &nbsp; <a href="https://github.com/fiedorowiczsz-eng/torus-physics/blob/5d4d3d1ae51e2edbcf213e6b5e2e804b8f227497/torus_engine/layer_b_relativistic.py#L10-L76"><span lang="en">Code at</span><span lang="pl">Kod w rewizji</span> 5d4d3d1 ↗</a></p>
+<section><h2><span lang="en">The state and the background</span><span lang="pl">Stan i tło</span></h2>
+<p><span lang="en">Set the lattice spacing to one. Sites are indexed by x modulo N. Both Ψₓ and Πₓ belong to ℂ². The fixed link Uₓ ∈ U(1) points from x to x+1. Its conjugate transports the right neighbour back to x.</span><span lang="pl">Krok sieci wynosi jeden. Indeksy x liczymy modulo N. Zarówno Ψₓ, jak i Πₓ należą do ℂ². Stałe łącze Uₓ ∈ U(1) prowadzi od x do x+1. Jego sprzężenie przenosi stan prawego sąsiada z powrotem do x.</span></p>
+<div class="equation"><div>ρₓ = |Ψₓ,₁|² + |Ψₓ,₂|²</div>
+<div>Fₓ(Ψ) = κ (conj(Uₓ) Ψₓ₊₁ + Uₓ₋₁ Ψₓ₋₁ − 2Ψₓ) − μ² Ψₓ − λ ρₓ Ψₓ</div>
+<div>dΨₓ/dt = Πₓ &nbsp; · &nbsp; dΠₓ/dt = Fₓ(Ψ) &nbsp; · &nbsp; dUₓ/dt = 0</div></div>
+<p><span lang="en">The three real coefficients κ, μ and λ specify the spatial coupling, mass scale and local cubic interaction. The code defaults to 1, 1 and 0, respectively. N, the links and the initial fields and velocities are additional inputs. The step size h is a numerical choice.</span><span lang="pl">Trzy rzeczywiste współczynniki κ, μ i λ określają sprzężenie przestrzenne, skalę masy i lokalne oddziaływanie sześcienne. Domyślne wartości w kodzie wynoszą kolejno 1, 1 i 0. Dodatkowe dane obejmują N, łącza oraz początkowe pola i prędkości. Krok h jest parametrem numerycznym.</span></p></section>
+<section><h2><span lang="en">One simultaneous velocity-Verlet step</span><span lang="pl">Jeden równoczesny krok velocity-Verlet</span></h2>
+<div class="equation"><div>P = Π + (h/2) F(Ψ)</div><div>Ψ′ = Ψ + hP</div><div>Π′ = P + (h/2) F(Ψ′)</div></div>
+<p><span lang="en">Evaluate the force at all sites before updating the fields. Recompute the force using the new fields before completing the velocity step. The integrator leaves the amplitudes unnormalized.</span><span lang="pl">Oblicz siłę we wszystkich punktach przed aktualizacją pól. Przed zakończeniem kroku prędkości oblicz siłę ponownie dla nowego pola. Algorytm nie normalizuje amplitud.</span></p>
+<p><span lang="en">For a fixed local phase gₓ, the transformation Ψₓ ↦ gₓΨₓ, Πₓ ↦ gₓΠₓ, Uₓ ↦ gₓ₊₁Uₓ conj(gₓ) preserves ρₓ. Link orientation matters for this identity.</span><span lang="pl">Dla ustalonej fazy lokalnej gₓ przekształcenie Ψₓ ↦ gₓΨₓ, Πₓ ↦ gₓΠₓ, Uₓ ↦ gₓ₊₁Uₓ conj(gₓ) zachowuje ρₓ. Kierunek łącza ma znaczenie dla tej tożsamości.</span></p></section>
+<section><h2><span lang="en">Assumptions and open questions</span><span lang="pl">Założenia i pytania otwarte</span></h2>
+<p><span lang="en">The ring, adjacency and coupling are postulated. A single quadrature step Q acts on one pair of amplitudes. Deriving physical space and its dimension from that rule remains an open problem.</span><span lang="pl">Pierścień, sąsiedztwo i sprzężenie są założeniami. Pojedynczy krok kwadraturowy Q działa na jednej parze amplitud. Wyprowadzenie przestrzeni fizycznej i jej wymiaru z tej reguły pozostaje otwartym problemem.</span></p>
+<p><span lang="en">This one-dimensional equation has no Skyrme force, dynamical gauge field or U(2) link. The static energy scaling, free linear envelope check and three-dimensional examples are separate calculations. A reduction to coupled Manakov–Maxwell dynamics has not been established.</span><span lang="pl">W tym jednowymiarowym równaniu nie ma siły Skyrme’a, dynamicznego pola cechowania ani łączy U(2). Skalowanie energii statycznej, kontrola swobodnej obwiedni liniowej i przykłady trójwymiarowe stanowią odrębne obliczenia. Redukcja do sprzężonej dynamiki Manakowa i Maxwella pozostaje niewykazana.</span></p>
+<p class="note"><span lang="en">This note documents the implementation. The local numerical tests carry no independent physical validation or platform score.</span><span lang="pl">Ta nota dokumentuje implementację. Lokalne testy numeryczne nie stanowią niezależnego potwierdzenia fizycznego ani wyniku na platformie.</span></p></section></main>
+<footer><span>© Szymon Fiedorowicz</span><a href="RELEASE.md"><span lang="en">Release and evidence</span><span lang="pl">Wydanie i weryfikacja</span></a><a href="https://github.com/fiedorowiczsz-eng/torus-physics">GitHub ↗</a></footer>
+<script>
+const languageButton=document.getElementById("lang");
+function language(l){document.documentElement.lang=l;languageButton.textContent=l==="pl"?"EN":"PL";
+try{localStorage.setItem("tp-reading-language",l)}catch(e){}}
+let lang="en";try{lang=localStorage.getItem("tp-reading-language")||"en"}catch(e){}
+language(new URLSearchParams(location.search).get("lang")==="pl"||lang==="pl"?"pl":"en");
+languageButton.onclick=()=>language(document.documentElement.lang==="pl"?"en":"pl");
+
+</script></body></html>

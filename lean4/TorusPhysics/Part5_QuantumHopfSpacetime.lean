@@ -12,7 +12,9 @@ import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
 import TorusPhysics.Branch3_EmergentPhysics.NuclearBaryonsDeuteronAndDarkSector
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialGeneration
 import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialReconstruction
 import TorusPhysics.CompactionCore
 
 /-
@@ -61,7 +63,7 @@ namespace TorusPhysics
 #check @_root_.LekcjaModulo.GrafPokrycWynikan.most_lustro_spinor_stozek_lorentza
 -- Node [sl2c_niebo_kubit] SL(2,ℂ): Sky Sphere = Qubit
 #check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.lightcone_and_interior_proper_time_from_wedge
--- Edge [E140] Canonical Wedge Ω(u,v) -> SL(2,ℂ): Sky Sphere = Qubit: Code Reconstruction: 4D & τ² ⇒ SU(2)
+-- Edge [E140] Canonical Wedge Ω(u,v) -> SL(2,ℂ): Sky Sphere = Qubit: Norm and full complex wedge Ω ⇔ SU(2)
 #check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff
 -- Edge [E49] SL(2,ℂ): Sky Sphere = Qubit -> Schur (n,1) & B→C GPE Limit: Schur (n,1)
 #check @_root_.LekcjaModulo.Odzysk.Q_schur
@@ -103,5 +105,161 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.deuteron_tensor_operator_triplet_mixing_and_positive_quadrupole
 -- Edge [E158] Reversible Verlet & Unruh -> Clock Metric e^(-Φ) & Newton: Dark Hopfion & Unruh a₀=cH₀/(2π) ⇒ v⁴=GMa₀
 #check @_root_.TorusPhysics.NuclearBaryonsDeuteronAndDarkSector.dark_sector_neutral_hopfion_bound_and_unruh_horizon_acceleration
+-- Catalogue [E140] E140 correction
+#check @_root_.TorusPhysics.PCU.SeedAudit.N
+-- Catalogue [E140] E140 correction
+#check @_root_.TorusPhysics.PCU.SeedAudit.interval
+-- Catalogue [E140] E140 correction
+#check @_root_.TorusPhysics.PCU.SeedAudit.paper_counterexample
+-- Catalogue [PCU-reconstruction] Recovery of the quadrature rule
+#check @_root_.TorusPhysics.PCU.SeedAudit.wedge_forces_linear
+-- Catalogue [PCU-reconstruction] Recovery of the quadrature rule
+#check @_root_.TorusPhysics.PCU.SeedAudit.exchange_selects_quadrature
+-- Catalogue [PCU-reconstruction] Recovery of the quadrature rule
+#check @_root_.TorusPhysics.PCU.SeedAudit.reconstruction_without_linearity
+-- Catalogue [PCU-reconstruction] Recovery of the quadrature rule
+#check @_root_.TorusPhysics.PCU.SeedAudit.cayley_angle
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.clock
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.rot
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.successor_wedge
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.successor_interval
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.fixed_axis
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.orbit_in_plane
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.common_clock_constant
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.clock_common_phase
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.clock_advance
+-- Catalogue [PCU-dial] Relative phase and a fixed axis
+#check @_root_.TorusPhysics.PCU.SeedAudit.clock_chord_interval
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.Spin
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.Point
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.X
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.clock_coordinates
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.metric_identity
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.radius
+-- Catalogue [PCU-sign] Two actions on the readouts
+#check @_root_.TorusPhysics.PCU.Generation.two_branches
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.J
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.J_twice
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.J_commutes
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_inverse
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_twice
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_swap
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_norm
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_wedge
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_interval
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_axis
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.J_clock
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_clock
+-- Catalogue [PCU-reflection] The conjugating alternative
+#check @_root_.TorusPhysics.PCU.Generation.F_successor_interval
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.volume
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.four
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.move
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.test
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.signed_volume
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.F_move
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.original_zero
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.rank_formula
+-- Catalogue [PCU-dimension] Affine dimension of four records
+#check @_root_.TorusPhysics.PCU.Generation.rank_criterion
+-- Catalogue [PCU-tetrahedron] Volume and a regular tetrahedron
+#check @_root_.TorusPhysics.PCU.Generation.volume_bound
+-- Catalogue [PCU-tetrahedron] Volume and a regular tetrahedron
+#check @_root_.TorusPhysics.PCU.Generation.d2
+-- Catalogue [PCU-tetrahedron] Volume and a regular tetrahedron
+#check @_root_.TorusPhysics.PCU.Generation.tetrahedron
+-- Catalogue [PCU-tetrahedron] Volume and a regular tetrahedron
+#check @_root_.TorusPhysics.PCU.Generation.volume_attained
+-- Catalogue [PCU-tetrahedron] Volume and a regular tetrahedron
+#check @_root_.TorusPhysics.PCU.Generation.witness
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.orbit_readout
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.signed_returns
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.dial_return
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.full_return
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.three_steps
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.no_counter_at_return
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.no_full_counter
+-- Catalogue [PCU-returns] Full returns and parity
+#check @_root_.TorusPhysics.PCU.Generation.no_counter_even_on_spinors
+-- Catalogue [PCU-storage] Memory needed at returns
+#check @_root_.TorusPhysics.PCU.Generation.memory_bound
+-- Catalogue [PCU-storage] Memory needed at returns
+#check @_root_.TorusPhysics.PCU.Generation.decode_turn
+-- Catalogue [PCU-storage] Memory needed at returns
+#check @_root_.TorusPhysics.PCU.Generation.sharp_storage
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.carry
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.borrow
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.value
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.sample
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.reversible_carry
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.sample_eq
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.value_injective
+-- Catalogue [PCU-carry] Reversible carry
+#check @_root_.TorusPhysics.PCU.Generation.samples_iterate
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.pulse
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.tick
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.untick
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.tick_inverse
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.section_signs
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.tick_three
+-- Catalogue [PCU-trigger] State-triggered writing
+#check @_root_.TorusPhysics.PCU.Generation.autonomous_counter
 
 end TorusPhysics

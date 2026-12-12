@@ -1,13 +1,12 @@
 # `lean4` — Formal Verification Core (`0 sorry`, `0` custom axioms)
 
-Lean `v4.37.0-rc1` + `Mathlib` formal core of **Torus Physics** (`94` core modules + `4` external Apache-2.0 Hasse–Davenport modules + `7` English thematic entry facades `Part1..Part7` in [`TorusPhysics/`](TorusPhysics/)).
+Lean `v4.37.0-rc1` + `Mathlib` formal core of **Torus Physics** (`98` core modules + `4` external Apache-2.0 Hasse–Davenport modules + `7` English thematic entry facades `Part1..Part7` in [`TorusPhysics/`](TorusPhysics/)).
 
 ## Build & Verify
 
 ```bash
 cd lean4
-lake build
-lake build LekcjaModulo TorusPhysics safeverify
+lake -q --log-level=error build LekcjaModulo TorusPhysics safeverify
 lake env .lake/build/bin/safeverify
 lake env lean narzedzia/GrafAktualny.lean
 ```

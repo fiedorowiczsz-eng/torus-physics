@@ -14,6 +14,7 @@ import TorusPhysics.Branch2_CarryCollision.ClayMillenniumCorridors
 import TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi
 import TorusPhysics.Branch2_CarryCollision.LiouvilleFreySzpiroAndMordell
 import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge
+import TorusPhysics.Branch2_CarryCollision.PastenFibre
 import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch2_CarryCollision.SilvermanAndWeilLiWitnesses
 import TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge
@@ -134,7 +135,7 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.CompactionCore.arithmetic_wedge_iff_effective_abc
 -- Node [klin_kompaktyzacja_dwukierunkowa] Canonical Wedge Ω(u,v)
 #check @_root_.TorusPhysics.CompactionCore.bidirectional_wedge_compaction_master
--- Edge [E140] Canonical Wedge Ω(u,v) -> SL(2,ℂ): Sky Sphere = Qubit: Code Reconstruction: 4D & τ² ⇒ SU(2)
+-- Edge [E140] Canonical Wedge Ω(u,v) -> SL(2,ℂ): Sky Sphere = Qubit: Norm and full complex wedge Ω ⇔ SU(2)
 #check @_root_.TorusPhysics.PrimordialOscillatorSelfSimulation.primordial_su2_code_reconstruction_iff
 -- Edge [E29] Zeta C: Mirror & Hardy Z(t) -> Open Goal: Dirichlet GRH: L-function Prop
 #check @_root_.LekcjaModulo.RzutLustra.lustro_dzety
@@ -194,5 +195,25 @@ namespace TorusPhysics
 #check @_root_.TorusPhysics.FourSpaceDiversityAndReferenceClock.char_two_permanent_eq_det_collapse
 -- Edge [E147] Mirror χ=1/8 ⟹ Physics Pivot -> j(1/5)→α⁻¹ & Koide 1/8↔2/3: ℤ₃ χ=1/8 ⟹ Q=2/3
 #check @_root_.TorusPhysics.KoideFromGeometryAndBoyleTurokHiggs.koide_from_z3_equipartition_and_cauchy_schwarz_midpoint
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.LocalLift
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.Leibniz
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.Extends
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.W
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.radicals
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.on_powers
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.extends_iff
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.fibre
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.period
+-- Catalogue [P2-fibre] The fibre of 32 + 49 = 81
+#check @_root_.TorusPhysics.PastenFibre.images
 
 end TorusPhysics

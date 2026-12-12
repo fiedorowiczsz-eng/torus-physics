@@ -4,52 +4,32 @@ This folder deploys a zero-dependency **Cloudflare Worker** exposing the complet
 - **Remote MCP Streamable HTTP:** `POST/GET/DELETE /mcp` (for **Claude.ai Web**, **ChatGPT Connectors**, **Cursor**, **Codex**, and **Claude Code**)
 - **OpenAPI 3.1.0 REST API:** `/openapi.json` & `/api/{overview,discoveries,trace,proof,search}` (for **ChatGPT Custom GPT Actions** & direct browser queries)
 
-The Worker automatically fetches and caches `https://torusphysics.com/proof_graph_ssot.json` and `https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md`, so every push to `main` keeps the remote MCP server synchronized automatically.
+## What a proof lookup returns
 
----
+The deployment reads [the current graph](https://torusphysics.com/proof_graph_ssot.json) and [the briefing](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md) with a five-minute in-process cache. Static files arrive through GitHub Pages. Changes to the Worker itself require a separate deployment. The version and audit counts come from the loaded release. A separate fallback supports the 2.5.0 graph during a transition.
 
-## 1. Put `torusphysics.com` Behind Cloudflare (Full-Site Analytics + Root `/mcp` Routing)
+- [Search for a theorem](https://torusphysics.com/api/search?query=memory_bound). `torus_search_graph` returns nodes and edges, `matching_catalog` for publication groups and `matching_declarations` for the full index. Each section has its own result limit.
+- [Retrieve E140](https://torusphysics.com/api/proof?edge_or_theorem=E140) or supply a qualified Lean name to `torus_get_lean_proof`. The endpoint accepts a unique substring and reports candidates if the match is ambiguous.
+- Edges and publication entries carry source snippets. Other declarations have a statement, axiom report and source URL with `lean_source_proof: null`. When the export has no line number, the URL leads to the file. The [web catalogue](https://torusphysics.com/proof-catalog.html) also searches every indexed name and module.
 
-Routing the entire `torusphysics.com` domain through Cloudflare gives you:
-1. **Zero-cookie Web Analytics** plus **Edge Traffic Metrics** showing **every PDF download (`Paper 0–3`)** and **every AI bot crawl** (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`) that JavaScript analytics cannot track.
-2. Clean root-domain Worker mounting (`https://torusphysics.com/mcp` and `https://torusphysics.com/openapi.json`) while GitHub Pages continues serving static HTML, PDFs, and Lean docs.
+## Offline verification
 
-Checklist after logging into Cloudflare (`dash.cloudflare.com`):
-1. **Add site:** `torusphysics.com` -> Free plan -> verify DNS imports the four GitHub Pages `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` `CNAME` (`fiedorowiczsz-eng.github.io`), all **Proxied** (orange cloud).
-2. **CRITICAL — Set `SSL/TLS` → `Overview` → `Full`** *(never `Flexible`, otherwise GitHub Pages enforces HTTPS redirects in an infinite loop)*. Keep **Always Use HTTPS** enabled.
-3. **Update nameservers at GoDaddy** (`ns01.domaincontrol.com` / `ns02.domaincontrol.com`) to the two Cloudflare nameservers shown in your dashboard.
-4. **Enable Analytics:** turn on **Analytics & Logs → Web Analytics** (Automatic setup injects Cloudflare's lightweight, privacy-first beacon without cookie banners), and view **Analytics → Traffic** for PDF & AI crawler counts.
+Run the following commands at the repository root with Node 22 and Python 3.11. The tests use local data and exercise both transports, REST and the graph cache.
 
----
-
-## 2. Deploy the Remote MCP Worker (`0 USD / 100k req/day Free Tier`)
-
-Test locally first (Node 22+):
-
-```bash
+```sh
+python3 scripts/test_mcp.py
+node scripts/test_mcp.mjs
 node cloudflare_mcp/test_worker.mjs
-```
-
-Deploy to Cloudflare (`workers.dev` immediately, then custom routes on `torusphysics.com`):
-
-```bash
-# Option A (Zero-dependency Python API v4 deployer, works with any Node/Python):
 python3 cloudflare_mcp/deploy_cloudflare.py --self-test
-python3 cloudflare_mcp/deploy_cloudflare.py --email-file /path/to/email --key-file /path/to/api_key
-
-# Option B (Wrangler CLI, requires Node >= 22.19):
-cd cloudflare_mcp
-npx wrangler login
-npx wrangler deploy
 ```
 
-Once `torusphysics.com` nameservers are active in Cloudflare, uncomment `routes` inside [`wrangler.toml`](wrangler.toml) and run `npx wrangler deploy` again so both URLs work cleanly:
-- Remote MCP endpoint: `https://torusphysics.com/mcp`
-- Custom GPT OpenAPI schema: `https://torusphysics.com/openapi.json`
+## Update an existing deployment
 
----
+Record the current Worker version, routes, bindings, compatibility date and the static release before uploading a new module. Keep credentials outside the repository. Validate a version against both data formats before switching traffic. Keep existing routes, DNS, authentication and TLS settings intact. The optional route examples in the configuration file describe a new installation.
 
-## 3. Connect AI Clients Remotely (Zero Python Required)
+When Pages has published the static site, compare the live graph, briefing and index to their release hashes. Check the version on `/openapi.json`, run a proof and a catalogue query over MCP and REST, and allow for the cache lifetime. Restore the previous versions if static content and proof responses disagree after refresh.
+
+## Connect MCP clients
 
 **Cursor / Codex / MCP clients supporting HTTP URLs:**
 

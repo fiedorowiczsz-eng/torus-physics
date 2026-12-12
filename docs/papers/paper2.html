@@ -361,6 +361,11 @@ function togglePaperTheme() {
   try { localStorage.setItem("torusTheme", nxt); } catch (e) {}
 }
 </script>
+<style media="screen">
+  .paper-sheet, .paper-sheet code, .paper-sheet .thm-head { overflow-wrap: anywhere; }
+  .paper-sheet :not(pre) > code { white-space: normal; }
+  .paper-sheet pre { overflow-x: auto; }
+</style>
 </head>
 <body>
 <header class="topbar no-print">
@@ -376,6 +381,7 @@ function togglePaperTheme() {
   </div>
 </header>
 <main class="paper-sheet">
+  <nav class="no-print" aria-label="Related papers" style="line-height:1.55;margin-bottom:1.2rem;overflow-wrap:anywhere"><a href="../paper.html">Paper 0</a> · <a href="pcu-ii.html">PCU II</a> · <a href="../proof-catalog.html">Proof catalogue</a> · <a href="paper2-supplement.html">Supplement · 32 + 49 = 81</a> · <a href="comparisons.html">Conditional comparisons</a><p style="font-size:.87rem;margin:.5rem 0 0">Archived December 2026 preprint as distributed in <a href="https://github.com/fiedorowiczsz-eng/torus-physics/tree/88cea4584567f2ce8b659b8b6ecd62e1978878d8">v2.5.0</a>. Counts in this paper refer to that snapshot. <a href="../RELEASE.md">Current verification scope</a></p></nav>
   <div class="journal-kicker">Torus Physics · Research Monograph Series · PAPER 2 · NUMBER THEORY / ABC WEDGE</div>
   <h1 class="paper-title"><strong>Attainable Determinants of Local Lifts on <span class="math">abc</span> Triples and Integer Leibniz Derivatives in Lean 4</strong></h1>
   <p class="paper-subtitle">Exact Arithmetic Separation Between Local Torus Lifts (8Z) and Global Pasten-Leibniz Derivatives (16Z) on a+b=c</p>
