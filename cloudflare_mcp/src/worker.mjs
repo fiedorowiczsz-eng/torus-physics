@@ -826,14 +826,43 @@ function sseResponse(payload, status = 200) {
   });
 }
 
+function isScannerProbe(pathname) {
+  const lp = String(pathname || "").toLowerCase();
+  return (
+    lp.includes("/.env") ||
+    lp === "/.git" ||
+    lp.startsWith("/.git/") ||
+    lp.startsWith("/wp-admin") ||
+    lp.startsWith("/wp-login") ||
+    lp.startsWith("/wp-json") ||
+    lp.startsWith("/wordpress") ||
+    lp.includes("/wp-includes/") ||
+    lp.endsWith(".php") ||
+    lp === "/litellm_config.yml" ||
+    lp === "/litellm.yaml" ||
+    lp === "/openai-proxy.yml"
+  );
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+
+    if (isScannerProbe(path)) {
+      return new Response("Forbidden\n", {
+        status: 403,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+        },
+      });
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
-    const url = new URL(request.url);
-    const path = url.pathname;
     const isDedicatedHost =
       url.hostname.startsWith("mcp.") || url.hostname.endsWith(".workers.dev");
     const isMcpPath =
@@ -970,6 +999,24 @@ export default {
       } catch (err) {
         return jsonResponse({ error: String(err?.message || err) }, 400);
       }
+    }
+
+    if (
+      !isDedicatedHost &&
+      path === "/.github/copilot-instructions.md" &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const agentsUrl = new URL("/AGENTS.md", url.origin);
+      return fetch(
+        new Request(agentsUrl.toString(), {
+          method: request.method,
+          headers: request.headers,
+        })
+      );
+    }
+
+    if (!isDedicatedHost && !path.startsWith("/api/")) {
+      return fetch(request);
     }
 
     return jsonResponse(

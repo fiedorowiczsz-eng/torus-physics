@@ -25,8 +25,8 @@ assert(briefPath, "Missing TORUS_PHYSICS_AI_BRIEFING.md for Worker test");
 const graphRaw = fs.readFileSync(graphPath, "utf8");
 const briefRaw = fs.readFileSync(briefPath, "utf8");
 
-globalThis.fetch = async (url) => {
-  const s = String(url);
+globalThis.fetch = async (input) => {
+  const s = typeof input === "string" ? input : String(input?.url || input);
   if (s.includes("proof_graph_ssot.json")) {
     return new Response(graphRaw, {
       status: 200,
@@ -37,6 +37,18 @@ globalThis.fetch = async (url) => {
     return new Response(briefRaw, {
       status: 200,
       headers: { "Content-Type": "text/markdown" },
+    });
+  }
+  if (s.endsWith("/AGENTS.md")) {
+    return new Response("# AI Agent Discovery & Verification Guide\n", {
+      status: 200,
+      headers: { "Content-Type": "text/markdown; charset=utf-8" },
+    });
+  }
+  if (s.endsWith("/favicon.ico")) {
+    return new Response("ICO", {
+      status: 200,
+      headers: { "Content-Type": "image/x-icon" },
     });
   }
   return new Response("Not Found", { status: 404 });
@@ -201,6 +213,30 @@ assert.ok(oa.paths["/api/search"]);
 
 const apiSr = await (await callWorker("/api/search?query=Skyrme")).json();
 assert.ok(apiSr.matching_edges.length >= 1 || apiSr.matching_nodes.length >= 1);
+
+// 8. Edge scanner shield (403), copilot-instructions rewrite (200), passthrough, and /api/* 404
+for (const probe of [
+  "/.env",
+  "/database/.env",
+  "/wp-login.php",
+  "//website/wp-includes/wlwmanifest.xml",
+  "/test.php",
+  "/.git/config",
+  "/litellm_config.yml",
+]) {
+  const r = await callWorker(probe);
+  assert.equal(r.status, 403, `Expected 403 for scanner probe ${probe}`);
+}
+
+const copilotResp = await callWorker("/.github/copilot-instructions.md");
+assert.equal(copilotResp.status, 200);
+assert.ok((await copilotResp.text()).includes("AI Agent Discovery"));
+
+const favResp = await callWorker("/favicon.ico");
+assert.equal(favResp.status, 200);
+
+const api404 = await callWorker("/api/unknown");
+assert.equal(api404.status, 404);
 
 console.log(
   `[CLOUDFLARE MCP WORKER SELF-TEST PASS] tools=${listResp.result.tools.length}, ` +

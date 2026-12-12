@@ -34,6 +34,8 @@ GH_PAGES_AAAA = (
 )
 GH_WWW_CNAME = "fiedorowiczsz-eng.github.io"
 WORKER_ROUTES = (
+    f"{ZONE_DOMAIN}/*",
+    f"www.{ZONE_DOMAIN}/*",
     f"{ZONE_DOMAIN}/mcp",
     f"{ZONE_DOMAIN}/mcp/*",
     f"{ZONE_DOMAIN}/openapi.json",
@@ -264,54 +266,76 @@ def deploy_all(email: str, key: str, worker_path: Path) -> dict[str, Any]:
             ).get("result", {})
         zone_id = zone["id"]
 
-        dns_existing = cf.request(
-            "GET", f"/zones/{zone_id}/dns_records?per_page=100"
-        ).get("result") or []
-        dns_ops: list[str] = []
-        for ip in GH_PAGES_A:
-            st = _ensure_dns_record(
-                cf, zone_id, dns_existing, "A", ZONE_DOMAIN, ip, True
+        dns_status: dict[str, Any] = {}
+        try:
+            dns_existing = cf.request(
+                "GET", f"/zones/{zone_id}/dns_records?per_page=100"
+            ).get("result") or []
+            dns_ops: list[str] = []
+            for ip in GH_PAGES_A:
+                st = _ensure_dns_record(
+                    cf, zone_id, dns_existing, "A", ZONE_DOMAIN, ip, True
+                )
+                dns_ops.append(f"A:{ip}={st}")
+            for ip6 in GH_PAGES_AAAA:
+                st = _ensure_dns_record(
+                    cf, zone_id, dns_existing, "AAAA", ZONE_DOMAIN, ip6, True
+                )
+                dns_ops.append(f"AAAA:{ip6}={st}")
+            st_www = _ensure_dns_record(
+                cf,
+                zone_id,
+                dns_existing,
+                "CNAME",
+                f"www.{ZONE_DOMAIN}",
+                GH_WWW_CNAME,
+                True,
             )
-            dns_ops.append(f"A:{ip}={st}")
-        for ip6 in GH_PAGES_AAAA:
-            st = _ensure_dns_record(
-                cf, zone_id, dns_existing, "AAAA", ZONE_DOMAIN, ip6, True
-            )
-            dns_ops.append(f"AAAA:{ip6}={st}")
-        st_www = _ensure_dns_record(
-            cf,
-            zone_id,
-            dns_existing,
-            "CNAME",
-            f"www.{ZONE_DOMAIN}",
-            GH_WWW_CNAME,
-            True,
-        )
-        dns_ops.append(f"CNAME:www={st_www}")
+            dns_ops.append(f"CNAME:www={st_www}")
 
-        cf.request(
-            "PATCH",
-            f"/zones/{zone_id}/settings/ssl",
-            json_body={"value": "full"},
-        )
-        cf.request(
-            "PATCH",
-            f"/zones/{zone_id}/settings/always_use_https",
-            json_body={"value": "on"},
-        )
-
-        existing_routes = cf.request(
-            "GET", f"/zones/{zone_id}/workers/routes"
-        ).get("result") or []
-        missing_pats = compute_missing_routes(
-            [r.get("pattern", "") for r in existing_routes]
-        )
-        for pat in missing_pats:
             cf.request(
-                "POST",
-                f"/zones/{zone_id}/workers/routes",
-                json_body={"pattern": pat, "script": SCRIPT_NAME},
+                "PATCH",
+                f"/zones/{zone_id}/settings/ssl",
+                json_body={"value": "full"},
             )
+            cf.request(
+                "PATCH",
+                f"/zones/{zone_id}/settings/always_use_https",
+                json_body={"value": "on"},
+            )
+            dns_status = {
+                "ssl_mode": "full",
+                "always_use_https": "on",
+                "dns_changes": dns_ops,
+            }
+        except Exception as dns_exc:
+            dns_status = {"dns_warning": str(dns_exc)}
+
+        routes_status: list[str] = []
+        try:
+            existing_routes = cf.request(
+                "GET", f"/zones/{zone_id}/workers/routes"
+            ).get("result") or []
+            missing_pats = compute_missing_routes(
+                [r.get("pattern", "") for r in existing_routes]
+            )
+            for pat in missing_pats:
+                cf.request(
+                    "POST",
+                    f"/zones/{zone_id}/workers/routes",
+                    json_body={"pattern": pat, "script": SCRIPT_NAME},
+                )
+            routes_status = [
+                r.get("pattern", "")
+                for r in (
+                    cf.request("GET", f"/zones/{zone_id}/workers/routes").get(
+                        "result"
+                    )
+                    or []
+                )
+            ]
+        except Exception as routes_exc:
+            routes_status = [f"error: {routes_exc}"]
 
         rum_status = "pending"
         try:
@@ -339,10 +363,8 @@ def deploy_all(email: str, key: str, worker_path: Path) -> dict[str, Any]:
             "zone_id": zone_id,
             "zone_status": zone.get("status", "unknown"),
             "name_servers": zone.get("name_servers", []),
-            "ssl_mode": "full",
-            "always_use_https": "on",
-            "dns_changes": dns_ops,
-            "routes_configured": list(WORKER_ROUTES),
+            **dns_status,
+            "routes_configured": routes_status,
             "web_analytics": rum_status,
         }
     except Exception as zone_exc:

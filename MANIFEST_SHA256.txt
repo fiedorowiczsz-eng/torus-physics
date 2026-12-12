@@ -1,7 +1,7 @@
 # SHA-256 Release Manifest — Torus Physics (Wave 1 Public Release)
 # Repository: https://github.com/fiedorowiczsz-eng/torus-physics
 # Domain: https://torusphysics.com/
-# Generated (UTC): 2026-12-12T02:09:31Z
+# Generated (UTC): 2026-12-12T02:18:22Z
 
 15e6a8add8d21bfac5809c2e6f800bc6dde435cdfb36c1b1457fb11605c8ebec  README.md
 8ae6283b103ac8f4197dbe3755c4c2e2b78e9d88085011f5e76949ffdec5f2f4  DISCOVERY_THESIS.md
@@ -81,10 +81,10 @@ e136974fff4095604ba4ac7036cb95130dda8daa7e60f4c0073598636f78fe28  docs/papers/pa
 29a54fe26c73379fb0996b31e4f81879fc1e0733aec5062501fb252899df55ab  docs/papers/paper3.html
 2cce8e44642a4ca9b4ebad6dadb08efc21575e3f49ef0a3a2d46270b0540a28d  scripts/audit_ssot.py
 924973b65b67b14c760d13e4b83ecf1e2c2d180ab97b7c4740d6cbfe838820ce  scripts/torus_mcp_server.py
-6728c65031c980893498de1ad124adca1e2b451e7b492273efd838bb707bff1d  cloudflare_mcp/src/worker.mjs
+9eb8353e3df78bfe629e86bd30fa4d6e18bf2121f8f88282b9a10577f779473d  cloudflare_mcp/src/worker.mjs
 9349bbfdb50a160236dab027fc28cebf364481cc524af1a5f247e0007c8f5605  cloudflare_mcp/wrangler.toml
-12295c06a0e3dc237506d6fb0d7bb15f27a42f5dbce53a0b8c57667aa8de1fa6  cloudflare_mcp/test_worker.mjs
-b58f0f81c570e2bb570b50f20a367d31fef1fc0564f49b91b3f267d3eed72552  cloudflare_mcp/deploy_cloudflare.py
+b0bc2400a175601fcdfb721135893a4d8cc888ee2bbe6bfd95bb7c71797122c0  cloudflare_mcp/test_worker.mjs
+43e56fda389256ae7a9ce02c964b81fd786ea9df9b4e1ce6670b42de617f87d9  cloudflare_mcp/deploy_cloudflare.py
 9fa182d3999a8e88df0307cb40390e00e638f69d60b2fc3bdd7bde5fe6bad7ac  cloudflare_mcp/README.md
 706741038d9c2f8b588ce2c6f79883185b303a3adfa92f64fee823219b14be65  verify.sh
 
