@@ -1,15 +1,23 @@
 # Torus Physics (Lekcja modulo) — Lean 4 Scientific Proof Monograph (0 sorry)
 
-> Public Lean v4.37.0-rc1 + Mathlib formalization, SSOT transition graph (79 nodes, 158/158 proved links, 0 sorryAx, 0 custom axioms), and 54/54 NumPy physics engine tests.
-> Note: This plain-text endpoint on torusphysics.com mirrors every theorem, transition, and module URL without GitHub's robots.txt restrictions.
+Release 2.6.0 contains 79 graph nodes, 158 proof links and 67 engine tests. SafeVerify audited 5,137 theorem objects across 103 modules. The C++ kernel replayed 2,191 constants in the target closures. Safeguard A checked 423 public theorems. Rust nanoda checked 56,029 declarations in the combined dependency closure of 79 new theorems and 14,706 in the separate Paper 1 run. These sets overlap.
+
+E140 characterizes SU(2) by the norm and full complex wedge Ω for complex-linear maps. A single quadrature step Q preserves an axis. The conjugating F uses weaker invariants. Deriving physical spacetime remains an open problem. The 1D field has postulated spatial coupling. OpenWave M12 is an application with an external mapping and no platform score.
+
+- [Revision history](https://torusphysics.com/RELEASE.md)
+- [Proof catalogue](https://torusphysics.com/proof-catalog.html) · [Full declaration index](https://torusphysics.com/declaration-index.json)
+- [PCU II](https://torusphysics.com/papers/pcu-ii.html) · [PDF](https://torusphysics.com/papers/pcu-ii.pdf) · [Polski](https://torusphysics.com/papers/pcu-ii-pl.html)
+- [Paper 2 supplement](https://torusphysics.com/papers/paper2-supplement.html) · [PDF](https://torusphysics.com/papers/paper2-supplement.pdf)
+- [Conditional comparisons](https://torusphysics.com/papers/comparisons.html)
+- [One-dimensional ring](https://torusphysics.com/ring.html)
 
 ## Primary Reading & Machine-Readable Endpoints
-- [Flagship Foundational Scientific Paper — Official A4 PDF (`Paper 0`)](https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf): Complete monograph paper ([Web Journal Edition](https://torusphysics.com/paper.html), [LaTeX](https://torusphysics.com/papers/paper0_primordial_creation_unit_foundational_theory.tex)) setting out the Primordial Creation Unit postulate, first-principles SU(2) reconstruction (`E140`), `3+1=4` geometry (`E137`), Quantum Gravity closure (`E132`–`E136`), and falsifiable predictions.
+- [Paper 0](https://torusphysics.com/paper.html) · [E140 correction](https://torusphysics.com/paper.html#e140) · [PDF](https://torusphysics.com/papers/paper0_primordial_creation_unit.pdf)
 - **Companion Specialist Papers (Official A4 PDFs & Web Editions):**
-  - [Paper 1 — Unimodular `GL(2,Z)` Skolem Decidability (PDF)](https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf) ([Web](https://torusphysics.com/papers/paper1.html))
+  - [Paper 1 — Unimodular order-two recurrence test (PDF)](https://torusphysics.com/papers/paper1_unimodular_skolem_lean4.pdf) ([Web](https://torusphysics.com/papers/paper1.html))
   - [Paper 2 — Local Radical vs Pasten–Leibniz `abc` Ideals (PDF)](https://torusphysics.com/papers/paper2_local_lifts_vs_pasten_derivatives_lean4.pdf) ([Web](https://torusphysics.com/papers/paper2.html))
   - [Paper 3 — Unified Quantum Gravity Stiffness `κ ↔ G` & `r → 0⁺` Core (PDF)](https://torusphysics.com/papers/paper3_quantum_gravity_unified_action_lean4.pdf) ([Web](https://torusphysics.com/papers/paper3.html))
-- [Paste-Ready AI Onboarding & Graph Navigation Pack (TORUS_PHYSICS_AI_BRIEFING.md)](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md): Self-contained plain-language briefing explaining how ONE Primordial Creation Unit generates both **Mathematics** and **Physics**, with a dedicated **Quantum Gravity spotlight (`Paper 3`, `14` modules / `131` theorems)**, open-conjecture boundaries, and graph traversal rules for ChatGPT / Claude / Gemini.
+- [AI reading guide](https://torusphysics.com/TORUS_PHYSICS_AI_BRIEFING.md)
 - **Live Remote MCP & OpenAPI Server (Cloudflare Edge, Zero Install):** [`https://torusphysics.com/mcp`](https://torusphysics.com/mcp) · Custom GPT OpenAPI schema: [`/openapi.json`](https://torusphysics.com/openapi.json).
 - [Zero-Dependency Graph MCP Server (torus_mcp_server.py)](https://torusphysics.com/torus_mcp_server.py): Standalone Python 3 stdio MCP server exposing 5 tools over `proof_graph_ssot.json` (`torus_postulate_and_overview`, `torus_list_original_discoveries`, `torus_trace_causal_path`, `torus_get_lean_proof`, `torus_search_graph`).
 - [Interactive Scientific Monograph & SVG Proof Explorer (HTML)](https://torusphysics.com/): Seed & 3 Branches Architecture + 7-Term Primordial Glossary + Narrative §1-§9 + 79 nodes + 158/158 interactive proofs with multi-sentence plain-language causal oscillator analogies across 14 bands (plus static no-JS HTML appendix).
@@ -21,9 +29,9 @@
 - [README.md](https://torusphysics.com/README.md): Overview, epistemic hygiene table, verification commands.
 - [TRANSITIONS.md](https://torusphysics.com/TRANSITIONS.md): Band-by-band mathematical and physical transitions + Category A vs B table.
 - [PROOF_GRAPH.md](https://torusphysics.com/PROOF_GRAPH.md): All 158 Lean 4 theorem edges with GitHub line links.
-- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 94 core + 4 external + 7 thematic entry Lean modules.
+- [LEAN_MODULES.md](https://torusphysics.com/LEAN_MODULES.md): Index of all 98 core + 4 external + 7 thematic entry Lean modules.
 - [proof_graph_ssot.json](https://torusphysics.com/proof_graph_ssot.json): Full machine-readable JSON graph with Lean signatures and source code.
-- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 54/54 NumPy tests.
+- [GitHub Repository](https://github.com/fiedorowiczsz-eng/torus-physics): Complete Lean 4 source code and 67/67 NumPy tests.
 
 ## Quick Verification & Contact
 - **Email & Newsletter:** [torusphysics@gmail.com](mailto:torusphysics@gmail.com)

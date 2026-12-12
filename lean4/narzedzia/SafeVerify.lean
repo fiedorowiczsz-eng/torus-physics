@@ -65,6 +65,8 @@ private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge ||
   m == `TorusPhysics.Branch2_CarryCollision.UnaryNoGoAndBezoutWedge ||
   m == `TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge ||
+  m == `TorusPhysics.Branch2_CarryCollision.PastenFibre ||
+  m == `TorusPhysics.Branch2_CarryCollision.ConditionalComparisons ||
   m == `TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi ||
   m == `TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH ||
   m == `TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge ||
@@ -73,6 +75,8 @@ private def isSafeguardATargetModule (m : Name) : Bool :=
   m == `TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme ||
   m == `TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock ||
   m == `TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.PrimordialReconstruction ||
+  m == `TorusPhysics.Branch3_EmergentPhysics.PrimordialGeneration ||
   m == `TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure ||
   m == `TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs ||
   m == `TorusPhysics.Branch3_EmergentPhysics.WeakPMNSAndNeutrinos ||

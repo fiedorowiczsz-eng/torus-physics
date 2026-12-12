@@ -1,0 +1,32 @@
+{
+  "roots": {
+    "TorusPhysics.Branch1_CarryFree.SkolemSL2Z": [
+      "LekcjaModulo.SkolemDomino.czyZeroSkolemJednoPrzejscie_eq_SL2Z",
+      "LekcjaModulo.SkolemDomino.czyZeroSkolemJednoPrzejscie_iff",
+      "LekcjaModulo.SkolemDomino.czyZeroSkolemSL2Z_iff",
+      "LekcjaModulo.SkolemDomino.skolem_rzad2_hiperboliczny_jawna_granica",
+      "LekcjaModulo.SkolemDomino.skolem_sl2z_bezwarunkowy",
+      "LekcjaModulo.SkolemDomino.skolem_wzrost_stanu_jednego_przebiegu",
+      "LekcjaModulo.SkolemDomino.zeroPrzedKrokami.match_1.congr_eq_1",
+      "LekcjaModulo.SkolemDomino.zeroPrzedKrokami.match_1.congr_eq_2",
+      "LekcjaModulo.SkolemDomino.zeroPrzedKrokami_iff"
+    ]
+  },
+  "declarations": 14706,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "export_bytes": 62039910,
+  "export_sha256": "5838928f5cc5f268e5ae9391ee3edda6debf2c8609c69152d519095b9ee05a1a",
+  "lean_dump_sha256": "c95bf4ad96bb965c563d9dac27996b27739033ee655c03be09124e4beec7a6b5",
+  "source_sha256": {
+    "TorusPhysics.Branch1_CarryFree.SkolemSL2Z": "cf5140e82ade64027f5f05842231051332fe77a7e697fb3d3f7cf99d91d91686"
+  },
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "tools": {
+    "leanexport": "363b7c64a112a05f2d981b06b7867e86b074165c712e803e9cbe56e16ae58d20",
+    "nanoda_bin": "f60011887f72ee40c5647b39c2869e524e08e50773c03f8d0b8d90f25a98e847"
+  }
+}

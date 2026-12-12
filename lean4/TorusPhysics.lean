@@ -14,6 +14,8 @@ import TorusPhysics.Branch2_CarryCollision.DirichletStripAndWeilLi
 import TorusPhysics.Branch2_CarryCollision.WronskianAndPrimitiveGRH
 import TorusPhysics.Branch2_CarryCollision.MumfordNoetherAndSL2CWedge
 import TorusPhysics.Branch2_CarryCollision.PastenLocalGlobalWedge
+import TorusPhysics.Branch2_CarryCollision.PastenFibre
+import TorusPhysics.Branch2_CarryCollision.ConditionalComparisons
 import TorusPhysics.Branch2_CarryCollision.PvsNPWedgeCRTBridge
 import TorusPhysics.Branch3_EmergentPhysics.MatrixHilbertAndTsirelson
 import TorusPhysics.Branch3_EmergentPhysics.EquatorSU2CoulombAndTwistors
@@ -23,6 +25,8 @@ import TorusPhysics.Branch3_EmergentPhysics.KramersDiracHiggsAndTopology
 import TorusPhysics.Branch3_EmergentPhysics.HurwitzSU3GWAndDerrickSkyrme
 import TorusPhysics.Branch3_EmergentPhysics.FourSpaceDiversityAndReferenceClock
 import TorusPhysics.Branch3_EmergentPhysics.PrimordialOscillatorSelfSimulation
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialReconstruction
+import TorusPhysics.Branch3_EmergentPhysics.PrimordialGeneration
 import TorusPhysics.Branch3_EmergentPhysics.ChemistryMappingsAndFineStructure
 import TorusPhysics.Branch3_EmergentPhysics.KoideFromGeometryAndBoyleTurokHiggs
 import TorusPhysics.Branch3_EmergentPhysics.WeakPMNSAndNeutrinos
@@ -37,9 +41,9 @@ import TorusPhysics.Part6_GaugeSkyrmeAtomsGravity
 import TorusPhysics.Part7_MillenniumAndEmergentConstants
 
 /-!
-English umbrella module for Torus Physics (`Lekcja modulo`, Wave 2.5 Audited).
+English umbrella module for Torus Physics (`Lekcja modulo`).
 Imports frozen pure-Mathlib `TorusPhysics.Spec`, `TorusPhysics.CompactionCore`,
-`TorusPhysics.Main` (28 verified targets), all 26 modular `Branch1..3` proof
+`TorusPhysics.Main` (28 verified targets), all modular `Branch1..3` proof
 modules, `TorusPhysics.QuantumGravity` (14 modules), and all seven thematic entry
 facades covering Bands P1..P14 with `0 sorry`.
 -/
