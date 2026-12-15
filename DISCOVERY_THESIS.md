@@ -22,7 +22,7 @@ The [catalogue](https://torusphysics.com/proof-catalog.html) links these results
 
 ## 2. Selected results under their stated hypotheses
 
-SafeVerify audited 5,137 theorem objects across 103 modules. The C++ kernel replayed 2,191 constants in the target closures. Safeguard A checked 423 public theorems. Rust nanoda checked 56,029 declarations in the combined dependency closure of 79 new theorems and 14,706 in the separate Paper 1 run. These sets overlap. The graph contains 158 edges. The engine passed 67/67 tests. Open conjectures are explicit hypotheses. The mapping to 31 OpenWave criteria is external and the M12 application awaits a decision.
+SafeVerify audited 5,137 theorem objects across 103 modules. The C++ kernel replayed 2,191 constants in the target closures. Safeguard A checked 423 public theorems. Rust nanoda checked 56,029 declarations in the combined dependency closure of 79 new theorems and 14,706 in the separate Paper 1 run. These sets overlap. The graph contains 158 edges. The engine passed 67/67 tests. Open conjectures are explicit hypotheses. OpenWave admitted Torus Physics for testing as TorPhy (M12) on 13 December 2026. All 31 criteria were still untested in-platform on 15 December 2026. The [platform record](https://github.com/openwave-labs/openwave/blob/main/MODELS.md#torphy-m12) is separate from the author’s external mapping.
 
 | # | Theorem & Module | Scope and required assumptions | Attribution Tier |
 |---|---|---|---|

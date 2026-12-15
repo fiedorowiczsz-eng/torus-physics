@@ -409,9 +409,12 @@ def publications(root,g,n):
         t=(root/f).read_text()
         require("E65" in t and "E140" in t and "full complex" in t and "ring" in t and "5d4d3d1" in t,"Correction or ring section "+f)
     brief=(root/"TORUS_PHYSICS_AI_BRIEFING.md").read_text()
-    require(brief==(root/"docs/TORUS_PHYSICS_AI_BRIEFING.md").read_text() and "application" in brief and "untested" in brief,"OpenWave status")
+    require(brief==(root/"docs/TORUS_PHYSICS_AI_BRIEFING.md").read_text() and "admitted Torus Physics for testing as TorPhy (M12)" in brief
+            and "31 criteria were still untested" in brief and "M12 is an application" not in brief,"OpenWave status")
     dashboard_html=(root/"docs/index.html").read_text()
     require("No platform score" in dashboard_html and "Zero-Fit" not in dashboard_html and
+            "31 bez oceny" in dashboard_html and "m12 applicant" not in dashboard_html.lower() and
+            "Kandydat M12" not in dashboard_html and "MODELS.md#torphy-m12" in dashboard_html and
             "Torus Physics v2.5" not in dashboard_html and
             re.search(r'nr: 16, [^\n]*?m5: "🚧"[^\n]*?Deuteron',dashboard_html),"M12 or M5 mapping")
     dashboard(dashboard_html,g,brief)

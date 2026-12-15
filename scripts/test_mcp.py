@@ -94,8 +94,9 @@ class MCPRelease(unittest.TestCase):
         self.assertTrue(self.raw["declaration_index"] == rows)
         self.assertEqual([r[0] for r in rows], sorted({r[0] for r in rows}))
         self.assertTrue({r["twierdzenie"] for r in edges + catalog} <= {r[0] for r in rows})
+        self.assertNotIn("M12 applicant", overview["epistemic_boundaries"])
         for phrase in ("3+1D", "programme", "lattice is a postulate", "Spatial coupling is not derived",
-                       "OpenWave M12 applicant", "no platform score or external endorsement", "remain open"):
+                       "TorPhy (M12) on 13 December 2026", "31 criteria were still untested", "no platform score or external endorsement", "remain open"):
             self.assertIn(phrase, overview["epistemic_boundaries"])
         for phrase in ("Q", "antiunitary F", "conjugates Ω", "Bloch", "E140 excludes"):
             self.assertIn(phrase, overview["pcu_ii_scope"])

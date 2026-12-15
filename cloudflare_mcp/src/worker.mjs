@@ -78,7 +78,7 @@ const POSTULATE_SUMMARY = {
     "Lean checks the stated implications under their hypotheses. The abc conjecture, GRH " +
     "and P vs NP remain open. Deriving physical 3+1D spacetime remains a research " +
     "programme. The lattice is a postulate. Spatial coupling is not derived from the " +
-    "single-site rule. Torus Physics is an OpenWave M12 applicant only. The author’s " +
+    "single-site rule. OpenWave admitted Torus Physics for testing as TorPhy (M12) on 13 December 2026. All 31 criteria were still untested in-platform on 15 December 2026. The author’s " +
     "criteria mapping carries no platform score or external endorsement.",
   mathematics_and_complexity_highlights: [
     "E140. " + E140_STATEMENT,
