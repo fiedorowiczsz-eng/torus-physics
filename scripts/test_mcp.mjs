@@ -175,7 +175,7 @@ assert.match(current.pcu_ii_scope, /F conjugates Ω/);
 assert.match(current.mathematics_and_complexity_highlights.join(" "), /full complex wedge Ω/);
 assert.doesNotMatch(current.epistemic_boundaries, /M12 applicant/);
 for (const term of ["3+1D", "programme", "lattice is a postulate", "Spatial coupling is not derived",
-                    "TorPhy (M12) on 13 December 2026", "31 criteria were still untested", "no platform score or external endorsement", "remain open"]) {
+                    "TorPhy (M12) on 13 December 2026", "closed M12.1 on 15 December 2026", "one longitudinal frequency", "31 criteria were still untested", "no platform score or external endorsement", "remain open"]) {
   assert.ok(current.epistemic_boundaries.includes(term), term);
 }
 const stats = current.graph_statistics;
