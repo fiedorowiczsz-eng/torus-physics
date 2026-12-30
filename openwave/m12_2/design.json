@@ -1,0 +1,387 @@
+{
+  "arrays": {
+    "analysis/standalone/D4_m12.npz": "ffa28ad8afd4a3839ab2dbde5f071d0a033d0d206184bb23a8d62cdd246ce32a",
+    "analysis/standalone/D4_m24.npz": "6617f8efe9f59f46e025c899be6c09604e0b15551315c58ee6accbe254c7dcc2",
+    "analysis/standalone/D4_m6.npz": "50d09db795f9f7149b458c745efc97d5ee2a53da46ec2ed120ecee0fd43afd30",
+    "analysis/standalone/D5_m12.npz": "b0e7cc2b4f255f5a00cf013f9ba4f2ecf0aea8c1ce527dd26f5caaf24d3caa4d",
+    "analysis/standalone/D5_m24.npz": "a983d9768aef1d0b64c7be4b763109e4b839d55006ca8168120499f46aa710d3",
+    "analysis/standalone/D5_m6.npz": "0892a857668b52e7e43e6608687fd0b8f273e151a93cf4b11237982bcb7f77ce",
+    "record/raw/candidate/D4/C_m12.npz": "e3c2f38c2c5eec0c1af772670899c1af49d8c1622f43ab19e75392bd4767046c",
+    "record/raw/candidate/D4/C_m24.npz": "d2c8a389fc9f50960fe067fe691825f979370ebc196290fc93d0dcd60eacff23",
+    "record/raw/candidate/D4/C_m6.npz": "61b5c4113a41611ce2a3705174f82aa30fc6b8a0f11ad8a76d5a6a134e68d8d0",
+    "record/raw/candidate/D4/M_B.npz": "bbbb8c6b62226a33afbafac97f965c7a5431501ba73790d11b923fe7c72dbdc2",
+    "record/raw/candidate/D4/M_BS.npz": "39cae26ad49b93c0d48e70c58c6a4d0421ac583517598b0576323d6ddde55116",
+    "record/raw/candidate/D4/M_P.npz": "5bf15df197da30db2b5e39d56501c33d5df135fa1023d1fcab279e409a4655cf",
+    "record/raw/candidate/D4/M_S2.npz": "5b12638cc3132ae559043125ce6a3dbe70acbd144983d0861dd30d366f66153c",
+    "record/raw/candidate/D4/M_X.npz": "fa7b5d2694db3c883cdeabee0672b7edfc6fa644919b4c177c3690b9a9343554",
+    "record/raw/candidate/D4/M_Y.npz": "0f91cfcb1614b140b7f402280a3a23eeed34e9314a8e873394e0d23492b45f0a",
+    "record/raw/candidate/D4/M_Z.npz": "6894f0905beea60ee30150a239a6dfe43d4c04b42c8d17731827ae6c16a14afa",
+    "record/raw/candidate/D5/C_m12.npz": "7ea94e763500028f860b60726f4af08624240778f47c38d6e5e3a1127b1f8426",
+    "record/raw/candidate/D5/C_m24.npz": "598e0f2057964eb5d219e6f144d408c97283b5790da3813f11f67cdfb4418457",
+    "record/raw/candidate/D5/C_m6.npz": "76efab180e05a565d3683eb04f4e3dbe9a5bcf431af7c5383d0a121c40db58bc",
+    "record/raw/candidate/D5/M_B.npz": "a0dec5e7efd9b470fbbd8cdee0798b1ed41fdb3026d50bbe7d0b8e772339b36f",
+    "record/raw/candidate/D5/M_BS.npz": "19391ec3b7457ed7d1dbace3e3de71b9ed2be235d51ff0c10c634c4e41325e59",
+    "record/raw/candidate/D5/M_P.npz": "54a7b54a9d24badcd79239d486218a3ec9459ba79fb46f3e9eb5c6ebae88d3d3",
+    "record/raw/candidate/D5/M_S2.npz": "e613fb50f10e64f06488806fdd974901f8ade3ecfff079a7b7758be101c28399",
+    "record/raw/candidate/D5/M_X.npz": "06c79ef371452b24dcc9ad721346a1a81755b7b45b90728d06b1dbd53e4a8b6b",
+    "record/raw/candidate/D5/M_Y.npz": "bc237f47ada051d048b374159f395e59671a52aff64867a18dd95a1d1e99b22c",
+    "record/raw/candidate/D5/M_Z.npz": "1ad6cffaf4d29cd85d0012794587a8587e7be3435510024a05df88ee1a5bf316",
+    "record/raw/reference/D4/R12_m12.npz": "031275b2d297f7d8eb82d544b9c61cb2836440f1262b3fc0c577e3ec09f4aa63",
+    "record/raw/reference/D4/R12_m24.npz": "eb4f6348ebd65c82bd28ec9fb7a7b3cf6b2149d591d81bf3616d1a7fa34a3bc6",
+    "record/raw/reference/D4/R12_m6.npz": "13f2256d19e4d7bda8d48be82962eab17dff4a231b43877a3226871bfbdf3950",
+    "record/raw/reference/D4/R16_m12.npz": "3f81fc1bc93771e2be0ced849ed9d13953bc53279f4d4a9e30a7a1341ca77b09",
+    "record/raw/reference/D4/R16_m24.npz": "556cf2e47b5695d8ff7d1eee13d2d802c6241418cf6092599b658401771342a6",
+    "record/raw/reference/D4/R16_m6.npz": "091d01956ca93cc677788bcb66437a25f2187ef46b50a2df7ab998641a6e2f22",
+    "record/raw/reference/D5/R12_m12.npz": "298075edb93d7fefb18d0b0ca814f8b958165bc184a72263649f43700a882e3a",
+    "record/raw/reference/D5/R12_m24.npz": "2fe980335926020d60e61152f1003366ef81ed560d6aac7e77db5f153ef01745",
+    "record/raw/reference/D5/R12_m6.npz": "0422139eba613dbb435b587b29ba4d32b1c472e86afae08d6fbb2a9ea755dfd2",
+    "record/raw/reference/D5/R16_m12.npz": "f4e5cf95f6e759498ebcedf1820868fbc4cfce64e2a3ac4bd3fc687476927a28",
+    "record/raw/reference/D5/R16_m24.npz": "88d9fd6be6b79e4aa9eb9309a344a39dc46bd59d63530a82c4ded4c0744391f3",
+    "record/raw/reference/D5/R16_m6.npz": "ae7aa026a09c01f284784fa3ab5010e70bf70daaea5f8a5cda7e3e8be85e3432"
+  },
+  "cases": {
+    "D4": {
+      "spectral_maximum": {
+        "field": "z",
+        "file": "candidate/D4/C_m24.npz",
+        "fresh": {
+          "imag": 0.1546890503546655,
+          "real": 0.31476578780422904
+        },
+        "index": [
+          24,
+          2,
+          0,
+          4,
+          1
+        ],
+        "saved": {
+          "imag": 0.15468905035466513,
+          "real": 0.3147657878042261
+        },
+        "value": 2.967640889611469e-15
+      },
+      "summary": {
+        "eligibility": {
+          "H0": 96.82652535667052,
+          "N0": 9.203125,
+          "amplitude": 0.3316403949498613,
+          "axis_kick": 0.0006451049443661483,
+          "flux": 1.49814453125,
+          "force": 4.151118316650391,
+          "gauge_gradient": 1.8125,
+          "gauss0": 1.3877787807814457e-17,
+          "matter_change": 0.0005672206316302511,
+          "p_shift": 0.001503448486328135,
+          "reference_gap": 0.0,
+          "reference_gauss": 7.077671781985373e-16,
+          "reference_norm": 2.220446049250313e-16
+        },
+        "faults": {
+          "B": {
+            "gap": 0.2155224609375,
+            "residual": 5.551115123125783e-17
+          },
+          "BS": {
+            "b1_gap": 0.026940307617187506,
+            "b1_residual": 2.7755575615628914e-17,
+            "b2_gap": 0.02694030761718752,
+            "b2_residual": 2.7755575615628914e-17,
+            "endpoint": 2.7755575615628914e-17,
+            "reference": 3.554447978966673e-16
+          },
+          "P": {
+            "gap": 0.0027737247699855527
+          },
+          "S2": {
+            "gap": 0.0007124737076902682
+          },
+          "X": {
+            "gap": 0.0014935728173722067,
+            "residual": 5.716455954429822e-17
+          },
+          "Y": {
+            "gap": 0.0012902098887323105,
+            "residual": 9.454242944073599e-17
+          },
+          "Z": {
+            "gap": 0.0017301905024672895,
+            "residual": 1.607871821796003e-16
+          }
+        },
+        "levels": {
+          "12": {
+            "b1": 1.3877787807814457e-17,
+            "b2": 1.3877787807814457e-17,
+            "energy": 3.324717873565142e-05,
+            "first": 2.7755575615628914e-16,
+            "gauge": 1.4602703977091184e-15,
+            "gauge0": 5.551115123125783e-17,
+            "gauss": 1.904726376622534e-15,
+            "norm": 3.6637359812630166e-15,
+            "reverse": 4.863664723429877e-16,
+            "snapshots": {
+              "C": 13,
+              "R12": 13,
+              "R16": 13,
+              "gauge": 13
+            },
+            "stages": 2.7755575615628914e-16,
+            "track": 1.622634227494702e-15
+          },
+          "24": {
+            "b1": 1.0408340855860843e-17,
+            "b2": 1.2468324983583301e-17,
+            "energy": 8.309095137271072e-06,
+            "first": 3.1646225226420963e-16,
+            "gauge": 1.9173458420030423e-15,
+            "gauge0": 5.551115123125783e-17,
+            "gauss": 4.524158825347513e-15,
+            "norm": 6.217248937900877e-15,
+            "reverse": 4.847302891456678e-16,
+            "snapshots": {
+              "C": 25,
+              "R12": 25,
+              "R16": 25,
+              "gauge": 25
+            },
+            "stages": 3.1646225226420963e-16,
+            "track": 2.857611408887128e-15
+          },
+          "6": {
+            "b1": 1.3877787807814457e-17,
+            "b2": 1.3877787807814457e-17,
+            "energy": 0.00013316173723620928,
+            "first": 3.554447978966673e-16,
+            "gauge": 8.881784197001252e-16,
+            "gauge0": 5.551115123125783e-17,
+            "gauss": 1.2351231148954867e-15,
+            "norm": 1.5543122344752192e-15,
+            "reverse": 6.23728986632994e-16,
+            "snapshots": {
+              "C": 7,
+              "R12": 7,
+              "R16": 7,
+              "gauge": 7
+            },
+            "stages": 3.734130795427979e-16,
+            "track": 9.372388423635772e-16
+          }
+        },
+        "pin": "42bfb0dfc7c2639faaeca67393e47abe28336d05daa9dcd9d3ab3dc096807c12",
+        "receipts": {
+          "b1_trace_edit": true,
+          "b2_trace_edit": true,
+          "deleted_reference": true,
+          "early_link": true,
+          "edited_input": true,
+          "fault_injection_traces": true,
+          "gauge_link": true,
+          "interior_link": true,
+          "late_link": true,
+          "matter_scale": true,
+          "missing_level": true,
+          "other_stage_edits": true,
+          "precision": true,
+          "reference_16": true,
+          "refinement_comparison": true,
+          "return_link": true,
+          "scalar_challenges": true,
+          "schedule_and_arrays": true,
+          "source_and_inputs": true,
+          "swapped_case": true,
+          "trace_coverage": true,
+          "trace_identity": true
+        },
+        "state_diff": {
+          "12": 9.80007077030498e-05,
+          "6": 0.00039239653782330297
+        }
+      }
+    },
+    "D5": {
+      "spectral_maximum": {
+        "field": "gauge_z",
+        "file": "candidate/D5/C_m24.npz",
+        "fresh": {
+          "imag": -0.2918554016833555,
+          "real": 0.04285501482442099
+        },
+        "index": [
+          24,
+          2,
+          2,
+          0,
+          0
+        ],
+        "saved": {
+          "imag": -0.2918554016833519,
+          "real": 0.04285501482441914
+        },
+        "value": 4.052908079723039e-15
+      },
+      "summary": {
+        "eligibility": {
+          "H0": 154.42676529496316,
+          "N0": 17.861328125,
+          "amplitude": 0.3316403949498613,
+          "axis_kick": 0.0006189137629542679,
+          "flux": 1.5296982828776042,
+          "force": 3.2836466471354164,
+          "gauge_gradient": 1.8125,
+          "gauss0": 2.7755575615628914e-17,
+          "matter_change": 0.000949651823614614,
+          "p_shift": 0.001539975120907755,
+          "reference_gap": 0.0,
+          "reference_gauss": 6.730727086790012e-16,
+          "reference_norm": 2.220446049250313e-16
+        },
+        "faults": {
+          "B": {
+            "gap": 0.21550781249999995,
+            "residual": 8.326672684688674e-17
+          },
+          "BS": {
+            "b1_gap": 0.02693847656249999,
+            "b1_residual": 2.7755575615628914e-17,
+            "b2_gap": 0.026938476562500015,
+            "b2_residual": 2.42861286636753e-17,
+            "endpoint": 5.551115123125783e-17,
+            "reference": 3.6188843062238402e-16
+          },
+          "P": {
+            "gap": 0.002754495423386294
+          },
+          "S2": {
+            "gap": 0.0009480609548544932
+          },
+          "X": {
+            "gap": 0.001415604302870594,
+            "residual": 9.618228522662031e-17
+          },
+          "Y": {
+            "gap": 0.0012520638140317147,
+            "residual": 1.6176296413483726e-16
+          },
+          "Z": {
+            "gap": 0.0015407316387652803,
+            "residual": 1.1937065919065404e-16
+          }
+        },
+        "levels": {
+          "12": {
+            "b1": 1.734723475976807e-17,
+            "b2": 1.5612511283791264e-17,
+            "energy": 2.871779412649822e-05,
+            "first": 3.775166431889533e-16,
+            "gauge": 1.487709209519727e-15,
+            "gauge0": 5.551115123125783e-17,
+            "gauss": 3.1433189384699745e-15,
+            "norm": 5.773159728050814e-15,
+            "reverse": 6.292624226552986e-16,
+            "snapshots": {
+              "C": 13,
+              "R12": 13,
+              "R16": 13,
+              "gauge": 13
+            },
+            "stages": 3.775166431889533e-16,
+            "track": 2.3895600220792276e-15
+          },
+          "24": {
+            "b1": 1.1709383462843448e-17,
+            "b2": 1.1709383462843448e-17,
+            "energy": 7.177142467895692e-06,
+            "first": 3.3335590258932494e-16,
+            "gauge": 2.2373817536243798e-15,
+            "gauge0": 5.551115123125783e-17,
+            "gauss": 7.5842110369706e-15,
+            "norm": 1.2545520178264269e-14,
+            "reverse": 5.959374814064025e-16,
+            "snapshots": {
+              "C": 25,
+              "R12": 25,
+              "R16": 25,
+              "gauge": 25
+            },
+            "stages": 3.3335590258932494e-16,
+            "track": 3.975083927255509e-15
+          },
+          "6": {
+            "b1": 1.3877787807814457e-17,
+            "b2": 2.0816681711721685e-17,
+            "energy": 0.00011501897872512323,
+            "first": 3.6188843062238402e-16,
+            "gauge": 1.1883463581225694e-15,
+            "gauge0": 5.551115123125783e-17,
+            "gauss": 1.3704315460216776e-15,
+            "norm": 2.9976021664879227e-15,
+            "reverse": 5.578801654593729e-16,
+            "snapshots": {
+              "C": 7,
+              "R12": 7,
+              "R16": 7,
+              "gauge": 7
+            },
+            "stages": 3.895680680159941e-16,
+            "track": 1.487709209519727e-15
+          }
+        },
+        "pin": "830d64fd5d4227bbf427182887c22ee7d22064bdc6ac901b65ae6aea56035378",
+        "receipts": {
+          "b1_trace_edit": true,
+          "b2_trace_edit": true,
+          "deleted_reference": true,
+          "early_link": true,
+          "edited_input": true,
+          "fault_injection_traces": true,
+          "gauge_link": true,
+          "interior_link": true,
+          "late_link": true,
+          "matter_scale": true,
+          "missing_level": true,
+          "other_stage_edits": true,
+          "precision": true,
+          "reference_16": true,
+          "refinement_comparison": true,
+          "return_link": true,
+          "scalar_challenges": true,
+          "schedule_and_arrays": true,
+          "source_and_inputs": true,
+          "swapped_case": true,
+          "trace_coverage": true,
+          "trace_identity": true
+        },
+        "state_diff": {
+          "12": 0.00010452391253279458,
+          "6": 0.00041853298278760054
+        }
+      }
+    }
+  },
+  "date_utc": "2026-12-30",
+  "decision_sha256": "2f84046f8f5e776e23f151bca24bafb29ef6effcc8f99811b6fdbb215901f3f3",
+  "environment": {
+    "blas": "accelerate",
+    "byteorder": "little",
+    "compiler": "Clang 23.1.3 ",
+    "implementation": "CPython",
+    "lapack": "accelerate",
+    "library_threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OMP_THREAD_LIMIT": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "paths": "CPU, binary64 and complex128, round to nearest",
+    "python": "3.12.16",
+    "release": "22.6.0",
+    "system": "Darwin"
+  },
+  "scope": "D4 and D5 development rehearsal only"
+}
