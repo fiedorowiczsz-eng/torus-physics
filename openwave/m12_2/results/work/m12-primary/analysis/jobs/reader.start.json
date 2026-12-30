@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/grade.py",
+    "record",
+    "analysis",
+    "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c",
+    "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3"
+  ],
+  "start_utc": "2026-12-30T17:16:02.657977+00:00",
+  "stderr": "reader.stderr",
+  "stdout": "reader.stdout"
+}

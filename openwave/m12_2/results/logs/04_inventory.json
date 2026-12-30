@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "-IB",
+    "openwave/m12_2/prepare.py",
+    "inventory"
+  ],
+  "cwd": "work/source",
+  "end": "2026-12-30T17:15:35.714344+00:00",
+  "exit_code": 0,
+  "operation": "04_inventory",
+  "seconds": 0.20635034399674623,
+  "start": "2026-12-30T17:15:35.507341+00:00",
+  "stderr": "04_inventory.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "04_inventory.stdout",
+  "stdout_sha256": "603f548f554ca124907d1148c34f638cb6dda356c57255e82add8043c736a13d"
+}

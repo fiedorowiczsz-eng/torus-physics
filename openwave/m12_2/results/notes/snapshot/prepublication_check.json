@@ -1,0 +1,77 @@
+{
+  "reviewed_sha256": {
+    "m12_2_method_note.md": "9b17b36c41eb56449a66f5ede661e5cf13b94c949b80e5eeed83af36b484d5cc",
+    "m12_2_receipt.json": "4bd7d732208df4a298c8a7266bff8e13e7dbde6791cfcc3e00e18b72b05bb639",
+    "m12_2_files.csv": "ed04bf78d40f1ed4289b12d16bb87e62ef6132799f06314b8fc1660fcf1865d8",
+    "reproduce.py": "7919c3d51a627b3da409255fce391f2858d2160cd427209c4b930fefd21a7f93",
+    "check_record.py": "b697641ce38990229a84c41c9f662faa4638e8990deb2b39757d01393d296975"
+  },
+  "C4": {
+    "track": 3.420248307098195e-15,
+    "xyz": [
+      3,
+      4,
+      5
+    ],
+    "component": "z0",
+    "coarse_B1_increment": 0.057819515228271494,
+    "coarse_BS2_increment": 0.08672927284240724,
+    "BS2_error": 0.028909757614135743,
+    "axis_gap_components": [
+      "EX",
+      "EY",
+      "EZ"
+    ],
+    "summary_has_endpoints": false,
+    "numeric_probes": 40,
+    "storage_probes": 20
+  },
+  "C5": {
+    "track": 4.345343457975089e-15,
+    "xyz": [
+      4,
+      1,
+      6
+    ],
+    "component": "z1",
+    "coarse_B1_increment": 0.0526540730794271,
+    "coarse_BS2_increment": 0.07898110961914062,
+    "BS2_error": 0.02632703653971353,
+    "axis_gap_components": [
+      "EX",
+      "EY",
+      "EZ"
+    ],
+    "summary_has_endpoints": false,
+    "numeric_probes": 40,
+    "storage_probes": 20
+  },
+  "source_blobs": 29,
+  "trial_files": 57,
+  "note_anchors": 27,
+  "plan_anchors": 38,
+  "log_events": 14,
+  "inner_jobs": 10,
+  "launchers": 4,
+  "anchor_utc": "2026-12-30T17:15:52.708162+00:00",
+  "npz": 32,
+  "leaves": 982308,
+  "arrays": 474,
+  "numeric": 981950,
+  "text": 358,
+  "relative_peak_file": "candidate/C5/C_m24.npz",
+  "relative_peak": 3.656707347238666e-10,
+  "relative_leaf": "E[17,0,4,2,1]",
+  "rounded_cells": 112,
+  "bounds": 34,
+  "negative_copies_rejected": [
+    "removed first P disclosure",
+    "moved equation anchor",
+    "wrong displayed measurement",
+    "relaxed first limit",
+    "wrong endpoint sign",
+    "tampered candidate_C4 command",
+    "tampered 07_collect start_utc"
+  ],
+  "scope": "Offline record checks only. No trajectory executed."
+}

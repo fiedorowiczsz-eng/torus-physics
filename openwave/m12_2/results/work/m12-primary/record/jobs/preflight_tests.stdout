@@ -1,0 +1,18 @@
+Rebuilt variants in memory, index size 8
+B OK
+BS OK
+P OK
+S2 OK
+X OK
+Y OK
+Z OK
+clean OK
+All trace ASTs equal to source modulo observation-only calls.
+Source files 57
+{'tag': 'C4', 'sha256': '205640e07ba63f5b1bd620ea95e92f6ef896e8dffef85aeefaadee27f972c49a', 'sites': 120, 'shape': (4, 5, 6), 'words': 960, 'link_differences': 360, 'ring_constants': 74, 'integer_gauss': 120, 'density_numerator': 172624, 'density_denominator': 1966080, 'rho_bar': 0.08780110677083333}
+{'tag': 'C5', 'sha256': '51153b2ffc977a7685977a6cece2dd1fa63e9277827d4a9547482c53b38b9296', 'sites': 210, 'shape': (5, 6, 7), 'words': 1680, 'link_differences': 630, 'ring_constants': 107, 'integer_gauss': 210, 'density_numerator': 291008, 'density_denominator': 3440640, 'rho_bar': 0.0845796130952381}
+candidate.py blocked unknown tag, no files created
+taylor.py blocked unknown tag, no files created
+Prepin checks OK, no evolution
+Synthetic loss-of-evidence probes passed. No evolution.
+Partial BS marker test checks step 1 against step 1.

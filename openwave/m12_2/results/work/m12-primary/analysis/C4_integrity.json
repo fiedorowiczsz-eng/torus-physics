@@ -1,0 +1,209 @@
+{
+  "C_m12.npz": {
+    "arrays": 21,
+    "changed_lines_and_axes": [],
+    "scalars": 39034,
+    "sha256": "0ccd5e0ba75014628d31bf7f2078024632638af8252e8dcf202ac76a7c34dabe",
+    "snapshots": 13,
+    "trace_equal": true
+  },
+  "C_m24.npz": {
+    "arrays": 21,
+    "changed_lines_and_axes": [],
+    "scalars": 62086,
+    "sha256": "d8a6ed3dea65bc2b3c49acc6529aac2d2bf8a4607d1b3085ff896272a3bbada4",
+    "snapshots": 25,
+    "trace_equal": true
+  },
+  "C_m6.npz": {
+    "arrays": 21,
+    "changed_lines_and_axes": [],
+    "scalars": 27508,
+    "sha256": "75b9d913e416535e2a71ab616c2c37f480201b49a46c99b2b179c4a6ce416e59",
+    "snapshots": 7,
+    "trace_equal": true
+  },
+  "M_B.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        121,
+        null
+      ],
+      [
+        137,
+        null
+      ]
+    ],
+    "components_at_first_change": {
+      "E": [
+        0,
+        1,
+        2
+      ]
+    },
+    "first_changed_stage": 2,
+    "scalars": 14904,
+    "sha256": "4261cb13d0e1dee828dfeb82f0aef38cb50e7a7bf809b64ed25605634ae592bf",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "M_BS.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        121,
+        null
+      ],
+      [
+        137,
+        null
+      ]
+    ],
+    "components_at_first_change": {
+      "E": [
+        0,
+        1,
+        2
+      ]
+    },
+    "first_changed_stage": 2,
+    "scalars": 14904,
+    "sha256": "7ff48db42ce9683e87427282d470424027435b184621e48d9dcf5479d944cb0f",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "M_P.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        140,
+        null
+      ]
+    ],
+    "components_at_first_change": {
+      "A": [
+        0,
+        1,
+        2
+      ]
+    },
+    "first_changed_stage": 11,
+    "scalars": 14904,
+    "sha256": "5ba4e0ee8b9c3478a77810b3ae08ca8a240c8b826781b7369611c5d6c39a5846",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "M_S2.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        130,
+        null
+      ]
+    ],
+    "components_at_first_change": {
+      "z": [
+        1
+      ]
+    },
+    "first_changed_stage": 6,
+    "scalars": 14904,
+    "sha256": "3a624f91a83e6c4c94b39329aeedc68abef710fb922aba20b1fbecc16cdebc27",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "M_X.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        129,
+        0
+      ]
+    ],
+    "components_at_first_change": {
+      "E": [
+        0
+      ]
+    },
+    "first_changed_stage": 3,
+    "scalars": 14904,
+    "sha256": "76ca8636bc7652075d8016c70eb0b803a90a09d17aace2945a4250a9a93880e2",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "M_Y.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        129,
+        1
+      ]
+    ],
+    "components_at_first_change": {
+      "E": [
+        1
+      ]
+    },
+    "first_changed_stage": 4,
+    "scalars": 14904,
+    "sha256": "2b0ada59acdac688a1c36d493b391745d311dad5b921bdfc98ba09f04af33584",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "M_Z.npz": {
+    "arrays": 15,
+    "changed_lines_and_axes": [
+      [
+        129,
+        2
+      ]
+    ],
+    "components_at_first_change": {
+      "E": [
+        2
+      ]
+    },
+    "first_changed_stage": 5,
+    "scalars": 14904,
+    "sha256": "f72881c13e9e5304066c7e868c75b7be0d9fbf06a62917069b69cd28847780fd",
+    "snapshots": 2,
+    "trace_equal": true
+  },
+  "R12_m12.npz": {
+    "arrays": 15,
+    "scalars": 25115,
+    "sha256": "791bf08e936acfb314f87a15474f6779773073a81cc48e8f21d151e17cb53cac",
+    "snapshots": 13
+  },
+  "R12_m24.npz": {
+    "arrays": 15,
+    "scalars": 36647,
+    "sha256": "1d304375cfd6731e3739620f9f490baa7ed903ca72bac428a3bd2cd8c2289759",
+    "snapshots": 25
+  },
+  "R12_m6.npz": {
+    "arrays": 15,
+    "scalars": 19349,
+    "sha256": "348a710f5829c0b92e74eab5ad9dd83c34ffddbecbbc0daae088f3489a257758",
+    "snapshots": 7
+  },
+  "R16_m12.npz": {
+    "arrays": 8,
+    "scalars": 12497,
+    "sha256": "2e5ea78a6a21fc7ae7bbeac42ccb851109c15c35fa53da15216b313c01027f94",
+    "snapshots": 13
+  },
+  "R16_m24.npz": {
+    "arrays": 8,
+    "scalars": 24029,
+    "sha256": "7efd5faab673d581f907582b67f58c4ddcd1096ded1d2462f74356a5e27ea63b",
+    "snapshots": 25
+  },
+  "R16_m6.npz": {
+    "arrays": 8,
+    "scalars": 6731,
+    "sha256": "aa13810d84505c997a925758a5b603a81f8bf83ee14ee1fab1db14df971f817c",
+    "snapshots": 7
+  }
+}

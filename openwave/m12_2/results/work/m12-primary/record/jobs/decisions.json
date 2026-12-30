@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/protocol/06_TEST_DECISIONS.py"
+  ],
+  "end_utc": "2026-12-30T17:15:44.276964+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 0.17082112000207417,
+  "start_utc": "2026-12-30T17:15:44.100169+00:00",
+  "stderr": "decisions.stderr",
+  "stderr_bytes": 0,
+  "stdout": "decisions.stdout",
+  "stdout_bytes": 257
+}

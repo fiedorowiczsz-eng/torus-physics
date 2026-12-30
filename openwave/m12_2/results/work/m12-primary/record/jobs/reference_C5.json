@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/taylor.py",
+    "trial/inputs",
+    "C5",
+    "record/raw/reference/C5"
+  ],
+  "end_utc": "2026-12-30T17:15:52.616060+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 1.8134020869983942,
+  "start_utc": "2026-12-30T17:15:50.802108+00:00",
+  "stderr": "reference_C5.stderr",
+  "stderr_bytes": 0,
+  "stdout": "reference_C5.stdout",
+  "stdout_bytes": 680
+}

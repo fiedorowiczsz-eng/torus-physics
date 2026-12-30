@@ -1,0 +1,137 @@
+{
+  "damaged_copies": [
+    {
+      "test": "missing_C5",
+      "observed": "missing evidence C_m24.npz",
+      "detected": true
+    },
+    {
+      "test": "changed_R16",
+      "observed": "hash mismatch R16_m6.npz",
+      "detected": true
+    },
+    {
+      "test": "damaged_BS",
+      "observed": "hash mismatch M_BS.npz",
+      "detected": true
+    },
+    {
+      "test": "swapped_C4",
+      "observed": "hash mismatch C_m6.npz",
+      "detected": true
+    },
+    {
+      "test": "changed_seal",
+      "observed": "hash mismatch reference.json",
+      "detected": true
+    },
+    {
+      "test": "forged_verdict",
+      "observed": "hash mismatch verdict.json",
+      "detected": true
+    },
+    {
+      "test": "changed_summary",
+      "observed": "hash mismatch C4_summary.json",
+      "detected": true
+    },
+    {
+      "test": "missing_edit",
+      "observed": "missing evidence C4_edits.jsonl",
+      "detected": true
+    },
+    {
+      "test": "modified_handoff",
+      "observed": "hash mismatch handoff.json",
+      "detected": true
+    },
+    {
+      "test": "wrong_accepted_sha",
+      "observed": "registration",
+      "detected": true
+    },
+    {
+      "test": "modified_code_pin",
+      "observed": "hash mismatch CODE.sha256",
+      "detected": true
+    },
+    {
+      "test": "edited_analysis",
+      "observed": "hash mismatch analysis.json",
+      "detected": true
+    }
+  ],
+  "scalar_tests": [
+    {
+      "test": "track_equal",
+      "decision": "FAIL"
+    },
+    {
+      "test": "inconclusive",
+      "decision": "INCONCLUSIVE"
+    },
+    {
+      "test": "invalid_failed",
+      "decision": "INVALID"
+    },
+    {
+      "test": "changed_control",
+      "decision": "INVALID"
+    },
+    {
+      "test": "missed_eligibility",
+      "decision": "INVALID"
+    },
+    {
+      "test": "unchanged",
+      "decision": "PASS"
+    },
+    {
+      "x": 3.5,
+      "y": 1.0,
+      "decision": "PASS"
+    },
+    {
+      "x": 4.5,
+      "y": 1.0,
+      "decision": "PASS"
+    },
+    {
+      "x": 3.49,
+      "y": 1.0,
+      "decision": "FAIL"
+    },
+    {
+      "x": 4.51,
+      "y": 1.0,
+      "decision": "FAIL"
+    },
+    {
+      "x": 4.5e-11,
+      "y": 1e-11,
+      "decision": "INCONCLUSIVE"
+    },
+    {
+      "x": 4.51e-11,
+      "y": 1e-11,
+      "decision": "FAIL"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "decision": "INCONCLUSIVE"
+    },
+    {
+      "x": 1e+308,
+      "y": 1e-10,
+      "decision": "INVALID"
+    },
+    {
+      "x": -1.0,
+      "y": 1.0,
+      "decision": "INVALID"
+    }
+  ],
+  "intact_reproduced": true,
+  "solver_runs": 0
+}

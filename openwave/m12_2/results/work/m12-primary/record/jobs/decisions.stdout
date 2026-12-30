@@ -1,0 +1,2 @@
+SYNTHETIC RULE TESTS AND BYTE CHECKS ONLY. No M12 run or measured verdict.
+Checks: {'input': 6, 'rates': 22, 'limits': 162, 'boundary': 156, 'scalar': 14, 'recheck': 28, 'retention': 22, 'matrix': 32, 'structure': 19, 'missing': 234, 'mixed': 4} Total: 699

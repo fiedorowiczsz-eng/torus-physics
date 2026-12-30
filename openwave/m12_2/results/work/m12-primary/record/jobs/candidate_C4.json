@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/candidate.py",
+    "trial/inputs",
+    "C4",
+    "record/raw/candidate/C4"
+  ],
+  "end_utc": "2026-12-30T17:15:48.886735+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 0.5637229480016686,
+  "start_utc": "2026-12-30T17:15:48.322330+00:00",
+  "stderr": "candidate_C4.stderr",
+  "stderr_bytes": 0,
+  "stdout": "candidate_C4.stdout",
+  "stdout_bytes": 1168
+}

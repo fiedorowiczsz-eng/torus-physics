@@ -1,0 +1,3103 @@
+{
+  "cases": {
+    "C4": {
+      "diagnostics": {
+        "counts": {
+          "endpoint": 24,
+          "fault_signed": 36,
+          "mutant_endpoint": 112,
+          "mutant_trace": 756,
+          "reference_activity": 309,
+          "return": 24,
+          "snapshot_gap": 1080,
+          "state_functionals": 180,
+          "state_refinement": 32,
+          "trace": 324
+        },
+        "observed_grouping_differences": {
+          "12.R12_norm": [
+            0.0,
+            2.220446049250313e-16
+          ],
+          "12.R16_norm": [
+            0.0,
+            2.220446049250313e-16
+          ]
+        },
+        "reference_health": {
+          "12.R12_gauss": 4.440892098500626e-16,
+          "12.R12_norm": 2.220446049250313e-16,
+          "12.R16_gauss": 4.440892098500626e-16,
+          "12.R16_norm": 2.220446049250313e-16,
+          "24.R12_gauss": 8.604228440844963e-16,
+          "24.R12_norm": 0,
+          "24.R16_gauss": 8.604228440844963e-16,
+          "24.R16_norm": 0,
+          "6.R12_gauss": 3.434752482434078e-16,
+          "6.R12_norm": 0,
+          "6.R16_gauss": 3.434752482434078e-16,
+          "6.R16_norm": 0
+        }
+      },
+      "independent_storage": {
+        "files": {
+          "deleted_reference": "file set",
+          "edited_input": "input bytes",
+          "missing_level": "file set",
+          "modified_raw": "file hash",
+          "swapped_archive": "file hash",
+          "swapped_case": "input bytes"
+        },
+        "structure": {
+          "axis": "metadata axes",
+          "background": "metadata rho_bar",
+          "degree": "metadata degree",
+          "fault": "metadata fault",
+          "force": 99.65253982543945,
+          "input": "initial A",
+          "integral": 100.00039281071939,
+          "label": "metadata tag",
+          "magnetic_after": "B copies",
+          "magnetic_before": "B copies",
+          "mutant_endpoint": "trace equality A",
+          "order": "metadata n",
+          "stage": "metadata stages",
+          "time": "metadata h"
+        }
+      },
+      "independent_verdict": {
+        "candidate": [],
+        "invalid": [],
+        "open_disagreement": false,
+        "ordered": [],
+        "unresolved": [],
+        "verdict": "PASS"
+      },
+      "inventory": {
+        "actual_counts": {
+          "arrays_compared": 237,
+          "elements_compared": 357324,
+          "files_compared_in_full": 16,
+          "numeric_elements": 357145,
+          "text_elements": 179
+        },
+        "files": {
+          "candidate/C4/C_m12.npz": {
+            "arrays": 21,
+            "elements": 39034,
+            "numeric": 39021,
+            "sha256": "0ccd5e0ba75014628d31bf7f2078024632638af8252e8dcf202ac76a7c34dabe",
+            "text": 13
+          },
+          "candidate/C4/C_m24.npz": {
+            "arrays": 21,
+            "elements": 62086,
+            "numeric": 62073,
+            "sha256": "d8a6ed3dea65bc2b3c49acc6529aac2d2bf8a4607d1b3085ff896272a3bbada4",
+            "text": 13
+          },
+          "candidate/C4/C_m6.npz": {
+            "arrays": 21,
+            "elements": 27508,
+            "numeric": 27495,
+            "sha256": "75b9d913e416535e2a71ab616c2c37f480201b49a46c99b2b179c4a6ce416e59",
+            "text": 13
+          },
+          "candidate/C4/M_B.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "4261cb13d0e1dee828dfeb82f0aef38cb50e7a7bf809b64ed25605634ae592bf",
+            "text": 14
+          },
+          "candidate/C4/M_BS.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "7ff48db42ce9683e87427282d470424027435b184621e48d9dcf5479d944cb0f",
+            "text": 14
+          },
+          "candidate/C4/M_P.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "5ba4e0ee8b9c3478a77810b3ae08ca8a240c8b826781b7369611c5d6c39a5846",
+            "text": 14
+          },
+          "candidate/C4/M_S2.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "3a624f91a83e6c4c94b39329aeedc68abef710fb922aba20b1fbecc16cdebc27",
+            "text": 14
+          },
+          "candidate/C4/M_X.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "76ca8636bc7652075d8016c70eb0b803a90a09d17aace2945a4250a9a93880e2",
+            "text": 14
+          },
+          "candidate/C4/M_Y.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "2b0ada59acdac688a1c36d493b391745d311dad5b921bdfc98ba09f04af33584",
+            "text": 14
+          },
+          "candidate/C4/M_Z.npz": {
+            "arrays": 15,
+            "elements": 14904,
+            "numeric": 14890,
+            "sha256": "f72881c13e9e5304066c7e868c75b7be0d9fbf06a62917069b69cd28847780fd",
+            "text": 14
+          },
+          "reference/C4/R12_m12.npz": {
+            "arrays": 15,
+            "elements": 25115,
+            "numeric": 25102,
+            "sha256": "791bf08e936acfb314f87a15474f6779773073a81cc48e8f21d151e17cb53cac",
+            "text": 13
+          },
+          "reference/C4/R12_m24.npz": {
+            "arrays": 15,
+            "elements": 36647,
+            "numeric": 36634,
+            "sha256": "1d304375cfd6731e3739620f9f490baa7ed903ca72bac428a3bd2cd8c2289759",
+            "text": 13
+          },
+          "reference/C4/R12_m6.npz": {
+            "arrays": 15,
+            "elements": 19349,
+            "numeric": 19336,
+            "sha256": "348a710f5829c0b92e74eab5ad9dd83c34ffddbecbbc0daae088f3489a257758",
+            "text": 13
+          },
+          "reference/C4/R16_m12.npz": {
+            "arrays": 8,
+            "elements": 12497,
+            "numeric": 12496,
+            "sha256": "2e5ea78a6a21fc7ae7bbeac42ccb851109c15c35fa53da15216b313c01027f94",
+            "text": 1
+          },
+          "reference/C4/R16_m24.npz": {
+            "arrays": 8,
+            "elements": 24029,
+            "numeric": 24028,
+            "sha256": "7efd5faab673d581f907582b67f58c4ddcd1096ded1d2462f74356a5e27ea63b",
+            "text": 1
+          },
+          "reference/C4/R16_m6.npz": {
+            "arrays": 8,
+            "elements": 6731,
+            "numeric": 6730,
+            "sha256": "aa13810d84505c997a925758a5b603a81f8bf83ee14ee1fab1db14df971f817c",
+            "text": 1
+          }
+        },
+        "reference_histories_equal": {
+          "12": {
+            "A": true,
+            "E": true,
+            "z": true
+          },
+          "24": {
+            "A": true,
+            "E": true,
+            "z": true
+          },
+          "6": {
+            "A": true,
+            "E": true,
+            "z": true
+          }
+        },
+        "reported_maxima": {
+          "candidate/C4/C_m12.npz": {
+            "absolute": {
+              "field": "gauge_z",
+              "fresh": {
+                "imag": -0.22380109047325114,
+                "real": 0.2395439306925921
+              },
+              "index": [
+                12,
+                3,
+                2,
+                2,
+                0
+              ],
+              "saved": {
+                "imag": -0.2238010904732505,
+                "real": 0.23954393069259053
+              },
+              "value": 1.7060085966834958e-15
+            },
+            "relative": {
+              "field": "gauge_E",
+              "fresh": -0.00020460370194340122,
+              "index": [
+                11,
+                3,
+                2,
+                5,
+                2
+              ],
+              "saved": -0.00020460370194400664,
+              "value": 2.9589811296932465e-12
+            }
+          },
+          "candidate/C4/C_m24.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": -0.08455229056341082,
+                "real": 0.23929989574142033
+              },
+              "index": [
+                24,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": -0.0845522905634087,
+                "real": 0.23929989574141763
+              },
+              "value": 3.428824776145885e-15
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 0.00011497768095274129,
+              "index": [
+                17,
+                2,
+                4,
+                5,
+                1
+              ],
+              "saved": 0.00011497768095337826,
+              "value": 5.539934107707773e-12
+            }
+          },
+          "candidate/C4/C_m6.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": -0.0845518489414574,
+                "real": 0.23929992286528487
+              },
+              "index": [
+                6,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": -0.08455184894145672,
+                "real": 0.23929992286528398
+              },
+              "value": 1.1186047938697505e-15
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -8.328182493293722e-05,
+              "index": [
+                3,
+                1,
+                0,
+                0,
+                1
+              ],
+              "saved": -8.328182493298232e-05,
+              "value": 5.415684684109177e-13
+            }
+          },
+          "candidate/C4/M_B.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_after",
+              "fresh": -0.0007074232511869822,
+              "index": [
+                1,
+                3,
+                3,
+                5,
+                1
+              ],
+              "saved": -0.0007074232511869475,
+              "value": 4.904343964002095e-14
+            }
+          },
+          "candidate/C4/M_BS.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_after",
+              "fresh": 0.0008651966829535396,
+              "index": [
+                1,
+                2,
+                0,
+                4,
+                2
+              ],
+              "saved": 0.0008651966829535049,
+              "value": 4.01000953922973e-14
+            }
+          },
+          "candidate/C4/M_P.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_before",
+              "fresh": 0.0005072983445988221,
+              "index": [
+                1,
+                2,
+                1,
+                4,
+                1
+              ],
+              "saved": 0.0005072983445988028,
+              "value": 3.804230562885773e-14
+            }
+          },
+          "candidate/C4/M_S2.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_after",
+              "fresh": 0.0008651764543788631,
+              "index": [
+                1,
+                2,
+                0,
+                4,
+                2
+              ],
+              "saved": 0.000865176454378825,
+              "value": 4.4111136263976125e-14
+            }
+          },
+          "candidate/C4/M_X.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_after",
+              "fresh": 3.808946587293728e-05,
+              "index": [
+                1,
+                3,
+                3,
+                2,
+                0
+              ],
+              "saved": 3.8089465872939016e-05,
+              "value": 4.554339201719642e-14
+            }
+          },
+          "candidate/C4/M_Y.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_after",
+              "fresh": 0.0008651966829535292,
+              "index": [
+                1,
+                2,
+                0,
+                4,
+                2
+              ],
+              "saved": 0.0008651966829535014,
+              "value": 3.2080076313838226e-14
+            }
+          },
+          "candidate/C4/M_Z.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.00599640147136038,
+                "real": 0.24610823344405966
+              },
+              "index": [
+                9,
+                3,
+                4,
+                5,
+                0
+              ],
+              "saved": {
+                "imag": 0.005996401471360452,
+                "real": 0.24610823344405935
+              },
+              "value": 3.1368410364783177e-16
+            },
+            "relative": {
+              "field": "B_before",
+              "fresh": 0.0005072983445988221,
+              "index": [
+                1,
+                2,
+                1,
+                4,
+                1
+              ],
+              "saved": 0.0005072983445988028,
+              "value": 3.804230562885773e-14
+            }
+          },
+          "reference/C4/R12_m12.npz": {
+            "absolute": {
+              "field": "b",
+              "fresh": -2.8131296539306643,
+              "index": [
+                0,
+                0,
+                2,
+                1
+              ],
+              "saved": -2.813129653930664,
+              "value": 4.440892098500626e-16
+            },
+            "relative": {
+              "field": "b",
+              "fresh": -0.0009153747558593439,
+              "index": [
+                2,
+                4,
+                3,
+                2
+              ],
+              "saved": -0.0009153747558593994,
+              "value": 6.064308729941385e-14
+            }
+          },
+          "reference/C4/R12_m24.npz": {
+            "absolute": {
+              "field": "b",
+              "fresh": 2.3132709121704105,
+              "index": [
+                0,
+                0,
+                3,
+                1
+              ],
+              "saved": 2.31327091217041,
+              "value": 4.440892098500626e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 0.00011497768095274129,
+              "index": [
+                17,
+                2,
+                4,
+                5,
+                1
+              ],
+              "saved": 0.00011497768095272308,
+              "value": 1.5841854129274994e-13
+            }
+          },
+          "reference/C4/R12_m6.npz": {
+            "absolute": {
+              "field": "b",
+              "fresh": 2.3734466552734372,
+              "index": [
+                0,
+                2,
+                2,
+                0
+              ],
+              "saved": 2.3734466552734377,
+              "value": 4.440892098500626e-16
+            },
+            "relative": {
+              "field": "Q",
+              "fresh": 6.129782572535335e-07,
+              "index": [
+                5,
+                1,
+                0,
+                5
+              ],
+              "saved": 6.129782572533621e-07,
+              "value": 2.796482431018574e-13
+            }
+          },
+          "reference/C4/R16_m12.npz": {
+            "absolute": {
+              "field": "E",
+              "fresh": 0.5572202854334278,
+              "index": [
+                12,
+                0,
+                3,
+                4,
+                0
+              ],
+              "saved": 0.557220285433428,
+              "value": 2.220446049250313e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 0.0017160896814097052,
+              "index": [
+                9,
+                3,
+                0,
+                1,
+                0
+              ],
+              "saved": 0.001716089681409733,
+              "value": 1.6173732594690924e-14
+            }
+          },
+          "reference/C4/R16_m24.npz": {
+            "absolute": {
+              "field": "E",
+              "fresh": -0.30735764150704337,
+              "index": [
+                17,
+                0,
+                0,
+                2,
+                1
+              ],
+              "saved": -0.3073576415070436,
+              "value": 2.220446049250313e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 0.00011497768095274129,
+              "index": [
+                17,
+                2,
+                4,
+                5,
+                1
+              ],
+              "saved": 0.00011497768095272308,
+              "value": 1.5841854129274994e-13
+            }
+          },
+          "reference/C4/R16_m6.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": 0.29664646924447396,
+                "real": -0.0850996058476649
+              },
+              "index": [
+                6,
+                2,
+                0,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2966464692444738,
+                "real": -0.08509960584766477
+              },
+              "value": 2.1677797545656835e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -0.0002035143858329959,
+              "index": [
+                2,
+                1,
+                0,
+                2,
+                0
+              ],
+              "saved": -0.0002035143858329612,
+              "value": 1.704767423567121e-13
+            }
+          }
+        },
+        "scope": "Checked retained values, location, arithmetic and report rollups. Fresh trajectory values are quoted, not independently regenerated."
+      },
+      "negative": {
+        "counts": {
+          "FAIL": 4,
+          "INCONCLUSIVE": 1,
+          "INVALID": 22
+        },
+        "cross_comparison_unchanged": true,
+        "shared_potential_error": [
+          1.0000000000010001e-05,
+          1.0000000000010001e-05
+        ],
+        "trials": {
+          "BS_conditional": {
+            "candidate": [
+              "6.first",
+              "6.stages"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "6.first",
+              "6.stages"
+            ],
+            "unresolved": [],
+            "verdict": "FAIL"
+          },
+          "BS_sign_swap": {
+            "candidate": [],
+            "invalid": [
+              "BS.residual1",
+              "BS.residual2"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "BS.residual1",
+              "BS.residual2"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "above_floor": {
+            "candidate": [
+              "C.d6/d12"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "C.d6/d12"
+            ],
+            "unresolved": [],
+            "verdict": "FAIL"
+          },
+          "absent_reader": {
+            "candidate": [],
+            "invalid": [
+              "reader_edits"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "reader_edits"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "conflict": {
+            "candidate": [
+              "6.track",
+              "6.gauge",
+              "6.gauss"
+            ],
+            "invalid": [
+              "schema",
+              "12.count.R16",
+              "Y.residual"
+            ],
+            "open_disagreement": true,
+            "ordered": [
+              "6.track",
+              "6.gauge",
+              "6.gauss",
+              "schema",
+              "12.count.R16",
+              "Y.residual",
+              "C.d6/d12"
+            ],
+            "unresolved": [
+              "C.d6/d12"
+            ],
+            "verdict": "INVALID"
+          },
+          "fail_over_floor": {
+            "candidate": [
+              "12.reverse"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "12.reverse",
+              "C.d6/d12"
+            ],
+            "unresolved": [
+              "C.d6/d12"
+            ],
+            "verdict": "FAIL"
+          },
+          "floor": {
+            "candidate": [],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "C.d6/d12"
+            ],
+            "unresolved": [
+              "C.d6/d12"
+            ],
+            "verdict": "INCONCLUSIVE"
+          },
+          "gauge_n0": {
+            "candidate": [],
+            "invalid": [
+              "6.gauge0"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "6.gauge0"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "gauge_n1": {
+            "candidate": [
+              "6.gauge"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "6.gauge"
+            ],
+            "unresolved": [],
+            "verdict": "FAIL"
+          },
+          "impossible_gauge": {
+            "candidate": [],
+            "invalid": [
+              "6.impossible gauge"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "6.impossible gauge"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "impossible_stage": {
+            "candidate": [],
+            "invalid": [
+              "24.impossible stages"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "24.impossible stages"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "impossible_track": {
+            "candidate": [],
+            "invalid": [
+              "12.impossible track"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "12.impossible track"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "masked_by_witness": {
+            "candidate": [
+              "24.norm"
+            ],
+            "invalid": [
+              "BS.reference"
+            ],
+            "open_disagreement": true,
+            "ordered": [
+              "24.norm",
+              "BS.reference"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "missing_level": {
+            "candidate": [],
+            "invalid": [
+              "schema",
+              "24.first",
+              "24.stages",
+              "24.b1",
+              "24.b2",
+              "24.track",
+              "24.reverse",
+              "24.gauge",
+              "24.gauss",
+              "24.norm",
+              "24.gauge0",
+              "24.reference_gap",
+              "24.R12_gauss",
+              "24.R12_norm",
+              "24.R16_gauss",
+              "24.R16_norm",
+              "24.count.C",
+              "24.count.gauge",
+              "24.count.R12",
+              "24.count.R16"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "schema",
+              "24.first",
+              "24.stages",
+              "24.b1",
+              "24.b2",
+              "24.track",
+              "24.reverse",
+              "24.gauge",
+              "24.gauss",
+              "24.norm",
+              "24.gauge0",
+              "24.reference_gap",
+              "24.R12_gauss",
+              "24.R12_norm",
+              "24.R16_gauss",
+              "24.R16_norm",
+              "24.count.C",
+              "24.count.gauge",
+              "24.count.R12",
+              "24.count.R16"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_B": {
+            "candidate": [],
+            "invalid": [
+              "B.gap",
+              "B.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "B.gap",
+              "B.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_BS": {
+            "candidate": [],
+            "invalid": [
+              "BS.gap1",
+              "BS.residual1",
+              "BS.gap2",
+              "BS.residual2"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "BS.gap1",
+              "BS.residual1",
+              "BS.gap2",
+              "BS.residual2"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_P": {
+            "candidate": [],
+            "invalid": [
+              "P.gap"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "P.gap"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_S2": {
+            "candidate": [],
+            "invalid": [
+              "S2.gap"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "S2.gap"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_X": {
+            "candidate": [],
+            "invalid": [
+              "X.gap",
+              "X.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "X.gap",
+              "X.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_Y": {
+            "candidate": [],
+            "invalid": [
+              "Y.gap",
+              "Y.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Y.gap",
+              "Y.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_Z": {
+            "candidate": [],
+            "invalid": [
+              "Z.gap",
+              "Z.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Z.gap",
+              "Z.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "nonfinite": {
+            "candidate": [],
+            "invalid": [
+              "24.norm"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "24.norm"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "overflow_inside_ratio": {
+            "candidate": [],
+            "invalid": [
+              "C.d6/d12"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "C.d6/d12"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_B": {
+            "candidate": [],
+            "invalid": [
+              "B.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "B.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_X": {
+            "candidate": [],
+            "invalid": [
+              "X.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "X.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_Y": {
+            "candidate": [],
+            "invalid": [
+              "Y.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Y.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_Z": {
+            "candidate": [],
+            "invalid": [
+              "Z.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Z.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          }
+        }
+      },
+      "reader": {
+        "edits": 40,
+        "gauss_grouping_differences": {
+          "step1": [
+            1.0000000000100207e-05,
+            1.0000000000096737e-05
+          ],
+          "step3": [
+            1.0000000000197351e-05,
+            1.0000000000193882e-05
+          ]
+        },
+        "receipt_counts": {
+          "b1_trace_edit": 3,
+          "b2_trace_edit": 3,
+          "early_link": 1,
+          "gauge_link": 1,
+          "interior_link": 1,
+          "late_link": 1,
+          "matter_scale": 1,
+          "other_stage_edits": 27,
+          "reference_16": 1,
+          "return_link": 1
+        },
+        "recorded_file_negatives": 6,
+        "recorded_structure_negatives": 14,
+        "threshold_crossings": 93,
+        "unchanged_controls": 163
+      },
+      "signed_witnesses": {
+        "coarse_gauss": {
+          "B": {
+            "abs": 2.498001805406602e-16,
+            "index": [
+              3,
+              3,
+              0
+            ],
+            "signed": 2.498001805406602e-16
+          },
+          "BS": {
+            "abs": 2.636779683484747e-16,
+            "index": [
+              3,
+              3,
+              0
+            ],
+            "signed": 2.636779683484747e-16
+          },
+          "C": {
+            "abs": 2.636779683484747e-16,
+            "index": [
+              3,
+              3,
+              0
+            ],
+            "signed": 2.636779683484747e-16
+          },
+          "P": {
+            "abs": 2.636779683484747e-16,
+            "index": [
+              3,
+              3,
+              0
+            ],
+            "signed": 2.636779683484747e-16
+          },
+          "R12": {
+            "abs": 8.326672684688674e-17,
+            "index": [
+              0,
+              4,
+              3
+            ],
+            "signed": 8.326672684688674e-17
+          },
+          "R16": {
+            "abs": 8.326672684688674e-17,
+            "index": [
+              0,
+              4,
+              3
+            ],
+            "signed": 8.326672684688674e-17
+          },
+          "S2": {
+            "abs": 2.7755575615628914e-16,
+            "index": [
+              3,
+              3,
+              0
+            ],
+            "signed": 2.7755575615628914e-16
+          },
+          "X": {
+            "abs": 0.002010696744344162,
+            "index": [
+              1,
+              1,
+              3
+            ],
+            "signed": 0.002010696744344162
+          },
+          "Y": {
+            "abs": 0.0025350455617434015,
+            "index": [
+              1,
+              4,
+              3
+            ],
+            "signed": -0.0025350455617434015
+          },
+          "Z": {
+            "abs": 0.0018916942056325659,
+            "index": [
+              0,
+              1,
+              0
+            ],
+            "signed": -0.0018916942056325659
+          }
+        },
+        "lines": 444,
+        "normalized_magnetic": {
+          "BS_m6": [
+            0.49999999999999994,
+            1.5
+          ],
+          "B_m6": [
+            -0.9999999999999999,
+            -0.9999999999999999
+          ],
+          "C_m12": [
+            1.0,
+            1.0
+          ],
+          "C_m24": [
+            1.0,
+            1.0
+          ],
+          "C_m6": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "R12_m12": [
+            1.0,
+            1.0
+          ],
+          "R12_m24": [
+            1.0,
+            1.0
+          ],
+          "R12_m6": [
+            0.9999999999999999,
+            0.9999999999999999
+          ]
+        },
+        "peaks": {
+          "candidate_Q_from_E_minus_reference": {
+            "abs": 1.7667074400651295e-16,
+            "index": [
+              0,
+              4,
+              0
+            ],
+            "m": 6,
+            "signed": -1.7667074400651295e-16,
+            "stage": 7
+          },
+          "candidate_minus_reference_circulation": {
+            "abs": 6.67326437164828e-17,
+            "index": [
+              0,
+              4
+            ],
+            "m": 6,
+            "signed": -6.67326437164828e-17,
+            "stage": 5
+          },
+          "continuity_residual": {
+            "abs": 4.892462303340839e-17,
+            "index": [
+              1,
+              4,
+              2
+            ],
+            "m": 24,
+            "signed": -4.892462303340839e-17,
+            "stage": 7
+          },
+          "reference_Q_peak": {
+            "abs": 0.0017342930198891043,
+            "index": [
+              0,
+              1,
+              0
+            ],
+            "m": 6,
+            "signed": -0.0017342930198891043,
+            "stage": 7
+          },
+          "reference_end_minus_start_line_current": {
+            "abs": 5.551115123125783e-17,
+            "index": [
+              2,
+              1
+            ],
+            "m": 6,
+            "signed": -5.551115123125783e-17,
+            "stage": 4
+          },
+          "reference_line_integral_minus_initial": {
+            "abs": 6.505213034913027e-19,
+            "index": [
+              0,
+              2
+            ],
+            "m": 6,
+            "signed": -6.505213034913027e-19,
+            "stage": 3
+          }
+        }
+      },
+      "summary": {
+        "differences": {
+          "eligibility.reference_norm": {
+            "absolute": 2.220446049250313e-16,
+            "archive": 2.220446049250313e-16,
+            "derived": 0.0,
+            "relative_to_archive": 1.0
+          }
+        },
+        "identical_aligned": 76,
+        "identical_unaligned": 75,
+        "numeric_count": 76,
+        "receipts": 22
+      }
+    },
+    "C5": {
+      "diagnostics": {
+        "counts": {
+          "endpoint": 24,
+          "fault_signed": 36,
+          "mutant_endpoint": 112,
+          "mutant_trace": 756,
+          "reference_activity": 309,
+          "return": 24,
+          "snapshot_gap": 1080,
+          "state_functionals": 180,
+          "state_refinement": 32,
+          "trace": 324
+        },
+        "observed_grouping_differences": {
+          "24.R12_gauss": [
+            7.91033905045424e-16,
+            7.840950111415168e-16
+          ],
+          "24.R16_gauss": [
+            7.91033905045424e-16,
+            7.840950111415168e-16
+          ]
+        },
+        "reference_health": {
+          "12.R12_gauss": 4.718447854656915e-16,
+          "12.R12_norm": 0,
+          "12.R16_gauss": 4.718447854656915e-16,
+          "12.R16_norm": 0,
+          "24.R12_gauss": 7.840950111415168e-16,
+          "24.R12_norm": 2.220446049250313e-16,
+          "24.R16_gauss": 7.840950111415168e-16,
+          "24.R16_norm": 2.220446049250313e-16,
+          "6.R12_gauss": 4.718447854656915e-16,
+          "6.R12_norm": 0,
+          "6.R16_gauss": 4.718447854656915e-16,
+          "6.R16_norm": 0
+        }
+      },
+      "independent_storage": {
+        "files": {
+          "deleted_reference": "file set",
+          "edited_input": "input bytes",
+          "missing_level": "file set",
+          "modified_raw": "file hash",
+          "swapped_archive": "file hash",
+          "swapped_case": "input bytes"
+        },
+        "structure": {
+          "axis": "metadata axes",
+          "background": "metadata rho_bar",
+          "degree": "metadata degree",
+          "fault": "metadata fault",
+          "force": 99.40403686523437,
+          "input": "initial A",
+          "integral": 99.99968783686295,
+          "label": "metadata tag",
+          "magnetic_after": "B copies",
+          "magnetic_before": "B copies",
+          "mutant_endpoint": "trace equality A",
+          "order": "metadata n",
+          "stage": "metadata stages",
+          "time": "metadata h"
+        }
+      },
+      "independent_verdict": {
+        "candidate": [],
+        "invalid": [],
+        "open_disagreement": false,
+        "ordered": [],
+        "unresolved": [],
+        "verdict": "PASS"
+      },
+      "inventory": {
+        "actual_counts": {
+          "arrays_compared": 237,
+          "elements_compared": 624984,
+          "files_compared_in_full": 16,
+          "numeric_elements": 624805,
+          "text_elements": 179
+        },
+        "files": {
+          "candidate/C5/C_m12.npz": {
+            "arrays": 21,
+            "elements": 68284,
+            "numeric": 68271,
+            "sha256": "195a0a7611bc33a2154df08ccc1041a6a7d7ebf45cfb2aed91ee390fd2b47d04",
+            "text": 13
+          },
+          "candidate/C5/C_m24.npz": {
+            "arrays": 21,
+            "elements": 108616,
+            "numeric": 108603,
+            "sha256": "8df4d4841ec86c880c086efeeff83985a2a86090a9ca24f1bff9925b323258b2",
+            "text": 13
+          },
+          "candidate/C5/C_m6.npz": {
+            "arrays": 21,
+            "elements": 48118,
+            "numeric": 48105,
+            "sha256": "95755abc9025969b6ef483935911f3d12bb29392cca679054f424125b737a2df",
+            "text": 13
+          },
+          "candidate/C5/M_B.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "dda07168f700e1eedbf4ae8ff731460bc9d58569c275bc272f678e746975dbeb",
+            "text": 14
+          },
+          "candidate/C5/M_BS.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "9b1dbdc7e15176418232891344d348a9375b4ee8e3c41c5183a123fde8bf7668",
+            "text": 14
+          },
+          "candidate/C5/M_P.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "b92d3e1689512c25a99deeb1e085940c279d7506f7ffad193ae4cf7e3073ebe8",
+            "text": 14
+          },
+          "candidate/C5/M_S2.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "4d0f7f1621e240cdbd200fae651406798323826ddcf4ae679a118a6b54cc45da",
+            "text": 14
+          },
+          "candidate/C5/M_X.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "db066086d9fb8f2f26a62161b10f9687f90977c6dff8bc4ccfe60c3142bc572f",
+            "text": 14
+          },
+          "candidate/C5/M_Y.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "3ef2c62687c606dc9eebe5789b6085000c406aafca7533e2444d0252594ceea0",
+            "text": 14
+          },
+          "candidate/C5/M_Z.npz": {
+            "arrays": 15,
+            "elements": 26064,
+            "numeric": 26050,
+            "sha256": "45d77e893ad921b7d90f4f86ff493b605a71ebfeff4965e9869d0b98d5048066",
+            "text": 14
+          },
+          "reference/C5/R12_m12.npz": {
+            "arrays": 15,
+            "elements": 43925,
+            "numeric": 43912,
+            "sha256": "2f5597c3a47e3a91e00121785b00a1b8dc2f3cbc482511c47fedc7843dfdac60",
+            "text": 13
+          },
+          "reference/C5/R12_m24.npz": {
+            "arrays": 15,
+            "elements": 64097,
+            "numeric": 64084,
+            "sha256": "f567cbe34a9f6374ac1fbbc41742ec41bde0981e8df7d264cadbe01ae61aeaab",
+            "text": 13
+          },
+          "reference/C5/R12_m6.npz": {
+            "arrays": 15,
+            "elements": 33839,
+            "numeric": 33826,
+            "sha256": "796306a2b61b0c896a79353106290370a2895a44929c7abfa7a237267636c47b",
+            "text": 13
+          },
+          "reference/C5/R16_m12.npz": {
+            "arrays": 8,
+            "elements": 21857,
+            "numeric": 21856,
+            "sha256": "2de0afeca1f286d972c3ab4ecef535a127ef2b55a747a1c75acf4958862ea721",
+            "text": 1
+          },
+          "reference/C5/R16_m24.npz": {
+            "arrays": 8,
+            "elements": 42029,
+            "numeric": 42028,
+            "sha256": "2ae3bdadad6516a17eed1a80cb2deb87070fe50a8f674470bd116d0820405873",
+            "text": 1
+          },
+          "reference/C5/R16_m6.npz": {
+            "arrays": 8,
+            "elements": 11771,
+            "numeric": 11770,
+            "sha256": "6274ac8258eb232169f3722c44d1819f9b9dd1ab4a1705c57437ea76cecaf350",
+            "text": 1
+          }
+        },
+        "reference_histories_equal": {
+          "12": {
+            "A": true,
+            "E": true,
+            "z": true
+          },
+          "24": {
+            "A": true,
+            "E": true,
+            "z": true
+          },
+          "6": {
+            "A": true,
+            "E": true,
+            "z": true
+          }
+        },
+        "reported_maxima": {
+          "candidate/C5/C_m12.npz": {
+            "absolute": {
+              "field": "gauge_z",
+              "fresh": {
+                "imag": 0.27796499067978025,
+                "real": -0.15721032887028077
+              },
+              "index": [
+                12,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.27796499067977776,
+                "real": -0.1572103288702794
+              },
+              "value": 2.8576114088871287e-15
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 6.815801549312417e-05,
+              "index": [
+                7,
+                0,
+                4,
+                6,
+                2
+              ],
+              "saved": 6.81580154927963e-05,
+              "value": 4.81033279193247e-12
+            }
+          },
+          "candidate/C5/C_m24.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": 0.05522597619615785,
+                "real": -0.29629394454103924
+              },
+              "index": [
+                24,
+                4,
+                1,
+                6,
+                1
+              ],
+              "saved": {
+                "imag": 0.05522597619615681,
+                "real": -0.296293944541035
+              },
+              "value": 4.345343457975089e-15
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -1.4255568057002822e-06,
+              "index": [
+                17,
+                0,
+                4,
+                2,
+                1
+              ],
+              "saved": -1.4255568062215666e-06,
+              "value": 3.656707347238666e-10
+            }
+          },
+          "candidate/C5/C_m6.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": -0.1519557266051373,
+                "real": -0.20726879658139669
+              },
+              "index": [
+                6,
+                3,
+                5,
+                3,
+                0
+              ],
+              "saved": {
+                "imag": -0.15195572660513593,
+                "real": -0.20726879658139574
+              },
+              "value": 1.655358911195442e-15
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -0.00016457349704879698,
+              "index": [
+                3,
+                2,
+                0,
+                2,
+                1
+              ],
+              "saved": -0.0001645734970485667,
+              "value": 1.3992808414810585e-12
+            }
+          },
+          "candidate/C5/M_B.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.2541187369394796,
+                "real": -0.22638371134346566
+              },
+              "index": [
+                8,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2541187369394793,
+                "real": -0.22638371134346535
+              },
+              "value": 4.518280359883027e-16
+            },
+            "relative": {
+              "field": "trace_E",
+              "fresh": -2.1826109795084012e-05,
+              "index": [
+                4,
+                0,
+                1,
+                5,
+                1
+              ],
+              "saved": -2.182610979505051e-05,
+              "value": 1.5349435810749862e-12
+            }
+          },
+          "candidate/C5/M_BS.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.2541187369394796,
+                "real": -0.22638371134346566
+              },
+              "index": [
+                8,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2541187369394793,
+                "real": -0.22638371134346535
+              },
+              "value": 4.518280359883027e-16
+            },
+            "relative": {
+              "field": "B_before",
+              "fresh": 3.0211101571771324e-05,
+              "index": [
+                1,
+                1,
+                5,
+                4,
+                0
+              ],
+              "saved": 3.0211101571775228e-05,
+              "value": 1.2919515071886105e-13
+            }
+          },
+          "candidate/C5/M_P.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.2541187369394796,
+                "real": -0.22638371134346566
+              },
+              "index": [
+                8,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2541187369394793,
+                "real": -0.22638371134346535
+              },
+              "value": 4.518280359883027e-16
+            },
+            "relative": {
+              "field": "trace_E",
+              "fresh": 3.786448556452548e-06,
+              "index": [
+                4,
+                2,
+                2,
+                2,
+                1
+              ],
+              "saved": 3.786448556455631e-06,
+              "value": 8.142722347967788e-13
+            }
+          },
+          "candidate/C5/M_S2.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": -0.20711841136650777,
+                "real": -0.10687347534371777
+              },
+              "index": [
+                9,
+                3,
+                5,
+                3,
+                0
+              ],
+              "saved": {
+                "imag": -0.20711841136650733,
+                "real": -0.10687347534371779
+              },
+              "value": 4.443059973708341e-16
+            },
+            "relative": {
+              "field": "trace_E",
+              "fresh": 3.786448556452548e-06,
+              "index": [
+                4,
+                2,
+                2,
+                2,
+                1
+              ],
+              "saved": 3.786448556455631e-06,
+              "value": 8.142722347967788e-13
+            }
+          },
+          "candidate/C5/M_X.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.2541187369394796,
+                "real": -0.22638371134346566
+              },
+              "index": [
+                8,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2541187369394793,
+                "real": -0.22638371134346535
+              },
+              "value": 4.518280359883027e-16
+            },
+            "relative": {
+              "field": "trace_E",
+              "fresh": 3.786448556452548e-06,
+              "index": [
+                4,
+                2,
+                2,
+                2,
+                1
+              ],
+              "saved": 3.786448556455631e-06,
+              "value": 8.142722347967788e-13
+            }
+          },
+          "candidate/C5/M_Y.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.2541187369394796,
+                "real": -0.22638371134346566
+              },
+              "index": [
+                8,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2541187369394793,
+                "real": -0.22638371134346535
+              },
+              "value": 4.518280359883027e-16
+            },
+            "relative": {
+              "field": "B_before",
+              "fresh": 8.606672425837646e-06,
+              "index": [
+                1,
+                3,
+                3,
+                1,
+                1
+              ],
+              "saved": 8.6066724258422e-06,
+              "value": 5.290835876091722e-13
+            }
+          },
+          "candidate/C5/M_Z.npz": {
+            "absolute": {
+              "field": "trace_z",
+              "fresh": {
+                "imag": 0.2541187369394796,
+                "real": -0.22638371134346566
+              },
+              "index": [
+                8,
+                4,
+                5,
+                4,
+                1
+              ],
+              "saved": {
+                "imag": 0.2541187369394793,
+                "real": -0.22638371134346535
+              },
+              "value": 4.518280359883027e-16
+            },
+            "relative": {
+              "field": "trace_E",
+              "fresh": 3.786448556452548e-06,
+              "index": [
+                4,
+                2,
+                2,
+                2,
+                1
+              ],
+              "saved": 3.786448556455631e-06,
+              "value": 8.142722347967788e-13
+            }
+          },
+          "reference/C5/R12_m12.npz": {
+            "absolute": {
+              "field": "b",
+              "fresh": 4.06263910929362,
+              "index": [
+                4,
+                4,
+                5,
+                1
+              ],
+              "saved": 4.062639109293619,
+              "value": 8.881784197001252e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 1.5693218014976515e-05,
+              "index": [
+                1,
+                2,
+                2,
+                2,
+                1
+              ],
+              "saved": 1.5693218014979984e-05,
+              "value": 2.210793827398954e-13
+            }
+          },
+          "reference/C5/R12_m24.npz": {
+            "absolute": {
+              "field": "b",
+              "fresh": 4.217143961588541,
+              "index": [
+                1,
+                3,
+                5,
+                1
+              ],
+              "saved": 4.217143961588542,
+              "value": 8.881784197001252e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -1.4255568057002822e-06,
+              "index": [
+                17,
+                0,
+                4,
+                2,
+                1
+              ],
+              "saved": -1.4255568056985475e-06,
+              "value": 1.216874325204215e-12
+            }
+          },
+          "reference/C5/R12_m6.npz": {
+            "absolute": {
+              "field": "b",
+              "fresh": 3.21474131266276,
+              "index": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "saved": 3.2147413126627606,
+              "value": 4.440892098500626e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -0.00010572042761545185,
+              "index": [
+                5,
+                3,
+                1,
+                3,
+                2
+              ],
+              "saved": -0.00010572042761545879,
+              "value": 6.563437228183379e-14
+            }
+          },
+          "reference/C5/R16_m12.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": 0.2853808472493027,
+                "real": 0.008460717696235454
+              },
+              "index": [
+                12,
+                3,
+                4,
+                3,
+                0
+              ],
+              "saved": {
+                "imag": 0.2853808472493029,
+                "real": 0.008460717696235527
+              },
+              "value": 2.336924281732948e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": 1.5693218014976515e-05,
+              "index": [
+                1,
+                2,
+                2,
+                2,
+                1
+              ],
+              "saved": 1.5693218014979984e-05,
+              "value": 2.210793827398954e-13
+            }
+          },
+          "reference/C5/R16_m24.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": 0.2998846100812183,
+                "real": -0.04919413847558056
+              },
+              "index": [
+                21,
+                3,
+                4,
+                0,
+                0
+              ],
+              "saved": {
+                "imag": 0.29988461008121814,
+                "real": -0.0491941384755806
+              },
+              "value": 1.716587549445839e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -1.4255568057002822e-06,
+              "index": [
+                17,
+                0,
+                4,
+                2,
+                1
+              ],
+              "saved": -1.4255568056985475e-06,
+              "value": 1.216874325204215e-12
+            }
+          },
+          "reference/C5/R16_m6.npz": {
+            "absolute": {
+              "field": "z",
+              "fresh": {
+                "imag": 0.28538021484820264,
+                "real": 0.00846111208621377
+              },
+              "index": [
+                6,
+                3,
+                4,
+                3,
+                0
+              ],
+              "saved": {
+                "imag": 0.2853802148482024,
+                "real": 0.008461112086213807
+              },
+              "value": 2.250130944603393e-16
+            },
+            "relative": {
+              "field": "E",
+              "fresh": -0.00010572042761545185,
+              "index": [
+                5,
+                3,
+                1,
+                3,
+                2
+              ],
+              "saved": -0.00010572042761545879,
+              "value": 6.563437228183379e-14
+            }
+          }
+        },
+        "scope": "Checked retained values, location, arithmetic and report rollups. Fresh trajectory values are quoted, not independently regenerated."
+      },
+      "negative": {
+        "counts": {
+          "FAIL": 4,
+          "INCONCLUSIVE": 1,
+          "INVALID": 22
+        },
+        "cross_comparison_unchanged": true,
+        "shared_potential_error": [
+          1.0000000000010001e-05,
+          1.0000000000010001e-05
+        ],
+        "trials": {
+          "BS_conditional": {
+            "candidate": [
+              "6.first",
+              "6.stages"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "6.first",
+              "6.stages"
+            ],
+            "unresolved": [],
+            "verdict": "FAIL"
+          },
+          "BS_sign_swap": {
+            "candidate": [],
+            "invalid": [
+              "BS.residual1",
+              "BS.residual2"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "BS.residual1",
+              "BS.residual2"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "above_floor": {
+            "candidate": [
+              "C.d6/d12"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "C.d6/d12"
+            ],
+            "unresolved": [],
+            "verdict": "FAIL"
+          },
+          "absent_reader": {
+            "candidate": [],
+            "invalid": [
+              "reader_edits"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "reader_edits"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "conflict": {
+            "candidate": [
+              "6.track",
+              "6.gauge",
+              "6.gauss"
+            ],
+            "invalid": [
+              "schema",
+              "12.count.R16",
+              "Y.residual"
+            ],
+            "open_disagreement": true,
+            "ordered": [
+              "6.track",
+              "6.gauge",
+              "6.gauss",
+              "schema",
+              "12.count.R16",
+              "Y.residual",
+              "C.d6/d12"
+            ],
+            "unresolved": [
+              "C.d6/d12"
+            ],
+            "verdict": "INVALID"
+          },
+          "fail_over_floor": {
+            "candidate": [
+              "12.reverse"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "12.reverse",
+              "C.d6/d12"
+            ],
+            "unresolved": [
+              "C.d6/d12"
+            ],
+            "verdict": "FAIL"
+          },
+          "floor": {
+            "candidate": [],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "C.d6/d12"
+            ],
+            "unresolved": [
+              "C.d6/d12"
+            ],
+            "verdict": "INCONCLUSIVE"
+          },
+          "gauge_n0": {
+            "candidate": [],
+            "invalid": [
+              "6.gauge0"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "6.gauge0"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "gauge_n1": {
+            "candidate": [
+              "6.gauge"
+            ],
+            "invalid": [],
+            "open_disagreement": false,
+            "ordered": [
+              "6.gauge"
+            ],
+            "unresolved": [],
+            "verdict": "FAIL"
+          },
+          "impossible_gauge": {
+            "candidate": [],
+            "invalid": [
+              "6.impossible gauge"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "6.impossible gauge"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "impossible_stage": {
+            "candidate": [],
+            "invalid": [
+              "24.impossible stages"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "24.impossible stages"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "impossible_track": {
+            "candidate": [],
+            "invalid": [
+              "12.impossible track"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "12.impossible track"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "masked_by_witness": {
+            "candidate": [
+              "24.norm"
+            ],
+            "invalid": [
+              "BS.reference"
+            ],
+            "open_disagreement": true,
+            "ordered": [
+              "24.norm",
+              "BS.reference"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "missing_level": {
+            "candidate": [],
+            "invalid": [
+              "schema",
+              "24.first",
+              "24.stages",
+              "24.b1",
+              "24.b2",
+              "24.track",
+              "24.reverse",
+              "24.gauge",
+              "24.gauss",
+              "24.norm",
+              "24.gauge0",
+              "24.reference_gap",
+              "24.R12_gauss",
+              "24.R12_norm",
+              "24.R16_gauss",
+              "24.R16_norm",
+              "24.count.C",
+              "24.count.gauge",
+              "24.count.R12",
+              "24.count.R16"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "schema",
+              "24.first",
+              "24.stages",
+              "24.b1",
+              "24.b2",
+              "24.track",
+              "24.reverse",
+              "24.gauge",
+              "24.gauss",
+              "24.norm",
+              "24.gauge0",
+              "24.reference_gap",
+              "24.R12_gauss",
+              "24.R12_norm",
+              "24.R16_gauss",
+              "24.R16_norm",
+              "24.count.C",
+              "24.count.gauge",
+              "24.count.R12",
+              "24.count.R16"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_B": {
+            "candidate": [],
+            "invalid": [
+              "B.gap",
+              "B.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "B.gap",
+              "B.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_BS": {
+            "candidate": [],
+            "invalid": [
+              "BS.gap1",
+              "BS.residual1",
+              "BS.gap2",
+              "BS.residual2"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "BS.gap1",
+              "BS.residual1",
+              "BS.gap2",
+              "BS.residual2"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_P": {
+            "candidate": [],
+            "invalid": [
+              "P.gap"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "P.gap"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_S2": {
+            "candidate": [],
+            "invalid": [
+              "S2.gap"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "S2.gap"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_X": {
+            "candidate": [],
+            "invalid": [
+              "X.gap",
+              "X.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "X.gap",
+              "X.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_Y": {
+            "candidate": [],
+            "invalid": [
+              "Y.gap",
+              "Y.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Y.gap",
+              "Y.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "neutral_Z": {
+            "candidate": [],
+            "invalid": [
+              "Z.gap",
+              "Z.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Z.gap",
+              "Z.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "nonfinite": {
+            "candidate": [],
+            "invalid": [
+              "24.norm"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "24.norm"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "overflow_inside_ratio": {
+            "candidate": [],
+            "invalid": [
+              "C.d6/d12"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "C.d6/d12"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_B": {
+            "candidate": [],
+            "invalid": [
+              "B.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "B.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_X": {
+            "candidate": [],
+            "invalid": [
+              "X.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "X.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_Y": {
+            "candidate": [],
+            "invalid": [
+              "Y.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Y.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          },
+          "wrong_sign_Z": {
+            "candidate": [],
+            "invalid": [
+              "Z.residual"
+            ],
+            "open_disagreement": false,
+            "ordered": [
+              "Z.residual"
+            ],
+            "unresolved": [],
+            "verdict": "INVALID"
+          }
+        }
+      },
+      "reader": {
+        "edits": 40,
+        "gauss_grouping_differences": {
+          "step6": [
+            1.0000000001127163e-05,
+            1.0000000001130632e-05
+          ]
+        },
+        "receipt_counts": {
+          "b1_trace_edit": 3,
+          "b2_trace_edit": 3,
+          "early_link": 1,
+          "gauge_link": 1,
+          "interior_link": 1,
+          "late_link": 1,
+          "matter_scale": 1,
+          "other_stage_edits": 27,
+          "reference_16": 1,
+          "return_link": 1
+        },
+        "recorded_file_negatives": 6,
+        "recorded_structure_negatives": 14,
+        "threshold_crossings": 93,
+        "unchanged_controls": 163
+      },
+      "signed_witnesses": {
+        "coarse_gauss": {
+          "B": {
+            "abs": 3.469446951953614e-16,
+            "index": [
+              4,
+              0,
+              4
+            ],
+            "signed": 3.469446951953614e-16
+          },
+          "BS": {
+            "abs": 3.469446951953614e-16,
+            "index": [
+              4,
+              0,
+              4
+            ],
+            "signed": 3.469446951953614e-16
+          },
+          "C": {
+            "abs": 3.7470027081099033e-16,
+            "index": [
+              4,
+              0,
+              4
+            ],
+            "signed": 3.7470027081099033e-16
+          },
+          "P": {
+            "abs": 3.7470027081099033e-16,
+            "index": [
+              4,
+              0,
+              4
+            ],
+            "signed": 3.7470027081099033e-16
+          },
+          "R12": {
+            "abs": 8.326672684688674e-17,
+            "index": [
+              0,
+              0,
+              3
+            ],
+            "signed": 8.326672684688674e-17
+          },
+          "R16": {
+            "abs": 8.326672684688674e-17,
+            "index": [
+              0,
+              0,
+              3
+            ],
+            "signed": 8.326672684688674e-17
+          },
+          "S2": {
+            "abs": 3.608224830031759e-16,
+            "index": [
+              4,
+              0,
+              4
+            ],
+            "signed": 3.608224830031759e-16
+          },
+          "X": {
+            "abs": 0.0019899994051031725,
+            "index": [
+              2,
+              3,
+              6
+            ],
+            "signed": -0.0019899994051031725
+          },
+          "Y": {
+            "abs": 0.0023123899100131254,
+            "index": [
+              0,
+              2,
+              5
+            ],
+            "signed": 0.0023123899100131254
+          },
+          "Z": {
+            "abs": 0.0024915514271222003,
+            "index": [
+              0,
+              5,
+              6
+            ],
+            "signed": -0.0024915514271222003
+          }
+        },
+        "lines": 642,
+        "normalized_magnetic": {
+          "BS_m6": [
+            0.5,
+            1.5
+          ],
+          "B_m6": [
+            -1.0,
+            -1.0
+          ],
+          "C_m12": [
+            1.0,
+            1.0
+          ],
+          "C_m24": [
+            0.9999999999999998,
+            0.9999999999999998
+          ],
+          "C_m6": [
+            1.0,
+            1.0
+          ],
+          "R12_m12": [
+            1.0,
+            1.0
+          ],
+          "R12_m24": [
+            0.9999999999999998,
+            0.9999999999999998
+          ],
+          "R12_m6": [
+            1.0,
+            1.0
+          ]
+        },
+        "peaks": {
+          "candidate_Q_from_E_minus_reference": {
+            "abs": 2.2302038688026826e-16,
+            "index": [
+              4,
+              5,
+              4
+            ],
+            "m": 6,
+            "signed": 2.2302038688026826e-16,
+            "stage": 8
+          },
+          "candidate_minus_reference_circulation": {
+            "abs": 8.502177911359765e-17,
+            "index": [
+              4,
+              4
+            ],
+            "m": 24,
+            "signed": 8.502177911359765e-17,
+            "stage": 7
+          },
+          "continuity_residual": {
+            "abs": 5.25516181135513e-17,
+            "index": [
+              0,
+              5,
+              6
+            ],
+            "m": 24,
+            "signed": -5.25516181135513e-17,
+            "stage": 4
+          },
+          "reference_Q_peak": {
+            "abs": 0.0018232391916273444,
+            "index": [
+              0,
+              5,
+              6
+            ],
+            "m": 6,
+            "signed": -0.0018232391916273444,
+            "stage": 5
+          },
+          "reference_end_minus_start_line_current": {
+            "abs": 5.551115123125783e-17,
+            "index": [
+              3,
+              5
+            ],
+            "m": 6,
+            "signed": -5.551115123125783e-17,
+            "stage": 3
+          },
+          "reference_line_integral_minus_initial": {
+            "abs": 6.505213034913027e-19,
+            "index": [
+              0,
+              0
+            ],
+            "m": 6,
+            "signed": 6.505213034913027e-19,
+            "stage": 7
+          }
+        }
+      },
+      "summary": {
+        "differences": {
+          "eligibility.force": {
+            "absolute": 4.440892098500626e-16,
+            "archive": 3.47139414469401,
+            "derived": 3.4713941446940106,
+            "relative_to_archive": 1.2792820156387264e-16
+          },
+          "eligibility.reference_gauss": {
+            "absolute": 6.938893903907228e-18,
+            "archive": 7.840950111415168e-16,
+            "derived": 7.91033905045424e-16,
+            "relative_to_archive": 0.008849557522123894
+          }
+        },
+        "identical_aligned": 76,
+        "identical_unaligned": 74,
+        "numeric_count": 76,
+        "receipts": 22
+      }
+    }
+  },
+  "derivation_sha256": "a8f4009446019da51bbeb2bbc5d9514e36ad44a0da4711a9c8d7d7066fe78e9a",
+  "independent_rule_tests": 616,
+  "logs": {
+    "access_anchored_prefix_sha256": "caed27e2261778b416f9f43ca5a58030e98a2115514a8a6414389169142f3228",
+    "access_events": 14,
+    "access_prefix_sha256": "2d0ca59d503652b680d337e893ccf384060fb12a3f287b643fd92d60d24914e7",
+    "analysis_sha256": "0f5084bc8828a19b28b6d56c8eae047891a81915398985a019252c43091c518a",
+    "anchor_utc": "2026-12-30T17:15:52.708162+00:00",
+    "jobs": {
+      "candidate_C4": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/candidate.py",
+          "trial/inputs",
+          "C4",
+          "record/raw/candidate/C4"
+        ],
+        "end_utc": "2026-12-30T17:15:48.886735+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 0.5637229480016686,
+        "start_utc": "2026-12-30T17:15:48.322330+00:00",
+        "stderr": "candidate_C4.stderr",
+        "stderr_bytes": 0,
+        "stdout": "candidate_C4.stdout",
+        "stdout_bytes": 1168
+      },
+      "candidate_C5": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/candidate.py",
+          "trial/inputs",
+          "C5",
+          "record/raw/candidate/C5"
+        ],
+        "end_utc": "2026-12-30T17:15:49.426966+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 0.5159566779984743,
+        "start_utc": "2026-12-30T17:15:48.910401+00:00",
+        "stderr": "candidate_C5.stderr",
+        "stderr_bytes": 0,
+        "stdout": "candidate_C5.stdout",
+        "stdout_bytes": 1168
+      },
+      "decision_mutations": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/protocol/07_TEST_MUTATIONS.py"
+        ],
+        "end_utc": "2026-12-30T17:15:48.304428+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 4.020308904997364,
+        "start_utc": "2026-12-30T17:15:44.277845+00:00",
+        "stderr": "decision_mutations.stderr",
+        "stderr_bytes": 0,
+        "stdout": "decision_mutations.stdout",
+        "stdout_bytes": 115
+      },
+      "decisions": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/protocol/06_TEST_DECISIONS.py"
+        ],
+        "end_utc": "2026-12-30T17:15:44.276964+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 0.17082112000207417,
+        "start_utc": "2026-12-30T17:15:44.100169+00:00",
+        "stderr": "decisions.stderr",
+        "stderr_bytes": 0,
+        "stdout": "decisions.stdout",
+        "stdout_bytes": 257
+      },
+      "eigen_C4": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/audit_eigen.py",
+          "trial/inputs",
+          "record/raw",
+          "C4",
+          "analysis/eigen_C4.json"
+        ],
+        "end_utc": "2026-12-30T17:16:11.350274+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 1.0323213250012486,
+        "start_utc": "2026-12-30T17:16:10.317386+00:00",
+        "stderr": "eigen_C4.stderr",
+        "stderr_bytes": 0,
+        "stdout": "eigen_C4.stdout",
+        "stdout_bytes": 156
+      },
+      "eigen_C5": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/audit_eigen.py",
+          "trial/inputs",
+          "record/raw",
+          "C5",
+          "analysis/eigen_C5.json"
+        ],
+        "end_utc": "2026-12-30T17:16:12.826532+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 1.4748812719990383,
+        "start_utc": "2026-12-30T17:16:11.351175+00:00",
+        "stderr": "eigen_C5.stderr",
+        "stderr_bytes": 0,
+        "stdout": "eigen_C5.stdout",
+        "stdout_bytes": 156
+      },
+      "preflight_tests": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/preflight_tests.py"
+        ],
+        "end_utc": "2026-12-30T17:15:44.099179+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 0.7160927529985202,
+        "start_utc": "2026-12-30T17:15:43.380432+00:00",
+        "stderr": "preflight_tests.stderr",
+        "stderr_bytes": 0,
+        "stdout": "preflight_tests.stdout",
+        "stdout_bytes": 1009
+      },
+      "reader": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/grade.py",
+          "record",
+          "analysis",
+          "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c",
+          "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3"
+        ],
+        "end_utc": "2026-12-30T17:16:10.316325+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 7.6519066440014285,
+        "start_utc": "2026-12-30T17:16:02.657977+00:00",
+        "stderr": "reader.stderr",
+        "stderr_bytes": 0,
+        "stdout": "reader.stdout",
+        "stdout_bytes": 45
+      },
+      "reference_C4": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/taylor.py",
+          "trial/inputs",
+          "C4",
+          "record/raw/reference/C4"
+        ],
+        "end_utc": "2026-12-30T17:15:50.782629+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 1.3091955029995006,
+        "start_utc": "2026-12-30T17:15:49.472754+00:00",
+        "stderr": "reference_C4.stderr",
+        "stderr_bytes": 0,
+        "stdout": "reference_C4.stdout",
+        "stdout_bytes": 680
+      },
+      "reference_C5": {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-u",
+          "trial/taylor.py",
+          "trial/inputs",
+          "C5",
+          "record/raw/reference/C5"
+        ],
+        "end_utc": "2026-12-30T17:15:52.616060+00:00",
+        "exit_code": 0,
+        "interrupted": false,
+        "seconds": 1.8134020869983942,
+        "start_utc": "2026-12-30T17:15:50.802108+00:00",
+        "stderr": "reference_C5.stderr",
+        "stderr_bytes": 0,
+        "stdout": "reference_C5.stdout",
+        "stdout_bytes": 680
+      }
+    },
+    "logged_rule_mutations": 34,
+    "logged_synthetic_tests": 699,
+    "merge_utc": "2026-12-30T17:10:31Z",
+    "operations": {
+      "04_inventory": {
+        "command": [
+          "python3",
+          "-IB",
+          "openwave/m12_2/prepare.py",
+          "inventory"
+        ],
+        "cwd": "work/source",
+        "end": "2026-12-30T17:15:35.714344+00:00",
+        "exit_code": 0,
+        "operation": "04_inventory",
+        "seconds": 0.20635034399674623,
+        "start": "2026-12-30T17:15:35.507341+00:00",
+        "stderr": "04_inventory.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "04_inventory.stdout",
+        "stdout_sha256": "603f548f554ca124907d1148c34f638cb6dda356c57255e82add8043c736a13d"
+      },
+      "05_prepare": {
+        "command": [
+          "python3",
+          "-IB",
+          "openwave/m12_2/prepare.py",
+          "primary",
+          "../m12-primary",
+          "--accepted-at",
+          "5e5c23d4d697e767cf010f5477dbec1f5c84fae6"
+        ],
+        "cwd": "work/source",
+        "end": "2026-12-30T17:15:35.875912+00:00",
+        "exit_code": 0,
+        "operation": "05_prepare",
+        "seconds": 0.15641531200162717,
+        "start": "2026-12-30T17:15:35.718262+00:00",
+        "stderr": "05_prepare.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "05_prepare.stdout",
+        "stdout_sha256": "02586d54170e6dc25a3523d53a302deca43e1f8ed37577c9bc3dbba1ea4ba17e"
+      },
+      "07_collect": {
+        "command": [
+          "python3",
+          "-IB",
+          "trial/run.py",
+          "collect",
+          "record",
+          "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c"
+        ],
+        "cwd": "work/m12-primary",
+        "end": "2026-12-30T17:15:52.673335+00:00",
+        "exit_code": 0,
+        "operation": "07_collect",
+        "seconds": 9.537776152999868,
+        "start": "2026-12-30T17:15:43.127879+00:00",
+        "stderr": "07_collect.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "07_collect.stdout",
+        "stdout_sha256": "6885c4b1372c92f74d290c4a93b8143ae976d176cda447f1f3e4d04a81ea181a"
+      },
+      "09_assess": {
+        "command": [
+          "python3",
+          "-IB",
+          "trial/run.py",
+          "assess",
+          "analysis",
+          "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c",
+          "record",
+          "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3"
+        ],
+        "cwd": "work/m12-primary",
+        "end": "2026-12-30T17:16:12.970015+00:00",
+        "exit_code": 0,
+        "operation": "09_assess",
+        "seconds": 10.57971103700038,
+        "start": "2026-12-30T17:16:02.389093+00:00",
+        "stderr": "09_assess.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "09_assess.stdout",
+        "stdout_sha256": "d4fd185c2535aac08fb4bc8f01681d5b0eea1edb6d5c89e5bea0fbb888065b2a"
+      }
+    },
+    "plan_sha256": "d79e2d72858bf2ad94103c10e50ce73a8cb65bc7e6cde942e82221747bf98e1b",
+    "sealed_analysis_files": 29,
+    "source_files": 29,
+    "verdict_sha256": "579c050db5678fd5646ffb5326ca439e47b288e03c3e10180b579f912bdcc85f"
+  },
+  "scope": "Retained primary artifacts only",
+  "synthetic_pair_matrix": {
+    "FAIL": 12,
+    "INCONCLUSIVE": 3,
+    "INVALID": 48,
+    "PASS": 1
+  },
+  "verdict": {
+    "cases": {
+      "C4": [
+        "PASS",
+        []
+      ],
+      "C5": [
+        "PASS",
+        []
+      ]
+    },
+    "handoff_sha256": "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3",
+    "phase": "PASS",
+    "rule_sha256": "2f84046f8f5e776e23f151bca24bafb29ef6effcc8f99811b6fdbb215901f3f3",
+    "scope": "primary",
+    "source_manifest_sha256": "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c"
+  }
+}

@@ -1,0 +1,32 @@
+--- Z.py
++++ Z_trace.py
+@@ -114,7 +114,12 @@
+                 "binary64 arrays required")
+         dt = h / 2
++        snapshot("entry", None, z, A, E)
+         A = A - dt * E
++        snapshot("P", None, z, A, E)
+         kick = dt * magnetic_force(A)
++        magnetic(1, "before", E)
+         E = E + kick
++        magnetic(1, "after", E)
++        snapshot("B", None, z, A, E)
+         lines = [self.line_data(A[d], d, dt) for d in range(3)]
+         for d in (0, 1, 2):
+@@ -125,9 +130,16 @@
+                 else:
+                     E[d] -= self.q * Q
++            snapshot("XYZ"[d], d, z, A, E)
+         z = z * np.exp(-1j * self.lam * h * density(z))[..., None]
++        snapshot("S", None, z, A, E)
+         for d in (2, 1, 0):
+             z, Q = self.axis_flow(z, d, dt, lines[d])
+             E[d] -= self.q * Q
++            snapshot("XYZ"[d], d, z, A, E)
++        magnetic(2, "before", E)
+         E += kick
++        magnetic(2, "after", E)
++        snapshot("B", None, z, A, E)
+         A -= dt * E
++        snapshot("P", None, z, A, E)
+         return z, A, E

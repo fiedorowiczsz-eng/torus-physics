@@ -1,0 +1,61 @@
+{
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-IB",
+        "audit/second/compare.py",
+        "."
+      ],
+      "cwd": ".",
+      "elapsed_seconds": 2.1115299910015892,
+      "end_utc": "2026-12-30T17:28:49.869145+00:00",
+      "exit_code": 0,
+      "script_sha256": "f9bd6e29f69a4479789c48261954f6ff7157123a22889423a9a8404e88b70edf",
+      "start_utc": "2026-12-30T17:28:47.757260+00:00",
+      "stderr_bytes": 0,
+      "stdout_sha256": "1def495ffaae9f9f261d9edf2921b115ca7ad8ed7bdd90967dcdffa53bafe5a0"
+    },
+    {
+      "command": [
+        "python3",
+        "-IB",
+        "derive.py",
+        "../.."
+      ],
+      "cwd": "audit/second",
+      "elapsed_seconds": 1.9172079499985557,
+      "end_utc": "2026-12-30T17:28:51.788553+00:00",
+      "exit_code": 0,
+      "script_sha256": "0237c533f8afc3e6d581201a84ba4988f014ceee92903ba96269d0c2d8959b1a",
+      "start_utc": "2026-12-30T17:28:49.871273+00:00",
+      "stderr_bytes": 0,
+      "stdout_sha256": "a8f4009446019da51bbeb2bbc5d9514e36ad44a0da4711a9c8d7d7066fe78e9a"
+    },
+    {
+      "command": [
+        "python3",
+        "-IB",
+        "compare.py",
+        "../.."
+      ],
+      "cwd": "audit/second",
+      "elapsed_seconds": 1.9927523049991578,
+      "end_utc": "2026-12-30T17:28:53.782757+00:00",
+      "exit_code": 0,
+      "script_sha256": "f9bd6e29f69a4479789c48261954f6ff7157123a22889423a9a8404e88b70edf",
+      "start_utc": "2026-12-30T17:28:51.789941+00:00",
+      "stderr_bytes": 0,
+      "stdout_sha256": "1def495ffaae9f9f261d9edf2921b115ca7ad8ed7bdd90967dcdffa53bafe5a0"
+    }
+  ],
+  "comparison_identical": true,
+  "derived_identical": true,
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "output": "audit/second/comparison.json",
+  "python": "3.12.16",
+  "stderr_bytes": 0,
+  "system": "Darwin",
+  "threads": 1
+}

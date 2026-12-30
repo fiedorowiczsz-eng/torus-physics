@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/candidate.py",
+    "trial/inputs",
+    "C5",
+    "record/raw/candidate/C5"
+  ],
+  "start_utc": "2026-12-30T17:15:48.910401+00:00",
+  "stderr": "candidate_C5.stderr",
+  "stdout": "candidate_C5.stdout"
+}

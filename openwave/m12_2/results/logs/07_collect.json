@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-IB",
+    "trial/run.py",
+    "collect",
+    "record",
+    "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c"
+  ],
+  "cwd": "work/m12-primary",
+  "end": "2026-12-30T17:15:52.673335+00:00",
+  "exit_code": 0,
+  "operation": "07_collect",
+  "seconds": 9.537776152999868,
+  "start": "2026-12-30T17:15:43.127879+00:00",
+  "stderr": "07_collect.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "07_collect.stdout",
+  "stdout_sha256": "6885c4b1372c92f74d290c4a93b8143ae976d176cda447f1f3e4d04a81ea181a"
+}

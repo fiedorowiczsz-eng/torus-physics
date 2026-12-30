@@ -1,0 +1,26 @@
+{
+  "approved_page_identical": true,
+  "checked_utc": "2026-12-30T17:15:00.323529+00:00",
+  "head": "815a017bcbf42056bcbfe665ddf2dd59bcfac666",
+  "maintainer_changes": [
+    "openwave/xperiments/m12_torphy/research/archive/d790/2026-12-29T235542Z_20889447_fiedorowiczsz-eng.txt",
+    "openwave/xperiments/m12_torphy/research/archive/d790/_INDEX.md",
+    "openwave/xperiments/m12_torphy/research/m12_roadmap.md",
+    "openwave/xperiments/m12_torphy/research/m12_theory_canonical.md"
+  ],
+  "merge": "5e5c23d4d697e767cf010f5477dbec1f5c84fae6",
+  "merge_utc": "2026-12-30T17:10:31Z",
+  "original": "fa8156a285391345003bdddf9d02bd2019c90975",
+  "plan_sha256": "d79e2d72858bf2ad94103c10e50ce73a8cb65bc7e6cde942e82221747bf98e1b",
+  "plan_url": "https://github.com/openwave-labs/openwave/blob/5e5c23d4d697e767cf010f5477dbec1f5c84fae6/openwave/xperiments/m12_torphy/research/tasks/m12_2_task_details.md",
+  "primary_pin": "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c",
+  "ref_checks": {
+    "head": "815a017bcbf42056bcbfe665ddf2dd59bcfac666\trefs/heads/m12-2-register-coupled-3d",
+    "main": "5e5c23d4d697e767cf010f5477dbec1f5c84fae6\trefs/heads/main",
+    "public_tag": "34e981366ec986c23cc4b737028957258147e8a0\trefs/tags/openwave-m12-2-registration"
+  },
+  "repo": "openwave-labs/openwave",
+  "solver": "34e981366ec986c23cc4b737028957258147e8a0",
+  "solver_sha256": "03e3c3e3960c145cf9680c9c591ec9220e4a1c80fbdaca44fb6fb20b048bd75b",
+  "tag": "openwave-m12-2-registration"
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/protocol/07_TEST_MUTATIONS.py"
+  ],
+  "end_utc": "2026-12-30T17:15:48.304428+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 4.020308904997364,
+  "start_utc": "2026-12-30T17:15:44.277845+00:00",
+  "stderr": "decision_mutations.stderr",
+  "stderr_bytes": 0,
+  "stdout": "decision_mutations.stdout",
+  "stdout_bytes": 115
+}

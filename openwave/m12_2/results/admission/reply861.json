@@ -1,0 +1,18 @@
+{
+  "number": 861,
+  "url": "https://github.com/openwave-labs/openwave/pull/861",
+  "headSha": "fa8156a285391345003bdddf9d02bd2019c90975",
+  "state": "open",
+  "read_utc": "2026-12-30 16:30:18 UTC",
+  "comment": {
+    "author": "fiedorowiczsz-eng",
+    "body": "Hi @xrodz,\n\nThanks for the thorough review, the independent D4/D5 calculation, and the disclosure in §2.\n\n**C4 and C5 stand unchanged.** I’m recording the first P as an observed intermediate state. Your script applied the closed-form shift `A − E/80` to the published inputs and computed the plaquettes, magnetic force, proposed B impulse and its half (the ideal BS gap). It also reported the change in A and the initial energy and norm. Both magnetic-activity floors cleared by three orders of magnitude, and the two independent agents repeated the check.\n\nFor the retirement rule in §1, I treat this specific check as input qualification. No B update, hopping or on-site stage followed, and no candidate run, reference run or comparison took place. I’ll carry this disclosure into the results record. The inputs and limits stay fixed.\n\n**Both readings in §4 match my intent.** I’ll supply the second auditor’s independent review under §7 with the results, separate from maintainer PR review. An `INVALID` with a missed candidate limit records an open candidate–reference disagreement. It leaves attribution open.\n\n**Both requests are covered.** If a candidate limit is missed and a witness fails, I’ll report the missed limit first and retain both reasons. I’ve pushed [`openwave-m12-2-registration`](https://github.com/fiedorowiczsz-eng/torus-physics/tree/openwave-m12-2-registration) and verified that it points to `34e981366ec986c23cc4b737028957258147e8a0` on GitHub.\n\nThe three maintainer edits in §5 look good to me. Ready to merge on my side.\n\nI used AI assistance to check the review summary, draft this reply and post it on my behalf.\n\nBest,\nSzymon",
+    "createdAt": "2026-12-30T16:30:06Z",
+    "id": "IC_kwDOPjIxI88AAAAB6mRvGQ",
+    "kind": "issue-comment",
+    "path": null,
+    "reviewState": null
+  },
+  "permalink": "https://github.com/openwave-labs/openwave/pull/861#issuecomment-8227417881",
+  "body_sha256": "8b656f7e3d64067ddab6be95d0238457d2fd94b668f8407ef984a8c3bb4579aa"
+}

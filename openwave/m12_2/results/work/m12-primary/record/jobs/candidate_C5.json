@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/candidate.py",
+    "trial/inputs",
+    "C5",
+    "record/raw/candidate/C5"
+  ],
+  "end_utc": "2026-12-30T17:15:49.426966+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 0.5159566779984743,
+  "start_utc": "2026-12-30T17:15:48.910401+00:00",
+  "stderr": "candidate_C5.stderr",
+  "stderr_bytes": 0,
+  "stdout": "candidate_C5.stdout",
+  "stdout_bytes": 1168
+}

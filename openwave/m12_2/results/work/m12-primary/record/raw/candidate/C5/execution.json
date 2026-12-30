@@ -1,0 +1,395 @@
+{
+  "C_m12.npz": {
+    "arm": "clean",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "d446f60e8338ba7c6a58da00b9a7dc86f15a1cde29ea900682b0ed5797383ac4",
+      "E": "73ada701cfe48b43b99acc05dc516cb8802dd814e409d98053f48c4ad15b9750",
+      "z": "d9d9ddb87bb4053dc8d074373af4c89d696f4eaf246643aa7490bc5934124124"
+    },
+    "h": 0.0125,
+    "observed_lines_and_axes": [],
+    "sha256": "195a0a7611bc33a2154df08ccc1041a6a7d7ebf45cfb2aed91ee390fd2b47d04",
+    "source": "03e3c3e3960c145cf9680c9c591ec9220e4a1c80fbdaca44fb6fb20b048bd75b",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "1e877c29b663b2319a36f9333aa9fd604ef364143255e95cae2aa85754b25256"
+  },
+  "C_m24.npz": {
+    "arm": "clean",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "6f06f9c0768fe8e9224b313a844de68b646901de82e59e61abbc5da3e2544316",
+      "E": "7ad80fb5fef7216c7376560d43cd3493ecbece8fd86cc2db0e2082ca16da0bfd",
+      "z": "6bfd0005a9385501c0b2ef290dde9a78b136ca26d989632cef88bf0beb032107"
+    },
+    "h": 0.00625,
+    "observed_lines_and_axes": [],
+    "sha256": "8df4d4841ec86c880c086efeeff83985a2a86090a9ca24f1bff9925b323258b2",
+    "source": "03e3c3e3960c145cf9680c9c591ec9220e4a1c80fbdaca44fb6fb20b048bd75b",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "1e877c29b663b2319a36f9333aa9fd604ef364143255e95cae2aa85754b25256"
+  },
+  "C_m6.npz": {
+    "arm": "clean",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "b36fc49ea3672084317fa7446fe800413460b50e1c84e372d8b771c7818a4b23",
+      "E": "8c275f492d3f69ea4eeb6aad1e6f5dde18f2fa65d1ad71f33d304919fbd7f837",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [],
+    "sha256": "95755abc9025969b6ef483935911f3d12bb29392cca679054f424125b737a2df",
+    "source": "03e3c3e3960c145cf9680c9c591ec9220e4a1c80fbdaca44fb6fb20b048bd75b",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "1e877c29b663b2319a36f9333aa9fd604ef364143255e95cae2aa85754b25256"
+  },
+  "M_B.npz": {
+    "arm": "B",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "67325e99a6722f448b7137c56a5587cf8e4956b7f6646916443233a5c84a1028",
+      "E": "7025f210842b7430e1b4e12e288c109a7841b84ae4cbb32e8f21b935d9c8bb30",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        121,
+        null
+      ],
+      [
+        137,
+        null
+      ]
+    ],
+    "sha256": "dda07168f700e1eedbf4ae8ff731460bc9d58569c275bc272f678e746975dbeb",
+    "source": "3570e0b75ce3f60cd9921c460fcee6e096e717c04e11f7ffeab6945bd25e4d95",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "aebdb738a8205b4a803867bc5ee33b30ec2ba6e5228a41cdc826286005c40877"
+  },
+  "M_BS.npz": {
+    "arm": "BS",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "ab60b9c6672e8a000dcf11816fb24853804b57d59ffae180b2292624b55976f2",
+      "E": "11c11f0bebb76615c18a92bea352dab43dbffe2ae55d2cc94b1b8998bcea07bd",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        121,
+        null
+      ],
+      [
+        137,
+        null
+      ]
+    ],
+    "sha256": "9b1dbdc7e15176418232891344d348a9375b4ee8e3c41c5183a123fde8bf7668",
+    "source": "e986da2c59ded844e015fbd07ee3de484487fe92ea45502833fbb8efcf653088",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "ad4b97ad77b077589b3a1aa38ed4da5e4b918d1ca216c900445e11d8882e0383"
+  },
+  "M_P.npz": {
+    "arm": "P",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "a9976cb118c3f9c28299388f78d2ccd43c0ca659a298ae2a41a97aa5947428dd",
+      "E": "8c275f492d3f69ea4eeb6aad1e6f5dde18f2fa65d1ad71f33d304919fbd7f837",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        140,
+        null
+      ]
+    ],
+    "sha256": "b92d3e1689512c25a99deeb1e085940c279d7506f7ffad193ae4cf7e3073ebe8",
+    "source": "3d428c997968ebaa90f002c84fa95f2ce74ac28c4abb19b9512e714c6a34383a",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "eecb4636b8d5480d9620bf0e19269b6e701e01b34ca332aed16b31d1aecab2a7"
+  },
+  "M_S2.npz": {
+    "arm": "S2",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "e5fd7b2123c48d0c750ea8b664bbb9da14fd3d4e1cb7c2f1231545c6c5c05f60",
+      "E": "a823b9ab287ae79948c43482194267b8b1baa4c9cb6b016e27f1e0797151f886",
+      "z": "5b9e75a9c3dabb4e72b9b4766089460d0a292cca8f77ead45d2b534dd7eab217"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        130,
+        null
+      ]
+    ],
+    "sha256": "4d0f7f1621e240cdbd200fae651406798323826ddcf4ae679a118a6b54cc45da",
+    "source": "64241231a36970577ab7fea37e7b03a187009ca9643c13d320420d6e077cda8a",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "11ab2a17a342c3df530b15e05e5726b97e749bd33ec55eba20fe0e0162773773"
+  },
+  "M_X.npz": {
+    "arm": "X",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "1067557a769a2a1937c5d86d9987033debc389a6fea65b5a48e9dcb70f4e9b25",
+      "E": "650169550c0f1515aaddaec00eb87b9d6ca46f1b1e049207eb4271bea26dd584",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        129,
+        0
+      ]
+    ],
+    "sha256": "db066086d9fb8f2f26a62161b10f9687f90977c6dff8bc4ccfe60c3142bc572f",
+    "source": "2ab859d877193fbb067152d0be78d20c74dbd9b0c97389d5e2ec31d654281f15",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "12ec4d1a6a008bc4d8585d8f3a4368a8617c99ec42a84fda031bcc90a357b6d4"
+  },
+  "M_Y.npz": {
+    "arm": "Y",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "543942fe508255ed55fe8ca70def4b3d4d4528275bcece22d13b493361e28593",
+      "E": "ad37e7b83cdabb059e1a65cde654165454cda3260cf4813ecba3bd78cbceaeb7",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        129,
+        1
+      ]
+    ],
+    "sha256": "3ef2c62687c606dc9eebe5789b6085000c406aafca7533e2444d0252594ceea0",
+    "source": "062c74421fb5519579a0c017408a7bf3636a1dcb1b549c579db14ba10772dcef",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "4e7d00582847470d6928070efc6f1b300a89e2aba51f60fb5f3d8f8138935806"
+  },
+  "M_Z.npz": {
+    "arm": "Z",
+    "axes": [
+      0,
+      1,
+      2,
+      2,
+      1,
+      0
+    ],
+    "endpoint_sha256": {
+      "A": "9e0f03cd028819528e31224678c3d8499c0a4cf418b9a383a6a7f088dfa3c892",
+      "E": "ec9a96f3b31abcedd8ae196757ad3309b2d929d7f5fcfe0692f781ffc4ec628d",
+      "z": "f46ea60ed6241d8a8be0a0f372b61c0433ccfa346b1de66d6b55cbc90fc951e0"
+    },
+    "h": 0.025,
+    "observed_lines_and_axes": [
+      [
+        129,
+        2
+      ]
+    ],
+    "sha256": "45d77e893ad921b7d90f4f86ff493b605a71ebfeff4965e9869d0b98d5048066",
+    "source": "27268126616847f8c2ba452c507e50613d5af1f88e2ae06b8ed7da9850d7c55a",
+    "stages": [
+      "entry",
+      "P",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "S",
+      "Z",
+      "Y",
+      "X",
+      "B",
+      "P"
+    ],
+    "trace_source": "10901587779480073f31b622f7f3358fc593f69f0f965ee95334e89e636664e4"
+  }
+}

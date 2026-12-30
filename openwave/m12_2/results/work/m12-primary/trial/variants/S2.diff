@@ -1,0 +1,9 @@
+--- m12.py
++++ S2.py
+@@ -122,5 +122,5 @@
+             if not (omit_first_x and d == 0):
+                 E[d] -= self.q * Q
+-        z = z * np.exp(-1j * self.lam * h * density(z))[..., None]
++        z = np.concatenate((z[..., :1] * np.exp(-1j * self.lam * h * density(z))[..., None], z[..., 1:]), axis=-1)
+         for d in (2, 1, 0):
+             z, Q = self.axis_flow(z, d, dt, lines[d])

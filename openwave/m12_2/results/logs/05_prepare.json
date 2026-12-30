@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-IB",
+    "openwave/m12_2/prepare.py",
+    "primary",
+    "../m12-primary",
+    "--accepted-at",
+    "5e5c23d4d697e767cf010f5477dbec1f5c84fae6"
+  ],
+  "cwd": "work/source",
+  "end": "2026-12-30T17:15:35.875912+00:00",
+  "exit_code": 0,
+  "operation": "05_prepare",
+  "seconds": 0.15641531200162717,
+  "start": "2026-12-30T17:15:35.718262+00:00",
+  "stderr": "05_prepare.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "05_prepare.stdout",
+  "stdout_sha256": "02586d54170e6dc25a3523d53a302deca43e1f8ed37577c9bc3dbba1ea4ba17e"
+}

@@ -1,0 +1,8 @@
+--- m12.py
++++ P.py
+@@ -127,4 +127,4 @@
+             E[d] -= self.q * Q
+         E += kick
+-        A -= dt * E
++        pass  # trailing P omitted
+         return z, A, E

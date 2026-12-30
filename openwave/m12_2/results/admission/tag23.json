@@ -1,0 +1,20 @@
+{
+  "repo": "fiedorowiczsz-eng/torus-physics",
+  "url": "https://github.com/fiedorowiczsz-eng/torus-physics/tree/openwave-m12-2-registration",
+  "tag": "openwave-m12-2-registration",
+  "commit": "34e981366ec986c23cc4b737028957258147e8a0",
+  "solver_sha256": "03e3c3e3960c145cf9680c9c591ec9220e4a1c80fbdaca44fb6fb20b048bd75b",
+  "tag_object": "commit",
+  "ls_remote": "34e981366ec986c23cc4b737028957258147e8a0\trefs/tags/openwave-m12-2-registration\n",
+  "github_rest": {
+    "ref": "refs/tags/openwave-m12-2-registration",
+    "node_id": "REF_kwDOWNayQtoAJXJlZnMvdGFncy9vcGVud2F2ZS1tMTItMi1yZWdpc3RyYXRpb24",
+    "url": "https://api.github.com/repos/fiedorowiczsz-eng/torus-physics/git/refs/tags/openwave-m12-2-registration",
+    "object": {
+      "sha": "34e981366ec986c23cc4b737028957258147e8a0",
+      "type": "commit",
+      "url": "https://api.github.com/repos/fiedorowiczsz-eng/torus-physics/git/commits/34e981366ec986c23cc4b737028957258147e8a0"
+    }
+  },
+  "verified_utc": "2026-12-30 16:27:37 UTC"
+}

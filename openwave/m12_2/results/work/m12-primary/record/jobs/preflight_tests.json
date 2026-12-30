@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/preflight_tests.py"
+  ],
+  "end_utc": "2026-12-30T17:15:44.099179+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 0.7160927529985202,
+  "start_utc": "2026-12-30T17:15:43.380432+00:00",
+  "stderr": "preflight_tests.stderr",
+  "stderr_bytes": 0,
+  "stdout": "preflight_tests.stdout",
+  "stdout_bytes": 1009
+}

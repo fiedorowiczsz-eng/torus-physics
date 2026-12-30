@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "-IB",
+    "trial/run.py",
+    "assess",
+    "analysis",
+    "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c",
+    "record",
+    "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3"
+  ],
+  "cwd": "work/m12-primary",
+  "end": "2026-12-30T17:16:12.970015+00:00",
+  "exit_code": 0,
+  "operation": "09_assess",
+  "seconds": 10.57971103700038,
+  "start": "2026-12-30T17:16:02.389093+00:00",
+  "stderr": "09_assess.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "09_assess.stdout",
+  "stdout_sha256": "d4fd185c2535aac08fb4bc8f01681d5b0eea1edb6d5c89e5bea0fbb888065b2a"
+}

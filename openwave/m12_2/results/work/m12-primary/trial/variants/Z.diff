@@ -1,0 +1,12 @@
+--- m12.py
++++ Z.py
+@@ -121,5 +121,8 @@
+             z, Q = self.axis_flow(z, d, dt, lines[d])
+             if not (omit_first_x and d == 0):
+-                E[d] -= self.q * Q
++                if d == 2:
++                    E[d] += self.q * Q
++                else:
++                    E[d] -= self.q * Q
+         z = z * np.exp(-1j * self.lam * h * density(z))[..., None]
+         for d in (2, 1, 0):

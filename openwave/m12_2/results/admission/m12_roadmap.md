@@ -1,0 +1,63 @@
+# M12 / TORPHY (TORUS PHYSICS), ROADMAP
+
+> Column roadmap. Index of work only; results live in the task documents. Live: [IN PROGRESS](#in-progress). Queued: [BACKLOG](#backlog). Closed: [DONE](#done). Reading rules: [§ CONVENTIONS](#conventions). The author creates and orders the tasks here.
+
+## IN PROGRESS
+
+| TaskID | Title | Description | Gated By |
+| --- | --- | --- | --- |
+
+## BACKLOG
+
+> The certification gate, maintainer-run, is closed (M12.1, in DONE). Every later row is the author's to create, in the pull request that brings the task.
+
+| TaskID | Title | Description | Gated By |
+| --- | --- | --- | --- |
+| 🚧 [M12.2](tasks/m12_2_task_details.md) | Coupled three-dimensional step | Compare the FFT solver with a direct Taylor calculation on two reserved periodic grids. Check all eleven stages of the first step at each resolution and both magnetic impulses separately. No cell moves. | Requires the public code at the recorded commit, merged registration and author release. |
+
+## STATUS AT A GLANCE (2026-12-30)
+
+| Question | Answer |
+| --- | --- |
+| Where is M12? | Admitted 2026-12-13 ([discussion #790](https://github.com/openwave-labs/openwave/discussions/790)) and scaffolded ([T13](../../../../dev_docs/tasks/t13_task_details.md)): the [briefing](../__M12_model_briefing.md), the [canonical](m12_theory_canonical.md) and the `MODELS.md` column, every row at 🚧. No cell is tested. The certification gate, [M12.1](tasks/m12_1_task_details.md), closed 2026-12-15: the written equations and scheme return the author's number |
+| What is next? | M12.2 is queued for a coupled three-dimensional comparison. The primary cases remain reserved |
+| What is the pinned candidate? | A two-component complex field on a periodic three-dimensional lattice, first order in time, coupled to a noncompact U(1) field, with three free coefficients. Written out in the [canonical](m12_theory_canonical.md) § 3 |
+| What kind of column? | Tier 1: the author adopted the energy function as the generator and wrote the action in phase-space form ([canonical](m12_theory_canonical.md) § 3) |
+| What is outside the column? | By the author's statements: the application's two checks, the closed-form invariants, the exponential clock metric and the standalone potentials. The lattice, the dimension, the coupling and the Maxwell term are postulates ([canonical](m12_theory_canonical.md) § 8) |
+| Who runs what? | Maintainers ran M12.1, the certification gate. The author runs and brings every later task, on the author's own compute. Maintainers review, at maintainer pace |
+
+## CONVENTIONS
+
+> Standing reading rules. Dated events live in [§ CHANGE-LOG](#change-log).
+
+**Spec of record.** [`m12_theory_canonical.md`](m12_theory_canonical.md), drafted from the author's two comments of 2026-12-13 on discussion #790, whose hashes it records. The column scores one pinned candidate at a time: a changed equation is a new candidate with its ancestry kept.
+
+**Task IDs.** `M12.<n>`, allocated by whoever creates the row, in the same pull request ([`ROADMAP_STANDARDS.md`](../../../../dev_docs/ROADMAP_STANDARDS.md) § 6). Every script, data file and finding carries the id of a registered row.
+
+**Mode of work.** Headless first. No launcher and no GUI until a cell exists.
+
+**Standing rules.** Terms before runs: a result that will claim a cell files its gates and inputs first. The run record stays in the author's repository at a pinned public commit; the pull request brings the method note ([`METHOD_NOTE.md`](../../../../dev_docs/METHOD_NOTE.md)) and a small script that regenerates the headline number. Adversarial audit on substantive claims ([`AI_HYGIENE.md`](../../../../AI_HYGIENE.md) § 1). One pull request per concern.
+
+## DONE
+
+| TaskID | Title | Description | Completed |
+| --- | --- | --- | --- |
+| ✅ [M12.1](tasks/m12_1_task_details.md) | Certification gate: the frequency of a longitudinal density oscillation | Closed 2026-12-15. Two clean rooms, working from the written specification alone, reproduce the author's revealed frequency to $4.6 \times 10^{-11}$ against a tolerance of $10^{-9}$; no cell moves. Full record: [note](findings/m12_1_method_note.md) + [task](tasks/m12_1_task_details.md) | 2026-12-15 |
+
+## CHANGE-LOG
+
+**COLUMN ADMITTED, ROADMAP STAGED AHEAD OF THE SCAFFOLD (2026-12-13).** The application on [discussion #790](https://github.com/openwave-labs/openwave/discussions/790) was admitted as M12 on the field system the author wrote out in the thread that day, after the first description of the process was withdrawn. Every row opens at 🚧. M12.1 is registered as the certification gate, from the author's own offer, and it asks the author for one definition (how an axis step of the stepping scheme is taken), with a default if none arrives before the scaffold is merged. The scaffold, the `MODELS.md` column, the roster and the invitation are the platform task [T13](../../../../dev_docs/tasks/t13_task_details.md).
+
+**SCAFFOLD LANDED, THE AUTHOR'S FOUR ANSWERS FOLDED IN (2026-12-14).** The author answered the admission reply's four questions on the thread on 2026-12-13 ([discussioncomment-20374344](https://github.com/openwave-labs/openwave/discussions/790#discussioncomment-20374344)): the axis stage is reading (a), in IEEE double precision; the scope and the ledger for the pinned system; the energy function adopted as the generator, with the action, so the column files as tier 1; and the label "TorPhy (M12)" with the folder `m12_torphy`. The author also reported that the salt of the reference commitment posted for M12.1 was lost, and offered a replacement commitment; M12.1 records both in a dated amendment before any packet exists. The scaffold of [T13](../../../../dev_docs/tasks/t13_task_details.md) brought the column's pages and its `MODELS.md` column, every row at 🚧.
+
+**M12.1: THE ROOMS RAN, G1 TO G5 RECORDED (2026-12-14).** Two headless clean rooms implemented the pinned system and the stepping scheme from the packet alone, by two different routes for the axis stage (a direct diagonalization, and a gauge change with a Fourier transform). Their frequencies agree to $1.5 \times 10^{-12}$, the constraint and the norm hold in both, the broken control is rejected in both, and both sit inside the band of the linear frequency. The record is the [commitment](findings/m12_1_commitment.md), merged before the author's reference file is requested. G6, the comparison with that file, is the next step. No `MODELS.md` cell moves.
+
+**M12.1: G6 AGREES WITH THE AUTHOR'S VALUE (2026-12-15).** The author revealed the reference file on the thread; its hash matches the replacement commitment, and the solver room's frequency is $4.6 \times 10^{-11}$ from the author's value of 0.5192263651, against the tolerance of $10^{-9}$ declared before the reveal. The [method note](findings/m12_1_method_note.md) carries the equations, the code map and all six checks. No `MODELS.md` cell moves; the row moves to DONE on the maintainer's approval.
+
+**M12.1 CLOSED (2026-12-15, maintainer approval).** The terminal review was approved and the row moved to DONE. The certification gate is passed: the written equations and stepping scheme, implemented in clean rooms by two routes, return the author's number on the gate's preparation. No `MODELS.md` cell moves. The next rows are the author's to create.
+
+**M12.2 PROPOSED (2026-12-30).** The author proposes a [coupled step comparison](tasks/m12_2_task_details.md) following [discussion #790](https://github.com/openwave-labs/openwave/discussions/790#discussioncomment-20889447). D4 and D5 served as development cases. C4 and C5 remain reserved.
+
+**M12.2 REGISTERED (2026-12-30).** The plan was accepted by the merge of [pull request #861](https://github.com/openwave-labs/openwave/pull/861); the review there states what the maintainers checked and what they did not. It discloses that their check applied the first stage of the coarse step to the two reserved inputs and computed the second stage's impulse without applying it; no stage after the first was applied to them, and no candidate, reference or comparison was run on them. The author answered [on the pull request](https://github.com/openwave-labs/openwave/pull/861#issuecomment-8227417881): C4 and C5 stand unchanged, the state after the first P is recorded as an observed intermediate state, the check is treated as input qualification, and the disclosure goes into the results record. The pinned solver commit carries the tag `openwave-m12-2-registration`. The author's definition of the vacuum for the transverse test is recorded in the [canonical](m12_theory_canonical.md) § 7.
+
+**M12.2 READINGS CONFIRMED BY THE AUTHOR (2026-12-30).** In the same answer the author confirmed two readings stated in the review: the second auditor's review, with the independent review of the task page's § 7, is the author's to supply with the results, separate from the review of the pull request; and an INVALID verdict that carries a missed candidate limit records an open disagreement between the candidate and the reference, with the attribution left open. Where a candidate limit is missed and a witness fails, the author undertook to report the missed limit first, as the maintainers asked, and to keep both reasons.

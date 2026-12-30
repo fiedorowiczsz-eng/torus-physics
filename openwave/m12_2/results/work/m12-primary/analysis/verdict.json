@@ -1,0 +1,17 @@
+{
+  "cases": {
+    "C4": [
+      "PASS",
+      []
+    ],
+    "C5": [
+      "PASS",
+      []
+    ]
+  },
+  "handoff_sha256": "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3",
+  "phase": "PASS",
+  "rule_sha256": "2f84046f8f5e776e23f151bca24bafb29ef6effcc8f99811b6fdbb215901f3f3",
+  "scope": "primary",
+  "source_manifest_sha256": "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c"
+}

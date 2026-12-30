@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/audit_eigen.py",
+    "trial/inputs",
+    "record/raw",
+    "C5",
+    "analysis/eigen_C5.json"
+  ],
+  "start_utc": "2026-12-30T17:16:11.351175+00:00",
+  "stderr": "eigen_C5.stderr",
+  "stdout": "eigen_C5.stdout"
+}

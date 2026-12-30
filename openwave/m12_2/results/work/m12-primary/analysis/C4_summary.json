@@ -1,0 +1,137 @@
+{
+  "eligibility": {
+    "H0": 93.86119406004609,
+    "N0": 10.5361328125,
+    "amplitude": 0.3204077602251544,
+    "axis_kick": 0.0006030702420721512,
+    "flux": 1.3726287841796874,
+    "force": 3.5573712158203126,
+    "gauge_gradient": 1.8125,
+    "gauss0": 1.3877787807814457e-17,
+    "matter_change": 0.0007040088368511319,
+    "p_shift": 0.0014365132649739598,
+    "reference_gap": 0.0,
+    "reference_gauss": 8.604228440844963e-16,
+    "reference_norm": 2.220446049250313e-16
+  },
+  "faults": {
+    "B": {
+      "gap": 0.231278060913086,
+      "residual": 5.551115123125783e-17
+    },
+    "BS": {
+      "b1_gap": 0.028909757614135747,
+      "b1_residual": 2.0816681711721685e-17,
+      "b2_gap": 0.028909757614135743,
+      "b2_residual": 2.42861286636753e-17,
+      "endpoint": 2.7755575615628914e-17,
+      "reference": 3.1429149095751617e-16
+    },
+    "P": {
+      "gap": 0.0026397903422456515
+    },
+    "S2": {
+      "gap": 0.0007184075732982074
+    },
+    "X": {
+      "gap": 0.0012061404841443024,
+      "residual": 6.499792024050599e-17
+    },
+    "Y": {
+      "gap": 0.0016172494830092032,
+      "residual": 1.1774435593192578e-16
+    },
+    "Z": {
+      "gap": 0.0017269530346194564,
+      "residual": 1.6065165690803962e-16
+    }
+  },
+  "levels": {
+    "12": {
+      "b1": 1.214306433183765e-17,
+      "b2": 1.3877787807814457e-17,
+      "energy": 3.129698678905335e-05,
+      "first": 2.618455766672135e-16,
+      "gauge": 1.7120938570526363e-15,
+      "gauge0": 5.551115123125783e-17,
+      "gauss": 2.112893193739751e-15,
+      "norm": 2.886579864025407e-15,
+      "reverse": 7.076311083754595e-16,
+      "snapshots": {
+        "C": 13,
+        "R12": 13,
+        "R16": 13,
+        "gauge": 13
+      },
+      "stages": 2.9504581591051765e-16,
+      "track": 1.5174458281959784e-15
+    },
+    "24": {
+      "b1": 1.0408340855860843e-17,
+      "b2": 1.0408340855860843e-17,
+      "energy": 7.821684750997093e-06,
+      "first": 2.498001805406602e-16,
+      "gauge": 2.6645352591003757e-15,
+      "gauge0": 5.551115123125783e-17,
+      "gauss": 4.538036613155327e-15,
+      "norm": 6.217248937900877e-15,
+      "reverse": 5.117875266520903e-16,
+      "snapshots": {
+        "C": 25,
+        "R12": 25,
+        "R16": 25,
+        "gauge": 25
+      },
+      "stages": 2.498001805406602e-16,
+      "track": 3.420248307098195e-15
+    },
+    "6": {
+      "b1": 1.3877787807814457e-17,
+      "b2": 2.0816681711721685e-17,
+      "energy": 0.00012535215388820298,
+      "first": 3.1429149095751617e-16,
+      "gauge": 1.3322676295501878e-15,
+      "gauge0": 5.551115123125783e-17,
+      "gauss": 1.124100812432971e-15,
+      "norm": 1.5543122344752192e-15,
+      "reverse": 6.597425008528065e-16,
+      "snapshots": {
+        "C": 7,
+        "R12": 7,
+        "R16": 7,
+        "gauge": 7
+      },
+      "stages": 3.1429149095751617e-16,
+      "track": 1.1270951119217139e-15
+    }
+  },
+  "pin": "205640e07ba63f5b1bd620ea95e92f6ef896e8dffef85aeefaadee27f972c49a",
+  "receipts": {
+    "b1_trace_edit": true,
+    "b2_trace_edit": true,
+    "deleted_reference": true,
+    "early_link": true,
+    "edited_input": true,
+    "fault_injection_traces": true,
+    "gauge_link": true,
+    "interior_link": true,
+    "late_link": true,
+    "matter_scale": true,
+    "missing_level": true,
+    "other_stage_edits": true,
+    "precision": true,
+    "reference_16": true,
+    "refinement_comparison": true,
+    "return_link": true,
+    "scalar_challenges": true,
+    "schedule_and_arrays": true,
+    "source_and_inputs": true,
+    "swapped_case": true,
+    "trace_coverage": true,
+    "trace_identity": true
+  },
+  "state_diff": {
+    "12": 0.00010686000073634183,
+    "6": 0.0004278682733180883
+  }
+}

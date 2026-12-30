@@ -1,0 +1,1240 @@
+{
+  "12": {
+    "circulation": [
+      {
+        "axis": 0,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 8.380882793312949e-17,
+          "index": [
+            4,
+            4,
+            6
+          ],
+          "signed": -8.380882793312949e-17
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 4.60514872763218e-17,
+          "index": [
+            3,
+            1
+          ],
+          "signed": -4.60514872763218e-17
+        },
+        "continuity_residual": {
+          "abs": 2.5668486433594317e-17,
+          "index": [
+            3,
+            1,
+            4
+          ],
+          "signed": -2.5668486433594317e-17
+        },
+        "lines": 42,
+        "reference_Q_peak": {
+          "abs": 0.0007969770814572317,
+          "index": [
+            2,
+            0,
+            6
+          ],
+          "signed": -0.0007969770814572317
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 2.7755575615628914e-17,
+          "index": [
+            1,
+            0
+          ],
+          "signed": -2.7755575615628914e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 4.336808689942018e-19,
+          "index": [
+            3,
+            6
+          ],
+          "signed": 4.336808689942018e-19
+        },
+        "stage": 3
+      },
+      {
+        "axis": 1,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.2739375526704677e-16,
+          "index": [
+            1,
+            5,
+            4
+          ],
+          "signed": 1.2739375526704677e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 4.7925124155648313e-17,
+          "index": [
+            1,
+            0
+          ],
+          "signed": -4.7925124155648313e-17
+        },
+        "continuity_residual": {
+          "abs": 4.92227786308419e-17,
+          "index": [
+            3,
+            1,
+            4
+          ],
+          "signed": 4.92227786308419e-17
+        },
+        "lines": 35,
+        "reference_Q_peak": {
+          "abs": 0.0007930307138520934,
+          "index": [
+            0,
+            2,
+            5
+          ],
+          "signed": 0.0007930307138520934
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 3.469446951953614e-17,
+          "index": [
+            1,
+            3
+          ],
+          "signed": 3.469446951953614e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 2.168404344971009e-19,
+          "index": [
+            0,
+            5
+          ],
+          "signed": 2.168404344971009e-19
+        },
+        "stage": 4
+      },
+      {
+        "axis": 2,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.3617579286417936e-16,
+          "index": [
+            4,
+            4,
+            6
+          ],
+          "signed": 1.3617579286417936e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 6.736961249281803e-17,
+          "index": [
+            4,
+            4
+          ],
+          "signed": 6.736961249281803e-17
+        },
+        "continuity_residual": {
+          "abs": 3.973600962159374e-17,
+          "index": [
+            0,
+            4,
+            5
+          ],
+          "signed": 3.973600962159374e-17
+        },
+        "lines": 30,
+        "reference_Q_peak": {
+          "abs": 0.0009121432273038114,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -0.0009121432273038114
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 5.551115123125783e-17,
+          "index": [
+            0,
+            3
+          ],
+          "signed": 5.551115123125783e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 4.336808689942018e-19,
+          "index": [
+            4,
+            3
+          ],
+          "signed": -4.336808689942018e-19
+        },
+        "stage": 5
+      },
+      {
+        "axis": 2,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.267703390178676e-16,
+          "index": [
+            4,
+            4,
+            6
+          ],
+          "signed": 1.267703390178676e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 7.029018209495086e-17,
+          "index": [
+            4,
+            4
+          ],
+          "signed": 7.029018209495086e-17
+        },
+        "continuity_residual": {
+          "abs": 4.575333167888829e-17,
+          "index": [
+            4,
+            4,
+            2
+          ],
+          "signed": 4.575333167888829e-17
+        },
+        "lines": 30,
+        "reference_Q_peak": {
+          "abs": 0.0009120506276490647,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -0.0009120506276490647
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 4.163336342344337e-17,
+          "index": [
+            1,
+            3
+          ],
+          "signed": -4.163336342344337e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 2.168404344971009e-19,
+          "index": [
+            1,
+            3
+          ],
+          "signed": -2.168404344971009e-19
+        },
+        "stage": 7
+      },
+      {
+        "axis": 1,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.6238638038401643e-16,
+          "index": [
+            0,
+            5,
+            5
+          ],
+          "signed": 1.6238638038401643e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 6.984972496237862e-17,
+          "index": [
+            0,
+            2
+          ],
+          "signed": -6.984972496237862e-17
+        },
+        "continuity_residual": {
+          "abs": 4.3259666682171627e-17,
+          "index": [
+            4,
+            3,
+            4
+          ],
+          "signed": 4.3259666682171627e-17
+        },
+        "lines": 35,
+        "reference_Q_peak": {
+          "abs": 0.000792395784493539,
+          "index": [
+            0,
+            2,
+            5
+          ],
+          "signed": 0.000792395784493539
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 5.551115123125783e-17,
+          "index": [
+            3,
+            4
+          ],
+          "signed": 5.551115123125783e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 2.168404344971009e-19,
+          "index": [
+            1,
+            3
+          ],
+          "signed": 2.168404344971009e-19
+        },
+        "stage": 8
+      },
+      {
+        "axis": 0,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 9.109331127951648e-17,
+          "index": [
+            0,
+            3,
+            2
+          ],
+          "signed": 9.109331127951648e-17
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 5.286840843582441e-17,
+          "index": [
+            4,
+            3
+          ],
+          "signed": 5.286840843582441e-17
+        },
+        "continuity_residual": {
+          "abs": 2.8297676701871666e-17,
+          "index": [
+            4,
+            3,
+            4
+          ],
+          "signed": -2.8297676701871666e-17
+        },
+        "lines": 42,
+        "reference_Q_peak": {
+          "abs": 0.0007958516925822097,
+          "index": [
+            2,
+            0,
+            6
+          ],
+          "signed": -0.0007958516925822097
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 5.551115123125783e-17,
+          "index": [
+            1,
+            3
+          ],
+          "signed": 5.551115123125783e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 2.168404344971009e-19,
+          "index": [
+            1,
+            0
+          ],
+          "signed": 2.168404344971009e-19
+        },
+        "stage": 9
+      }
+    ],
+    "magnetic": {
+      "C": {
+        "dot_A_delta_E": [
+          1.283271670280202,
+          1.283271670280202
+        ],
+        "normalized": [
+          1.0,
+          1.0
+        ],
+        "residual": [
+          0.0,
+          0.0
+        ],
+        "tau_sum_F_squared": 1.283271670280202
+      },
+      "R12": {
+        "dot_A_delta_E": [
+          1.283271670280202,
+          1.283271670280202
+        ],
+        "normalized": [
+          1.0,
+          1.0
+        ],
+        "residual": [
+          0.0,
+          0.0
+        ],
+        "tau_sum_F_squared": 1.283271670280202
+      }
+    }
+  },
+  "24": {
+    "circulation": [
+      {
+        "axis": 0,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 9.833713704443525e-17,
+          "index": [
+            4,
+            5,
+            4
+          ],
+          "signed": 9.833713704443525e-17
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 6.44490428906852e-17,
+          "index": [
+            3,
+            1
+          ],
+          "signed": -6.44490428906852e-17
+        },
+        "continuity_residual": {
+          "abs": 2.0098397772450038e-17,
+          "index": [
+            2,
+            0,
+            2
+          ],
+          "signed": -2.0098397772450038e-17
+        },
+        "lines": 42,
+        "reference_Q_peak": {
+          "abs": 0.0003983989158803818,
+          "index": [
+            2,
+            0,
+            6
+          ],
+          "signed": -0.0003983989158803818
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 2.7755575615628914e-17,
+          "index": [
+            2,
+            1
+          ],
+          "signed": -2.7755575615628914e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 1.2197274440461925e-19,
+          "index": [
+            0,
+            6
+          ],
+          "signed": -1.2197274440461925e-19
+        },
+        "stage": 3
+      },
+      {
+        "axis": 1,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.8426015921391148e-16,
+          "index": [
+            4,
+            5,
+            2
+          ],
+          "signed": 1.8426015921391148e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 5.572121540217689e-17,
+          "index": [
+            4,
+            4
+          ],
+          "signed": -5.572121540217689e-17
+        },
+        "continuity_residual": {
+          "abs": 5.25516181135513e-17,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -5.25516181135513e-17
+        },
+        "lines": 35,
+        "reference_Q_peak": {
+          "abs": 0.0003965316864216219,
+          "index": [
+            0,
+            2,
+            5
+          ],
+          "signed": 0.0003965316864216219
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 3.469446951953614e-17,
+          "index": [
+            3,
+            6
+          ],
+          "signed": 3.469446951953614e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 1.6263032587282567e-19,
+          "index": [
+            0,
+            5
+          ],
+          "signed": -1.6263032587282567e-19
+        },
+        "stage": 4
+      },
+      {
+        "axis": 2,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.2110538266663085e-16,
+          "index": [
+            3,
+            3,
+            6
+          ],
+          "signed": 1.2110538266663085e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 7.810220814879966e-17,
+          "index": [
+            3,
+            4
+          ],
+          "signed": -7.810220814879966e-17
+        },
+        "continuity_residual": {
+          "abs": 3.9898639947466563e-17,
+          "index": [
+            1,
+            1,
+            0
+          ],
+          "signed": 3.9898639947466563e-17
+        },
+        "lines": 30,
+        "reference_Q_peak": {
+          "abs": 0.0004561838019043226,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -0.0004561838019043226
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 5.551115123125783e-17,
+          "index": [
+            3,
+            5
+          ],
+          "signed": 5.551115123125783e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 1.0842021724855044e-19,
+          "index": [
+            3,
+            5
+          ],
+          "signed": 1.0842021724855044e-19
+        },
+        "stage": 5
+      },
+      {
+        "axis": 2,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.096128396382845e-16,
+          "index": [
+            0,
+            0,
+            6
+          ],
+          "signed": 1.096128396382845e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 8.502177911359765e-17,
+          "index": [
+            4,
+            4
+          ],
+          "signed": 8.502177911359765e-17
+        },
+        "continuity_residual": {
+          "abs": 3.8638254921952164e-17,
+          "index": [
+            1,
+            1,
+            6
+          ],
+          "signed": -3.8638254921952164e-17
+        },
+        "lines": 30,
+        "reference_Q_peak": {
+          "abs": 0.00045617045025121727,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -0.00045617045025121727
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 4.163336342344337e-17,
+          "index": [
+            0,
+            5
+          ],
+          "signed": 4.163336342344337e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 1.0842021724855044e-19,
+          "index": [
+            0,
+            3
+          ],
+          "signed": 1.0842021724855044e-19
+        },
+        "stage": 7
+      },
+      {
+        "axis": 1,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.5596248251203981e-16,
+          "index": [
+            4,
+            5,
+            4
+          ],
+          "signed": 1.5596248251203981e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 6.856223488255209e-17,
+          "index": [
+            1,
+            0
+          ],
+          "signed": 6.856223488255209e-17
+        },
+        "continuity_residual": {
+          "abs": 3.8841542829293196e-17,
+          "index": [
+            3,
+            0,
+            2
+          ],
+          "signed": 3.8841542829293196e-17
+        },
+        "lines": 35,
+        "reference_Q_peak": {
+          "abs": 0.00039637695791384654,
+          "index": [
+            0,
+            2,
+            5
+          ],
+          "signed": 0.00039637695791384654
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 5.551115123125783e-17,
+          "index": [
+            1,
+            4
+          ],
+          "signed": 5.551115123125783e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 1.0842021724855044e-19,
+          "index": [
+            3,
+            5
+          ],
+          "signed": 1.0842021724855044e-19
+        },
+        "stage": 8
+      },
+      {
+        "axis": 0,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 9.473216482092095e-17,
+          "index": [
+            4,
+            0,
+            4
+          ],
+          "signed": -9.473216482092095e-17
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 4.708147934018303e-17,
+          "index": [
+            0,
+            5
+          ],
+          "signed": 4.708147934018303e-17
+        },
+        "continuity_residual": {
+          "abs": 4.512991542970912e-17,
+          "index": [
+            3,
+            1,
+            4
+          ],
+          "signed": -4.512991542970912e-17
+        },
+        "lines": 42,
+        "reference_Q_peak": {
+          "abs": 0.000398158624582452,
+          "index": [
+            2,
+            0,
+            6
+          ],
+          "signed": -0.000398158624582452
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 4.163336342344337e-17,
+          "index": [
+            4,
+            1
+          ],
+          "signed": 4.163336342344337e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 1.0842021724855044e-19,
+          "index": [
+            1,
+            3
+          ],
+          "signed": 1.0842021724855044e-19
+        },
+        "stage": 9
+      }
+    ],
+    "magnetic": {
+      "C": {
+        "dot_A_delta_E": [
+          0.6416854015735666,
+          0.6416854015735666
+        ],
+        "normalized": [
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        "residual": [
+          -1.1102230246251565e-16,
+          -1.1102230246251565e-16
+        ],
+        "tau_sum_F_squared": 0.6416854015735667
+      },
+      "R12": {
+        "dot_A_delta_E": [
+          0.6416854015735666,
+          0.6416854015735666
+        ],
+        "normalized": [
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        "residual": [
+          -1.1102230246251565e-16,
+          -1.1102230246251565e-16
+        ],
+        "tau_sum_F_squared": 0.6416854015735667
+      }
+    }
+  },
+  "6": {
+    "circulation": [
+      {
+        "axis": 0,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 8.361909255294453e-17,
+          "index": [
+            4,
+            5,
+            1
+          ],
+          "signed": -8.361909255294453e-17
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 3.8441743278189167e-17,
+          "index": [
+            3,
+            6
+          ],
+          "signed": -3.8441743278189167e-17
+        },
+        "continuity_residual": {
+          "abs": 1.9136168344369153e-17,
+          "index": [
+            4,
+            1,
+            6
+          ],
+          "signed": 1.9136168344369153e-17
+        },
+        "lines": 42,
+        "reference_Q_peak": {
+          "abs": 0.0015946451251457865,
+          "index": [
+            2,
+            0,
+            6
+          ],
+          "signed": -0.0015946451251457865
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 5.551115123125783e-17,
+          "index": [
+            3,
+            5
+          ],
+          "signed": -5.551115123125783e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 5.421010862427522e-19,
+          "index": [
+            5,
+            5
+          ],
+          "signed": 5.421010862427522e-19
+        },
+        "stage": 3
+      },
+      {
+        "axis": 1,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.811701830223278e-16,
+          "index": [
+            4,
+            5,
+            4
+          ],
+          "signed": 1.811701830223278e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 4.641740550953566e-17,
+          "index": [
+            1,
+            3
+          ],
+          "signed": 4.641740550953566e-17
+        },
+        "continuity_residual": {
+          "abs": 3.5344990823027445e-17,
+          "index": [
+            2,
+            2,
+            6
+          ],
+          "signed": 3.5344990823027445e-17
+        },
+        "lines": 35,
+        "reference_Q_peak": {
+          "abs": 0.0015858852692516635,
+          "index": [
+            0,
+            2,
+            5
+          ],
+          "signed": 0.0015858852692516635
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 2.7755575615628914e-17,
+          "index": [
+            0,
+            0
+          ],
+          "signed": -2.7755575615628914e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 4.87890977618477e-19,
+          "index": [
+            1,
+            0
+          ],
+          "signed": -4.87890977618477e-19
+        },
+        "stage": 4
+      },
+      {
+        "axis": 2,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.0733601507606494e-16,
+          "index": [
+            4,
+            3,
+            6
+          ],
+          "signed": 1.0733601507606494e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 7.45931094670027e-17,
+          "index": [
+            2,
+            3
+          ],
+          "signed": 7.45931094670027e-17
+        },
+        "continuity_residual": {
+          "abs": 4.5102810375396984e-17,
+          "index": [
+            1,
+            1,
+            4
+          ],
+          "signed": 4.5102810375396984e-17
+        },
+        "lines": 30,
+        "reference_Q_peak": {
+          "abs": 0.0018232391916273444,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -0.0018232391916273444
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 4.163336342344337e-17,
+          "index": [
+            4,
+            1
+          ],
+          "signed": -4.163336342344337e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 4.336808689942018e-19,
+          "index": [
+            3,
+            4
+          ],
+          "signed": 4.336808689942018e-19
+        },
+        "stage": 5
+      },
+      {
+        "axis": 2,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 1.1779856604055006e-16,
+          "index": [
+            3,
+            1,
+            6
+          ],
+          "signed": 1.1779856604055006e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 5.746271514173174e-17,
+          "index": [
+            2,
+            2
+          ],
+          "signed": 5.746271514173174e-17
+        },
+        "continuity_residual": {
+          "abs": 4.2161911982530054e-17,
+          "index": [
+            2,
+            2,
+            6
+          ],
+          "signed": 4.2161911982530054e-17
+        },
+        "lines": 30,
+        "reference_Q_peak": {
+          "abs": 0.0018225559870727898,
+          "index": [
+            0,
+            5,
+            6
+          ],
+          "signed": -0.0018225559870727898
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 3.122502256758253e-17,
+          "index": [
+            4,
+            4
+          ],
+          "signed": -3.122502256758253e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 6.505213034913027e-19,
+          "index": [
+            0,
+            0
+          ],
+          "signed": 6.505213034913027e-19
+        },
+        "stage": 7
+      },
+      {
+        "axis": 1,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 2.2302038688026826e-16,
+          "index": [
+            4,
+            5,
+            4
+          ],
+          "signed": 2.2302038688026826e-16
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 6.900946827870236e-17,
+          "index": [
+            1,
+            6
+          ],
+          "signed": -6.900946827870236e-17
+        },
+        "continuity_residual": {
+          "abs": 2.949029909160572e-17,
+          "index": [
+            1,
+            1,
+            0
+          ],
+          "signed": -2.949029909160572e-17
+        },
+        "lines": 35,
+        "reference_Q_peak": {
+          "abs": 0.0015832209388115717,
+          "index": [
+            0,
+            2,
+            5
+          ],
+          "signed": 0.0015832209388115717
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 3.122502256758253e-17,
+          "index": [
+            3,
+            0
+          ],
+          "signed": 3.122502256758253e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 4.336808689942018e-19,
+          "index": [
+            1,
+            6
+          ],
+          "signed": 4.336808689942018e-19
+        },
+        "stage": 8
+      },
+      {
+        "axis": 0,
+        "candidate_Q_from_E_minus_reference": {
+          "abs": 9.313296661650483e-17,
+          "index": [
+            0,
+            2,
+            4
+          ],
+          "signed": 9.313296661650483e-17
+        },
+        "candidate_minus_reference_circulation": {
+          "abs": 7.403406772181487e-17,
+          "index": [
+            5,
+            3
+          ],
+          "signed": 7.403406772181487e-17
+        },
+        "continuity_residual": {
+          "abs": 3.945140655131629e-17,
+          "index": [
+            2,
+            4,
+            1
+          ],
+          "signed": 3.945140655131629e-17
+        },
+        "lines": 42,
+        "reference_Q_peak": {
+          "abs": 0.001588838392609677,
+          "index": [
+            2,
+            0,
+            6
+          ],
+          "signed": -0.001588838392609677
+        },
+        "reference_end_minus_start_line_current": {
+          "abs": 4.163336342344337e-17,
+          "index": [
+            0,
+            6
+          ],
+          "signed": 4.163336342344337e-17
+        },
+        "reference_line_integral_minus_initial": {
+          "abs": 4.336808689942018e-19,
+          "index": [
+            1,
+            3
+          ],
+          "signed": 4.336808689942018e-19
+        },
+        "stage": 9
+      }
+    ],
+    "magnetic": {
+      "B": {
+        "dot_A_delta_E": [
+          -2.5661572711332936,
+          -2.5661572711332936
+        ],
+        "normalized": [
+          -1.0,
+          -1.0
+        ],
+        "residual": [
+          -5.132314542266587,
+          -5.132314542266587
+        ],
+        "tau_sum_F_squared": 2.5661572711332936
+      },
+      "BS": {
+        "dot_A_delta_E": [
+          1.2830786355666468,
+          3.84923590669994
+        ],
+        "normalized": [
+          0.5,
+          1.5
+        ],
+        "residual": [
+          -1.2830786355666468,
+          1.2830786355666466
+        ],
+        "tau_sum_F_squared": 2.5661572711332936
+      },
+      "C": {
+        "dot_A_delta_E": [
+          2.5661572711332936,
+          2.5661572711332936
+        ],
+        "normalized": [
+          1.0,
+          1.0
+        ],
+        "residual": [
+          0.0,
+          0.0
+        ],
+        "tau_sum_F_squared": 2.5661572711332936
+      },
+      "R12": {
+        "dot_A_delta_E": [
+          2.5661572711332936,
+          2.5661572711332936
+        ],
+        "normalized": [
+          1.0,
+          1.0
+        ],
+        "residual": [
+          0.0,
+          0.0
+        ],
+        "tau_sum_F_squared": 2.5661572711332936
+      }
+    }
+  },
+  "coarse_step_gauss": {
+    "B": {
+      "abs": 3.469446951953614e-16,
+      "index": [
+        4,
+        0,
+        4
+      ],
+      "signed": 3.469446951953614e-16
+    },
+    "BS": {
+      "abs": 3.469446951953614e-16,
+      "index": [
+        4,
+        0,
+        4
+      ],
+      "signed": 3.469446951953614e-16
+    },
+    "C": {
+      "abs": 3.7470027081099033e-16,
+      "index": [
+        4,
+        0,
+        4
+      ],
+      "signed": 3.7470027081099033e-16
+    },
+    "P": {
+      "abs": 3.7470027081099033e-16,
+      "index": [
+        4,
+        0,
+        4
+      ],
+      "signed": 3.7470027081099033e-16
+    },
+    "R12": {
+      "abs": 8.326672684688674e-17,
+      "index": [
+        0,
+        0,
+        3
+      ],
+      "signed": 8.326672684688674e-17
+    },
+    "R16": {
+      "abs": 8.326672684688674e-17,
+      "index": [
+        0,
+        0,
+        3
+      ],
+      "signed": 8.326672684688674e-17
+    },
+    "S2": {
+      "abs": 3.608224830031759e-16,
+      "index": [
+        4,
+        0,
+        4
+      ],
+      "signed": 3.608224830031759e-16
+    },
+    "X": {
+      "abs": 0.0019899994051031725,
+      "index": [
+        2,
+        3,
+        6
+      ],
+      "signed": -0.0019899994051031725
+    },
+    "Y": {
+      "abs": 0.0023123899100131254,
+      "index": [
+        0,
+        2,
+        5
+      ],
+      "signed": 0.0023123899100131254
+    },
+    "Z": {
+      "abs": 0.0024915514271222003,
+      "index": [
+        0,
+        5,
+        6
+      ],
+      "signed": -0.0024915514271222003
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "B": {
+    "changed_lines_in_trace": {
+      "121": null,
+      "137": null
+    },
+    "observed": "aebdb738a8205b4a803867bc5ee33b30ec2ba6e5228a41cdc826286005c40877",
+    "original_lines": [
+      118,
+      128
+    ],
+    "unobserved": "3570e0b75ce3f60cd9921c460fcee6e096e717c04e11f7ffeab6945bd25e4d95"
+  },
+  "BS": {
+    "changed_lines_in_trace": {
+      "121": null,
+      "137": null
+    },
+    "observed": "ad4b97ad77b077589b3a1aa38ed4da5e4b918d1ca216c900445e11d8882e0383",
+    "original_lines": [
+      118,
+      128
+    ],
+    "unobserved": "e986da2c59ded844e015fbd07ee3de484487fe92ea45502833fbb8efcf653088"
+  },
+  "P": {
+    "changed_lines_in_trace": {
+      "140": null
+    },
+    "observed": "eecb4636b8d5480d9620bf0e19269b6e701e01b34ca332aed16b31d1aecab2a7",
+    "original_lines": [
+      129
+    ],
+    "unobserved": "3d428c997968ebaa90f002c84fa95f2ce74ac28c4abb19b9512e714c6a34383a"
+  },
+  "S2": {
+    "changed_lines_in_trace": {
+      "130": null
+    },
+    "observed": "11ab2a17a342c3df530b15e05e5726b97e749bd33ec55eba20fe0e0162773773",
+    "original_lines": [
+      124
+    ],
+    "unobserved": "64241231a36970577ab7fea37e7b03a187009ca9643c13d320420d6e077cda8a"
+  },
+  "X": {
+    "changed_lines_in_trace": {
+      "129": 0
+    },
+    "observed": "12ec4d1a6a008bc4d8585d8f3a4368a8617c99ec42a84fda031bcc90a357b6d4",
+    "original_lines": [
+      123
+    ],
+    "unobserved": "2ab859d877193fbb067152d0be78d20c74dbd9b0c97389d5e2ec31d654281f15"
+  },
+  "Y": {
+    "changed_lines_in_trace": {
+      "129": 1
+    },
+    "observed": "4e7d00582847470d6928070efc6f1b300a89e2aba51f60fb5f3d8f8138935806",
+    "original_lines": [
+      123
+    ],
+    "unobserved": "062c74421fb5519579a0c017408a7bf3636a1dcb1b549c579db14ba10772dcef"
+  },
+  "Z": {
+    "changed_lines_in_trace": {
+      "129": 2
+    },
+    "observed": "10901587779480073f31b622f7f3358fc593f69f0f965ee95334e89e636664e4",
+    "original_lines": [
+      123
+    ],
+    "unobserved": "27268126616847f8c2ba452c507e50613d5af1f88e2ae06b8ed7da9850d7c55a"
+  },
+  "clean": {
+    "changed_lines_in_trace": {},
+    "observed": "1e877c29b663b2319a36f9333aa9fd604ef364143255e95cae2aa85754b25256",
+    "original_lines": [],
+    "unobserved": "03e3c3e3960c145cf9680c9c591ec9220e4a1c80fbdaca44fb6fb20b048bd75b"
+  }
+}

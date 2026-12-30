@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/taylor.py",
+    "trial/inputs",
+    "C5",
+    "record/raw/reference/C5"
+  ],
+  "start_utc": "2026-12-30T17:15:50.802108+00:00",
+  "stderr": "reference_C5.stderr",
+  "stdout": "reference_C5.stdout"
+}

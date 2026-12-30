@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "-u",
+    "trial/audit_eigen.py",
+    "trial/inputs",
+    "record/raw",
+    "C4",
+    "analysis/eigen_C4.json"
+  ],
+  "end_utc": "2026-12-30T17:16:11.350274+00:00",
+  "exit_code": 0,
+  "interrupted": false,
+  "seconds": 1.0323213250012486,
+  "start_utc": "2026-12-30T17:16:10.317386+00:00",
+  "stderr": "eigen_C4.stderr",
+  "stderr_bytes": 0,
+  "stdout": "eigen_C4.stdout",
+  "stdout_bytes": 156
+}

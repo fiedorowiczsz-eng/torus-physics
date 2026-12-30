@@ -1,0 +1,13 @@
+{
+  "access_log_sha256": "caed27e2261778b416f9f43ca5a58030e98a2115514a8a6414389169142f3228",
+  "handoff": "1f9bdaf18406224748071138f94a84106d29ced4ed63f31711ad8fc2b7fe7bf3",
+  "sealed_files": {
+    "candidate": 22,
+    "reference": 12
+  },
+  "seals": {
+    "candidate": "93a463de915738723ae5e6a070b745d3d2ffed76f64ea686d5fed45893c822ba",
+    "reference": "8cadb3ef44107c538bf4466fc61186ae991664a36f9fe5d48933ccb596725cd4"
+  },
+  "utc": "2026-12-30T17:15:52.708162+00:00"
+}

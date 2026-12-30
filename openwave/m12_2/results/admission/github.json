@@ -1,0 +1,51 @@
+{
+  "repository": "openwave-labs/openwave",
+  "number": 861,
+  "url": "https://github.com/openwave-labs/openwave/pull/861",
+  "head": "815a017bcbf42056bcbfe665ddf2dd59bcfac666",
+  "base": "main",
+  "state": "merged",
+  "read_utc": "2026-12-30 17:13:15 UTC",
+  "checks": {
+    "passed": 1,
+    "pending": 0,
+    "failed": []
+  },
+  "conversation": [
+    {
+      "author": "xrodz",
+      "body": "For C4 and C5 our script did more than read the bytes. It applied the first P of the coarse step, the closed-form shift $`A - E/80`$ of the initial data. From that state it computed the plaquettes, the magnetic force and the impulse of the second stage, with half of that impulse, which is the ideal BS gap. It also printed the change of the potential in that first P and the initial energy and norm. Both magnetic-activity floors of § 5.1 hold there by three orders of magnitude. No later stage was applied to C4 or C5: no B update, no hopping stage, no on-site stage, no candidate, no reference and no comparison. The two independent agents reran the same script and saw the same numbers.",
+      "createdAt": "2026-12-30T16:03:43Z",
+      "id": "PRR_kwDOPjIxI88AAAABhy6W8Q",
+      "kind": "review",
+      "path": null,
+      "reviewState": "COMMENTED",
+      "body_scope": "Verbatim excerpt",
+      "original_body_sha256": "be79fb5c3e8a50efbfe32e24114d0c7d10c02a3b3e78020713f53a55264a6cfa",
+      "permalink": "https://github.com/openwave-labs/openwave/pull/861#pullrequestreview-6562944753",
+      "excerpt_sha256": "b7d45088383a088bf99c1bad16cab8b5f725d04d3859e136021e157ede785d76"
+    },
+    {
+      "author": "fiedorowiczsz-eng",
+      "body": "Hi @xrodz,\n\nThanks for the thorough review, the independent D4/D5 calculation, and the disclosure in §2.\n\n**C4 and C5 stand unchanged.** I’m recording the first P as an observed intermediate state. Your script applied the closed-form shift `A − E/80` to the published inputs and computed the plaquettes, magnetic force, proposed B impulse and its half (the ideal BS gap). It also reported the change in A and the initial energy and norm. Both magnetic-activity floors cleared by three orders of magnitude, and the two independent agents repeated the check.\n\nFor the retirement rule in §1, I treat this specific check as input qualification. No B update, hopping or on-site stage followed, and no candidate run, reference run or comparison took place. I’ll carry this disclosure into the results record. The inputs and limits stay fixed.\n\n**Both readings in §4 match my intent.** I’ll supply the second auditor’s independent review under §7 with the results, separate from maintainer PR review. An `INVALID` with a missed candidate limit records an open candidate–reference disagreement. It leaves attribution open.\n\n**Both requests are covered.** If a candidate limit is missed and a witness fails, I’ll report the missed limit first and retain both reasons. I’ve pushed [`openwave-m12-2-registration`](https://github.com/fiedorowiczsz-eng/torus-physics/tree/openwave-m12-2-registration) and verified that it points to `34e981366ec986c23cc4b737028957258147e8a0` on GitHub.\n\nThe three maintainer edits in §5 look good to me. Ready to merge on my side.\n\nI used AI assistance to check the review summary, draft this reply and post it on my behalf.\n\nBest,\nSzymon",
+      "createdAt": "2026-12-30T16:30:06Z",
+      "id": "IC_kwDOPjIxI88AAAAB6mRvGQ",
+      "kind": "issue-comment",
+      "path": null,
+      "reviewState": null
+    },
+    {
+      "author": "xrodz",
+      "body": "| 1 | The reserved cases | C4 and C5 stand unchanged, on your reading of the retirement rule: the state after the first P is recorded as an observed intermediate state, our check is treated as input qualification, and you carry the disclosure into the results record. On our side nothing has been computed on C4 or C5 beyond what section 2 of the review lists |",
+      "createdAt": "2026-12-30T17:10:27Z",
+      "id": "PRR_kwDOPjIxI88AAAABhzqIRA",
+      "kind": "review",
+      "path": null,
+      "reviewState": "APPROVED",
+      "body_scope": "Verbatim excerpt",
+      "original_body_sha256": "dd8104fb593f71dd479ac64789e7b976fa494bf575611e47d6fe8e30774a9741",
+      "permalink": "https://github.com/openwave-labs/openwave/pull/861#pullrequestreview-6563727428",
+      "excerpt_sha256": "d65273836877bd832458601a0634ee987737ec72157dfbaf17db6e382adbdb24"
+    }
+  ]
+}

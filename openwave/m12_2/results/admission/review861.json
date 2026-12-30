@@ -1,0 +1,22 @@
+{
+  "number": 861,
+  "url": "https://github.com/openwave-labs/openwave/pull/861",
+  "headSha": "fa8156a285391345003bdddf9d02bd2019c90975",
+  "state": "open",
+  "read_utc": "2026-12-30 16:26:00 UTC",
+  "review": {
+    "author": "xrodz",
+    "body": "For C4 and C5 our script did more than read the bytes. It applied the first P of the coarse step, the closed-form shift $`A - E/80`$ of the initial data. From that state it computed the plaquettes, the magnetic force and the impulse of the second stage, with half of that impulse, which is the ideal BS gap. It also printed the change of the potential in that first P and the initial energy and norm. Both magnetic-activity floors of § 5.1 hold there by three orders of magnitude. No later stage was applied to C4 or C5: no B update, no hopping stage, no on-site stage, no candidate, no reference and no comparison. The two independent agents reran the same script and saw the same numbers.",
+    "createdAt": "2026-12-30T16:03:43Z",
+    "id": "PRR_kwDOPjIxI88AAAABhy6W8Q",
+    "kind": "review",
+    "path": null,
+    "reviewState": "COMMENTED",
+    "body_scope": "Verbatim excerpt",
+    "original_body_sha256": "be79fb5c3e8a50efbfe32e24114d0c7d10c02a3b3e78020713f53a55264a6cfa",
+    "excerpt_sha256": "b7d45088383a088bf99c1bad16cab8b5f725d04d3859e136021e157ede785d76"
+  },
+  "permalink": "https://github.com/openwave-labs/openwave/pull/861#pullrequestreview-6562944753",
+  "body_sha256": "b7d45088383a088bf99c1bad16cab8b5f725d04d3859e136021e157ede785d76",
+  "original_body_sha256": "be79fb5c3e8a50efbfe32e24114d0c7d10c02a3b3e78020713f53a55264a6cfa"
+}

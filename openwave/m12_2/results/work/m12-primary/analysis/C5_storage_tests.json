@@ -1,0 +1,106 @@
+{
+  "files": {
+    "deleted_reference": {
+      "detected": true,
+      "expected": "file set reference",
+      "observed": "file set reference"
+    },
+    "edited_input": {
+      "detected": true,
+      "expected": "bad input digest C5",
+      "observed": "bad input digest C5"
+    },
+    "missing_level": {
+      "detected": true,
+      "expected": "file set candidate",
+      "observed": "file set candidate"
+    },
+    "modified_raw": {
+      "detected": true,
+      "expected": "raw digest candidate",
+      "observed": "raw digest candidate"
+    },
+    "swapped_archive": {
+      "detected": true,
+      "expected": "raw digest candidate",
+      "observed": "raw digest candidate"
+    },
+    "swapped_case": {
+      "detected": true,
+      "expected": "bad input digest C5",
+      "observed": "bad input digest C5"
+    }
+  },
+  "structure": {
+    "axis": {
+      "detected": true,
+      "expected": "stages or axes",
+      "observed": "stages or axes"
+    },
+    "background": {
+      "detected": true,
+      "expected": "initial background",
+      "observed": "initial background"
+    },
+    "degree": {
+      "detected": true,
+      "expected": "Taylor degree",
+      "observed": "Taylor degree"
+    },
+    "fault": {
+      "detected": true,
+      "expected": "mutant label",
+      "observed": "mutant label"
+    },
+    "force": {
+      "detected": true,
+      "expected": "reference force evidence",
+      "observed": "reference force evidence"
+    },
+    "input": {
+      "detected": true,
+      "expected": "start A",
+      "observed": "start A"
+    },
+    "integral": {
+      "detected": true,
+      "expected": "reference integrated current evidence",
+      "observed": "reference integrated current evidence"
+    },
+    "label": {
+      "detected": true,
+      "expected": "tag or h",
+      "observed": "tag or h"
+    },
+    "magnetic_after": {
+      "detected": true,
+      "expected": "B snapshot identity",
+      "observed": "B snapshot identity"
+    },
+    "magnetic_before": {
+      "detected": true,
+      "expected": "B snapshot identity",
+      "observed": "B snapshot identity"
+    },
+    "mutant_endpoint": {
+      "detected": true,
+      "expected": "trace equality A",
+      "observed": "trace equality A"
+    },
+    "order": {
+      "detected": true,
+      "expected": "step schedule",
+      "observed": "step schedule"
+    },
+    "stage": {
+      "detected": true,
+      "expected": "stages or axes",
+      "observed": "stages or axes"
+    },
+    "time": {
+      "detected": true,
+      "expected": "tag or h",
+      "observed": "tag or h"
+    }
+  }
+}

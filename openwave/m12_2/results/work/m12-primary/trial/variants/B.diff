@@ -1,0 +1,16 @@
+--- m12.py
++++ B.py
+@@ -116,5 +116,5 @@
+         A = A - dt * E
+         kick = dt * magnetic_force(A)
+-        E = E + kick
++        E = E - kick
+         lines = [self.line_data(A[d], d, dt) for d in range(3)]
+         for d in (0, 1, 2):
+@@ -126,5 +126,5 @@
+             z, Q = self.axis_flow(z, d, dt, lines[d])
+             E[d] -= self.q * Q
+-        E += kick
++        E -= kick
+         A -= dt * E
+         return z, A, E

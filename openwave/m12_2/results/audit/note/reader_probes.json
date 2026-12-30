@@ -1,0 +1,65 @@
+{
+  "scope": "Author replay on temporary copies after adding the offline overflow guard. Original auditor record in notes/snapshot/reviewed_probes.json. No trial or source program executed.",
+  "reader_sha256": {
+    "reproduce.py": "7919c3d51a627b3da409255fce391f2858d2160cd427209c4b930fefd21a7f93",
+    "check_record.py": "b697641ce38990229a84c41c9f662faa4638e8990deb2b39757d01393d296975"
+  },
+  "results": {
+    "corrupt candidate data": {
+      "reproduce.py": "rejected: hash mismatch C_m12.npz",
+      "check_record.py": "rejected: sealed candidate"
+    },
+    "changed summary": {
+      "reproduce.py": "rejected: hash mismatch C5_summary.json",
+      "check_record.py": "rejected: analysis and upstream jobs"
+    },
+    "modified trial solver": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "rejected: trial"
+    },
+    "modified handoff log anchor": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "rejected: anchor timing"
+    },
+    "modified preflight metadata": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "rejected: handoff body"
+    },
+    "modified source mirror": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "accepted, output identical"
+    },
+    "forged receipt command": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "accepted, output identical"
+    },
+    "forged receipt summary count": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "accepted, output identical"
+    },
+    "forged receipt launcher time": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "accepted, output identical"
+    },
+    "changed CSV count": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "accepted, output identical"
+    },
+    "intact baseline": {
+      "reproduce.py": "accepted, output identical",
+      "check_record.py": "accepted, output identical"
+    }
+  },
+  "with_separate_manifest_rejected": [
+    "corrupt candidate data",
+    "changed summary",
+    "modified trial solver",
+    "modified handoff log anchor",
+    "modified preflight metadata",
+    "modified source mirror",
+    "forged receipt command",
+    "forged receipt summary count",
+    "forged receipt launcher time",
+    "changed CSV count"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "byteorder": "little",
+  "complex_size": 16,
+  "fegetround": 0,
+  "float_size": 8,
+  "free_bytes": 7937490944,
+  "implementation": "CPython",
+  "libs": {
+    "blas": "accelerate",
+    "lapack": "accelerate"
+  },
+  "machine": "x86_64",
+  "mantissa": 53,
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "release": "22.6.0",
+  "rounds": 1,
+  "system": "Darwin",
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OMP_THREAD_LIMIT": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

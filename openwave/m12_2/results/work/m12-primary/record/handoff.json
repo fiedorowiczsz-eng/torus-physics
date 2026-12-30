@@ -1,0 +1,39 @@
+{
+  "completed_utc": "2026-12-30T17:15:52.649868+00:00",
+  "job_files": {
+    "candidate_C4.json": "9255973d1c2b5381f8bb260cdab6adc0b4f79dd7659c56ba454f3d227a55d6fa",
+    "candidate_C4.start.json": "0b3dbe3670ba77b965ff10b4219b854ac401bffa1dffa27f365d596f5de08ea6",
+    "candidate_C4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate_C4.stdout": "4cb1f3766ec8efbca46f9ed324bd2c4bfc0e2190964850b3986199ed8ce5b7f4",
+    "candidate_C5.json": "58664d12c4a9d854e222264219b1fd76bdc24757855914085bbd96c5bd6ade50",
+    "candidate_C5.start.json": "c9cd8db6cb504ea38b511c683b09fc46227b1b93dd0e68b8cd73a1e4e01008e4",
+    "candidate_C5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate_C5.stdout": "c77e93418f178f4bad332f4a18bfbaaa9c43f371ba94e063dfc46cd454f2b263",
+    "decision_mutations.json": "6f193c6305a7e6b1c5a277cd998a6a46904b8a8f4b3ca34eaa8995a8867b02f6",
+    "decision_mutations.start.json": "cba2b826fc4521f3fbe509bbfab458531d998feb404eb2af6fbda0f5dcfe5dfc",
+    "decision_mutations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decision_mutations.stdout": "b68d10df6868d4d0b04d6e35378620c21e1766017db75969bc2ed87abea40d70",
+    "decisions.json": "7b9681f779f3ad9fb7cef0fb6b2ae9cffdd72a8e492eb227137b2352b41717e0",
+    "decisions.start.json": "234d4df735c02ad0e6cce41bbb5a20f539ffd4f718c9aeafa4c2528209b990e7",
+    "decisions.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decisions.stdout": "14cabdc62cb94346f6bfb222e630d74e79633b38a1025d0e1b8fc7ef4584c52d",
+    "preflight_tests.json": "2a2701a4fa975a4ab030b938fb11862ef800386d6782003a809dccdb9fef0d4f",
+    "preflight_tests.start.json": "4d5099ec8209e4b0a3b989abeeb91fb4d85d1b17f29da8731019e34185b82e62",
+    "preflight_tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preflight_tests.stdout": "10e06ab5b45bbe6e3b963832c50546137b539c585098986c1998c28db36fdb3c",
+    "reference_C4.json": "ea6dc404dcb5034709175e732788573662af522296aaa7b1ab4a55638055d3fb",
+    "reference_C4.start.json": "828d83cc9f5f37fae06283b8b94b33f123d1c2a149ab1d362a243fe7243f596c",
+    "reference_C4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference_C4.stdout": "d713f472194f50cce0e13023216769f66d3fe903979a7db2ffdb15f8b4786ae0",
+    "reference_C5.json": "4ef8a89c51575f6fe87e0f532b05ab3bd1f6e5e713dae589364e4878cf9bcd09",
+    "reference_C5.start.json": "8e841e3a159f8973a9903ab81b5a9406bf2c2d78ebd91ca3b7425c0e814ef6aa",
+    "reference_C5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference_C5.stdout": "bab6de7c544fa0d711567e59c51dec20a5ba0020a9e4636b4950d07ec18b79f7"
+  },
+  "preflight_sha256": "e0a3bfaecdb5a2fe4c288981b8b4aa78557015d68feb742dd42c350b0b1ee0e4",
+  "seals": {
+    "candidate": "93a463de915738723ae5e6a070b745d3d2ffed76f64ea686d5fed45893c822ba",
+    "reference": "8cadb3ef44107c538bf4466fc61186ae991664a36f9fe5d48933ccb596725cd4"
+  },
+  "source_manifest_sha256": "5389b8af43bfd014cf79e4684c3630b62d93ecaf8551b9068ee8810278b35c3c"
+}
