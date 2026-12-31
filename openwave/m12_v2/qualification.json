@@ -1,0 +1,1224 @@
+{
+  "control_maps": [
+    {
+      "H5_origin": 1.0000000000000002,
+      "H5_peak": 1.0000000000000002
+    },
+    {
+      "H5_origin": 0.2980324074074074,
+      "H5_peak": 0.2980324074074074
+    }
+  ],
+  "count": 56,
+  "development": {
+    "flat_12_differential_s": -0.06287728649840574,
+    "flat_12_single_cli_s": 0.7359165839880006,
+    "interpretation": "Single CLI wall time includes setup and both readouts. The signed difference (t9-t1)/8 has identical output counts but is unreliable under cold start. Use the density-write intervals in the test report. One sample, no scaling claim.",
+    "machine": "x86_64",
+    "measurements": [
+      {
+        "every": 1,
+        "fault": false,
+        "fixture": "flat",
+        "h": 0.01,
+        "last_state": "1b78a649305cab11fa1d1923c3054f5e36e1b922af3b7be60cab6a5e43495c08",
+        "n": 12,
+        "run": "once",
+        "seconds": 0.7359165839880006,
+        "steps": 1,
+        "windows": 2
+      },
+      {
+        "every": 9,
+        "fault": false,
+        "fixture": "flat",
+        "h": 0.01,
+        "last_state": "1b78a649305cab11fa1d1923c3054f5e36e1b922af3b7be60cab6a5e43495c08",
+        "n": 12,
+        "run": "block",
+        "seconds": 0.23289829200075474,
+        "steps": 9,
+        "windows": 2
+      },
+      {
+        "every": 1,
+        "fault": false,
+        "fixture": "mix",
+        "h": 0.01,
+        "last_state": "d17b4cfbd3473ce67c3123d32f326baa1a8507d26371804837954bc1cd262da9",
+        "n": 8,
+        "run": "ordinary",
+        "seconds": 0.16572126200480852,
+        "steps": 1,
+        "windows": 2
+      },
+      {
+        "every": 1,
+        "fault": true,
+        "fixture": "mix",
+        "h": 0.01,
+        "last_state": "fd00cd161313659b7ea966507203b7637745b560d2abc540cf4beb873030f1db",
+        "n": 8,
+        "run": "omission",
+        "seconds": 0.1634633289941121,
+        "steps": 1,
+        "windows": 2
+      },
+      {
+        "every": 1,
+        "fault": false,
+        "fixture": "unit",
+        "h": 0.0005,
+        "last_state": "20e73051b4a51111f7d9e5ffaef88096ba5c1223d86dfec07594165dcb49ba11",
+        "n": 12,
+        "run": "coarse",
+        "seconds": 0.3950335560075473,
+        "steps": 1,
+        "windows": 2
+      },
+      {
+        "every": 2,
+        "fault": false,
+        "fixture": "unit",
+        "h": 0.00025,
+        "last_state": "4e8acca42c28540cee1f2afb33d01de1e41ff8e61c9ba37a2c99ff8271190480",
+        "n": 12,
+        "run": "fine",
+        "seconds": 0.4171342680056114,
+        "steps": 2,
+        "windows": 2
+      },
+      {
+        "every": 1,
+        "fault": false,
+        "fixture": "plane",
+        "h": 0.01,
+        "last_state": "75eb87014b252646579db1a05a21591ea140a4fc746f57d36a204b09045d5ba6",
+        "n": 12,
+        "run": "sheet",
+        "seconds": 0.16969896999944467,
+        "steps": 1,
+        "windows": 2
+      }
+    ],
+    "numpy": "2.4.4",
+    "python": "3.12.13",
+    "solver_binary": "2a31003431c287d191e66c9627f9b86469a43db77f6987c5b60ce17f3ec3831d",
+    "states": {
+      "flat": {
+        "n": 12,
+        "sha256": "1b78a649305cab11fa1d1923c3054f5e36e1b922af3b7be60cab6a5e43495c08",
+        "static": {
+          "H": 0.0,
+          "N": 0.0,
+          "chart": {
+            "bloch_inf": 2.220446049250313e-16,
+            "max_E": 0.0,
+            "max_p": 0.0,
+            "max_phi": 0.0,
+            "min_dot": 1.0,
+            "tangent_error": 0.0,
+            "unit_error": 0.0
+          },
+          "gauss": 0.0,
+          "quadrature": {
+            "max_difference": 0.0,
+            "orders": [
+              0,
+              0
+            ],
+            "totals": [
+              0.0,
+              0.0
+            ]
+          },
+          "rays": [
+            {
+              "cone_tests": 0,
+              "degree": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_exclusion": true,
+              "preimages": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ray": [
+                -113,
+                17,
+                29,
+                53
+              ]
+            },
+            {
+              "cone_tests": 0,
+              "degree": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_exclusion": true,
+              "preimages": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ray": [
+                -127,
+                -37,
+                11,
+                43
+              ]
+            }
+          ]
+        }
+      },
+      "mix": {
+        "n": 8,
+        "sha256": "d1d2dec0fa2b265337b0ba3eed58db05a2d4db163378510d438eea2b26297aec",
+        "static": {
+          "H": 2.7476223417606667,
+          "N": 9.317362419797304e-21,
+          "chart": {
+            "bloch_inf": 6.661338147750939e-16,
+            "max_E": 0.058913487064473066,
+            "max_p": 0.007501439693528869,
+            "max_phi": 0.09954163995768725,
+            "min_dot": 0.9844290655759239,
+            "tangent_error": 2.6291902682773483e-18,
+            "unit_error": 4.440892098500626e-16
+          },
+          "gauss": 4.130450288167189e-17,
+          "quadrature": {
+            "max_difference": 4.199165836013194e-17,
+            "orders": [
+              4,
+              7
+            ],
+            "totals": [
+              -1.3755984469999288e-16,
+              9.317362419797304e-21
+            ]
+          },
+          "rays": [
+            {
+              "cone_tests": 0,
+              "degree": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_exclusion": false,
+              "preimages": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ray": [
+                -113,
+                17,
+                29,
+                53
+              ]
+            },
+            {
+              "cone_tests": 0,
+              "degree": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_exclusion": false,
+              "preimages": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ray": [
+                -127,
+                -37,
+                11,
+                43
+              ]
+            }
+          ]
+        }
+      },
+      "plane": {
+        "n": 12,
+        "sha256": "27f6257152ccd996723646f17c09009e8761e989a3964a4333bc0bda862e0762",
+        "static": {
+          "H": 0.007056000000000001,
+          "N": 0.0,
+          "chart": {
+            "bloch_inf": 0.0,
+            "max_E": 0.0,
+            "max_p": 0.021,
+            "max_phi": 0.0,
+            "min_dot": 1.0,
+            "tangent_error": 0.0,
+            "unit_error": 0.0
+          },
+          "gauss": 0.0,
+          "quadrature": {
+            "max_difference": 0.0,
+            "orders": [
+              0,
+              0
+            ],
+            "totals": [
+              0.0,
+              0.0
+            ]
+          },
+          "rays": [
+            {
+              "cone_tests": 0,
+              "degree": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_exclusion": true,
+              "preimages": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ray": [
+                -113,
+                17,
+                29,
+                53
+              ]
+            },
+            {
+              "cone_tests": 0,
+              "degree": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_exclusion": true,
+              "preimages": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "ray": [
+                -127,
+                -37,
+                11,
+                43
+              ]
+            }
+          ]
+        }
+      },
+      "unit": {
+        "n": 12,
+        "sha256": "ad7fa680e2c7414b1a7e1a1a40839a31aff02aa6613473d3199b6432116dd585",
+        "static": {
+          "H": 35.115885709504894,
+          "N": 1.0000000000000004,
+          "chart": {
+            "bloch_inf": 2.220446049250313e-16,
+            "max_E": 0.0019733830149905427,
+            "max_p": 0.0,
+            "max_phi": 0.0,
+            "min_dot": 0.8685547233232941,
+            "tangent_error": 0.0,
+            "unit_error": 3.3306690738754696e-16
+          },
+          "gauss": 3.469446951953614e-17,
+          "quadrature": {
+            "max_difference": 6.036837696399289e-16,
+            "orders": [
+              14,
+              20
+            ],
+            "totals": [
+              1.000000000000023,
+              1.0000000000000004
+            ]
+          },
+          "rays": [
+            {
+              "cone_tests": 4824,
+              "degree": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "plane_exclusion": false,
+              "preimages": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "ray": [
+                -113,
+                17,
+                29,
+                53
+              ]
+            },
+            {
+              "cone_tests": 4634,
+              "degree": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "plane_exclusion": false,
+              "preimages": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "ray": [
+                -127,
+                -37,
+                11,
+                43
+              ]
+            }
+          ],
+          "scores": {
+            "A5": 0.9693522535595538,
+            "B5": 0.9695657976172475,
+            "B7": 1.0000000000000002,
+            "H5": 0.8648655831546967,
+            "H7": 0.9994713341329567,
+            "R50B_max": 3.0,
+            "R50B_min": 3.0,
+            "R50H_max": 3.1622776601683795,
+            "R50H_min": 3.1622776601683795
+          }
+        }
+      }
+    },
+    "steps": 16
+  },
+  "magnetic": {
+    "delta_P": 1.0178837497052187e-07,
+    "omitted_error_P": 1.0178837497052187e-07,
+    "omitted_gauss": 4.6879409042703676e-17,
+    "omitted_impulse": 0,
+    "ordinary_error": 1.3877787807814457e-17,
+    "ordinary_gauss": 4.6976235496486683e-17,
+    "ordinary_impulse": 5.0903003214943174e-08,
+    "reference_gap": 0.0
+  },
+  "observations": {
+    "coarse": {
+      "H": 35.11588570950082,
+      "H0": 35.115885709504894,
+      "N": 1.0000000000000002,
+      "degree": [
+        {
+          "cone_tests": 4824,
+          "degree": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ray": [
+            -113,
+            17,
+            29,
+            53
+          ]
+        },
+        {
+          "cone_tests": 4634,
+          "degree": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ray": [
+            -127,
+            -37,
+            11,
+            43
+          ]
+        }
+      ],
+      "drift": -1.1590728377086634e-13,
+      "frames": 2,
+      "gauss": 3.729655473350135e-17,
+      "largest_map_error": {
+        "B": 1.5612511283791264e-17,
+        "H": 1.1102230246251565e-16,
+        "ball": 1.0658141036401503e-14
+      },
+      "orders": {
+        "max_difference": 6.041174505089231e-16,
+        "orders": [
+          14,
+          20
+        ],
+        "totals": [
+          1.0000000000000229,
+          1.0000000000000002
+        ]
+      },
+      "output_hash": "e5e87efbf9efb34fd9fea2ce7e0ffca6b548ab0667239cf8af8383938be095b1",
+      "stored_orders": [
+        20,
+        20
+      ]
+    },
+    "fine": {
+      "H": 35.11588570950387,
+      "H0": 35.115885709504894,
+      "N": 1.0000000000000002,
+      "degree": [
+        {
+          "cone_tests": 4824,
+          "degree": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ray": [
+            -113,
+            17,
+            29,
+            53
+          ]
+        },
+        {
+          "cone_tests": 4634,
+          "degree": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ray": [
+            -127,
+            -37,
+            11,
+            43
+          ]
+        }
+      ],
+      "drift": -2.90878432451791e-14,
+      "frames": 2,
+      "gauss": 3.469446951953614e-17,
+      "largest_map_error": {
+        "B": 1.5612511283791264e-17,
+        "H": 1.6653345369377348e-16,
+        "ball": 1.4210854715202004e-14
+      },
+      "orders": {
+        "max_difference": 6.036837696399289e-16,
+        "orders": [
+          14,
+          20
+        ],
+        "totals": [
+          1.0000000000000229,
+          1.0000000000000002
+        ]
+      },
+      "output_hash": "65a706380583071b746d2f06a456b3ef4edc2c09d74a68defb90415b4f6578e8",
+      "stored_orders": [
+        20,
+        20
+      ]
+    },
+    "omission": {
+      "H": 2.747622332953237,
+      "H0": 2.7476223417606667,
+      "N": -4.235164736271502e-21,
+      "degree": [
+        {
+          "cone_tests": 0,
+          "degree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ray": [
+            -113,
+            17,
+            29,
+            53
+          ]
+        },
+        {
+          "cone_tests": 0,
+          "degree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ray": [
+            -127,
+            -37,
+            11,
+            43
+          ]
+        }
+      ],
+      "drift": -3.205473109169077e-09,
+      "frames": 2,
+      "gauss": 4.6879409042703676e-17,
+      "largest_map_error": {
+        "B": 4.235164736271502e-21,
+        "H": 3.469446951953614e-18,
+        "ball": 4.440892098500626e-16
+      },
+      "orders": {
+        "max_difference": 4.256054686333161e-17,
+        "orders": [
+          4,
+          7
+        ],
+        "totals": [
+          -1.8391795790322074e-16,
+          -4.235164736271502e-21
+        ]
+      },
+      "output_hash": "620128849b5b5f06caa16485dc316690a9dc04155894a4c834122451ba062736",
+      "stored_orders": [
+        7,
+        7
+      ]
+    },
+    "ordinary": {
+      "H": 2.747622332954303,
+      "H0": 2.7476223417606667,
+      "N": 1.6940658945086007e-21,
+      "degree": [
+        {
+          "cone_tests": 0,
+          "degree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ray": [
+            -113,
+            17,
+            29,
+            53
+          ]
+        },
+        {
+          "cone_tests": 0,
+          "degree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "plane_exclusion": false,
+          "preimages": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ray": [
+            -127,
+            -37,
+            11,
+            43
+          ]
+        }
+      ],
+      "drift": -3.205085197244273e-09,
+      "frames": 2,
+      "gauss": 4.6976235496486683e-17,
+      "largest_map_error": {
+        "B": 4.658681209898652e-21,
+        "H": 5.204170427930421e-18,
+        "ball": 3.3881317890172014e-21
+      },
+      "orders": {
+        "max_difference": 4.256054686333161e-17,
+        "orders": [
+          4,
+          7
+        ],
+        "totals": [
+          -1.8392219306795701e-16,
+          1.6940658945086007e-21
+        ]
+      },
+      "output_hash": "a5e96096c126fa849e8ab19350d744dd6852ebd76ebf16207c919d579a617927",
+      "stored_orders": [
+        7,
+        7
+      ]
+    },
+    "sheet": {
+      "H": 0.0070560008066227935,
+      "H0": 0.007056000000000001,
+      "N": 0.0,
+      "degree": [
+        {
+          "cone_tests": 0,
+          "degree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "plane_exclusion": true,
+          "preimages": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ray": [
+            -113,
+            17,
+            29,
+            53
+          ]
+        },
+        {
+          "cone_tests": 0,
+          "degree": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "plane_exclusion": true,
+          "preimages": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ray": [
+            -127,
+            -37,
+            11,
+            43
+          ]
+        }
+      ],
+      "drift": 1.1431728919042428e-07,
+      "frames": 2,
+      "gauss": 0.0,
+      "largest_map_error": {
+        "B": 0.0,
+        "H": 1.0842021724855044e-19,
+        "ball": 1.734723475976807e-18
+      },
+      "orders": {
+        "max_difference": 0.0,
+        "orders": [
+          0,
+          0
+        ],
+        "totals": [
+          0.0,
+          0.0
+        ]
+      },
+      "output_hash": "d32c4dae40559ad6b82176dacbbaa7f941934069fd02e5754fb69f7a064e5aa3",
+      "stored_orders": [
+        0,
+        0
+      ]
+    }
+  },
+  "result": "PASS",
+  "scope": "D fixtures only. Verdict rows are synthetic. No primary trajectory.",
+  "static_contrast": [
+    {
+      "H": 37.51588570950489,
+      "centers": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "degree": 1.0000000000000004,
+      "gauss": 3.469446951953614e-17,
+      "scores": {
+        "A5": 0.9693522535595538,
+        "B5": 0.9695657976172475,
+        "B7": 1.0000000000000002,
+        "H5": 0.8735105236724297,
+        "H7": 0.9995051544215333,
+        "R50B_max": 3.0,
+        "R50B_min": 3.0,
+        "R50H_max": 3.0,
+        "R50H_min": 3.0
+      },
+      "state": "f7ddaf33b59be81e243d4c28ad0ca852342ac3c3d995547440fddd383da844db"
+    },
+    {
+      "H": 37.51588570950489,
+      "centers": [
+        [
+          7,
+          6,
+          6
+        ]
+      ],
+      "degree": 1.0000000000000004,
+      "gauss": 3.469446951953614e-17,
+      "scores": {
+        "A5": 0.0018276086469164545,
+        "B5": 0.00182801126110021,
+        "B7": 0.16062296094589584,
+        "H5": 0.07876089559332967,
+        "H7": 0.2875991284225815,
+        "R50B_max": 8.12403840463596,
+        "R50B_min": 8.12403840463596,
+        "R50H_max": 7.681145747868608,
+        "R50H_min": 7.681145747868608
+      },
+      "state": "b88968125f092f8f5cb56012afdd71dfc2c642ea56f081f4dbdbd6b1015e776d"
+    }
+  ],
+  "step_pair": [
+    {
+      "coarse": {
+        "A5": 0.9693522535595538,
+        "B5": 0.9695657976172475,
+        "B7": 1.0000000000000002,
+        "H5": 0.8648655831546967,
+        "H7": 0.9994713341329567,
+        "R50B_max": 3.0,
+        "R50B_min": 3.0,
+        "R50H_max": 3.1622776601683795,
+        "R50H_min": 3.1622776601683795
+      },
+      "difference": {
+        "A5": 0.0,
+        "B5": 0.0,
+        "B7": 0.0,
+        "H5": 0.0,
+        "H7": 0.0,
+        "R50B_max": 0.0,
+        "R50B_min": 0.0,
+        "R50H_max": 0.0,
+        "R50H_min": 0.0
+      },
+      "fine": {
+        "A5": 0.9693522535595538,
+        "B5": 0.9695657976172475,
+        "B7": 1.0000000000000002,
+        "H5": 0.8648655831546967,
+        "H7": 0.9994713341329567,
+        "R50B_max": 3.0,
+        "R50B_min": 3.0,
+        "R50H_max": 3.1622776601683795,
+        "R50H_min": 3.1622776601683795
+      },
+      "time": "0"
+    },
+    {
+      "coarse": {
+        "A5": 0.969352249787588,
+        "B5": 0.9695657942592975,
+        "B7": 1.0000000000000002,
+        "H5": 0.8648655578895205,
+        "H7": 0.9994713331774587,
+        "R50B_max": 3.0,
+        "R50B_min": 3.0,
+        "R50H_max": 3.1622776601683795,
+        "R50H_min": 3.1622776601683795
+      },
+      "difference": {
+        "A5": -2.220446049250313e-15,
+        "B5": -1.9984014443252818e-15,
+        "B7": 0.0,
+        "H5": -9.103828801926284e-15,
+        "H7": -2.220446049250313e-16,
+        "R50B_max": 0.0,
+        "R50B_min": 0.0,
+        "R50H_max": 0.0,
+        "R50H_min": 0.0
+      },
+      "fine": {
+        "A5": 0.9693522497875858,
+        "B5": 0.9695657942592955,
+        "B7": 1.0000000000000002,
+        "H5": 0.8648655578895114,
+        "H7": 0.9994713331774585,
+        "R50B_max": 3.0,
+        "R50B_min": 3.0,
+        "R50H_max": 3.1622776601683795,
+        "R50H_min": 3.1622776601683795
+      },
+      "time": "1/2000"
+    }
+  ],
+  "tests": {
+    "Inf_before_FAIL": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite"
+    },
+    "Inf_density": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "Inf_input": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "Inf_output": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "JSON_duplicate": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "duplicate key"
+    },
+    "JSON_infinity": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite"
+    },
+    "NaN_before_FAIL": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite"
+    },
+    "NaN_density": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "NaN_input": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "NaN_output": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "all_valid": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "reason": "all primary"
+    },
+    "bad_launch": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "ineligible launch"
+    },
+    "confirmed_plus_single": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed"
+    },
+    "confirmed_same_frame": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "control_before_fail": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "free dispersion"
+    },
+    "different_arms": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "unconfirmed"
+    },
+    "different_bounds": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "unconfirmed"
+    },
+    "different_times": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "unconfirmed"
+    },
+    "equal_energy_separated_peak": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "fault_breaks_gauss": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "magnetic Gauss"
+    },
+    "free_bad_initial": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "free launch"
+    },
+    "free_boundary_not_strict": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "free dispersion"
+    },
+    "gap_in_frames": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "primary schedule"
+    },
+    "inclusive_limits": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "reason": "all primary"
+    },
+    "invalid_window_cannot_be_FAIL": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "complete.json"
+    },
+    "loss_A5": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_B5": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_B7": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_H5": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_H7": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_R50B_max": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_R50B_min": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_R50H_max": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "loss_R50H_min": {
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "reason": "confirmed loss"
+    },
+    "minus_Inf_density": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "minus_Inf_input": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "minus_Inf_output": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "non-finite binary field"
+    },
+    "missing_arm": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "missing or extra arm"
+    },
+    "missing_complete": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "complete.json"
+    },
+    "no_L_fails_to_fire": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "magnetic discrimination"
+    },
+    "no_L_still_active": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "magnetic switch"
+    },
+    "no_audit": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "review.json"
+    },
+    "no_release": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "missing independent release"
+    },
+    "numerics_before_fail": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "step disagreement"
+    },
+    "omission_matches_reference": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "magnetic discrimination"
+    },
+    "ordinary_wrong": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "magnetic reference"
+    },
+    "radius_disagreement": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "step disagreement"
+    },
+    "single_time_step": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "unconfirmed"
+    },
+    "spurious_zero_order": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "volume order"
+    },
+    "step_disagreement": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "step disagreement"
+    },
+    "truncated_state": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "binary length"
+    },
+    "wrong_degree": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "wrong degree"
+    },
+    "wrong_density": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "density mismatch"
+    },
+    "wrong_input_identity": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "state zero identity"
+    },
+    "wrong_omit_receipt": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "inconsistent complete.json"
+    },
+    "wrong_window": {
+      "actual": "INVALID",
+      "expected": "INVALID",
+      "reason": "initial window"
+    }
+  },
+  "timing": {
+    "estimate_step_s": 0.007850394625,
+    "mean_in_block_s": 0.008259974666666666,
+    "method": "Local modification times of initial and final density writes. A window includes the final readout and file I/O. Resolution depends on the filesystem.",
+    "nine_window_s": 0.074339772,
+    "single_window_s": 0.011536615
+  }
+}
