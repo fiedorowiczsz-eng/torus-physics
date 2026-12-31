@@ -1,0 +1,29 @@
+{
+  "source_sha256": "1ab93cd335c437f6323f879d83cd38e679fa6abe51a20855cbd3a8ce11b0094e",
+  "timestamp": "Thu Dec 31 16:41:40 UTC 2026",
+  "session": 49726,
+  "reported_state": "Dead ???",
+  "check_files": [
+    "author_digest.json",
+    "build.log",
+    "detachment.log",
+    "drive_pre.log",
+    "fetch.log",
+    "inventory.before",
+    "merge.txt",
+    "precheck1.log",
+    "precheck2.log",
+    "preflight.json",
+    "presession_49726.log",
+    "review869.json",
+    "screen_assertions.txt",
+    "tags_local.before",
+    "tags_remote.before",
+    "upstream.txt"
+  ],
+  "record_files": [
+    "registration.md",
+    "release.json"
+  ],
+  "scope": "Derived from the retained listing. Host details, socket paths, permissions and process listings excluded."
+}

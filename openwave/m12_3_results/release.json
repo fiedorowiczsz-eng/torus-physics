@@ -1,0 +1,24 @@
+{
+  "architect_approval": true,
+  "author_release": true,
+  "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+  "early_access": false,
+  "executable_sha256": "2a31003431c287d191e66c9627f9b86469a43db77f6987c5b60ce17f3ec3831d",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "merge_utc": "2026-12-31T16:10:55+00:00",
+  "openwave_merge": "0fafaf2f099eeed987e8bd2195c2f46e35c79a3d",
+  "prior_qualification": true,
+  "registration_sha256": "c8fdde43b03e6812f56c0857c9e240f70d617174aa7f3c159a7efd22ebdedd7b",
+  "release_utc": "2026-12-31T16:32:00.051319+00:00",
+  "source_manifest_sha256": "fe7b8afa7407a9bd73b3d4a4174e8ee636123f1ed09ed5f9882408220b080684",
+  "task": "M12.3",
+  "torus_commit": "34a0142595295b6cef38762e62ab3faedf780d79"
+}

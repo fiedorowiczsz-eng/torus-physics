@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-31T16:43:01.001394+00:00",
+  "task": "M12.3",
+  "repository": "openwave-labs/openwave",
+  "merge": "0fafaf2f099eeed987e8bd2195c2f46e35c79a3d",
+  "registration": "c8fdde43b03e6812f56c0857c9e240f70d617174aa7f3c159a7efd22ebdedd7b",
+  "release": "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+  "approval": "Wyraźna decyzja autora po scaleniu #869. Autor osobno przesłał w rozmowie SHA-256 po lokalnym obliczeniu na Macu. Zgodność potwierdzono z kopią prywatną w Google Drive.",
+  "timing": [
+    "Merge timestamp from git",
+    "Release timestamp on the frozen file creation",
+    "Digest recorded from the user response before the detached collector started"
+  ],
+  "notes": [
+    "Przed próbą dokonano dwóch kontroli odczytu blokady zasilania w trybie technicznym. Skorygowano sposób podziału tekstu pmset. Próby te nie wywoływały kolektora ani solvera.",
+    "Pierwsze wywołanie screen o 16:41:23 UTC zakończyło się przed wejściem do programu zbiórki. O 16:41:40 UTC sesja 49726 była martwa. Brak plików orchestration.log, once.json, collector.stdout, collector.stderr, execution.jsonl i katalogów biegów. Nie uruchomiono wtedy kolektora ani żadnego biegu. Stan utrwalony w presession_49726.log.",
+    "Osobno sprawdzono odłączenie procesu od powłoki w nowej sesji i aktywność caffeinate -i bez wywoływania procedury zbiórki. Test probe_one.log zakończył się PASS.",
+    "Proces 50119 uruchomiono w odłączonej sesji. Zapisano blokadę jednokrotnego startu przed otwarciem strumieni kolektora. Warstwa organizacyjna nie przewiduje ponowień.",
+    "Przed audytem zaplanowano bezpośrednie wywołanie funkcji evaluate i decision z zamrożonych modułów w jednym procesie. Zapis obserwacji zachowuje to samo kodowanie co CLI. Pełne score i wynik formalny wymagają wpisu niezależnego audytora."
+  ],
+  "started": "2026-12-31T16:42:09.222716+00:00",
+  "checks": {
+    "preflight.json": "92646a9c1a50aa3a4efb2fa46976fdcd9ab6deb8931a5b04ddd1cdff5a846ce2",
+    "author_digest.json": "bf2096d3bf374891014ef3d86e1f64cd51039a05ed095cc466194fe5b6baa585",
+    "once.json": "b40a1e7b71eb238ef76ba56beaf9f7f144a149accf852085f02d582ac3bb0e92",
+    "running.log": "2ef4a7100de1e07e26219408732a93fb837e50407832744ff94502d6cbdf5ee1",
+    "presession_49726.log": "1ab93cd335c437f6323f879d83cd38e679fa6abe51a20855cbd3a8ce11b0094e",
+    "probe_one.log": "8a534fdca373ce6ebcfef837917485b4dbc6f5c0b17c4320fd8142b125096789",
+    "detachment.log": "695947b389154669743d43a7c123026f42e63eedd0f31692a69bea1130326bb0",
+    "precheck1.log": "4aceeb639e159d811ea0c056a43573701af63adbaa792c1190b910a30e309702",
+    "precheck2.log": "0de65caa8b06c5ba8025de51013056c57b41d52436344902fc7072bc5d56e1a5"
+  }
+}

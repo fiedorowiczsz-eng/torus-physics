@@ -1,0 +1,28 @@
+{
+  "start": "2026-12-31T19:44:58.081925+00:00",
+  "finished": "2026-12-31T20:21:31.543627+00:00",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "python": "3.12.13 (main, Apr 14 2026, 14:36:32) [Clang 22.1.3 ]",
+  "platform": "macOS-13.7.8-x86_64-i386-64bit",
+  "verdict_script": "4bd024380f18696f0f18010067754cb70cf941b926742c7178666938146df6be",
+  "source_manifest": "fe7b8afa7407a9bd73b3d4a4174e8ee636123f1ed09ed5f9882408220b080684",
+  "release": "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+  "closed": "5599d0eedd41b29e015ef8f1a9de13e12021d6bde8829ec1b7274f53fa9b27bf",
+  "review": "774fc5c53d31cdde508de2d35a43291f1656b68e8d44dfa3e1b7d5f7efbacd31",
+  "exit_code": 0,
+  "wall_seconds": 2193.491045335002,
+  "stdout_sha256": "624baf03603edb42fd706e31033c07b2aed044409d5abe65def3a6cb3fe362c1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verdict": "PASS",
+  "provenance_verified": true,
+  "agrees_with_pre_review_numerics": true,
+  "agrees_with_table_verification": true,
+  "agrees_with_independent_verdict": true
+}

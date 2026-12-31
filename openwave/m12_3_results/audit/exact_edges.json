@@ -1,0 +1,78 @@
+{
+  "start": "2026-12-31T19:45:31.386215+00:00",
+  "finish": "2026-12-31T19:47:58.990713+00:00",
+  "verified_exactly": 24115320,
+  "failures": 0,
+  "runs": {
+    "C-R_18_h": {
+      "edges": 1277208,
+      "minimum_cos_squared": 0.8291925246111325,
+      "at_step": 50
+    },
+    "C-R_18_half": {
+      "edges": 1277208,
+      "minimum_cos_squared": 0.8291925850468475,
+      "at_step": 100
+    },
+    "C-A_18_h": {
+      "edges": 1277208,
+      "minimum_cos_squared": 0.8292395599590103,
+      "at_step": 50
+    },
+    "C-A_18_half": {
+      "edges": 1277208,
+      "minimum_cos_squared": 0.8292395868417279,
+      "at_step": 100
+    },
+    "F_18": {
+      "edges": 647352,
+      "minimum_cos_squared": 0.964310389697972,
+      "at_step": 150
+    },
+    "C-A_18_observe": {
+      "edges": 34992,
+      "minimum_cos_squared": 0.8471950988787231,
+      "at_step": 1
+    },
+    "C-A_18_omit": {
+      "edges": 34992,
+      "minimum_cos_squared": 0.8471950901059029,
+      "at_step": 1
+    },
+    "C-R_24_h": {
+      "edges": 4022784,
+      "minimum_cos_squared": 0.8477855755936494,
+      "at_step": 100
+    },
+    "C-R_24_half": {
+      "edges": 4022784,
+      "minimum_cos_squared": 0.847785511934792,
+      "at_step": 200
+    },
+    "C-A_24_h": {
+      "edges": 4022784,
+      "minimum_cos_squared": 0.8480814697824943,
+      "at_step": 50
+    },
+    "C-A_24_half": {
+      "edges": 4022784,
+      "minimum_cos_squared": 0.8480817841721834,
+      "at_step": 100
+    },
+    "F_24": {
+      "edges": 2032128,
+      "minimum_cos_squared": 0.9652972387701486,
+      "at_step": 150
+    },
+    "C-A_24_observe": {
+      "edges": 82944,
+      "minimum_cos_squared": 0.8661582758272504,
+      "at_step": 1
+    },
+    "C-A_24_omit": {
+      "edges": 82944,
+      "minimum_cos_squared": 0.8661582691378958,
+      "at_step": 1
+    }
+  }
+}

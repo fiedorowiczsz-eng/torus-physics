@@ -1,0 +1,8 @@
+{
+  "closed": "5599d0eedd41b29e015ef8f1a9de13e12021d6bde8829ec1b7274f53fa9b27bf",
+  "release": "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+  "reviewer": "OpenAI Codex (GPT-6.3 Astra), independent author-side AI reviewer, separate audit session 39A, 2026-12-31",
+  "no_early_access": true,
+  "audit_complete": true,
+  "unresolved_error": false
+}

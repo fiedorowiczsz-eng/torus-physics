@@ -1,0 +1,388 @@
+{
+  "command": "clang++ -std=c++17 -O2 -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic solver_v2.cpp -o solver_v2",
+  "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+  "executable": "2a31003431c287d191e66c9627f9b86469a43db77f6987c5b60ce17f3ec3831d",
+  "git_status": {
+    "openwave": "## m12-3-particle-stability-registration...origin/m12-3-particle-stability-registration\n",
+    "torus": "## main...origin/main\n"
+  },
+  "independent_author_digest": "required for collection separately",
+  "inventory_entries": 23,
+  "maintainer_patch": "14ab05a91f21686a7409e77ead38b7d8da2e4517",
+  "merge": "0fafaf2f099eeed987e8bd2195c2f46e35c79a3d",
+  "merge_utc": "2026-12-31T16:10:55+00:00",
+  "path": "openwave/xperiments/m12_torphy/research/tasks/m12_3_task_details.md",
+  "pr": "https://github.com/openwave-labs/openwave/pull/869",
+  "prior_checks": 56,
+  "registration_blob": "1423b001c239c9d2cd66211e2f723ebf21a708e5",
+  "registration_sha256": "c8fdde43b03e6812f56c0857c9e240f70d617174aa7f3c159a7efd22ebdedd7b",
+  "review": "PRR_kwDOPjIxI88AAAABh_gmGg",
+  "reviewer": "xrodz",
+  "schedule": [
+    {
+      "argv": [
+        "18",
+        "3600",
+        "0.01",
+        "50",
+        "1",
+        "inputs/C-R_18.bin",
+        "C-R_18_h"
+      ],
+      "bytes": 54494208,
+      "frames": 73,
+      "input": "C-R_18.bin",
+      "label": "C-R_18_h",
+      "receipt": {
+        "control_no_L": false,
+        "every": 50,
+        "format": 1,
+        "h": 0.01,
+        "n": 18,
+        "sector": 1,
+        "steps": 3600
+      },
+      "sha256": "01c9b0d8051cc794a99112c22371db4e5d363d78be1b7bf2007b59b0063660d7"
+    },
+    {
+      "argv": [
+        "18",
+        "7200",
+        "0.005",
+        "100",
+        "1",
+        "inputs/C-R_18.bin",
+        "C-R_18_half"
+      ],
+      "bytes": 54494208,
+      "frames": 73,
+      "input": "C-R_18.bin",
+      "label": "C-R_18_half",
+      "receipt": {
+        "control_no_L": false,
+        "every": 100,
+        "format": 1,
+        "h": 0.005,
+        "n": 18,
+        "sector": 1,
+        "steps": 7200
+      },
+      "sha256": "01c9b0d8051cc794a99112c22371db4e5d363d78be1b7bf2007b59b0063660d7"
+    },
+    {
+      "argv": [
+        "18",
+        "3600",
+        "0.01",
+        "50",
+        "1",
+        "inputs/C-A_18.bin",
+        "C-A_18_h"
+      ],
+      "bytes": 54494208,
+      "frames": 73,
+      "input": "C-A_18.bin",
+      "label": "C-A_18_h",
+      "receipt": {
+        "control_no_L": false,
+        "every": 50,
+        "format": 1,
+        "h": 0.01,
+        "n": 18,
+        "sector": 1,
+        "steps": 3600
+      },
+      "sha256": "e68dc6278d330194ed5fc51ae809922537bd1d5ae27d44f9df8e81083da0cdee"
+    },
+    {
+      "argv": [
+        "18",
+        "7200",
+        "0.005",
+        "100",
+        "1",
+        "inputs/C-A_18.bin",
+        "C-A_18_half"
+      ],
+      "bytes": 54494208,
+      "frames": 73,
+      "input": "C-A_18.bin",
+      "label": "C-A_18_half",
+      "receipt": {
+        "control_no_L": false,
+        "every": 100,
+        "format": 1,
+        "h": 0.005,
+        "n": 18,
+        "sector": 1,
+        "steps": 7200
+      },
+      "sha256": "e68dc6278d330194ed5fc51ae809922537bd1d5ae27d44f9df8e81083da0cdee"
+    },
+    {
+      "argv": [
+        "18",
+        "1800",
+        "0.01",
+        "50",
+        "0",
+        "inputs/F_18.bin",
+        "F_18"
+      ],
+      "bytes": 27620352,
+      "frames": 37,
+      "input": "F_18.bin",
+      "label": "F_18",
+      "receipt": {
+        "control_no_L": false,
+        "every": 50,
+        "format": 1,
+        "h": 0.01,
+        "n": 18,
+        "sector": 0,
+        "steps": 1800
+      },
+      "sha256": "0519df6ca59f27d806988c8e5b707fa922296ba2989e43a8b7725cba4494dfd1"
+    },
+    {
+      "argv": [
+        "18",
+        "1",
+        "0.01",
+        "1",
+        "1",
+        "inputs/C-A_18.bin",
+        "C-A_18_observe"
+      ],
+      "bytes": 1492992,
+      "frames": 2,
+      "input": "C-A_18.bin",
+      "label": "C-A_18_observe",
+      "receipt": {
+        "control_no_L": false,
+        "every": 1,
+        "format": 1,
+        "h": 0.01,
+        "n": 18,
+        "sector": 1,
+        "steps": 1
+      },
+      "sha256": "e68dc6278d330194ed5fc51ae809922537bd1d5ae27d44f9df8e81083da0cdee"
+    },
+    {
+      "argv": [
+        "18",
+        "1",
+        "0.01",
+        "1",
+        "1",
+        "inputs/C-A_18.bin",
+        "C-A_18_omit",
+        "--control-no-L"
+      ],
+      "bytes": 1492992,
+      "frames": 2,
+      "input": "C-A_18.bin",
+      "label": "C-A_18_omit",
+      "receipt": {
+        "control_no_L": true,
+        "every": 1,
+        "format": 1,
+        "h": 0.01,
+        "n": 18,
+        "sector": 1,
+        "steps": 1
+      },
+      "sha256": "e68dc6278d330194ed5fc51ae809922537bd1d5ae27d44f9df8e81083da0cdee"
+    },
+    {
+      "argv": [
+        "24",
+        "4800",
+        "0.01",
+        "50",
+        "1",
+        "inputs/C-R_24.bin",
+        "C-R_24_h"
+      ],
+      "bytes": 171638784,
+      "frames": 97,
+      "input": "C-R_24.bin",
+      "label": "C-R_24_h",
+      "receipt": {
+        "control_no_L": false,
+        "every": 50,
+        "format": 1,
+        "h": 0.01,
+        "n": 24,
+        "sector": 1,
+        "steps": 4800
+      },
+      "sha256": "4e2e2451bd8e5557e9aa3fe01c5df03e4f638fb5fa4e040672d21735d056f13b"
+    },
+    {
+      "argv": [
+        "24",
+        "9600",
+        "0.005",
+        "100",
+        "1",
+        "inputs/C-R_24.bin",
+        "C-R_24_half"
+      ],
+      "bytes": 171638784,
+      "frames": 97,
+      "input": "C-R_24.bin",
+      "label": "C-R_24_half",
+      "receipt": {
+        "control_no_L": false,
+        "every": 100,
+        "format": 1,
+        "h": 0.005,
+        "n": 24,
+        "sector": 1,
+        "steps": 9600
+      },
+      "sha256": "4e2e2451bd8e5557e9aa3fe01c5df03e4f638fb5fa4e040672d21735d056f13b"
+    },
+    {
+      "argv": [
+        "24",
+        "4800",
+        "0.01",
+        "50",
+        "1",
+        "inputs/C-A_24.bin",
+        "C-A_24_h"
+      ],
+      "bytes": 171638784,
+      "frames": 97,
+      "input": "C-A_24.bin",
+      "label": "C-A_24_h",
+      "receipt": {
+        "control_no_L": false,
+        "every": 50,
+        "format": 1,
+        "h": 0.01,
+        "n": 24,
+        "sector": 1,
+        "steps": 4800
+      },
+      "sha256": "250ffa5ffe3a9ec9c2189909cb94c34f8e9b2f9dd7ab74f9613b81e61d28f784"
+    },
+    {
+      "argv": [
+        "24",
+        "9600",
+        "0.005",
+        "100",
+        "1",
+        "inputs/C-A_24.bin",
+        "C-A_24_half"
+      ],
+      "bytes": 171638784,
+      "frames": 97,
+      "input": "C-A_24.bin",
+      "label": "C-A_24_half",
+      "receipt": {
+        "control_no_L": false,
+        "every": 100,
+        "format": 1,
+        "h": 0.005,
+        "n": 24,
+        "sector": 1,
+        "steps": 9600
+      },
+      "sha256": "250ffa5ffe3a9ec9c2189909cb94c34f8e9b2f9dd7ab74f9613b81e61d28f784"
+    },
+    {
+      "argv": [
+        "24",
+        "2400",
+        "0.01",
+        "50",
+        "0",
+        "inputs/F_24.bin",
+        "F_24"
+      ],
+      "bytes": 86704128,
+      "frames": 49,
+      "input": "F_24.bin",
+      "label": "F_24",
+      "receipt": {
+        "control_no_L": false,
+        "every": 50,
+        "format": 1,
+        "h": 0.01,
+        "n": 24,
+        "sector": 0,
+        "steps": 2400
+      },
+      "sha256": "9a7c594b12ee607ff3d39bc4170f3fa587520a1e52f2217b2cbc074c8b13aded"
+    },
+    {
+      "argv": [
+        "24",
+        "1",
+        "0.01",
+        "1",
+        "1",
+        "inputs/C-A_24.bin",
+        "C-A_24_observe"
+      ],
+      "bytes": 3538944,
+      "frames": 2,
+      "input": "C-A_24.bin",
+      "label": "C-A_24_observe",
+      "receipt": {
+        "control_no_L": false,
+        "every": 1,
+        "format": 1,
+        "h": 0.01,
+        "n": 24,
+        "sector": 1,
+        "steps": 1
+      },
+      "sha256": "250ffa5ffe3a9ec9c2189909cb94c34f8e9b2f9dd7ab74f9613b81e61d28f784"
+    },
+    {
+      "argv": [
+        "24",
+        "1",
+        "0.01",
+        "1",
+        "1",
+        "inputs/C-A_24.bin",
+        "C-A_24_omit",
+        "--control-no-L"
+      ],
+      "bytes": 3538944,
+      "frames": 2,
+      "input": "C-A_24.bin",
+      "label": "C-A_24_omit",
+      "receipt": {
+        "control_no_L": true,
+        "every": 1,
+        "format": 1,
+        "h": 0.01,
+        "n": 24,
+        "sector": 1,
+        "steps": 1
+      },
+      "sha256": "250ffa5ffe3a9ec9c2189909cb94c34f8e9b2f9dd7ab74f9613b81e61d28f784"
+    }
+  ],
+  "solver": "7641caddc1433788650543033de7fcb9d2f00238ca84da4905b7bd7af9ed6f98",
+  "source_inventory": "fe7b8afa7407a9bd73b3d4a4174e8ee636123f1ed09ed5f9882408220b080684",
+  "source_pin": "34a0142595295b6cef38762e62ab3faedf780d79",
+  "state": "merged",
+  "static_validation": true,
+  "strings": 4,
+  "tag_ids": {
+    "openwave-m12-2-registration": "34e981366ec986c23cc4b737028957258147e8a0",
+    "openwave-m12-2-results": "82168197286da0a1f4623cf31c9b045d98e5d1d8",
+    "openwave-m12-v2-freeze": "34a0142595295b6cef38762e62ab3faedf780d79"
+  },
+  "upstream_main": "0fafaf2f099eeed987e8bd2195c2f46e35c79a3d",
+  "utc": "2026-12-31T16:32:00.102268+00:00"
+}

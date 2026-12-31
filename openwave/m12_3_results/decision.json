@@ -1,0 +1,44 @@
+{
+  "confirmed": [],
+  "free_min_peak": {
+    "18": 0.10519344429426049,
+    "24": 0.05595485219546811
+  },
+  "magnetic": {
+    "18": {
+      "delta_P": 3.910960182648758e-07,
+      "omitted_error_P": 3.910960182639542e-07,
+      "omitted_gauss": 2.5831116759467143e-17,
+      "omitted_impulse": 0,
+      "ordinary_error": 1.1102230246251565e-16,
+      "ordinary_gauss": 2.5831116759467143e-17,
+      "ordinary_impulse": 1.9561018091124594e-07,
+      "reference_gap": 1.0842021724855044e-19
+    },
+    "24": {
+      "delta_P": 3.375784689878261e-07,
+      "omitted_error_P": 3.375784689886935e-07,
+      "omitted_gauss": 2.200930410145574e-17,
+      "omitted_impulse": 0,
+      "ordinary_error": 1.1102230246251565e-16,
+      "ordinary_gauss": 2.2442984970449942e-17,
+      "ordinary_impulse": 1.688416090349499e-07,
+      "reference_gap": 1.0842021724855044e-19
+    }
+  },
+  "max_step_difference": {
+    "A5": 3.911679894108566e-06,
+    "B5": 3.6960730616097948e-06,
+    "B7": 1.5385694106528902e-06,
+    "H5": 3.4528669159428205e-06,
+    "H7": 1.5417340560874848e-06,
+    "R50B_max": 0.0,
+    "R50B_min": 0.0,
+    "R50H_max": 0.0,
+    "R50H_min": 0.0
+  },
+  "reason": "all primary and control gates met",
+  "step_disagreements": [],
+  "unconfirmed": [],
+  "verdict": "PASS"
+}

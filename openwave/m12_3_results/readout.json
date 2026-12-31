@@ -1,0 +1,15 @@
+{
+  "closed": "5599d0eedd41b29e015ef8f1a9de13e12021d6bde8829ec1b7274f53fa9b27bf",
+  "decision_sha256": "5c8acb66e4ce9b1606662b8ad1b4213bff55851036f30eb71825e8dce1c6b87c",
+  "elapsed_s": 2293.700745937007,
+  "ended_utc": "2026-12-31T19:15:33.627878+00:00",
+  "formal_verdict": false,
+  "numerical_verdict": "PASS",
+  "observations_sha256": "c202a3c7af39e9bffd4f9a27c2896d04f787726d4ec5b283dda98e47a785c0c9",
+  "observed_utc": "2026-12-31T19:15:32.173511+00:00",
+  "reason": "all primary and control gates met",
+  "release": "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+  "review_receipt": false,
+  "stage": "verdict.decision",
+  "started_utc": "2026-12-31T18:37:19.945885+00:00"
+}

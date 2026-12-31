@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-31T16:42:09.222716+00:00",
+  "release": "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+  "preflight": "92646a9c1a50aa3a4efb2fa46976fdcd9ab6deb8931a5b04ddd1cdff5a846ce2",
+  "snapshot": {
+    "utc": "2026-12-31T16:42:09.218509+00:00",
+    "pid": 50123,
+    "ppid": 50120,
+    "process_group": 50120,
+    "detached_screen": true,
+    "parent": "login",
+    "disk_free": 70856110080,
+    "battery": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=5570659)\t100%; charged; 0:00 remaining present: true",
+    "scheduled": "",
+    "limits_unlimited": true,
+    "assertions": [
+      "50124(caffeinate): [0x0001950d0001a043] 00:00:00 PreventUserIdleSystemSleep named: \"caffeinate command-line tool\"  ",
+      "\tDetails: caffeinate asserting on behalf of 'python3' (pid 50123)",
+      "\tLocalized=THE CAFFEINATE TOOL IS PREVENTING SLEEP."
+    ],
+    "python": "3.12.13 (main, Apr 14 2026, 14:36:32) [Clang 22.1.3 ]",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "command": [
+    "python3",
+    "-B",
+    "record_m12_3.py",
+    "$RUN",
+    "--release-sha256",
+    "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+    "--binary",
+    "./solver_v2",
+    "--collect-after-author-release"
+  ],
+  "readout": [
+    "python3",
+    "-B",
+    "preaudit.py",
+    "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f"
+  ],
+  "launcher": "9f945260240464bee16a35be40ba3f38d9cbe25f0e772f9982d0da8a737d6e41",
+  "readout_driver": "0e0a43cce1104d6419e1a10a3b084e15740e92e3bdc1d65e6c0feea5387f844c",
+  "guard": "1b5d1c2098c4e6962d43b242d9f551a1433988e2803726965d5277cdda89dfbd",
+  "attempt": 1,
+  "timeout": null,
+  "auto_retry": false
+}

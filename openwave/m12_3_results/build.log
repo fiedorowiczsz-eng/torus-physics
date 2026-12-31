@@ -1,0 +1,27 @@
+start 2026-12-31T16:31:08Z
+clang++ -std=c++17 -O2 -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic solver_v2.cpp -o solver_v2
+clang++
+Apple clang version 14.0.3 (clang-1403.0.22.14.1)
+Target: x86_64-apple-darwin22.6.0
+Thread model: posix
+InstalledDir: [system toolchain]
+ProductName:		macOS
+ProductVersion:		13.7.8
+BuildVersion:		22H730
+hw.model: MacBookPro14,3
+machdep.cpu.brand_string: Intel(R) Core(TM) i7-7920HQ CPU @ 3.10GHz
+hw.memsize: 17179869184
+hw.physicalcpu: 4
+hw.logicalcpu: 8
+3.12.13 (main, Apr 14 2026, 14:36:32) [Clang 22.1.3 ] 2.4.4 macOS-13.7.8-x86_64-i386-64bit
+BLIS_NUM_THREADS=1
+MKL_NUM_THREADS=1
+NUMEXPR_NUM_THREADS=1
+OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1
+VECLIB_MAXIMUM_THREADS=1
+7641caddc1433788650543033de7fcb9d2f00238ca84da4905b7bd7af9ed6f98  solver_v2.cpp
+fe7b8afa7407a9bd73b3d4a4174e8ee636123f1ed09ed5f9882408220b080684  SOURCE_SHA256SUMS
+exit 0
+2a31003431c287d191e66c9627f9b86469a43db77f6987c5b60ce17f3ec3831d  solver_v2
+finish 2026-12-31T16:31:13Z

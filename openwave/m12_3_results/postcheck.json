@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-31T19:15:55.778035+00:00",
+  "git_status": {
+    "torus": "## main...origin/main\n",
+    "openwave": "## m12-3-particle-stability-registration...origin/m12-3-particle-stability-registration\n"
+  },
+  "git_head": {
+    "torus": "34a0142595295b6cef38762e62ab3faedf780d79",
+    "openwave": "b24aafb85538388c484e2d8e4b624d78d3ce9a33"
+  },
+  "upstream_main": "0fafaf2f099eeed987e8bd2195c2f46e35c79a3d",
+  "tag_ids": {
+    "openwave-m12-2-registration": "34e981366ec986c23cc4b737028957258147e8a0",
+    "openwave-m12-2-results": "82168197286da0a1f4623cf31c9b045d98e5d1d8",
+    "openwave-m12-v2-freeze": "34a0142595295b6cef38762e62ab3faedf780d79"
+  },
+  "source_pin": "34a0142595295b6cef38762e62ab3faedf780d79",
+  "inventory": "fe7b8afa7407a9bd73b3d4a4174e8ee636123f1ed09ed5f9882408220b080684",
+  "inventory_matches": 23,
+  "solver": "7641caddc1433788650543033de7fcb9d2f00238ca84da4905b7bd7af9ed6f98",
+  "executable": "2a31003431c287d191e66c9627f9b86469a43db77f6987c5b60ce17f3ec3831d",
+  "merge": "0fafaf2f099eeed987e8bd2195c2f46e35c79a3d",
+  "patch": "14ab05a91f21686a7409e77ead38b7d8da2e4517",
+  "registration": "c8fdde43b03e6812f56c0857c9e240f70d617174aa7f3c159a7efd22ebdedd7b",
+  "author": "5e03a57f3cdeb5d3a880fc594671e46dfc2c0b00d0b5dd3cd4d9e1a9f0548e7f",
+  "receipt_requested": false,
+  "review_present": false,
+  "results_pr": false,
+  "operator_scripts": {
+    "once.py": "9f945260240464bee16a35be40ba3f38d9cbe25f0e772f9982d0da8a737d6e41",
+    "preaudit.py": "0e0a43cce1104d6419e1a10a3b084e15740e92e3bdc1d65e6c0feea5387f844c",
+    "isolation.py": "1b5d1c2098c4e6962d43b242d9f551a1433988e2803726965d5277cdda89dfbd",
+    "start_guarded.py": "ccedec07ddeef84f6c0fde7939a92edb3d7c76936eb880103ade1d44d4c71e9e"
+  },
+  "collector_lock": "b40a1e7b71eb238ef76ba56beaf9f7f144a149accf852085f02d582ac3bb0e92",
+  "release_matches": true,
+  "unchanged_git_status": true,
+  "remote_tags_unchanged": true,
+  "invocation_logs_match": true
+}

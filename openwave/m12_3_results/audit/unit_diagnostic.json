@@ -1,0 +1,25 @@
+{
+  "original_guard": 1e-11,
+  "registered_absolute_H": 1e-08,
+  "exceeding_diagnostic": 200,
+  "worst_literal": {
+    "arm": "C-R_24_half",
+    "time": "48",
+    "step": 9600,
+    "H_unit": 22.840852175985688,
+    "H_literal": 22.84085217602484,
+    "delta_literal_to_reader": 3.915090474038152e-11,
+    "raw_unit_error": 5.433431482515516e-13
+  },
+  "case_3600": {
+    "arm": "C-A_24_half",
+    "time": "18",
+    "step": 3600,
+    "H_unit": 22.84085215251504,
+    "H_literal": 22.840852152525045,
+    "delta_literal_to_reader": 1.000444171950221e-11,
+    "raw_unit_error": 2.0516921495072893e-13
+  },
+  "worst_unit": 7.105427357601002e-15,
+  "all_literal_within_registered": true
+}
